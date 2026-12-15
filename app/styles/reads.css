@@ -1,0 +1,212 @@
+.reads-page {
+  display: grid;
+  gap: 16px;
+  line-height: normal;
+}
+.reads-page header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 6px 16px;
+}
+.reads-page h1 {
+  font: 700 28px var(--sans);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.reads-page header p {
+  grid-column: 1;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--text-body);
+}
+.reads-page header a {
+  grid-column: 2;
+  grid-row: 1/3;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+}
+.reads-page section {
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+.reads-page h2 {
+  font: 600 12px var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.reads-page article {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  gap: 5px 18px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: var(--bg-card);
+}
+.read-cover {
+  width: 52px;
+  height: 70px;
+  grid-row: 1/3;
+  border-radius: 4px 7px 7px 4px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  box-shadow: inset 4px 0 var(--border-strong);
+}
+.read-title {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.read-title a {
+  font: 700 18px/1.3 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.read-host {
+  grid-column: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text-body);
+  font: 400 14px/1.4 var(--sans);
+}
+.read-host > span:first-child:not(:only-child) {
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+  border-radius: 50%;
+}
+.read-places {
+  display: grid;
+  justify-items: end;
+  gap: 6px;
+  grid-column: 3;
+  grid-row: 2;
+  color: var(--text-muted);
+  font-size: 12px;
+  align-self: start;
+}
+.read-places progress {
+  display: none;
+  width: 100%;
+  height: 4px;
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.read-places progress::-webkit-progress-bar {
+  background: var(--bg-soft);
+}
+.read-places progress::-webkit-progress-value {
+  background: var(--ink);
+  border-radius: 4px;
+}
+.reads-page article > a {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+  align-self: end;
+  border-radius: 10px;
+  min-height: 38px;
+  width: 96px;
+}
+.reads-page article > a span,
+.reads-page article > a svg {
+  display: none;
+}
+.reads-page > p {
+  font: 400 14px/1.5 var(--sans);
+  color: var(--text-muted);
+}
+@media (max-width: 760px) {
+  body:has(.reads-page) .mobile-header {
+    display: none;
+  }
+  .reads-page {
+    gap: 18px;
+  }
+  .reads-page header {
+    display: contents;
+  }
+  .reads-page h1 {
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    margin: -12px -12px 0;
+    height: 65px;
+    padding: 0 16px;
+    font: 700 20px/64px var(--sans);
+    letter-spacing: -0.02em;
+  }
+  .reads-page header a {
+    position: absolute;
+    top: 12px;
+    right: 8px;
+    padding: 0 14px;
+    gap: 6px;
+  }
+  .reads-page header p {
+    margin: -4px 4px 0;
+    font-size: 14px;
+  }
+  .reads-page section {
+    margin: 0;
+  }
+  .reads-page h2 {
+    padding-left: 4px;
+  }
+  .reads-page article {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 10px 12px;
+    padding: 14px 16px;
+    align-items: start;
+  }
+  .read-cover {
+    grid-row: 1;
+    width: 42px;
+    height: 56px;
+    box-shadow: inset 3px 0 var(--border-strong);
+  }
+  .read-title {
+    font-size: 13px;
+    gap: 3px;
+  }
+  .read-title a {
+    font-size: 16px;
+  }
+  .read-host,
+  .read-places,
+  .reads-page article > a {
+    grid-column: 1/-1;
+    grid-row: auto;
+  }
+  .read-host {
+    font-size: 13px;
+  }
+  .read-places {
+    justify-items: start;
+    color: var(--text-secondary);
+  }
+  .read-places progress {
+    display: block;
+  }
+  .reads-page article > a {
+    width: 100%;
+    min-height: 44px;
+    gap: 0;
+    margin-top: 2px;
+  }
+  .reads-page article > a span {
+    display: inline;
+    white-space: pre;
+  }
+  .reads-page article > a svg {
+    display: block;
+    margin-left: 8px;
+  }
+}

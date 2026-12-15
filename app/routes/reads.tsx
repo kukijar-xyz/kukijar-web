@@ -1,16 +1,9 @@
-import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { ArrowRight, Plus } from "lucide-react";
+import { date } from "../components/posts";
+import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
-import {
-  Avatar,
-  Card,
-  Heading,
-  LinkButton,
-  Row,
-  Stack,
-  Text,
-  TextLink,
-} from "../components/ui";
+import { Avatar, LinkButton, Text } from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
@@ -30,37 +23,81 @@ export const meta = ({
 export default function Reads() {
   const { reads } = useLoaderData<typeof loader>();
   return (
-    <Stack>
-      <Row className="justify-between">
-        <Heading>Reads</Heading>
-        <LinkButton to="/reads/new">Start a read</LinkButton>
-      </Row>
-      <Text>Read a book together, one chapter at a time.</Text>
-      {(["soon", "underway"] as const).map((k) => (
-        <Stack key={k}>
-          <Heading level={2}>
-            {k === "soon" ? "Starting soon" : "Underway"}
-          </Heading>
-          {reads[k]?.map((r) => (
-            <Card key={r.slug}>
-              <Stack>
-                <Heading level={2}>
-                  <TextLink to={"/reads/" + r.slug}>{r.title}</TextLink>
-                </Heading>
-                <Text>{r.authors}</Text>
-                <Row>
-                  <Avatar person={r.host} size="small" />
-                  <Text muted>Hosted by {r.host?.name}</Text>
-                </Row>
-                <Text muted>
-                  Starts {r.starts_on} · A chapter every {r.pace_days} days
-                </Text>
-              </Stack>
-            </Card>
-          ))}
-          {!reads[k]?.length && <Text muted>No reads here yet.</Text>}
-        </Stack>
+    <div className="reads-page">
+      <header>
+        <h1>Reads</h1>
+        <p>
+          Read a book together, one chapter at a time. Each reader posts to
+          their own track.
+        </p>
+        <LinkButton variant="primary" to="/reads/new">
+          <Plus size={14} />
+          Start a read
+        </LinkButton>
+      </header>
+      {(["soon", "underway"] as const).map((group) => (
+        <section key={group}>
+          <h2>
+            {group === "soon" ? "Starting soon" : "Under way, still open"}
+          </h2>
+          {reads[group]?.map((read) => {
+            const path = "/reads/" + read.slug;
+            const joined = read.state === "host" || read.state === "member";
+            const pace =
+              read.pace_days === 7
+                ? "week"
+                : read.pace_days === 14
+                  ? "2 weeks"
+                  : read.pace_days + " days";
+            return (
+              <article key={read.slug}>
+                <div className="read-cover" aria-hidden="true" />
+                <div className="read-title">
+                  <Link to={path}>{read.title}</Link>
+                  <span>{read.authors}</span>
+                </div>
+                <div className="read-host">
+                  {read.host && <Avatar size="small" tint person={read.host} />}
+                  <span>
+                    {read.host && (
+                      <>
+                        Hosted by{" "}
+                        <Link to={"/@" + read.host.handle}>
+                          {read.host.name}
+                        </Link>{" "}
+                        ·{" "}
+                      </>
+                    )}
+                    {group === "soon"
+                      ? `starts ${date(read.starts_on)}, a chapter every ${pace}`
+                      : read.current
+                        ? `now on chapter ${read.current}${read.chapters ? " of " + read.chapters : ""}`
+                        : "under way"}
+                  </span>
+                </div>
+                <div className="read-places">
+                  <progress
+                    aria-label="Places taken"
+                    value={read.members}
+                    max={read.cap}
+                  />
+                  {read.members} of {read.cap} places taken
+                </div>
+                <LinkButton variant="primary" to={path}>
+                  {joined ? "Open" : "Join"}
+                  <span> this read</span>
+                  <ArrowRight size={15} />
+                </LinkButton>
+              </article>
+            );
+          })}
+          {!reads[group]?.length && <Text muted>No reads here yet.</Text>}
+        </section>
       ))}
-    </Stack>
+      <p>
+        Only reads with open places show here. Full and finished reads stay
+        readable from their own page.
+      </p>
+    </div>
   );
 }

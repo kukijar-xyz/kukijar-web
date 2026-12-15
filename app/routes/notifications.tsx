@@ -1,3 +1,4 @@
+import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
@@ -9,7 +10,7 @@ import { Pagination, date } from "../components/posts";
 import {
   Avatar,
   Button,
-  Card,
+  Dialog,
   Checkbox,
   Heading,
   Row,
@@ -80,119 +81,172 @@ function sentence(n: Schema<"Notification">) {
 }
 export default function Notifications() {
   const n = useLoaderData<typeof loader>();
+  const settings = (
+    <ApiForm
+      submit={(form) =>
+        client.PUT("/api/v1/notifications/settings", {
+          body: {
+            reactions: form.has("reactions"),
+            follows: form.has("follows"),
+            new_tracks: form.has("new_tracks"),
+          },
+        })
+      }
+    >
+      <Stack>
+        <Heading level={2}>Notify me about</Heading>
+        <Checkbox
+          label="Reactions to my kukis"
+          name="reactions"
+          defaultChecked={n.settings?.reactions}
+        />
+        <Checkbox
+          label="New followers"
+          name="follows"
+          defaultChecked={n.settings?.follows}
+        />
+        <Checkbox
+          label="New tracks from people I follow"
+          name="new_tracks"
+          defaultChecked={n.settings?.new_tracks}
+        />
+        <Text muted>Invites, access and moderation — Always on</Text>
+        <Button type="submit">Save settings</Button>
+      </Stack>
+    </ApiForm>
+  );
   return (
-    <Stack>
-      <Heading>Notifications</Heading>
-      <Text>Reactions, follows and invites. Grouped, never counted.</Text>
-      {[true, false].map((isNew) => (
-        <Stack key={String(isNew)}>
-          <Heading level={2}>
-            {isNew ? "New since your last visit" : "Earlier"}
-          </Heading>
-          {n.items
-            ?.filter((x) => !!x.new === isNew)
-            .map((x) => (
-              <Card key={x.id}>
-                <Stack>
-                  <Row>
-                    <Avatar person={x.actors?.[0]} />
-                    <TextLink
-                      to={
-                        x.read
-                          ? "/reads/" +
-                            x.read.slug +
-                            (x.chapter ? "/" + x.chapter : "")
-                          : x.post_id
-                            ? "/p/" + x.post_id
-                            : x.track
-                              ? `/@${x.track.handle}/${x.track.slug}`
-                              : "/rules"
-                      }
-                    >
-                      {sentence(x)}
-                    </TextLink>
-                  </Row>
-                  <PostContent html={x.post_html} />
-                  {x.reason && (
-                    <>
-                      <Text>{x.reason}</Text>
-                      <Text muted>
-                        Only you and moderators see this. The reader stays
-                        anonymous to you.
-                      </Text>
-                    </>
-                  )}
-                  <Text muted>{date(x.at)}</Text>
-                  {x.kind === "new_track" && x.prompt === "open" && (
-                    <Row>
-                      <ApiButton
-                        action={() =>
-                          client.POST("/api/v1/follow-prompts/{track}", {
-                            params: { path: { track: x.track!.id! } },
-                            body: { add: true },
-                          })
-                        }
-                        variant="primary"
-                        pending="Adding…"
-                        success="Added to your feed"
-                      >
-                        Add to my feed
-                      </ApiButton>
-                      <ApiButton
-                        action={() =>
-                          client.POST("/api/v1/follow-prompts/{track}", {
-                            params: { path: { track: x.track!.id! } },
-                            body: { add: false },
-                          })
-                        }
-                        pending="Dismissing…"
-                        success="Dismissed"
-                      >
-                        Not now
-                      </ApiButton>
-                    </Row>
-                  )}
-                </Stack>
-              </Card>
-            ))}
-        </Stack>
-      ))}
-      <Pagination next={n.next} />
-      <Card>
-        <ApiForm
-          submit={(form) =>
-            client.PUT("/api/v1/notifications/settings", {
-              body: {
-                reactions: form.has("reactions"),
-                follows: form.has("follows"),
-                new_tracks: form.has("new_tracks"),
-              },
-            })
+    <div className="notifications-page">
+      <header>
+        <h1>Notifications</h1>
+        <p>Reactions, follows and invites. Grouped, never counted.</p>
+        <Dialog
+          sheet
+          title="Notification settings"
+          trigger={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Notification settings"
+            >
+              <SlidersHorizontal size={18} />
+            </Button>
           }
         >
-          <Stack>
-            <Heading level={2}>Notify me about</Heading>
-            <Checkbox
-              label="Reactions to my kukis"
-              name="reactions"
-              defaultChecked={n.settings?.reactions}
-            />
-            <Checkbox
-              label="New followers"
-              name="follows"
-              defaultChecked={n.settings?.follows}
-            />
-            <Checkbox
-              label="New tracks from people I follow"
-              name="new_tracks"
-              defaultChecked={n.settings?.new_tracks}
-            />
-            <Text muted>Invites, access and moderation — Always on</Text>
-            <Button type="submit">Save settings</Button>
-          </Stack>
-        </ApiForm>
-      </Card>
-      <Text muted>Notifications older than 90 days are cleared.</Text>
-    </Stack>
+          {settings}
+        </Dialog>
+      </header>
+      {[true, false].map((isNew) => {
+        const items = n.items?.filter((item) => !!item.new === isNew);
+        if (!items?.length) {
+          return null;
+        }
+        return (
+          <section key={String(isNew)}>
+            <h2>
+              {isNew ? (
+                <>
+                  New<span> since your last visit</span>
+                </>
+              ) : (
+                "Earlier"
+              )}
+            </h2>
+            <ul>
+              {items.map((x) => {
+                const path = x.read
+                  ? "/reads/" + x.read.slug + (x.chapter ? "/" + x.chapter : "")
+                  : x.post_id
+                    ? "/p/" + x.post_id
+                    : x.track?.handle
+                      ? `/@${x.track.handle}/${x.track.slug}`
+                      : "/rules";
+                return (
+                  <li key={x.id} data-new={isNew}>
+                    <div className="notice-actors" aria-hidden="true">
+                      {x.actors?.length ? (
+                        x.actors
+                          .slice(0, 2)
+                          .map((actor) => (
+                            <Avatar
+                              key={actor.handle}
+                              person={actor}
+                              tint
+                              size="small"
+                            />
+                          ))
+                      ) : x.kind === "slop" ? (
+                        <Trash2 size={18} />
+                      ) : x.kind === "probation_ended" ? (
+                        <CheckCircle2 size={18} />
+                      ) : (
+                        <Bell size={18} />
+                      )}
+                    </div>
+                    <div className="notice-copy">
+                      <TextLink to={path}>{sentence(x)}</TextLink>
+                      {x.post_html && (
+                        <div className="notice-excerpt">
+                          <PostContent html={x.post_html} />
+                        </div>
+                      )}
+                      {x.reason && (
+                        <>
+                          <blockquote>“{x.reason}”</blockquote>
+                          <small>
+                            Only you and moderators see this. The reader who
+                            sent it stays anonymous to you.
+                          </small>
+                        </>
+                      )}
+                      <div className="notice-meta">
+                        {x.reactions?.top?.map((kind) => (
+                          <span key={kind.id}>{kind.emoji}</span>
+                        ))}
+                        {x.reactions?.summary}
+                        <time dateTime={x.at}>{date(x.at)}</time>
+                      </div>
+                      {x.kind === "new_track" && x.prompt === "open" && (
+                        <Row>
+                          <ApiButton
+                            action={() =>
+                              client.POST("/api/v1/follow-prompts/{track}", {
+                                params: { path: { track: x.track!.id! } },
+                                body: { add: true },
+                              })
+                            }
+                            variant="primary"
+                            pending="Adding…"
+                            success="Added to your feed"
+                          >
+                            Add to my feed
+                          </ApiButton>
+                          <ApiButton
+                            action={() =>
+                              client.POST("/api/v1/follow-prompts/{track}", {
+                                params: { path: { track: x.track!.id! } },
+                                body: { add: false },
+                              })
+                            }
+                            pending="Dismissing…"
+                            success="Dismissed"
+                          >
+                            Not now
+                          </ApiButton>
+                        </Row>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+      {!n.items?.length && <Text muted>No notifications yet.</Text>}
+      <Pagination next={n.next} />
+      <p>Notifications older than 90 days are cleared.</p>
+      <aside>{settings}</aside>
+    </div>
   );
 }

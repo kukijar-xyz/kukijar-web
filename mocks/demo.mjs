@@ -78,6 +78,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     cap: 8,
     members: 3,
     current: 1,
+    chapters: 1,
     state: "host",
     host: person,
     track,
