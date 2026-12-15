@@ -1,7 +1,8 @@
 import { Markdown } from "@tiptap/markdown";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Button, Row, Textarea } from "../components/ui";
+import { Textarea } from "../components/ui";
+import { EditorToolbar } from "./toolbar";
 export const textExtensions = [
   StarterKit.configure({
     heading: false,
@@ -52,47 +53,8 @@ export function RichText({
   }
   return (
     <>
-      <Row>
-        {(["bold", "italic", "bulletList"] as const).map((mark) => (
-          <Button
-            key={mark}
-            type="button"
-            size="small"
-            variant="ghost"
-            aria-pressed={editor.isActive(mark)}
-            onClick={() => {
-              if (mark === "bold") {
-                editor.chain().focus().toggleBold().run();
-              }
-              if (mark === "italic") {
-                editor.chain().focus().toggleItalic().run();
-              }
-              if (mark === "bulletList") {
-                editor.chain().focus().toggleBulletList().run();
-              }
-            }}
-          >
-            {mark === "bold" ? "Bold" : mark === "italic" ? "Italic" : "List"}
-          </Button>
-        ))}
-        <Button
-          type="button"
-          size="small"
-          variant="ghost"
-          onClick={() => {
-            const href = window.prompt(
-              "Link address",
-              editor.getAttributes("link").href || "https://",
-            );
-            if (href && /^https?:\/\//i.test(href)) {
-              editor.chain().focus().setLink({ href }).run();
-            }
-          }}
-        >
-          Link
-        </Button>
-      </Row>
       <EditorContent editor={editor} />
+      <EditorToolbar editor={editor} />
       {name && <input type="hidden" name={name} value={value} />}
     </>
   );

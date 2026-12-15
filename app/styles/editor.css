@@ -1,0 +1,88 @@
+.editor-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-top: 2px;
+}
+.editor-toolbar .editor-tool {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-body);
+}
+.editor-toolbar .editor-tool[aria-pressed="true"] {
+  background: var(--border);
+}
+.editor-toolbar .editor-tool:hover {
+  background: var(--border-soft);
+}
+.editor-toolbar-divider {
+  width: 1px;
+  height: 22px;
+  flex: none;
+  background: var(--border);
+  margin: 0 8px;
+}
+.editor-link-address {
+  flex: 1;
+  min-width: 0;
+  max-width: 280px;
+  height: 36px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 0 10px;
+  font: 400 14px var(--sans);
+  background: var(--bg-card);
+  color: var(--text);
+}
+.editor-toolbar .editor-link-apply {
+  height: 36px;
+  min-height: 36px;
+  flex: none;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font: 600 14px var(--sans);
+}
+.editor-link-error {
+  margin-top: 6px;
+  color: var(--danger);
+  font-size: 13px;
+}
+.editor-toolbar .editor-add {
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+}
+@media (max-width: 760px) {
+  .editor-toolbar .editor-tool,
+  .editor-toolbar .editor-add {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .editor-toolbar-divider {
+    margin: 0 6px;
+  }
+  .editor-link-address {
+    height: 44px;
+    font-size: 16px;
+  }
+  .editor-toolbar .editor-link-apply {
+    height: 44px;
+    min-height: 44px;
+  }
+}

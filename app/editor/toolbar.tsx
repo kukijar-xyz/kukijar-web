@@ -1,0 +1,285 @@
+import type { Editor } from "@tiptap/react";
+import { useEditorState } from "@tiptap/react";
+import { Bold, Italic, Link2, List, Code, Unlink, X } from "lucide-react";
+import { Toolbar } from "radix-ui";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ReactNode,
+} from "react";
+import { Button } from "../components/ui";
+
+export function linkAddress(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed || /\s/.test(trimmed)) {
+    return null;
+  }
+  try {
+    const url = new URL(
+      /^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`,
+    );
+    return ["http:", "https:"].includes(url.protocol) &&
+      url.hostname &&
+      !url.username &&
+      !url.password
+      ? url.href
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+export function EditorToolbar({
+  editor,
+  children,
+}: {
+  editor: Editor;
+  children?: ReactNode;
+}) {
+  const [linking, setLinking] = useState(false);
+  const [address, setAddress] = useState("");
+  const [error, setError] = useState("");
+  const [editing, setEditing] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const selection = useRef({ from: 0, to: 0 });
+  const errorId = useId();
+  const active = useEditorState({
+    editor,
+    selector: ({ editor }) => ({
+      bold: editor.isActive("bold"),
+      italic: editor.isActive("italic"),
+      list: editor.isActive("bulletList"),
+      code: editor.isActive("code"),
+      link: editor.isActive("link"),
+    }),
+  });
+  const openLink = useCallback(() => {
+    const existing = editor.isActive("link");
+    if (existing) {
+      editor.commands.extendMarkRange("link");
+    }
+    const { from, to } = editor.state.selection;
+    selection.current = { from, to };
+    setEditing(existing);
+    setAddress(existing ? String(editor.getAttributes("link").href || "") : "");
+    setError("");
+    setLinking(true);
+  }, [editor]);
+  useEffect(() => {
+    const element = editor.view.dom;
+    const shortcut = (event: KeyboardEvent) => {
+      if (
+        (event.metaKey || event.ctrlKey) &&
+        event.key.toLowerCase() === "k" &&
+        !event.isComposing
+      ) {
+        event.preventDefault();
+        openLink();
+      }
+    };
+    element.addEventListener("keydown", shortcut);
+    return () => element.removeEventListener("keydown", shortcut);
+  }, [editor, openLink]);
+  useEffect(() => {
+    if (linking) {
+      input.current?.focus();
+      input.current?.select();
+    }
+  }, [linking]);
+  const cancel = () => {
+    setLinking(false);
+    setError("");
+    editor.chain().focus().setTextSelection(selection.current).run();
+  };
+  const apply = () => {
+    const href = linkAddress(address);
+    if (!href) {
+      setError("Enter a valid http or https link.");
+      input.current?.focus();
+      return;
+    }
+    const chain = editor.chain().focus().setTextSelection(selection.current);
+    if (selection.current.from === selection.current.to) {
+      chain
+        .insertContent({
+          type: "text",
+          text: href,
+          marks: [{ type: "link", attrs: { href } }],
+        })
+        .command(({ tr }) => {
+          tr.removeStoredMark(editor.schema.marks.link);
+          return true;
+        })
+        .run();
+    } else {
+      chain.setLink({ href }).run();
+    }
+    setLinking(false);
+    setError("");
+  };
+  return (
+    <div className="editor-controls">
+      <Toolbar.Root
+        className="editor-toolbar"
+        aria-label="Add and format"
+        onKeyDown={(event) => {
+          if (linking && event.key === "Escape") {
+            event.preventDefault();
+            event.stopPropagation();
+            cancel();
+          }
+        }}
+      >
+        {children && (
+          <>
+            {children}
+            <Toolbar.Separator className="editor-toolbar-divider" />
+          </>
+        )}
+        {linking ? (
+          <>
+            <input
+              ref={input}
+              className="editor-link-address"
+              aria-label="Link address"
+              placeholder="Paste a link"
+              value={address}
+              aria-invalid={!!error}
+              aria-describedby={error ? errorId : undefined}
+              autoComplete="off"
+              autoCapitalize="off"
+              spellCheck={false}
+              inputMode="url"
+              onChange={(event) => {
+                setAddress(event.target.value);
+                setError("");
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                  event.preventDefault();
+                  event.stopPropagation();
+                  apply();
+                }
+              }}
+            />
+            <Button
+              type="button"
+              variant="ghost"
+              className="editor-link-apply"
+              onClick={apply}
+            >
+              {editing ? "Save link" : "Add link"}
+            </Button>
+            {editing && (
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="Remove link"
+                title="Remove link"
+                onClick={() => {
+                  editor
+                    .chain()
+                    .focus()
+                    .setTextSelection(selection.current)
+                    .unsetLink()
+                    .run();
+                  setLinking(false);
+                  setError("");
+                }}
+              >
+                <Unlink size={18} aria-hidden="true" />
+              </Button>
+            )}
+            <Button
+              type="button"
+              variant="ghost"
+              className="editor-tool"
+              aria-label="Cancel link"
+              title="Cancel link"
+              onClick={cancel}
+            >
+              <X size={16} aria-hidden="true" />
+            </Button>
+          </>
+        ) : (
+          <>
+            <Toolbar.Button asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="Bold"
+                title="Bold"
+                aria-pressed={active.bold}
+                onClick={() => editor.chain().focus().toggleBold().run()}
+              >
+                <Bold size={18} aria-hidden="true" />
+              </Button>
+            </Toolbar.Button>
+            <Toolbar.Button asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="Italic"
+                title="Italic"
+                aria-pressed={active.italic}
+                onClick={() => editor.chain().focus().toggleItalic().run()}
+              >
+                <Italic size={18} aria-hidden="true" />
+              </Button>
+            </Toolbar.Button>
+            <Toolbar.Button asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="Link"
+                title="Link (Ctrl/⌘ K)"
+                aria-pressed={active.link}
+                onClick={openLink}
+              >
+                <Link2 size={18} aria-hidden="true" />
+              </Button>
+            </Toolbar.Button>
+            <Toolbar.Button asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="List"
+                title="List"
+                aria-pressed={active.list}
+                onClick={() => editor.chain().focus().toggleBulletList().run()}
+              >
+                <List size={18} aria-hidden="true" />
+              </Button>
+            </Toolbar.Button>
+            <Toolbar.Button asChild>
+              <Button
+                type="button"
+                variant="ghost"
+                className="editor-tool"
+                aria-label="Code in a sentence"
+                title="Code in a sentence"
+                aria-pressed={active.code}
+                onClick={() => editor.chain().focus().toggleCode().run()}
+              >
+                <Code size={18} aria-hidden="true" />
+              </Button>
+            </Toolbar.Button>
+          </>
+        )}
+      </Toolbar.Root>
+      {error && (
+        <p id={errorId} role="alert" className="editor-link-error">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

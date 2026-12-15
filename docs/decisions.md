@@ -26,3 +26,5 @@ The owner requested TanStack Query for interactive requests, direct endpoint cal
 The supplied HTML artboards are the visual reference. The cookie notice has screenshot baselines rendered directly from the four supplied desktop/mobile, light/dark artboards; these are reference images, not screenshots approved from our implementation.
 
 Profile edits follow API limits, with help text reflecting those limits. Verified in the referenced Go users service: display name 50 Unicode characters and bio 160; 80/280 are invite-name/note limits, not profile limits.
+
+Data export and account deletion are excluded for now, as requested. Interface icons use lucide-react throughout; the custom Kukijar brand mark remains artwork.

@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { ChevronLeft, Lock } from "lucide-react";
+import { ChevronLeft, Lock, Upload } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   useLoaderData,
@@ -123,19 +123,7 @@ export default function Settings() {
             <h2 id="photo-heading">Profile picture</h2>
             <Row>
               <label className="photo-upload">
-                <svg
-                  aria-hidden="true"
-                  width="16"
-                  height="16"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
-                </svg>
+                <Upload size={16} aria-hidden="true" />
                 {photo.isPending
                   ? "Uploading…"
                   : me.photo_url
