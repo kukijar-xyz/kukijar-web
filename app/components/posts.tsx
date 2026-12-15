@@ -109,7 +109,12 @@ export function PostCard({
     </article>
   );
 }
-export function relativeDate(value?: string) {
+const longTime = new Intl.RelativeTimeFormat("en");
+
+export function relativeDate(
+  value?: string,
+  style: "short" | "long" = "short",
+) {
   if (!value) {
     return "";
   }
@@ -121,13 +126,17 @@ export function relativeDate(value?: string) {
     return "now";
   }
   if (minutes < 60) {
-    return `${minutes}m`;
+    return style === "long"
+      ? longTime.format(-minutes, "minute")
+      : `${minutes}m`;
   }
   if (minutes < 1440) {
-    return `${Math.floor(minutes / 60)}h`;
+    const count = Math.floor(minutes / 60);
+    return style === "long" ? longTime.format(-count, "hour") : `${count}h`;
   }
   if (minutes < 10080) {
-    return `${Math.floor(minutes / 1440)}d`;
+    const count = Math.floor(minutes / 1440);
+    return style === "long" ? longTime.format(-count, "day") : `${count}d`;
   }
   return date(value);
 }

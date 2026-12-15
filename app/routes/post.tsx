@@ -153,7 +153,8 @@ export default function Post() {
                   <>
                     ·{" "}
                     <time title={date(p.created_at)} dateTime={p.created_at}>
-                      {age}
+                      <span>{relativeDate(p.created_at, "long")}</span>
+                      <span>{age}</span>
                     </time>
                   </>
                 )}{" "}

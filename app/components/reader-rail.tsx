@@ -1,3 +1,4 @@
+import { JarMark } from "./shell";
 import { Rss } from "lucide-react";
 import { Link } from "react-router";
 import type { ThreadData } from "../api/types";
@@ -52,11 +53,16 @@ export function ReaderRail({
             {track.title}
             {post.number != null && " · #" + post.number}
           </small>
-          <strong>{post.title || excerpt}</strong>
-          {post.title && <p>{excerpt}</p>}
+          <div>
+            {post.title && <strong>{post.title}</strong>}
+            {excerpt && <p>{excerpt}</p>}
+          </div>
           <footer>
             <span>@{author?.handle}</span>
-            <b>kukijar</b>
+            <b>
+              <JarMark size={15} />
+              kukijar
+            </b>
           </footer>
         </div>
         <p>Shown on LinkedIn and X. Links back here.</p>
