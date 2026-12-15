@@ -6,15 +6,37 @@ import {
   ScrollRestoration,
   isRouteErrorResponse,
   useRouteError,
+  useMatches,
 } from "react-router";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
+import type { Me } from "./api/types";
 import "./styles/app.css";
 
 const themeScript = `(()=>{const h=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");const apply=()=>{if(h.dataset.pick==="system")h.dataset.theme=m.matches?"dark":"light"};apply();m.addEventListener("change",apply)})()`;
 
 export function Layout({ children }: { children: ReactNode }) {
+  const matches = useMatches();
+  const me = (
+    matches.find((m) => m.id === "routes/app")?.loaderData as
+      { me?: Me } | undefined
+  )?.me;
+  const pick = me?.theme || "system";
+  useEffect(() => {
+    document.documentElement.dataset.pick = pick;
+    document.documentElement.dataset.theme =
+      pick === "system"
+        ? matchMedia("(prefers-color-scheme: dark)").matches
+          ? "dark"
+          : "light"
+        : pick;
+  }, [pick]);
   return (
-    <html lang="en" data-pick="system" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-pick={pick}
+      data-theme={pick === "system" ? undefined : pick}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -43,11 +65,13 @@ export function ErrorBoundary() {
   return (
     <main id="main" className="mx-auto max-w-center p-8">
       <h1 className="text-2xl font-bold">
-        {missing ? "Nothing here." : "Something went wrong."}
+        {missing
+          ? "We couldn’t find that page."
+          : "Something went wrong on our side."}
       </h1>
       <p className="my-4">
         {missing
-          ? "That page may have moved, or never existed."
+          ? "It may have been moved or deleted."
           : "Please try again in a moment."}
       </p>
       <a href="/explore" className="underline">
