@@ -1,4 +1,4 @@
-import { Bookmark, Share2, Smile } from "lucide-react";
+import { Bookmark, Share, Smile } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "react-router";
 import { client } from "../api/client";
@@ -38,52 +38,76 @@ export function postPath(post: { id?: string; share_url?: string }) {
 export function PostCard({ post }: { post: PostCardData }) {
   const path = postPath(post);
   return (
-    <Card>
-      <Stack>
-        <Row className="flex-nowrap">
-          <Avatar person={post.author} />
-          <Stack className="gap-0">
+    <article className="post-card">
+      <TextLink
+        to={path}
+        className="post-open"
+        aria-label={`Open the full kuki by ${post.author?.name || "this author"}`}
+      >
+        <span className="sr-only">Open kuki</span>
+      </TextLink>
+      <div className="post-body">
+        <div className="post-author">
+          <Avatar person={post.author} tint />
+          <div className="post-byline">
             <TextLink
               to={"/@" + post.author?.handle}
-              className="font-semibold no-underline"
+              className="post-author-name"
             >
               {post.author?.name}
             </TextLink>
-            <Text muted>
-              <TextLink
-                to={`/@${post.author?.handle}/${post.track?.slug}`}
-                className="no-underline"
-              >
-                {post.track?.title}
-              </TextLink>{" "}
-              · {date(post.created_at)}
-            </Text>
-          </Stack>
-        </Row>
+            <span className="post-handle">@{post.author?.handle}</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={post.created_at} title={date(post.created_at)}>
+              {relativeDate(post.created_at)}
+            </time>
+          </div>
+          <TextLink
+            to={`/@${post.author?.handle}/${post.track?.slug}`}
+            className="post-track"
+          >
+            {post.track?.title}
+          </TextLink>
+        </div>
         {post.title && (
-          <Heading level={2}>
-            <TextLink to={path} className="no-underline">
-              {post.title}
-            </TextLink>
-          </Heading>
+          <h2>
+            <TextLink to={path}>{post.title}</TextLink>
+          </h2>
         )}
         {post.folded ? (
           <details>
-            <summary className="cursor-pointer text-sm text-muted">
-              Readers folded this kuki. Open to read.
-            </summary>
+            <summary>Readers folded this kuki. Open to read.</summary>
             <PostContent html={post.html} />
           </details>
         ) : (
           <PostContent html={post.html} />
         )}
-        <TextLink to={path} className="text-sm">
-          Open kuki
-        </TextLink>
-        <ReactBar post={post} />
-      </Stack>
-    </Card>
+      </div>
+      <ReactBar post={post} />
+    </article>
   );
+}
+function relativeDate(value?: string) {
+  if (!value) {
+    return "";
+  }
+  const minutes = Math.max(
+    0,
+    Math.floor((Date.now() - Date.parse(value)) / 60000),
+  );
+  if (minutes < 1) {
+    return "now";
+  }
+  if (minutes < 60) {
+    return `${minutes}m`;
+  }
+  if (minutes < 1440) {
+    return `${Math.floor(minutes / 60)}h`;
+  }
+  if (minutes < 10080) {
+    return `${Math.floor(minutes / 1440)}d`;
+  }
+  return date(value);
 }
 export function date(value?: string) {
   return value
@@ -111,144 +135,149 @@ export function ReactBar({
   ];
   const saved = post.saved;
   return (
-    <Stack className="gap-2">
-      <Row className="justify-between">
-        <Row className="gap-1">
-          {!post.own &&
-            (me ? (
-              <Dialog
-                sheet
-                title="React to this kuki"
-                trigger={
-                  <Button variant="ghost">
-                    <Smile size={18} />
-                    {post.reactions?.mine || "React"}
-                  </Button>
+    <div className="post-actions">
+      <div className="post-actions-row">
+        {!post.own &&
+          (me ? (
+            <Dialog
+              sheet
+              title="React to this kuki"
+              trigger={
+                <Button variant="ghost">
+                  <Smile size={16} />
+                  {post.reactions?.mine || "React"}
+                </Button>
+              }
+            >
+              <ApiForm
+                submit={(form) =>
+                  client.PUT("/api/v1/posts/{id}/reaction", {
+                    params: { path: { id: post.id! } },
+                    body: {
+                      kind: String(form.get("kind")) as
+                        | "sweet"
+                        | "insight"
+                        | "dope"
+                        | "curious"
+                        | "learned"
+                        | "slop",
+                      reason: String(form.get("reason") || ""),
+                    },
+                  })
                 }
+                success="Reaction saved"
               >
-                <ApiForm
-                  submit={(form) =>
-                    client.PUT("/api/v1/posts/{id}/reaction", {
+                <Stack>
+                  <Select
+                    name="kind"
+                    aria-label="Reaction"
+                    defaultValue={post.reactions?.mine || "sweet"}
+                  >
+                    {kinds.map(([id, label]) => (
+                      <option key={id} value={id}>
+                        {label}
+                      </option>
+                    ))}
+                  </Select>
+                  <Textarea
+                    name="reason"
+                    aria-label="Reason for slop"
+                    placeholder="If marking as slop, explain why. Only the author and moderators see this."
+                  />
+                  <Button type="submit" variant="primary">
+                    Save reaction
+                  </Button>
+                </Stack>
+              </ApiForm>
+              {post.reactions?.mine && (
+                <ApiButton
+                  action={() =>
+                    client.DELETE("/api/v1/posts/{id}/reaction", {
                       params: { path: { id: post.id! } },
-                      body: {
-                        kind: String(form.get("kind")) as
-                          | "sweet"
-                          | "insight"
-                          | "dope"
-                          | "curious"
-                          | "learned"
-                          | "slop",
-                        reason: String(form.get("reason") || ""),
-                      },
                     })
                   }
-                  success="Reaction saved"
+                  pending="Removing…"
+                  success="Reaction removed"
                 >
-                  <Stack>
-                    <Select
-                      name="kind"
-                      aria-label="Reaction"
-                      defaultValue={post.reactions?.mine || "sweet"}
-                    >
-                      {kinds.map(([id, label]) => (
-                        <option key={id} value={id}>
-                          {label}
-                        </option>
-                      ))}
-                    </Select>
-                    <Textarea
-                      name="reason"
-                      aria-label="Reason for slop"
-                      placeholder="If marking as slop, explain why. Only the author and moderators see this."
-                    />
-                    <Button type="submit" variant="primary">
-                      Save reaction
-                    </Button>
-                  </Stack>
-                </ApiForm>
-                {post.reactions?.mine && (
-                  <ApiButton
-                    action={() =>
-                      client.DELETE("/api/v1/posts/{id}/reaction", {
-                        params: { path: { id: post.id! } },
-                      })
-                    }
-                    pending="Removing…"
-                    success="Reaction removed"
-                  >
-                    Remove reaction
-                  </ApiButton>
-                )}
-              </Dialog>
-            ) : (
-              <LinkButton to="/login" variant="ghost">
-                React
-              </LinkButton>
-            ))}
-          {me ? (
-            saved ? (
-              <ApiButton
-                variant="ghost"
-                aria-label="Unsave kuki"
-                action={() =>
-                  client.DELETE("/api/v1/posts/{id}/save", {
-                    params: { path: { id: post.id! } },
-                  })
-                }
-                pending="Unsaving…"
-                success="Removed from saved"
-              >
-                <Bookmark size={18} fill="currentColor" />
-                Saved
-              </ApiButton>
-            ) : (
-              <ApiButton
-                variant="ghost"
-                aria-label="Save kuki"
-                action={() =>
-                  client.PUT("/api/v1/posts/{id}/save", {
-                    params: { path: { id: post.id! } },
-                  })
-                }
-                pending="Saving…"
-                success="Kuki saved"
-              >
-                <Bookmark size={18} />
-                Save
-              </ApiButton>
-            )
+                  Remove reaction
+                </ApiButton>
+              )}
+            </Dialog>
           ) : (
             <LinkButton to="/login" variant="ghost">
-              Save
+              <Smile size={16} />
+              React
             </LinkButton>
-          )}
-          <Button
-            variant="ghost"
-            onClick={async () => {
-              try {
-                const url = new URL(postPath(post), location.origin).href;
-                if (navigator.share) {
-                  await navigator.share({ url });
-                } else {
-                  await navigator.clipboard.writeText(url);
-                  setNotice("Link copied");
-                }
-              } catch {
-                setNotice("Sharing wasn't completed.");
+          ))}
+        <div className="reaction-summary">
+          <span className="reaction-top">
+            {post.reactions?.top?.map((reaction) => (
+              <span key={reaction.id}>{reaction.emoji}</span>
+            ))}
+          </span>
+          <span>{post.reactions?.summary}</span>
+        </div>
+        <span className="post-actions-spacer" />
+        {me ? (
+          saved ? (
+            <ApiButton
+              variant="ghost"
+              aria-label="Unsave kuki"
+              action={() =>
+                client.DELETE("/api/v1/posts/{id}/save", {
+                  params: { path: { id: post.id! } },
+                })
               }
-            }}
-          >
-            <Share2 size={18} />
-            Share
-          </Button>
-        </Row>
-        <Text muted>
-          {post.reactions?.top?.map((k) => k.emoji).join(" ")}{" "}
-          {post.reactions?.summary}
-        </Text>
-      </Row>
+              pending="Unsaving…"
+              success="Removed from saved"
+            >
+              <Bookmark size={17} fill="currentColor" />
+              Saved
+            </ApiButton>
+          ) : (
+            <ApiButton
+              variant="ghost"
+              aria-label="Save kuki"
+              action={() =>
+                client.PUT("/api/v1/posts/{id}/save", {
+                  params: { path: { id: post.id! } },
+                })
+              }
+              pending="Saving…"
+              success="Kuki saved"
+            >
+              <Bookmark size={17} />
+              Save
+            </ApiButton>
+          )
+        ) : (
+          <LinkButton to="/login" variant="ghost">
+            <Bookmark size={17} />
+            Save
+          </LinkButton>
+        )}
+        <Button
+          variant="ghost"
+          onClick={async () => {
+            try {
+              const url = new URL(postPath(post), location.origin).href;
+              if (navigator.share) {
+                await navigator.share({ url });
+              } else {
+                await navigator.clipboard.writeText(url);
+                setNotice("Link copied");
+              }
+            } catch {
+              setNotice("Sharing wasn't completed.");
+            }
+          }}
+        >
+          <Share size={17} />
+          Share
+        </Button>
+      </div>
       <Status>{notice}</Status>
-    </Stack>
+    </div>
   );
 }
 export function TrackCard({ track }: { track: Schema<"ExploreTrack"> }) {
