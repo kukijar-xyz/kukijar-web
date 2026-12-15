@@ -63,7 +63,10 @@ test("the follow picker saves only checked tracks and closes", async ({
     route.fulfill({ json: {} }),
   );
   await page.goto("/@tom");
-  await page.getByRole("button", { name: "Follow", exact: true }).click();
+  await page
+    .locator("header")
+    .getByRole("button", { name: "Follow", exact: true })
+    .click();
   const picker = page.getByRole("dialog");
   await picker.getByRole("checkbox").check();
   const request = page.waitForRequest((r) =>

@@ -1,8 +1,8 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
-import { FollowButton } from "../components/follow-button";
-import { Card, Heading, Row, Stack, Text, TextLink } from "../components/ui";
+import { TrackCard } from "../components/track-card";
+import { Heading, Stack, Text, TextLink } from "../components/ui";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -13,18 +13,17 @@ export default function Following() {
   return (
     <Stack>
       <Heading>Tracks you follow</Heading>
-      {tracks?.map((t) => (
-        <Card key={t.id}>
-          <Row className="justify-between">
-            <TextLink to={`/@${t.owner?.handle}/${t.slug}`}>{t.title}</TextLink>
-            <FollowButton id={t.id!} following />
-          </Row>
-          <Text muted>
-            {t.owner?.name} · {t.status}
-          </Text>
-        </Card>
-      ))}
-      {!tracks?.length && (
+      {tracks?.length ? (
+        <div className="explore-list">
+          {tracks.map((track) => (
+            <TrackCard
+              key={track.id}
+              track={{ ...track, following: true }}
+              showStatus
+            />
+          ))}
+        </div>
+      ) : (
         <Text>
           You aren’t following any tracks yet.{" "}
           <TextLink to="/explore">Explore</TextLink>

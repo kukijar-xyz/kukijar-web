@@ -368,9 +368,6 @@
     align-items: center;
     min-height: 44px;
   }
-  .track-mobile-head .follow-suffix {
-    display: none;
-  }
   .track-header,
   .roadmap-panel {
     padding: 14px 16px 0;

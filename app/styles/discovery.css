@@ -49,6 +49,12 @@
   border-radius: 16px;
   padding: 18px 20px;
 }
+.explore-track:has(.discovery-follow:last-child) {
+  align-items: center;
+}
+.explore-track:has(.discovery-follow:last-child) > .avatar-post {
+  grid-row: auto;
+}
 .explore-track > .avatar-post {
   width: 48px;
   height: 48px;
@@ -63,11 +69,7 @@
   font: 700 18px var(--sans);
   margin-bottom: 2px;
 }
-.explore-title > a {
-  display: block;
-}
-.explore-title > a,
-.explore-latest {
+.explore-title > p {
   font-size: 14px;
   color: var(--text-secondary);
 }
@@ -92,25 +94,9 @@
   background: var(--bg-soft);
   border-color: var(--bg-muted);
 }
-.explore-latest,
 .explore-network,
 .discovery-activity {
   grid-column: 2/-1;
-}
-.explore-latest {
-  line-height: 1.5;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.explore-latest .prose,
-.explore-latest .prose p {
-  display: inline;
-  font: inherit;
-  color: var(--text);
-}
-.explore-latest .prose > :not(:first-child) {
-  display: none;
 }
 .explore-network {
   font: 500 13px var(--sans);
@@ -155,9 +141,7 @@
 @media (max-width: 760px) {
   body:has(.explore-page) .mobile-header,
   .explore-page .desktop-only,
-  .explore-hint,
-  .explore-latest,
-  .explore-page .follow-suffix {
+  .explore-hint {
     display: none;
   }
   .app-shell > main:has(.explore-page) {
@@ -213,8 +197,7 @@
     font-size: 15px;
     margin: 0;
   }
-  .explore-title > a {
-    display: block;
+  .explore-title > p {
     font-size: 12px;
   }
   .explore-track .discovery-follow {

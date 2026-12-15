@@ -9,11 +9,34 @@ test.beforeEach(async ({ page }) => {
 });
 
 for (const width of [390, 1280]) {
+  test(`Following shows the track, owner and unfollow action at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/following");
+    const card = page.getByRole("article");
+    await expect(
+      card.getByRole("link", { name: "Learning topology" }),
+    ).toHaveAttribute("href", "/@tom/learning-topology");
+    await expect(
+      card.getByRole("link", { name: "by Tomás Ruiz" }),
+    ).toHaveAttribute("href", "/@tom");
+    await expect(card).toContainText("· active");
+    await expect(card.getByRole("img", { name: /Posted in/ })).toHaveCount(0);
+    await page.route("**/api/v1/tracks/track-1/follow", (route) =>
+      route.fulfill({ status: 204 }),
+    );
+    const request = page.waitForRequest("**/api/v1/tracks/track-1/follow");
+    await card.getByRole("button", { name: "Unfollow track" }).click();
+    expect((await request).method()).toBe("DELETE");
+  });
+
   test(`Explore sorts within the selected topic at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/explore?topic=math");
+    await expect(page.getByRole("article")).not.toContainText("Latest:");
     const sort = page.getByRole("navigation", { name: "Sort tracks" });
     await sort.getByText("Newest").click();
     await expect(page).toHaveURL(/sort=new&topic=math/);

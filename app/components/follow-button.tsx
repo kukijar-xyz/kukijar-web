@@ -15,9 +15,7 @@ export function FollowButton({
   const label = (
     <>
       <Plus size={14} aria-hidden="true" />
-      <span>
-        Follow<span className="follow-suffix"> track</span>
-      </span>
+      Follow
     </>
   );
   if (!me) {
