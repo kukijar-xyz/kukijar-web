@@ -60,11 +60,13 @@ export function useDraft(
       if (complete.current) {
         return { id: session.current.id, revision: session.current.revision };
       }
+
       if (session.current.deleted) {
         throw new Error(
           "Another device deleted this draft. Your text is still here. Save a new copy to continue.",
         );
       }
+
       let data;
       try {
         ({ data } = await client.PUT("/api/v1/drafts/{id}", {
@@ -82,9 +84,11 @@ export function useDraft(
             { cause: error },
           );
         }
+
         if (!(error instanceof RequestError && error.status === 409)) {
           throw error;
         }
+
         session.current.id = ulid();
         session.current.revision = 0;
         setNotice(
@@ -100,6 +104,7 @@ export function useDraft(
           "The server didn't confirm the save. Your text is still here.",
         );
       }
+
       session.current.revision = data.revision;
       if (session.current.id !== initialId) {
         const url = new URL(window.location.href);
@@ -114,6 +119,7 @@ export function useDraft(
           /* Keep the original recovery copy if storage is full. */
         }
       }
+
       setSaved(JSON.stringify(copy));
       if (JSON.stringify(latest.current) === JSON.stringify(copy)) {
         try {
@@ -123,6 +129,7 @@ export function useDraft(
           /* The server has confirmed this copy. */
         }
       }
+
       return { id: session.current.id, revision: data.revision };
     },
   });
@@ -133,6 +140,7 @@ export function useDraft(
     if (!ready || !dirty || complete.current) {
       return;
     }
+
     try {
       localStorage.setItem(key(session.current.id), JSON.stringify(snapshot));
     } catch {
@@ -143,6 +151,7 @@ export function useDraft(
     const timer = setTimeout(() => {
       void saveNow(snapshot).catch(() => {});
     }, 700);
+
     return () => clearTimeout(timer);
   }, [snapshot, ready, dirty, initialId, userId, saveNow]);
 
@@ -161,6 +170,7 @@ export function useDraft(
       ) {
         return;
       }
+
       void client
         .PUT("/api/v1/drafts/{id}", {
           params: { path: { id: session.current.id } },
@@ -171,6 +181,7 @@ export function useDraft(
     };
     window.addEventListener("beforeunload", warn);
     window.addEventListener("pagehide", flush);
+
     return () => {
       window.removeEventListener("beforeunload", warn);
       window.removeEventListener("pagehide", flush);

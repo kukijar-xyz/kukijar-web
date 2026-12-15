@@ -3,6 +3,7 @@ import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Textarea } from "../components/ui";
 import { EditorToolbar } from "./toolbar";
+
 export const textExtensions = [
   StarterKit.configure({
     heading: false,
@@ -16,6 +17,7 @@ export const textExtensions = [
   }),
   Markdown,
 ];
+
 export function RichText({
   value,
   onChange,
@@ -51,6 +53,7 @@ export function RichText({
       />
     );
   }
+
   return (
     <>
       <EditorContent editor={editor} />

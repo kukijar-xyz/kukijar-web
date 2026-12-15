@@ -25,6 +25,7 @@ export function ComposerFields({
   const [activeChunk, setActiveChunk] = useState(content.chunks[0]?.id);
   const updateChunks = (chunks: Chunk[]) =>
     setSnapshot({ ...snapshot, content: { ...content, chunks } });
+
   function move(index: number, direction: number) {
     const chunks = [...content.chunks];
     [chunks[index], chunks[index + direction]] = [
@@ -95,9 +96,13 @@ export function ComposerFields({
                     ...current,
                     content: {
                       ...current.content,
-                      chunks: current.content.chunks.map((item) =>
-                        item.id === chunk.id ? { ...item, blocks } : item,
-                      ),
+                      chunks: current.content.chunks.map((item) => {
+                        if (item.id === chunk.id) {
+                          return { ...item, blocks };
+                        }
+
+                        return item;
+                      }),
                     },
                   }))
                 }

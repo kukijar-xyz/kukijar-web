@@ -32,6 +32,7 @@ export const meta = () => [
   { title: "Post a kuki · kukijar" },
   { name: "robots", content: "noindex" },
 ];
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = (await requireViewer(request)) as Me;
@@ -41,6 +42,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       url.searchParams.set("draft", ulid());
       throw redirect("/write" + url.search);
     }
+
     const profile = await result(
       api(request).GET("/api/v1/users/{handle}", {
         params: { path: { handle: me.handle! } },
@@ -59,6 +61,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     if (draft?.status === "posted" && draft.post_id) {
       throw redirect("/p/" + draft.post_id);
     }
+
     return {
       id,
       me,
@@ -77,8 +80,10 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
 
 export default function Write() {
   const data = useLoaderData<typeof loader>();
+
   return <Composer key={data.id} data={data} />;
 }
+
 function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   const draft = useDraft(
     data.id,
@@ -105,6 +110,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
     if (!draft.ready || !steps.data || !needsDefault.current) {
       return;
     }
+
     needsDefault.current = false;
     const step = steps.data.selected;
     if (step && !content.step_id && !draft.notice) {
@@ -122,9 +128,11 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       if (invalid) {
         throw new Error(invalid);
       }
+
       if (!snapshot.track_id) {
         throw new Error("Choose a track first.");
       }
+
       const saved = await draft.save.mutateAsync(snapshot);
       const { data: post } = await client.POST("/api/v1/drafts/{id}/post", {
         params: { path: { id: saved.id } },
@@ -135,6 +143,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           "The server didn't confirm the post. Your draft is still here.",
         );
       }
+
       draft.finish();
       await navigate("/p/" + post.id);
     },
@@ -142,6 +151,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   const blocker = useBlocker(
     () => (draft.dirty || hasDraft()) && !draft.complete.current,
   );
+
   function hasDraft() {
     return (
       !!content.title?.trim() ||
@@ -179,15 +189,20 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
     ),
   );
   const busy = publish.isPending || keep.isPending || discard.isPending;
-  const saveStatus = draft.save.isPending
-    ? "Saving…"
-    : draft.save.isError
-      ? "Not saved"
-      : draft.dirty
-        ? "Unsaved changes"
-        : draft.save.isSuccess || data.revision
-          ? "Draft saved"
-          : "";
+
+  let saveStatus;
+  if (draft.save.isPending) {
+    saveStatus = "Saving…";
+  } else if (draft.save.isError) {
+    saveStatus = "Not saved";
+  } else if (draft.dirty) {
+    saveStatus = "Unsaved changes";
+  } else if (draft.save.isSuccess || data.revision) {
+    saveStatus = "Draft saved";
+  } else {
+    saveStatus = "";
+  }
+
   return (
     <Stack className="composer">
       <Heading>Post a kuki</Heading>
@@ -319,6 +334,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                 deleted: false,
               };
             }
+
             draft.save.mutate(snapshot);
           }}
         >

@@ -6,7 +6,9 @@ import { Stack, Status } from "../components/ui";
 import { useAppContext } from "../context";
 import { CodeAttachment } from "./code-attachment";
 import type { Block } from "./content";
+
 export const ImageContext = createContext<Record<string, string>>({});
+
 export function AttachmentView({
   node,
   updateAttributes,
@@ -18,6 +20,55 @@ export function AttachmentView({
   const [failed, setFailed] = useState(false);
   const change = (patch: Partial<Block>) =>
     updateAttributes({ block: { ...block, ...patch } });
+
+  function renderPicture() {
+    if (url && !failed) {
+      return (
+        <img src={url} alt={block.alt || ""} onError={() => setFailed(true)} />
+      );
+    }
+
+    return (
+      <Status>
+        Picture preview unavailable. The saved picture is preserved.
+      </Status>
+    );
+  }
+
+  function renderEditor() {
+    if (block.type === "formula") {
+      return (
+        <input
+          aria-label="Formula"
+          placeholder="Type a formula, like x^2"
+          spellCheck={false}
+          value={block.tex || ""}
+          onChange={(e) => change({ tex: e.target.value })}
+        />
+      );
+    }
+
+    return (
+      <textarea
+        aria-label="Diagram"
+        rows={1}
+        wrap="off"
+        spellCheck={false}
+        placeholder="Type a diagram, like A --> B"
+        value={block.text || ""}
+        onChange={(e) => change({ text: e.target.value })}
+      />
+    );
+  }
+
+  function renderPreview() {
+    if (block.type === "formula") {
+      return <Formula tex={block.tex || ""} />;
+    }
+
+    return <Diagram text={block.text || ""} />;
+  }
+
   return (
     <NodeViewWrapper
       data-block-id={block.id}
@@ -61,17 +112,7 @@ export function AttachmentView({
         )}
         {block.type === "picture" && (
           <div className="editor-picture">
-            {url && !failed ? (
-              <img
-                src={url}
-                alt={block.alt || ""}
-                onError={() => setFailed(true)}
-              />
-            ) : (
-              <Status>
-                Picture preview unavailable. The saved picture is preserved.
-              </Status>
-            )}
+            {renderPicture()}
             <button
               type="button"
               className="picture-remove"
@@ -119,25 +160,7 @@ export function AttachmentView({
         {(block.type === "formula" || block.type === "diagram") && (
           <div className="editor-notation">
             <div className="notation-source">
-              {block.type === "formula" ? (
-                <input
-                  aria-label="Formula"
-                  placeholder="Type a formula, like x^2"
-                  spellCheck={false}
-                  value={block.tex || ""}
-                  onChange={(e) => change({ tex: e.target.value })}
-                />
-              ) : (
-                <textarea
-                  aria-label="Diagram"
-                  rows={1}
-                  wrap="off"
-                  spellCheck={false}
-                  placeholder="Type a diagram, like A --> B"
-                  value={block.text || ""}
-                  onChange={(e) => change({ text: e.target.value })}
-                />
-              )}
+              {renderEditor()}
               <button
                 type="button"
                 aria-label={"Remove " + block.type}
@@ -146,17 +169,14 @@ export function AttachmentView({
                 <Trash2 size={14} />
               </button>
             </div>
-            {block.type === "formula" ? (
-              <Formula tex={block.tex || ""} />
-            ) : (
-              <Diagram text={block.text || ""} />
-            )}
+            {renderPreview()}
           </div>
         )}
       </Stack>
     </NodeViewWrapper>
   );
 }
+
 export function Formula({ tex }: { tex: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [error, setError] = useState("");
@@ -169,6 +189,7 @@ export function Formula({ tex }: { tex: string }) {
       if (!active || !ref.current) {
         return;
       }
+
       try {
         katex.default.render(tex, ref.current, {
           displayMode: true,
@@ -180,17 +201,23 @@ export function Formula({ tex }: { tex: string }) {
         setError("The formula isn't ready to draw yet.");
       }
     });
+
     return () => {
       active = false;
     };
   }, [tex]);
-  return tex ? (
-    <>
-      <div ref={ref} role="math" aria-label={tex} />
-      <Status>{error}</Status>
-    </>
-  ) : null;
+  if (tex) {
+    return (
+      <>
+        <div ref={ref} role="math" aria-label={tex} />
+        <Status>{error}</Status>
+      </>
+    );
+  }
+
+  return null;
 }
+
 export function Diagram({ text }: { text: string }) {
   const { resolvedTheme } = useAppContext();
   const [svg, setSvg] = useState("");
@@ -200,6 +227,7 @@ export function Diagram({ text }: { text: string }) {
     if (!text.trim()) {
       return;
     }
+
     const timer = setTimeout(() => {
       void import("mermaid").then(async ({ default: mermaid }) => {
         mermaid.initialize({
@@ -231,27 +259,32 @@ export function Diagram({ text }: { text: string }) {
         }
       });
     }, 350);
+
     return () => {
       active = false;
       clearTimeout(timer);
     };
   }, [text, resolvedTheme]);
-  return text ? (
-    <>
-      <div
-        role="img"
-        aria-label={"Diagram: " + text}
-        className="diagram-preview"
-        data-stale={!!error}
-        dangerouslySetInnerHTML={{ __html: svg }}
-      />
-      {error && (
-        <div role="status" className="diagram-note">
-          <Info size={15} />
-          {error}
-          {svg && " The last drawing stays until it works."}
-        </div>
-      )}
-    </>
-  ) : null;
+  if (text) {
+    return (
+      <>
+        <div
+          role="img"
+          aria-label={"Diagram: " + text}
+          className="diagram-preview"
+          data-stale={!!error}
+          dangerouslySetInnerHTML={{ __html: svg }}
+        />
+        {error && (
+          <div role="status" className="diagram-note">
+            <Info size={15} />
+            {error}
+            {svg && " The last drawing stays until it works."}
+          </div>
+        )}
+      </>
+    );
+  }
+
+  return null;
 }

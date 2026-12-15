@@ -7,6 +7,7 @@ const languages = hljs.listLanguages();
 
 export function updateCode(block: Block, text: string): Block {
   const automatic = block.lang_auto || !block.lang;
+
   return {
     ...block,
     text,
@@ -27,6 +28,7 @@ export function CodeAttachment({
   onRemove: () => void;
 }) {
   const automatic = block.lang_auto || !block.lang;
+
   return (
     <div className="editor-code">
       <div className="editor-code-controls">

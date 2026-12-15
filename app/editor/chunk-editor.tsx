@@ -17,11 +17,13 @@ import {
   textKit,
   visibleLength,
 } from "./converter";
+
 const attachment = Attachment.extend({
   addNodeView() {
     return ReactNodeViewRenderer(AttachmentView);
   },
 });
+
 export function ChunkEditor({
   chunk,
   active,
@@ -57,6 +59,7 @@ export function ChunkEditor({
         if (!m) {
           return false;
         }
+
         const block: Block = {
           id: crypto.randomUUID(),
           type: "code",
@@ -68,6 +71,7 @@ export function ChunkEditor({
             view.state.schema.nodes.kukiBlock.create({ block }),
           ),
         );
+
         return true;
       },
     },
@@ -90,16 +94,22 @@ export function ChunkEditor({
     if (!editor) {
       return;
     }
+
     const { doc } = editor.state;
     const last = doc.lastChild;
-    const position =
-      last?.type.name === "paragraph" && !last.content.size
-        ? doc.content.size - last.nodeSize
-        : doc.content.size;
+
+    let position;
+    if (last?.type.name === "paragraph" && !last.content.size) {
+      position = doc.content.size - last.nodeSize;
+    } else {
+      position = doc.content.size;
+    }
+
     const id = crypto.randomUUID();
     if (type !== "picture") {
       addedBlock.current = id;
     }
+
     editor
       .chain()
       .focus()
@@ -118,9 +128,11 @@ export function ChunkEditor({
       ) {
         throw new Error("Choose a JPEG, PNG, GIF or WebP picture.");
       }
+
       if (file.size > 5 * 1024 * 1024) {
         throw new Error("Choose a picture smaller than 5 MB.");
       }
+
       const form = new FormData();
       form.set("image", file);
       const { data } = await client.POST("/api/v1/images", {
@@ -131,6 +143,7 @@ export function ChunkEditor({
           "The server did not confirm the picture upload. Please try again.",
         );
       }
+
       return data;
     },
     onSuccess: (image) => {
@@ -146,6 +159,7 @@ export function ChunkEditor({
   useEffect(() => {
     onUploading(picture.isPending);
   }, [picture.isPending, onUploading]);
+
   return (
     <Stack className="chunk-content">
       <EditorContent editor={editor} />
@@ -162,6 +176,7 @@ export function ChunkEditor({
               if (!id || editor.isDestroyed) {
                 return;
               }
+
               const input = editor.view.dom.querySelector<HTMLElement>(
                 `[data-block-id="${id}"] :is(textarea,input)`,
               );

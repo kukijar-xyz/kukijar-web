@@ -39,6 +39,7 @@ export const InlineFormula = Node.create({
       if (!m) {
         return;
       }
+
       return { type: "inlineFormula", raw: m[0], tex: m[1] };
     },
   },
@@ -49,6 +50,7 @@ export const InlineFormula = Node.create({
     return "$" + String(node.attrs?.tex || "").replace(/\$/g, "") + "$";
   },
 });
+
 export const TextBlock = Node.create({
   name: "kukiText",
   group: "block",
@@ -64,6 +66,7 @@ export const TextBlock = Node.create({
     return ["div", { "data-kuki-text": "" }, 0];
   },
 });
+
 export const Attachment = Node.create({
   name: "kukiBlock",
   group: "block",
@@ -79,6 +82,7 @@ export const Attachment = Node.create({
     return ["div", { "data-kuki-block": "" }];
   },
 });
+
 export const textKit = StarterKit.configure({
   trailingNode: { notAfter: ["kukiText"] },
   heading: false,
@@ -90,14 +94,17 @@ export const textKit = StarterKit.configure({
   underline: false,
   link: { openOnClick: false, protocols: ["http", "https"] },
 });
+
 export const markdown = new MarkdownManager({
   extensions: [textKit, InlineFormula],
 });
+
 function fingerprint(value: unknown): string {
   function normalize(v: unknown): unknown {
     if (Array.isArray(v)) {
       return v.map(normalize);
     }
+
     if (v && typeof v === "object") {
       return Object.fromEntries(
         Object.entries(v)
@@ -117,10 +124,13 @@ function fingerprint(value: unknown): string {
           ),
       );
     }
+
     return v;
   }
+
   return JSON.stringify(normalize(value));
 }
+
 export function blocksToDoc(blocks: Block[]): JSONContent {
   return {
     type: "doc",
@@ -129,9 +139,11 @@ export function blocksToDoc(blocks: Block[]): JSONContent {
           if (block.type !== "text") {
             return { type: "kukiBlock", attrs: { block } };
           }
+
           const nodes = markdown.parse(block.md || "").content || [
             { type: "paragraph" },
           ];
+
           return {
             type: "kukiText",
             attrs: { original: block, fingerprint: fingerprint(nodes) },
@@ -141,6 +153,7 @@ export function blocksToDoc(blocks: Block[]): JSONContent {
       : [{ type: "kukiText", content: [{ type: "paragraph" }] }],
   };
 }
+
 export function docToBlocks(doc: JSONContent): Block[] {
   const blocks: Block[] = [];
   for (const node of doc.content || []) {
@@ -148,28 +161,35 @@ export function docToBlocks(doc: JSONContent): Block[] {
       blocks.push(structuredClone(node.attrs!.block));
       continue;
     }
+
     const nodes = node.type === "kukiText" ? node.content || [] : [node];
     const original = node.attrs?.original as Block | undefined;
     if (original && node.attrs?.fingerprint === fingerprint(nodes)) {
       blocks.push({ ...original });
       continue;
     }
+
     const md = markdown.serialize({ type: "doc", content: nodes }).trim();
     if (md) {
       blocks.push({ ...original, type: "text", md });
     }
   }
+
   return blocks;
 }
+
 export function visibleLength(blocks: Block[]) {
   let count = 0;
+
   function visit(node: JSONContent) {
     if (node.type === "text") {
       count += Array.from((node.text || "").replace(/[\r\n]/g, "")).length;
     }
+
     if (node.type === "inlineFormula") {
       count += Array.from(node.attrs?.tex || "").length;
     }
+
     node.content?.forEach(visit);
   }
   for (const b of blocks) {
@@ -184,5 +204,6 @@ export function visibleLength(blocks: Block[]) {
       ).length;
     }
   }
+
   return count;
 }

@@ -14,6 +14,7 @@ import { Card, Heading, Row, Text, TextLink } from "../components/ui";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await requireViewer(request);
+
     return {
       me,
       profile: await result(
@@ -35,6 +36,7 @@ export default function Drafts() {
         .filter((key) => key.startsWith(prefix))
         .map((key) => {
           const value = JSON.parse(localStorage.getItem(key) || "{}");
+
           return {
             id: key.slice(prefix.length),
             title:
@@ -49,6 +51,7 @@ export default function Drafts() {
     }
   }, [me]);
   const [deletedId, setDeletedId] = useState<string>();
+
   return (
     <div className="profile-page">
       <ProfileHeader profile={profile} tab="Drafts" />

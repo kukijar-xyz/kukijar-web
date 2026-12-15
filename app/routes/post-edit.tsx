@@ -34,9 +34,11 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         status: 403,
       });
     }
+
     if (!post.chunks?.length || post.deleted) {
       throw new Response("This kuki is unavailable.", { status: 404 });
     }
+
     const content: Content = {
       v: 1,
       title: post.title,
@@ -48,9 +50,11 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
             { status: 409 },
           );
         }
+
         return chunk.content;
       }),
     };
+
     return {
       id,
       images: post.image_urls,
@@ -62,6 +66,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 
 export default function EditPost() {
   const data = useLoaderData<typeof loader>();
+
   return <PostEditor key={data.id} data={data} />;
 }
 
@@ -84,6 +89,7 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       if (error) {
         throw new Error(error);
       }
+
       const response = await client.PUT("/api/v1/posts/{id}", {
         params: { path: { id: data.id } },
         body: { content: snapshot.content },
@@ -105,6 +111,7 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       event.preventDefault();
     }
   });
+
   return (
     <Stack className="composer">
       <Heading>Edit kuki</Heading>

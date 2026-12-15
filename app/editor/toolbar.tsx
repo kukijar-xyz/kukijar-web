@@ -17,16 +17,21 @@ function linkAddress(value: string) {
   if (!trimmed || /\s/.test(trimmed)) {
     return null;
   }
+
   try {
     const url = new URL(
       /^[a-z][a-z\d+.-]*:/i.test(trimmed) ? trimmed : `https://${trimmed}`,
     );
-    return ["http:", "https:"].includes(url.protocol) &&
+    if (
+      ["http:", "https:"].includes(url.protocol) &&
       url.hostname &&
       !url.username &&
       !url.password
-      ? url.href
-      : null;
+    ) {
+      return url.href;
+    }
+
+    return null;
   } catch {
     return null;
   }
@@ -62,6 +67,7 @@ export function EditorToolbar({
     if (existing) {
       editor.commands.extendMarkRange("link");
     }
+
     const { from, to } = editor.state.selection;
     selection.current = { from, to };
     setEditing(existing);
@@ -82,6 +88,7 @@ export function EditorToolbar({
       }
     };
     element.addEventListener("keydown", shortcut);
+
     return () => element.removeEventListener("keydown", shortcut);
   }, [editor, openLink]);
   useEffect(() => {
@@ -94,6 +101,7 @@ export function EditorToolbar({
     if (!linking) {
       return;
     }
+
     const dismiss = (event: PointerEvent) => {
       if (
         event.target instanceof Node &&
@@ -104,6 +112,7 @@ export function EditorToolbar({
       }
     };
     document.addEventListener("pointerdown", dismiss);
+
     return () => document.removeEventListener("pointerdown", dismiss);
   }, [linking]);
   const cancel = () => {
@@ -116,8 +125,10 @@ export function EditorToolbar({
     if (!href) {
       setError("Enter a valid http or https link.");
       input.current?.focus();
+
       return;
     }
+
     const chain = editor.chain().focus().setTextSelection(selection.current);
     if (selection.current.from === selection.current.to) {
       chain
@@ -128,15 +139,160 @@ export function EditorToolbar({
         })
         .command(({ tr }) => {
           tr.removeStoredMark(editor.schema.marks.link);
+
           return true;
         })
         .run();
     } else {
       chain.setLink({ href }).run();
     }
+
     setLinking(false);
     setError("");
   };
+
+  function renderTools() {
+    if (linking) {
+      return (
+        <>
+          <input
+            ref={input}
+            className="editor-link-address"
+            aria-label="Link address"
+            placeholder="Paste a link"
+            value={address}
+            aria-invalid={!!error}
+            aria-describedby={error ? errorId : undefined}
+            autoComplete="off"
+            autoCapitalize="off"
+            spellCheck={false}
+            inputMode="url"
+            onChange={(event) => {
+              setAddress(event.target.value);
+              setError("");
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+                event.preventDefault();
+                event.stopPropagation();
+                apply();
+              }
+            }}
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-link-apply"
+            onClick={apply}
+          >
+            {editing ? "Save link" : "Add link"}
+          </Button>
+          {editing && (
+            <Button
+              type="button"
+              variant="ghost"
+              className="editor-tool"
+              aria-label="Remove link"
+              title="Remove link"
+              onClick={() => {
+                editor
+                  .chain()
+                  .focus()
+                  .setTextSelection(selection.current)
+                  .unsetLink()
+                  .run();
+                setLinking(false);
+                setError("");
+              }}
+            >
+              <Unlink size={18} aria-hidden="true" />
+            </Button>
+          )}
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="Cancel link"
+            title="Cancel link"
+            onClick={cancel}
+          >
+            <X size={16} aria-hidden="true" />
+          </Button>
+        </>
+      );
+    }
+
+    return (
+      <>
+        <Toolbar.Button asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="Bold"
+            title="Bold"
+            aria-pressed={active.bold}
+            onClick={() => editor.chain().focus().toggleBold().run()}
+          >
+            <Bold size={18} aria-hidden="true" />
+          </Button>
+        </Toolbar.Button>
+        <Toolbar.Button asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="Italic"
+            title="Italic"
+            aria-pressed={active.italic}
+            onClick={() => editor.chain().focus().toggleItalic().run()}
+          >
+            <Italic size={18} aria-hidden="true" />
+          </Button>
+        </Toolbar.Button>
+        <Toolbar.Button asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="Link"
+            title="Link (Ctrl/⌘ K)"
+            aria-pressed={active.link}
+            onClick={openLink}
+          >
+            <Link2 size={18} aria-hidden="true" />
+          </Button>
+        </Toolbar.Button>
+        <Toolbar.Button asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="List"
+            title="List"
+            aria-pressed={active.list}
+            onClick={() => editor.chain().focus().toggleBulletList().run()}
+          >
+            <List size={18} aria-hidden="true" />
+          </Button>
+        </Toolbar.Button>
+        <Toolbar.Button asChild>
+          <Button
+            type="button"
+            variant="ghost"
+            className="editor-tool"
+            aria-label="Code in a sentence"
+            title="Code in a sentence"
+            aria-pressed={active.code}
+            onClick={() => editor.chain().focus().toggleCode().run()}
+          >
+            <Code size={18} aria-hidden="true" />
+          </Button>
+        </Toolbar.Button>
+      </>
+    );
+  }
+
   return (
     <div className="editor-controls" ref={controls}>
       <Toolbar.Root
@@ -156,141 +312,7 @@ export function EditorToolbar({
             <Toolbar.Separator className="editor-toolbar-divider" />
           </>
         )}
-        {linking ? (
-          <>
-            <input
-              ref={input}
-              className="editor-link-address"
-              aria-label="Link address"
-              placeholder="Paste a link"
-              value={address}
-              aria-invalid={!!error}
-              aria-describedby={error ? errorId : undefined}
-              autoComplete="off"
-              autoCapitalize="off"
-              spellCheck={false}
-              inputMode="url"
-              onChange={(event) => {
-                setAddress(event.target.value);
-                setError("");
-              }}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && !event.nativeEvent.isComposing) {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  apply();
-                }
-              }}
-            />
-            <Button
-              type="button"
-              variant="ghost"
-              className="editor-link-apply"
-              onClick={apply}
-            >
-              {editing ? "Save link" : "Add link"}
-            </Button>
-            {editing && (
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="Remove link"
-                title="Remove link"
-                onClick={() => {
-                  editor
-                    .chain()
-                    .focus()
-                    .setTextSelection(selection.current)
-                    .unsetLink()
-                    .run();
-                  setLinking(false);
-                  setError("");
-                }}
-              >
-                <Unlink size={18} aria-hidden="true" />
-              </Button>
-            )}
-            <Button
-              type="button"
-              variant="ghost"
-              className="editor-tool"
-              aria-label="Cancel link"
-              title="Cancel link"
-              onClick={cancel}
-            >
-              <X size={16} aria-hidden="true" />
-            </Button>
-          </>
-        ) : (
-          <>
-            <Toolbar.Button asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="Bold"
-                title="Bold"
-                aria-pressed={active.bold}
-                onClick={() => editor.chain().focus().toggleBold().run()}
-              >
-                <Bold size={18} aria-hidden="true" />
-              </Button>
-            </Toolbar.Button>
-            <Toolbar.Button asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="Italic"
-                title="Italic"
-                aria-pressed={active.italic}
-                onClick={() => editor.chain().focus().toggleItalic().run()}
-              >
-                <Italic size={18} aria-hidden="true" />
-              </Button>
-            </Toolbar.Button>
-            <Toolbar.Button asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="Link"
-                title="Link (Ctrl/⌘ K)"
-                aria-pressed={active.link}
-                onClick={openLink}
-              >
-                <Link2 size={18} aria-hidden="true" />
-              </Button>
-            </Toolbar.Button>
-            <Toolbar.Button asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="List"
-                title="List"
-                aria-pressed={active.list}
-                onClick={() => editor.chain().focus().toggleBulletList().run()}
-              >
-                <List size={18} aria-hidden="true" />
-              </Button>
-            </Toolbar.Button>
-            <Toolbar.Button asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                className="editor-tool"
-                aria-label="Code in a sentence"
-                title="Code in a sentence"
-                aria-pressed={active.code}
-                onClick={() => editor.chain().focus().toggleCode().run()}
-              >
-                <Code size={18} aria-hidden="true" />
-              </Button>
-            </Toolbar.Button>
-          </>
-        )}
+        {renderTools()}
       </Toolbar.Root>
       {error && (
         <p id={errorId} role="alert" className="editor-link-error">
