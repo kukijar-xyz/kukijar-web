@@ -98,7 +98,7 @@ export default function Onboarding() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             required
-            maxLength={80}
+            maxLength={50}
           />
         </Field>
         <div>

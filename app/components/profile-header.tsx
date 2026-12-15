@@ -22,7 +22,7 @@ export function ProfileHeader({
   tab,
   children,
 }: {
-  profile: Schema<"Profile">;
+  profile: Schema<"Profile"> & { first_post_at?: string };
   tab?: "Tracks" | "Drafts" | "Saved";
   children?: ReactNode;
 }) {
@@ -60,6 +60,12 @@ export function ProfileHeader({
             <span>
               {profile.tracks.length}{" "}
               {profile.tracks.length === 1 ? "track" : "tracks"}
+              {profile.first_post_at &&
+                " · posting since " +
+                  new Date(profile.first_post_at).toLocaleDateString("en", {
+                    month: "short",
+                    timeZone: "UTC",
+                  })}
             </span>
           )}
         </div>

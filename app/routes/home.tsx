@@ -177,6 +177,13 @@ export default function Home() {
         </Card>
       )}
       <Pagination next={feed.next} />
+      {!!feed.items?.length && !feed.next && !track && (
+        <p className="feed-note">
+          {me
+            ? "Newest first, only from tracks you follow. Reactions sort and fold kukis. Counts are never shown."
+            : "Newest first, from every topic. Sign in to follow just the tracks you want."}
+        </p>
+      )}
     </Stack>
   );
 }

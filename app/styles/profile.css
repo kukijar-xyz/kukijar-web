@@ -702,3 +702,39 @@
     width: 18px;
   }
 }
+.profile-tracks header:has(.profile-club) {
+  position: relative;
+}
+.profile-club {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 600 12px var(--sans);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-body);
+  padding: 5px 9px;
+  border-radius: 6px;
+  letter-spacing: normal;
+}
+@media (min-width: 761px) {
+  .profile-club {
+    position: absolute;
+    left: 18px;
+    top: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .profile-tracks h2:has(.profile-club) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .profile-club {
+    order: 1;
+  }
+  .profile-details:not(:has(a)) {
+    display: none;
+  }
+}

@@ -1,4 +1,4 @@
-import { Plus, Rss } from "lucide-react";
+import { BookOpen, Plus, Rss } from "lucide-react";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -67,6 +67,12 @@ export default function Profile() {
                 </a>
               </div>
               <h2>
+                {"club" in track && !!track.club && (
+                  <span className="profile-club">
+                    <BookOpen size={13} />
+                    Book club
+                  </span>
+                )}
                 <Link to={`/@${p.handle}/${track.slug}`}>{track.title}</Link>
               </h2>
               {!!track.topics?.length && (
@@ -89,7 +95,8 @@ export default function Profile() {
                   weeks={track.activity?.weeks || Array(12).fill(false)}
                 />
                 <span>{track.status} · </span>
-                {track.recent_posts ?? 0} kukis{" "}
+                {track.recent_posts ?? 0}{" "}
+                {track.recent_posts === 1 ? "kuki" : "kukis"}{" "}
                 <span>on this track · last 12 weeks</span>
               </div>
               {!p.is_me && track.id && (

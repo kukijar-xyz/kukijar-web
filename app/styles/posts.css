@@ -513,3 +513,13 @@
   padding: 6px 8px;
   font-size: 14px;
 }
+.feed-note {
+  margin: 6px 4px;
+  color: var(--text-secondary);
+  font: 400 13px/1.45 var(--sans);
+}
+@media (max-width: 760px) {
+  .feed-note {
+    display: none;
+  }
+}

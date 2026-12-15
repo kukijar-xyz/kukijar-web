@@ -522,6 +522,25 @@ export function createDemo({ person, author, track, post, drafts }) {
         })
         .join(""),
     }));
+  function profileTrack(t) {
+    const items = [...posts.values()]
+      .filter((p) => !p.deleted && p.track.id === t.id)
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    const recent = items
+      .map((p) =>
+        Math.floor((Date.now() - Date.parse(p.created_at)) / 604800000),
+      )
+      .filter((week) => week >= 0 && week < 12);
+    return {
+      ...t,
+      club: !!roadmaps.get(t.id)?.club,
+      latest_html: items[0]?.html,
+      recent_posts: recent.length,
+      activity: {
+        weeks: Array.from({ length: 12 }, (_, i) => recent.includes(11 - i)),
+      },
+    };
+  }
   return async ({ req, res, path, url, raw, bytes, json, signed }) => {
     const method = req.method;
     const body =
@@ -611,7 +630,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         json({
           ...topic.owner,
           is_me: false,
-          tracks: owned,
+          tracks: owned.map(profileTrack),
           follow: signed
             ? {
                 all: followAll.has(topic.owner.handle),
@@ -645,7 +664,9 @@ export function createDemo({ person, author, track, post, drafts }) {
         ...person,
         bio: person.bio || "Learning in public.",
         is_me: signed,
-        tracks,
+        invited_by: orkan,
+        first_post_at: post.created_at,
+        tracks: tracks.map(profileTrack),
         follow: { all: false, tracks: [] },
       });
       return true;

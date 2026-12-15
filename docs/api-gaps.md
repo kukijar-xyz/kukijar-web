@@ -18,6 +18,8 @@ The React implementation assumes these additions. Fixtures will exercise them un
 - Add optional `chapter` with `n` and `title` to club track cards. Include `checked_at` on GET /api/v1/tracks/{id}/steps items for the composer’s checkmarks.
 - Include optional `description` and `cadence` on Thread’s `track` for the desktop track summary.
 
+- Return optional `first_post_at` on Profile for “posting since” and a `club` flag on each profile track for its book-club badge. The profile creation date can precede the first post.
+
 Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
 
 Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.
