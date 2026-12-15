@@ -1,6 +1,6 @@
 import { ReactionPicker } from "./reaction-picker";
 import { Bookmark, Share, Smile } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import { client } from "../api/client";
 import type { PostCardData, Schema } from "../api/types";
@@ -85,7 +85,7 @@ export function PostCard({ post }: { post: PostCardData }) {
     </article>
   );
 }
-function relativeDate(value?: string) {
+export function relativeDate(value?: string) {
   if (!value) {
     return "";
   }
@@ -118,7 +118,9 @@ export function date(value?: string) {
 }
 export function ReactBar({
   post,
+  children,
 }: {
+  children?: ReactNode;
   post: Pick<PostCardData, "id" | "saved" | "own" | "reactions" | "share_url">;
 }) {
   const me = useViewer();
@@ -144,6 +146,7 @@ export function ReactBar({
           </span>
           <span>{post.reactions?.summary}</span>
         </div>
+        {children}
         <span className="post-actions-spacer" />
         {me ? (
           saved ? (

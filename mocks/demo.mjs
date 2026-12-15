@@ -122,6 +122,9 @@ export function createDemo({ person, author, track, post, drafts }) {
       id: topic.id,
       title,
       author: topic.owner,
+      number: 12,
+      total: 12,
+      read_minutes: 3,
       track: topic,
       html,
       chunks: [{ position: 1, html }],
@@ -141,6 +144,21 @@ export function createDemo({ person, author, track, post, drafts }) {
           : { ...post.reactions },
     });
   }
+  const thread = posts.get(inference.id);
+  thread.chunks[0].html = thread.html.replace(
+    'max_num_seqs=<span class="mi">64</span>,\n    gpu_memory_utilization=<span class="mf">0.90</span>,',
+    'model=<span class="s">"meta-llama/Llama-3.1-8B"</span>,\n    max_num_seqs=<span class="mi">64</span>,',
+  );
+  thread.chunks.push(
+    {
+      position: 2,
+      html: "<p>Why it helped, in short:</p><ul><li>The old setup reserved a full block per sequence, mostly unused.</li><li>Paged attention hands out <strong>small blocks on demand</strong>, like virtual memory.</li></ul>",
+    },
+    {
+      position: 3,
+      html: "<p><strong>Mistake I made:</strong> I first raised <code>gpu_memory_utilization</code> to 0.98. It crashed the moment a second process touched the GPU.</p>",
+    },
+  );
   const read = {
     slug: "thinking-in-systems",
     title: "Thinking in Systems",
@@ -333,7 +351,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (method === "DELETE" && !postMatch[2]) {
         item.deleted = true;
       }
-      json(item);
+      json({ ...item, following: followed.has(item.track.id) });
       return true;
     }
     const draftMatch = path.match(

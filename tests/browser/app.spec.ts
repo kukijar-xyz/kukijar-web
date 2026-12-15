@@ -495,3 +495,32 @@ test("API code blocks copy plain text and keep invalid diagrams readable", async
   await expect(code.locator(".code-toolbar")).toBeHidden();
   await expect(code.locator("pre")).toBeVisible();
 });
+
+test("mobile reader uses the article header and keeps actions within reach", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_notice", value: "1", url },
+    { name: "kk_at", value: "fixture-session", url },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/p/blocks");
+  await expect(
+    page.getByRole("navigation", { name: "Mobile navigation" }),
+  ).toBeHidden();
+  await expect(page.locator(".reader article")).toHaveCSS("width", "390px");
+  await expect(page.locator(".reader-chunks section")).toHaveCount(3);
+  await expect(page.locator(".post-actions")).toHaveCSS("position", "fixed");
+  const follow = page.waitForRequest(
+    (r) =>
+      r.method() === "PUT" && r.url().endsWith("/api/v1/tracks/track-1/follow"),
+  );
+  await page.getByRole("button", { name: "Follow", exact: true }).click();
+  await follow;
+  await page.goto("/p/post-1");
+  await page.getByRole("button", { name: "More kuki options" }).click();
+  await expect(page.getByRole("menuitem", { name: "Edit kuki" })).toBeVisible();
+  await page.getByRole("menuitem", { name: "Delete kuki" }).click();
+  await expect(page).toHaveURL(/\/p\/post-1\/delete$/);
+});

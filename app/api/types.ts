@@ -8,6 +8,7 @@ export type Me = Schema<"Me"> & {
 export type PostCardData = Schema<"Card"> & { title?: string };
 export type ThreadData = Schema<"Thread"> & {
   title?: string;
+  read_minutes?: number;
   step_id?: string;
   deleted?: boolean;
 };

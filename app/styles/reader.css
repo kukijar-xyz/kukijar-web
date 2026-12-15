@@ -1,0 +1,245 @@
+.reader-back {
+  color: var(--text-secondary);
+  font: 500 14px var(--sans);
+}
+.reader article {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+}
+.reader header {
+  padding: 22px 28px;
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  line-height: normal;
+}
+.reader-track,
+.reader-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reader-track > a:first-child,
+.reader-follow {
+  display: none;
+}
+.reader-track > a:nth-child(2) {
+  margin-right: auto;
+  color: var(--text-body);
+  font: 600 15px var(--sans);
+}
+.reader-track > span {
+  color: var(--text-muted);
+  font: 500 12px var(--sans);
+}
+.reader-track > button {
+  padding: 0;
+  width: 36px;
+}
+.reader h1 {
+  margin-top: 2px;
+  font: 700 28px/1.25 var(--sans);
+  letter-spacing: -0.02em;
+}
+.reader-author .avatar-post {
+  width: 44px;
+  height: 44px;
+  font-size: 15px;
+}
+.reader-author a {
+  font-weight: 600;
+}
+.reader-author > div > div {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.reader-chunks {
+  padding: 8px 28px;
+}
+.reader-chunks section {
+  display: flex;
+  gap: 18px;
+  padding: 20px 0;
+}
+.reader-chunks section + section {
+  border-top: 1px solid var(--border-soft);
+}
+.reader-chunks section::before {
+  content: "";
+  width: 3px;
+  border-radius: 2px;
+  background: var(--bg-muted);
+}
+.reader-chunks .prose {
+  flex: 1;
+  min-width: 0;
+  font: 17px/1.65 var(--sans);
+  color: var(--text);
+}
+.reader-chunks .prose :not(pre) > code {
+  font-size: 14px;
+}
+.reader-chunks .prose strong {
+  font-weight: 650;
+}
+.reader-chunks .prose ul {
+  padding-left: 18px;
+  margin-top: 6px;
+}
+.reader-chunks li + li {
+  margin-top: 4px;
+}
+.reader .post-actions {
+  padding: 12px 20px;
+  background: var(--bg-subtle);
+}
+.reader .post-actions-row button[aria-label="Share"] {
+  height: 36px;
+  background: var(--ink);
+  color: var(--on-ink);
+  padding: 0 14px;
+}
+.reader nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.reader nav a {
+  flex: 1 1 240px;
+  display: grid;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-weight: 600;
+}
+.reader nav span,
+.reader-about > a {
+  font: 500 13px var(--sans);
+  color: var(--text-secondary);
+}
+.reader-about {
+  padding: 18px;
+  display: grid;
+  gap: 12px;
+}
+.reader-about h2 {
+  font: 700 19px/1.25 var(--sans);
+}
+.reader-about h2 a {
+  text-decoration: none;
+}
+@media (max-width: 760px) {
+  body:has(.reader)
+    :is(
+      .mobile-header,
+      nav[aria-label="Mobile navigation"],
+      .reader-back,
+      .reader-track > span,
+      .reader-about
+    ) {
+    display: none;
+  }
+  body:has(.reader) .app-shell {
+    padding: 0;
+    gap: 0;
+  }
+  body:has(.reader) .app-shell > main {
+    padding: 0 0 110px;
+  }
+  body:has(.reader),
+  .reader article {
+    background: var(--bg-card);
+  }
+  .reader article {
+    border: none;
+    border-radius: 0;
+  }
+  .reader header {
+    padding: 10px 8px 18px;
+    gap: 12px;
+  }
+  .reader-track {
+    gap: 4px;
+  }
+  .reader-track > a:first-child,
+  .reader-track > button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .reader-track > a:nth-child(2) {
+    font-size: 14px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .reader-follow {
+    display: flex;
+    margin-right: 8px;
+  }
+  .reader-follow :is(a, button) {
+    min-height: 32px;
+    padding: 0 12px;
+    gap: 6px;
+    font: 600 12px var(--sans);
+    border-radius: 9px;
+  }
+  .reader-follow button[aria-pressed="true"] {
+    background: var(--bg-soft);
+    border-color: var(--ink);
+  }
+  .reader h1 {
+    font-size: 24px;
+    margin: 0;
+    padding: 0 12px;
+  }
+  .reader-author {
+    padding: 0 12px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .reader-author .avatar-post {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+  .reader-author > div > div {
+    font-size: 12px;
+  }
+  .reader-chunks {
+    padding: 4px 16px;
+  }
+  .reader-chunks section {
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .reader-chunks .prose :not(pre) > code {
+    font-size: 13px;
+  }
+  .reader-chunks .prose {
+    font: 16px/1.6 var(--sans);
+  }
+  .reader .post-actions {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    border-radius: 0;
+    border-color: var(--border);
+    padding: 10px 12px max(30px, env(safe-area-inset-bottom));
+  }
+  .reader .post-actions-row button[aria-label="Share"] {
+    height: 44px;
+    border-radius: 50%;
+    padding: 0;
+  }
+  .reader nav {
+    padding: 0 16px;
+  }
+}
