@@ -1,0 +1,290 @@
+import { useFetcher, useLocation } from "react-router";
+import { Bookmark, Share2, Smile } from "lucide-react";
+import { useState } from "react";
+import type { PostCardData, Schema } from "../api/types";
+import {
+  Avatar,
+  Button,
+  Card,
+  Chip,
+  Dialog,
+  Heading,
+  LinkButton,
+  Row,
+  Select,
+  Stack,
+  Status,
+  Text,
+  Textarea,
+  TextLink,
+} from "./ui";
+import { PostContent } from "./post-content";
+import { useViewer } from "../routes/app";
+export function postPath(post: { id?: string; share_url?: string }) {
+  try {
+    const path = new URL(post.share_url || "", "https://kukijar.invalid")
+      .pathname;
+    if (path.startsWith("/p/")) return path;
+  } catch {
+    /* Use the immutable id if a share URL is absent. */
+  }
+  return "/p/" + encodeURIComponent(post.id || "");
+}
+export function PostCard({ post }: { post: PostCardData }) {
+  const path = postPath(post);
+  return (
+    <Card>
+      <Stack>
+        <Row className="flex-nowrap">
+          <Avatar person={post.author} />
+          <Stack className="gap-0">
+            <TextLink
+              to={"/@" + post.author?.handle}
+              className="font-semibold no-underline"
+            >
+              {post.author?.name}
+            </TextLink>
+            <Text muted>
+              <TextLink
+                to={`/@${post.author?.handle}/${post.track?.slug}`}
+                className="no-underline"
+              >
+                {post.track?.title}
+              </TextLink>{" "}
+              · {date(post.created_at)}
+            </Text>
+          </Stack>
+        </Row>
+        {post.title && (
+          <Heading level={2}>
+            <TextLink to={path} className="no-underline">
+              {post.title}
+            </TextLink>
+          </Heading>
+        )}
+        {post.folded ? (
+          <details>
+            <summary className="cursor-pointer text-sm text-muted">
+              Readers folded this kuki. Open to read.
+            </summary>
+            <PostContent html={post.html} />
+          </details>
+        ) : (
+          <PostContent html={post.html} />
+        )}
+        <TextLink to={path} className="text-sm">
+          Open kuki
+        </TextLink>
+        <ReactBar post={post} />
+      </Stack>
+    </Card>
+  );
+}
+export function date(value?: string) {
+  return value
+    ? new Date(value).toLocaleDateString("en", {
+        day: "numeric",
+        month: "short",
+        timeZone: "UTC",
+      })
+    : "";
+}
+export function ReactBar({
+  post,
+}: {
+  post: Pick<PostCardData, "id" | "saved" | "own" | "reactions" | "share_url">;
+}) {
+  const me = useViewer();
+  const f = useFetcher<{ error?: string }>();
+  const { pathname, search } = useLocation();
+  const [notice, setNotice] = useState("");
+  const kinds = [
+    ["sweet", "🍪 Sweet"],
+    ["insight", "💡 Insightful"],
+    ["dope", "🔥 Dope"],
+    ["curious", "👀 Interesting"],
+    ["learned", "🧠 Learned this"],
+    ["slop", "🗑️ Slop"],
+  ];
+  const saved = f.formData ? f.formData.get("intent") === "save" : post.saved;
+  return (
+    <Stack className="gap-2">
+      <Row className="justify-between">
+        <Row className="gap-1">
+          {!post.own &&
+            (me ? (
+              <Dialog
+                sheet
+                title="React to this kuki"
+                trigger={
+                  <Button variant="ghost">
+                    <Smile size={18} />
+                    {post.reactions?.mine || "React"}
+                  </Button>
+                }
+              >
+                <f.Form method="post" action={"/p/" + post.id + "/social"}>
+                  <Stack>
+                    <input
+                      type="hidden"
+                      name="next"
+                      value={pathname + search}
+                    />
+                    <Select
+                      name="kind"
+                      aria-label="Reaction"
+                      defaultValue={post.reactions?.mine || "sweet"}
+                    >
+                      {kinds.map(([id, label]) => (
+                        <option key={id} value={id}>
+                          {label}
+                        </option>
+                      ))}
+                    </Select>
+                    <Textarea
+                      name="reason"
+                      aria-label="Reason for slop"
+                      placeholder="If marking as slop, explain why. Only the author and moderators see this."
+                    />
+                    <Button name="intent" value="react" variant="primary">
+                      Save reaction
+                    </Button>
+                    {post.reactions?.mine && (
+                      <Button name="intent" value="unreact">
+                        Remove reaction
+                      </Button>
+                    )}
+                  </Stack>
+                </f.Form>
+              </Dialog>
+            ) : (
+              <LinkButton to="/login" variant="ghost">
+                React
+              </LinkButton>
+            ))}
+          {me ? (
+            <f.Form method="post" action={"/p/" + post.id + "/social"}>
+              <input type="hidden" name="next" value={pathname + search} />
+              <Button
+                name="intent"
+                value={saved ? "unsave" : "save"}
+                variant="ghost"
+                aria-label={saved ? "Unsave kuki" : "Save kuki"}
+              >
+                <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
+                {saved ? "Saved" : "Save"}
+              </Button>
+            </f.Form>
+          ) : (
+            <LinkButton to="/login" variant="ghost">
+              Save
+            </LinkButton>
+          )}
+          <Button
+            variant="ghost"
+            onClick={async () => {
+              try {
+                const url = new URL(postPath(post), location.origin).href;
+                if (navigator.share) await navigator.share({ url });
+                else {
+                  await navigator.clipboard.writeText(url);
+                  setNotice("Link copied");
+                }
+              } catch {
+                setNotice("Sharing wasn't completed.");
+              }
+            }}
+          >
+            <Share2 size={18} />
+            Share
+          </Button>
+        </Row>
+        <Text muted>
+          {post.reactions?.top?.map((k) => k.emoji).join(" ")}{" "}
+          {post.reactions?.summary}
+        </Text>
+      </Row>
+      <Status error={!!f.data?.error}>{f.data?.error || notice}</Status>
+    </Stack>
+  );
+}
+export function TrackCard({ track }: { track: Schema<"ExploreTrack"> }) {
+  const me = useViewer(),
+    f = useFetcher<{ error?: string }>();
+  const { pathname, search } = useLocation();
+  return (
+    <Card>
+      <Stack>
+        <Row className="flex-nowrap items-start">
+          <Avatar person={track.owner} />
+          <Stack className="min-w-0 flex-1 gap-0">
+            <Heading level={2}>
+              <TextLink
+                to={`/@${track.owner?.handle}/${track.slug}`}
+                className="no-underline"
+              >
+                {track.title}
+              </TextLink>
+            </Heading>
+            <Text muted>
+              by{" "}
+              <TextLink to={"/@" + track.owner?.handle}>
+                {track.owner?.name}
+              </TextLink>
+            </Text>
+          </Stack>
+          {me ? (
+            <f.Form method="post" action={"/tracks/" + track.id + "/follow"}>
+              <input type="hidden" name="next" value={pathname + search} />
+              <Button
+                name="intent"
+                value={track.following ? "unfollow" : "follow"}
+                size="small"
+              >
+                {track.following ? "Following" : "Follow track"}
+              </Button>
+            </f.Form>
+          ) : (
+            <LinkButton to="/login" size="small">
+              Follow track
+            </LinkButton>
+          )}
+        </Row>
+        {track.latest_html && <PostContent html={track.latest_html} />}
+        <Row>
+          {track.topic && <Chip>{track.topic.name}</Chip>}
+          <Activity weeks={track.activity?.weeks} />
+        </Row>
+        <Status error>{f.data?.error}</Status>
+      </Stack>
+    </Card>
+  );
+}
+export function Activity({ weeks = [] }: { weeks?: boolean[] }) {
+  return (
+    <Row
+      className="gap-1"
+      role="img"
+      aria-label={
+        "Posted in " + weeks.filter(Boolean).length + " of the last 12 weeks"
+      }
+    >
+      {weeks.map((active, i) => (
+        <span
+          key={i}
+          className={
+            active
+              ? "size-2 rounded-xs bg-success"
+              : "size-2 rounded-xs bg-soft"
+          }
+        />
+      ))}
+    </Row>
+  );
+}
+export function Pagination({ next }: { next?: string }) {
+  const { pathname, search } = useLocation();
+  const q = new URLSearchParams(search);
+  q.set("cursor", next || "");
+  return next ? <LinkButton to={pathname + "?" + q}>Older</LinkButton> : null;
+}
