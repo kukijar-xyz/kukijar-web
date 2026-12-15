@@ -1,2 +1,41 @@
-import { route, type RouteConfig } from "@react-router/dev/routes";
-export default [route("__ui", "routes/gallery.tsx"), route("*", "routes/legacy.ts")] satisfies RouteConfig;
+import {
+  index,
+  layout,
+  route,
+  type RouteConfig,
+} from "@react-router/dev/routes";
+export default [
+  route("__ui", "routes/gallery.tsx"),
+  route("login", "routes/login.tsx"),
+  route("onboarding", "routes/onboarding.tsx"),
+  route("logout", "routes/logout.ts"),
+  route("checks/:kind", "routes/checks.ts"),
+  layout("routes/app.tsx", [
+    index("routes/home.tsx"),
+    route("explore", "routes/explore.tsx"),
+    route("t/:topic", "routes/topic.tsx"),
+    route("search", "routes/search.tsx"),
+    route("saved", "routes/saved.tsx"),
+    route("following", "routes/following.tsx"),
+    route("settings/profile", "routes/settings.tsx"),
+    route("tracks/new", "routes/track-form.tsx", { id: "track-new" }),
+    route("tracks/:id/edit", "routes/track-form.tsx", { id: "track-edit" }),
+    route("p/:id", "routes/post.tsx"),
+    route("p/:id/delete", "routes/post-delete.tsx"),
+    route(":handle", "routes/profile.tsx"),
+    route(":handle/:slug", "routes/track.tsx"),
+  ]),
+  route("p/:id/social", "routes/social.ts"),
+  route("tracks/:id/follow", "routes/follow.ts"),
+  ...[
+    "auth/*",
+    "media/*",
+    "og/*",
+    ":handle/:slug/rss.xml",
+    "sitemap.xml",
+    "robots.txt",
+    "BingSiteAuth.xml",
+    "healthz",
+  ].map((path, i) => route(path, "routes/proxy.ts", { id: "proxy-" + i })),
+  route("*", "routes/not-found.tsx"),
+] satisfies RouteConfig;
