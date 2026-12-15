@@ -1,5 +1,6 @@
 .sign-in {
   --provider-ink: #17151f;
+  --auth-text: var(--provider-ink);
   --google-line: #747775;
   --google-text: #1f1f1f;
   min-height: 100dvh;
@@ -12,8 +13,12 @@
 }
 [data-theme="dark"] .sign-in {
   --provider-ink: var(--ink);
+  --auth-text: var(--text);
   --google-line: #8e918f;
   --google-text: #e3e3e3;
+}
+.sign-in > a:first-child {
+  color: var(--action-text);
 }
 .sign-in > a svg {
   width: 28px;
@@ -36,7 +41,7 @@
 .sign-in h1 {
   font: 700 26px var(--sans);
   letter-spacing: -0.02em;
-  color: var(--provider-ink);
+  color: var(--auth-text);
   margin-bottom: 6px;
 }
 .sign-in header p {
@@ -80,6 +85,7 @@
   align-items: flex-start;
 }
 .sign-in aside span {
+  color: var(--auth-text);
   font-size: 20px;
   line-height: 1.2;
 }

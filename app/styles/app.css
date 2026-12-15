@@ -68,6 +68,7 @@
   --text-muted: #6b665c;
   --text-faint: #8a8478;
   --ink: #16161a;
+  --action-text: var(--ink);
   --ink-hover: #2f2c3a;
   --on-ink: #ffffff;
   --on-ink-muted: #e9e6df; /* the only brand color */
@@ -141,6 +142,7 @@
   --text-faint: #8f8a82;
   --title-placeholder: #7d786f;
   --ink: #f2efe8;
+  --action-text: var(--text);
   --ink-hover: #d9d5cc;
   --on-ink: #16161a;
   --on-ink-muted: #3d3a35;

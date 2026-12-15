@@ -71,7 +71,7 @@
   border: 1px solid var(--ink);
   border-radius: 10px;
   background: var(--bg-card);
-  color: var(--ink);
+  color: var(--action-text);
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -427,6 +427,9 @@
 .settings-signout {
   justify-content: space-between;
   padding: 4px 4px 0;
+}
+.settings-signout button {
+  color: var(--action-text);
 }
 .settings-signout p {
   font-size: 14px;

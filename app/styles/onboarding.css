@@ -30,7 +30,7 @@
 }
 .onboarding > p {
   text-align: center;
-  color: var(--text-body);
+  color: var(--text-secondary);
 }
 .identity-preview {
   background: var(--bg-page);
@@ -50,13 +50,17 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.onboarding .profile-colors legend span {
+  color: var(--text-muted);
+}
 .identity-preview small {
   margin-left: auto;
   font-size: 12px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 .onboarding label,
 .onboarding .profile-colors legend {
+  color: var(--auth-text);
   font: 600 14px/1.45 var(--sans);
 }
 .handle-input,
@@ -99,6 +103,10 @@
   text-decoration: underline;
   color: var(--text);
   font-weight: 600;
+}
+.shuffle-color button {
+  color: var(--action-text);
+  font-weight: 500;
 }
 .onboarding button[type="submit"] {
   min-height: 48px;
@@ -152,6 +160,7 @@
     text-transform: uppercase;
   }
   .shuffle-color button {
+    font-size: 14px;
     padding-right: 4px;
   }
   .onboarding > p {

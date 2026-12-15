@@ -34,7 +34,7 @@
   padding: 22px;
 }
 .invite-page fieldset h2 {
-  font: 700 18px var(--sans);
+  font: 700 17px var(--sans);
 }
 .invite-page label {
   display: block;
@@ -89,11 +89,21 @@
   flex: 1;
   overflow-wrap: anywhere;
 }
+.invite-page article strong {
+  font: 600 15px var(--sans);
+}
 .invite-page article small {
   margin-top: 3px;
 }
+.invite-page article > div > a,
 .invite-page article button {
-  font-weight: 600;
+  font: 600 13px var(--sans);
+}
+.invite-page article button + button {
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+.invite-page article button {
   padding: 6px;
 }
 .invite-page article [aria-haspopup] {
@@ -110,6 +120,7 @@
   font: 600 12px var(--sans);
 }
 .invite-state {
+  color: var(--text-body);
   text-transform: capitalize;
   padding: 4px 10px;
   border-radius: 6px;
@@ -141,6 +152,8 @@
   line-height: 1.5;
 }
 .invite-page footer a {
+  font-weight: 600;
+  color: var(--text);
   display: block;
   margin-top: 10px;
 }
@@ -185,6 +198,7 @@
 }
 .invitation h2,
 .invitation summary {
+  color: var(--auth-text);
   font: 700 15px var(--sans);
 }
 .invite-benefits > div {
@@ -196,7 +210,8 @@
 }
 .invite-benefits strong {
   display: block;
-  color: var(--text);
+  font-size: 15px;
+  color: var(--auth-text);
   font-weight: 600;
 }
 .invite-benefits span {
@@ -207,14 +222,20 @@
   border-radius: 10px;
   width: 32px;
   height: 32px;
-  font-size: 18px;
+  color: var(--auth-text);
+  font-size: 16px;
 }
 .invitation details {
   border-block: 1px solid var(--border);
   padding: 16px 0;
   font: 400 14px/1.6 var(--sans);
 }
+.sign-in.invitation > a:last-child {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
 .invitation summary {
+  font-weight: 600;
   cursor: pointer;
 }
 .invitation small {
@@ -280,6 +301,10 @@
   .invite-page fieldset button {
     width: 100%;
     height: 48px;
+  }
+  .invite-page > h2,
+  .invite-page aside h2 {
+    font-size: 12px;
   }
   .invite-page article {
     padding: 12px 14px;

@@ -197,6 +197,10 @@ img.read-cover {
   gap: 10px;
   justify-content: end;
 }
+.chapter-page .post-actions-row :is(button, a) {
+  font-weight: 600;
+  color: var(--text-body);
+}
 .chapter-page header > div,
 .chapter-page nav {
   color: var(--text-body);
