@@ -1,3 +1,4 @@
+import { useAppContext } from "../context";
 import { WritingTips } from "./writing-tips";
 import {
   ArrowLeft,
@@ -66,25 +67,10 @@ export function Brand() {
     </Link>
   );
 }
-type Props = {
-  me: Me | null;
-  following?: Schema<"FollowedTrack">[];
-  topics?: Schema<"Topic">[];
-  aside?: ReactNode;
-  children: ReactNode;
-};
-export function Shell({
-  me,
-  following = [],
-  topics = [],
-  aside,
-  children,
-}: Props) {
+export function Navigation({ mobile = false }: { mobile?: boolean }) {
+  const { viewer: me } = useAppContext();
   const { pathname } = useLocation();
-  const navigation = useNavigation();
   const editing = useMatch("/p/:id/edit");
-  const planning = useMatch("/tracks/:id/roadmap/edit");
-  const writing = pathname === "/write" || !!editing;
   const nav = [
     { to: "/", label: "Feed", icon: Home },
     { to: "/explore", label: "Explore", icon: Search },
@@ -104,15 +90,7 @@ export function Shell({
         ["/drafts", "/saved", "/settings/profile", "/invites"].includes(
           pathname,
         )));
-  const policy = pathname === "/privacy" || pathname === "/rules";
-  const roots = [
-    "/",
-    "/explore",
-    "/notifications",
-    "/reads",
-    "/@" + me?.handle,
-  ];
-  const item = (n: (typeof nav)[number], mobile = false) => (
+  const item = (n: (typeof nav)[number]) => (
     <Link
       key={n.to}
       to={n.to}
@@ -155,6 +133,47 @@ export function Shell({
       {!mobile && <span className="hidden wide:inline">{n.label}</span>}
     </Link>
   );
+  return mobile && me ? (
+    <nav
+      aria-label="Mobile navigation"
+      className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
+    >
+      {[nav[0], nav[1], nav[3], nav[2], nav[5]].map(item)}
+    </nav>
+  ) : (
+    <nav aria-label="Main">
+      {(me ? nav : nav.filter((n) => n.to === "/explore")).map(item)}
+    </nav>
+  );
+}
+
+type Props = {
+  me: Me | null;
+  following?: Schema<"FollowedTrack">[];
+  topics?: Schema<"Topic">[];
+  aside?: ReactNode;
+  children: ReactNode;
+};
+export function Shell({
+  me,
+  following = [],
+  topics = [],
+  aside,
+  children,
+}: Props) {
+  const { pathname } = useLocation();
+  const navigation = useNavigation();
+  const editing = useMatch("/p/:id/edit");
+  const planning = useMatch("/tracks/:id/roadmap/edit");
+  const writing = pathname === "/write" || !!editing;
+  const policy = pathname === "/privacy" || pathname === "/rules";
+  const roots = [
+    "/",
+    "/explore",
+    "/notifications",
+    "/reads",
+    "/@" + me?.handle,
+  ];
   return (
     <>
       <div
@@ -203,11 +222,7 @@ export function Shell({
           <div className="sidebar-brand">
             <Brand />
           </div>
-          <nav aria-label="Main">
-            {(me ? nav : nav.filter((n) => n.to === "/explore")).map((n) =>
-              item(n),
-            )}
-          </nav>
+          <Navigation />
           <LinkButton
             to={me ? "/write" : "/login"}
             variant="primary"
@@ -337,12 +352,7 @@ export function Shell({
       </div>
       {me && !writing && !planning && (
         <>
-          <nav
-            aria-label="Mobile navigation"
-            className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
-          >
-            {[nav[0], nav[1], nav[3], nav[2], nav[5]].map((n) => item(n, true))}
-          </nav>
+          <Navigation mobile />
           {(roots.includes(pathname) ||
             ["/drafts", "/saved"].includes(pathname)) && (
             <LinkButton

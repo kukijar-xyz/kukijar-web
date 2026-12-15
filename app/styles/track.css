@@ -120,8 +120,7 @@
 .track-followers {
   margin-left: auto;
 }
-.track-tools :is(a, button):hover,
-.follower-list a:hover {
+.track-tools :is(a, button):hover {
   text-decoration: underline;
 }
 .track-header nav {
@@ -283,7 +282,7 @@
   flex: none;
   padding: 7px 12px;
   border: 1px solid var(--border-strong);
-  font: 600 13px var(--sans);
+  font: 500 13px var(--sans);
   border-radius: 24px;
 }
 .follower-filters button[aria-pressed="true"] {
@@ -308,6 +307,12 @@
   height: 44px;
   font-size: 14px;
 }
+.follower-list strong {
+  font-weight: 600;
+}
+.follower-list a:hover strong {
+  text-decoration: underline;
+}
 .follower-list small {
   display: block;
   font-size: 13px;
@@ -322,7 +327,8 @@
   padding: 12px 20px;
   border-top: 1px solid var(--border-soft);
   gap: 14px;
-  font-size: 13px;
+  font-size: 12px;
+  color: var(--text-muted);
 }
 .followers-panel footer button {
   border: 1px solid var(--border-strong);
@@ -421,6 +427,19 @@
     max-height: none;
     border-radius: 0;
   }
+  .followers-panel nav {
+    position: static;
+    flex-shrink: 0;
+    margin-top: auto;
+  }
+  .followers-panel > p {
+    font-size: 12px;
+    padding: 12px 16px 10px;
+  }
+  .followers-panel header p,
+  .follower-list small {
+    font-size: 12px;
+  }
   .followers-panel header {
     justify-content: flex-start;
     gap: 14px;
@@ -456,6 +475,7 @@
     padding: 0 16px;
   }
   .follower-list a {
+    gap: 10px;
     min-height: 60px;
   }
 }

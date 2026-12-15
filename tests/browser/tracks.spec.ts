@@ -97,9 +97,14 @@ for (const width of [390, 1280]) {
     expect(requests).toBe(0);
     await page.getByRole("button", { name: "2 followers" }).click();
     const dialog = page.getByRole("dialog");
-    await expect(dialog.getByRole("link")).toHaveCount(2);
+    const followers = dialog.locator(".follower-list").getByRole("link");
+    await expect(followers).toHaveCount(2);
+    const navigation = dialog.getByRole("navigation", {
+      name: "Mobile navigation",
+    });
+    await expect(navigation).toBeVisible({ visible: width === 390 });
     await dialog.getByRole("button", { name: /Only this track/ }).click();
-    await expect(dialog.getByRole("link")).toHaveCount(1);
+    await expect(followers).toHaveCount(1);
     await dialog.getByRole("searchbox").fill("lee");
     await expect(dialog.getByText("No followers found.")).toBeVisible();
     await page.keyboard.press("Escape");

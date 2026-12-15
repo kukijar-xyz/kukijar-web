@@ -1,3 +1,4 @@
+import { Navigation } from "./shell";
 import { BookCover } from "./book-cover";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
@@ -316,6 +317,7 @@ function Followers({
               </footer>
             </>
           )}
+          <Navigation mobile />
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

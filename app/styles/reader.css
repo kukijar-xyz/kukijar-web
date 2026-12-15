@@ -267,6 +267,7 @@
   text-decoration: underline;
 }
 .reader .post-actions-row .show-reactors {
+  color: var(--text);
   font: 600 13px var(--sans);
   text-decoration: underline;
   padding: 0;
@@ -282,6 +283,7 @@
   padding: 6px;
 }
 .kuki-menu [role="menuitem"] {
+  font-weight: 500;
   gap: 12px;
   min-height: 40px;
 }
@@ -360,6 +362,14 @@
   min-width: 0;
   overflow-wrap: anywhere;
 }
+.reactors li strong {
+  font: 600 15px var(--sans);
+}
+.reactors li .avatar-post {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
 .reactors li small {
   display: block;
   text-overflow: ellipsis;
@@ -400,7 +410,7 @@
     margin: 0 auto 10px;
   }
   .kuki-menu [role="menuitem"] {
-    font: 600 16px var(--sans);
+    font: 500 16px var(--sans);
     min-height: 56px;
   }
   .kuki-menu [role="menuitem"]:nth-child(2) {
@@ -410,12 +420,36 @@
   .kuki-menu [role="menuitem"]:last-child {
     display: flex;
     justify-content: center;
+    font: 600 15px var(--sans);
     background: var(--bg-soft);
     min-height: 48px;
     margin-top: 8px;
   }
   [role="dialog"]:has(.reactors) {
     padding: 10px 16px 28px;
+    max-height: calc(100dvh - 96px);
+    border-radius: 22px 22px 0 0;
+    border: none;
+  }
+  .reactors small,
+  .reactors time {
+    font-size: 12px;
+  }
+  .reactors li a {
+    padding: 8px 0;
+  }
+  .reactors li div:first-child > span:last-child {
+    background: var(--bg-soft);
+    border: 2px solid var(--bg-card);
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+    line-height: 1;
+  }
+  .reactors > small {
+    margin: 10px 0 6px;
   }
   .reactors > p:first-child,
   .reactors li div > strong + span {
@@ -425,9 +459,6 @@
     gap: 0;
     margin-inline: -16px;
     padding-inline: 6px;
-  }
-  .reactors button {
-    padding: 0 8px;
   }
   .reader .post-actions-row .show-reactors {
     font-size: 12px;
