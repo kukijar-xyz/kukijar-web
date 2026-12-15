@@ -255,6 +255,16 @@ createServer(async (req, res) => {
     json({
       ...post,
       own: signed,
+      reactors: signed
+        ? {
+            total: 2,
+            counts: { sweet: 1, insight: 1, slop: 1 },
+            people: [
+              { ...author, kind: "sweet" },
+              { name: "Mina Park", handle: "mina", kind: "insight" },
+            ],
+          }
+        : undefined,
       step_id: "",
       chunks: [
         {

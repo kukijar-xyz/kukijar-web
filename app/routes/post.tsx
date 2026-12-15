@@ -1,3 +1,4 @@
+import { Reactors } from "../components/reactors";
 import { FoldedPost } from "../components/folded-post";
 import { ChevronLeft, Ellipsis, Pencil, Trash2, Check } from "lucide-react";
 import {
@@ -17,14 +18,10 @@ import { ReactBar, date, relativeDate } from "../components/posts";
 import {
   Avatar,
   Button,
-  Dialog,
   Menu,
   MenuItem,
   LinkButton,
-  Row,
   Stack,
-  Text,
-  TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
@@ -71,6 +68,8 @@ export default function Post() {
             {p.number != null && <span>kuki {p.number} on this track</span>}
             {p.own ? (
               <Menu
+                align="end"
+                className="kuki-menu"
                 trigger={
                   <Button variant="ghost" aria-label="More kuki options">
                     <Ellipsis size={22} />
@@ -87,6 +86,7 @@ export default function Post() {
                 >
                   <Trash2 size={16} /> Delete kuki
                 </MenuItem>
+                <MenuItem>Cancel</MenuItem>
               </Menu>
             ) : (
               p.track?.id && (
@@ -128,6 +128,14 @@ export default function Post() {
               )
             )}
           </div>
+          {p.step_title && (
+            <Link
+              className="reader-step"
+              to={track + "/roadmap" + (p.step_id ? "#" + p.step_id : "")}
+            >
+              <strong>Roadmap</strong> › {p.step_title}
+            </Link>
+          )}
           {p.title && <h1>{p.title}</h1>}
           <div className="reader-author">
             <Avatar person={p.author} />
@@ -156,25 +164,7 @@ export default function Post() {
           ))}
         </div>
         <ReactBar post={p}>
-          {p.own && p.reactors && (
-            <Dialog
-              sheet
-              title="Reactions"
-              description="Only you see who reacted and how many. Slop stays anonymous."
-              trigger={<Button>See who reacted</Button>}
-            >
-              <Stack>
-                <Text>{p.reactors.total} positive reactions</Text>
-                {p.reactors.people?.map((r, i) => (
-                  <Row key={i}>
-                    <Avatar person={r} />
-                    <TextLink to={"/@" + r.handle}>{r.name}</TextLink>
-                    <Text muted>{r.kind}</Text>
-                  </Row>
-                ))}
-              </Stack>
-            </Dialog>
-          )}
+          {p.own && p.reactors && <Reactors post={p} />}
         </ReactBar>
       </article>
       {(p.prev || p.next) && (

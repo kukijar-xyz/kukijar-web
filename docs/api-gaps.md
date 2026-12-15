@@ -8,7 +8,7 @@ The React implementation assumes these additions. Fixtures will exercise them un
 - The feed artboards use abbreviated filter labels (for example “Inference Eng.”). Optional `short_title` on followed tracks would supply that copy. The frontend falls back to the full title.
 - Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.
 - Return optional `read_minutes` on Thread for the byline. The UI omits the estimate when unavailable.
-- Return the original `step_id` on Thread so editing cannot silently detach a kuki from its roadmap step. Title and step_id already exist in the saved Content model.
+- Return `step_title` for the roadmap breadcrumb and the original `step_id` on Thread so editing preserves the link to the step. Title and step_id already exist in the saved Content model.
 - Return immutable user `id` and `theme` (`light`, `dark`, `system`) on GET /api/v1/me. id namespaces existing kk-draft:<uid>:<id> browser recovery copies.
 - Accept `theme` on PATCH /api/v1/me and include it in the response.
 - GET /api/v1/posts/{id} should describe a deleted post with its owner/track context, or provide a documented tombstone endpoint; the current API returns 404, preventing the old deleted-link view.

@@ -8,7 +8,7 @@ import { useRevalidator } from "react-router";
 import { client } from "../api/client";
 import { Button, Input, Status } from "./ui";
 
-const reactions = [
+export const reactions = [
   { id: "sweet", emoji: "🍪", label: "Sweet" },
   { id: "insight", emoji: "💡", label: "Insightful" },
   { id: "dope", emoji: "🔥", label: "Dope" },

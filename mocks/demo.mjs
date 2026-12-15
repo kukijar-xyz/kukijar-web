@@ -661,6 +661,30 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({
         ...item,
         own: signed && item.own,
+        step_title: roadmaps
+          .get(item.track.id)
+          ?.steps.find((step) => step.id === item.step_id)?.title,
+        reactors:
+          signed && item.own && item.id === post.id
+            ? {
+                total: 2,
+                counts: { insight: 1, sweet: 1, slop: 1 },
+                people: [
+                  {
+                    ...author,
+                    kind: "sweet",
+                    at: ago(1),
+                    track_title: "topology",
+                  },
+                  {
+                    ...orkan,
+                    kind: "insight",
+                    at: ago(2),
+                    track_title: "Inference Engineering",
+                  },
+                ],
+              }
+            : undefined,
         slop_reasons:
           signed && item.own && item.folded ? reasons.get(item.id) : undefined,
         following: followed.has(item.track.id),

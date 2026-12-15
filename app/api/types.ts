@@ -14,6 +14,7 @@ export type ThreadData = Schema<"Thread"> & {
   title?: string;
   read_minutes?: number;
   step_id?: string;
+  step_title?: string;
   deleted?: boolean;
 };
 

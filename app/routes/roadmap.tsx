@@ -95,6 +95,7 @@ export default function Roadmap() {
               return (
                 <li
                   key={step.id}
+                  id={step.id}
                   data-checked={checked}
                   data-quiet={checked && !posts.length}
                 >

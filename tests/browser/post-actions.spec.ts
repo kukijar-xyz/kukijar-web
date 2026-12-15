@@ -98,3 +98,23 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     },
   );
 }
+
+test("authors can filter positive reactions while Slop stays anonymous", async ({
+  page,
+}) => {
+  await page
+    .context()
+    .addCookies([
+      { name: "kk_at", value: "fixture-session", url: "http://127.0.0.1:5178" },
+    ]);
+  await page.goto("/p/post-1");
+  await page.getByRole("button", { name: "See who reacted" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("listitem")).toHaveCount(2);
+  await dialog.getByRole("button", { name: "Insightful" }).click();
+  await expect(dialog.getByRole("listitem")).toHaveCount(1);
+  await expect(dialog.getByText("Mina Park")).toBeVisible();
+  await expect(
+    dialog.getByRole("link", { name: "Read the reason" }),
+  ).toHaveAttribute("href", "/slop-reasons");
+});
