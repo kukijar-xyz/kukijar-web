@@ -85,7 +85,8 @@ export function Shell({
   const active = (to: string) =>
     pathname === to ||
     (to === "/explore" && pathname.startsWith("/t/")) ||
-    (to === "/@" + me?.handle && pathname === "/drafts");
+    (to === "/@" + me?.handle &&
+      ["/drafts", "/saved", "/tracks/new"].includes(pathname));
   const roots = [
     "/",
     "/explore",
@@ -302,7 +303,8 @@ export function Shell({
           >
             {[nav[0], nav[1], nav[3], nav[2], nav[5]].map((n) => item(n, true))}
           </nav>
-          {roots.includes(pathname) && (
+          {(roots.includes(pathname) ||
+            ["/drafts", "/saved"].includes(pathname)) && (
             <LinkButton
               to="/write"
               variant="primary"

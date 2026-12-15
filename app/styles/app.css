@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./shell.css";
+@import "./profile.css";
 @import "./posts.css";
 @import "./settings.css";
 @import "./editor.css";

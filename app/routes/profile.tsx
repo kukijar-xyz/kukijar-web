@@ -1,3 +1,6 @@
+import { Plus, Rss } from "lucide-react";
+import { Link } from "react-router";
+import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
@@ -5,21 +8,7 @@ import { api, appOrigin, result } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
 import { PostContent } from "../components/post-content";
 import { Activity } from "../components/posts";
-import {
-  Avatar,
-  Button,
-  Card,
-  Checkbox,
-  Chip,
-  Dialog,
-  Heading,
-  LinkButton,
-  Row,
-  Stack,
-  Tabs,
-  Text,
-  TextLink,
-} from "../components/ui";
+import { Button, Checkbox, Dialog, LinkButton, Stack } from "../components/ui";
 import { metadata } from "../meta";
 import { useViewer } from "./app";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
@@ -50,112 +39,100 @@ export default function Profile() {
   const { profile: p } = useLoaderData<typeof loader>();
   const me = useViewer();
   return (
-    <Stack>
-      <Row className="justify-between">
-        <Avatar person={p} size="profile" />
-        {p.is_me ? (
-          <LinkButton to="/settings/profile" size="small">
-            Edit profile
-          </LinkButton>
-        ) : me ? (
-          <Dialog
-            sheet
-            title={"Follow " + p.name}
-            trigger={<Button>Follow</Button>}
-          >
-            <ApiForm
-              submit={(form) =>
-                client.PUT("/api/v1/users/{handle}/follows", {
-                  params: { path: { handle: p.handle! } },
-                  body: {
-                    all: form.has("all"),
-                    tracks: form.getAll("tracks").map(String),
-                  },
-                })
-              }
+    <div className="profile-page">
+      <ProfileHeader profile={p} tab={p.is_me ? "Tracks" : undefined}>
+        {!p.is_me &&
+          (me ? (
+            <Dialog
+              sheet
+              title={"Follow " + p.name}
+              trigger={<Button>Follow</Button>}
             >
-              <Stack>
-                <Checkbox
-                  name="all"
-                  label="All followed tracks"
-                  defaultChecked={p.follow?.all}
-                />
-                {p.tracks?.map((t) => (
+              <ApiForm
+                submit={(form) =>
+                  client.PUT("/api/v1/users/{handle}/follows", {
+                    params: { path: { handle: p.handle! } },
+                    body: {
+                      all: form.has("all"),
+                      tracks: form.getAll("tracks").map(String),
+                    },
+                  })
+                }
+              >
+                <Stack>
                   <Checkbox
-                    key={t.id}
-                    name="tracks"
-                    value={t.id}
-                    label={t.title || ""}
-                    defaultChecked={p.follow?.tracks?.includes(t.id || "")}
+                    name="all"
+                    label="All followed tracks"
+                    defaultChecked={p.follow?.all}
                   />
-                ))}
-                <Button type="submit" variant="primary">
-                  Save
-                </Button>
-              </Stack>
-            </ApiForm>
-          </Dialog>
-        ) : (
-          <LinkButton to="/login">Follow</LinkButton>
-        )}
-      </Row>
-      <Row>
-        <Heading>{p.name}</Heading>
-        <Text muted>@{p.handle}</Text>
-      </Row>
-      <Text>{p.bio}</Text>
-      {p.invited_by && (
-        <Text muted>
-          Invited by{" "}
-          <TextLink to={"/@" + p.invited_by.handle}>
-            {p.invited_by.name}
-          </TextLink>
-        </Text>
-      )}
-      {p.is_me && me?.standing && (
-        <Card>
-          <Row>
-            <Text muted>Only you</Text>
-            <Chip>{me.standing.probation ? "Probation" : "Full member"}</Chip>
-            <Chip>{me.standing.trust}</Chip>
-            <Chip>
-              {me.standing.posts_left}/{me.standing.posts_limit} today
-            </Chip>
-            <TextLink to="/invites">
-              {me.standing.invites_left} invites
-            </TextLink>
-            <TextLink to="/rules" aria-label="How standing works">
-              ?
-            </TextLink>
-          </Row>
-        </Card>
-      )}
+                  {p.tracks?.map((t) => (
+                    <Checkbox
+                      key={t.id}
+                      name="tracks"
+                      value={t.id}
+                      label={t.title || ""}
+                      defaultChecked={p.follow?.tracks?.includes(t.id || "")}
+                    />
+                  ))}
+                  <Button type="submit" variant="primary">
+                    Save
+                  </Button>
+                </Stack>
+              </ApiForm>
+            </Dialog>
+          ) : (
+            <LinkButton to="/login">Follow</LinkButton>
+          ))}
+      </ProfileHeader>
+      <div className="profile-tracks">
+        {p.tracks?.map((track) => (
+          <article key={track.id}>
+            <header>
+              <div className="profile-track-status">
+                <span>{track.status}</span>
+                <a
+                  href={`/@${p.handle}/${track.slug}/rss.xml`}
+                  aria-label={`RSS for ${track.title}`}
+                >
+                  <Rss size={13} />
+                </a>
+              </div>
+              <h2>
+                <Link to={`/@${p.handle}/${track.slug}`}>{track.title}</Link>
+              </h2>
+              {!!track.topics?.length && (
+                <div className="profile-topics">
+                  {track.topics.map((topic) => (
+                    <span key={topic}>{topic}</span>
+                  ))}
+                </div>
+              )}
+            </header>
+            <footer>
+              {track.latest_html && (
+                <div className="profile-latest">
+                  <span>Latest: </span>
+                  <PostContent html={track.latest_html} />
+                </div>
+              )}
+              <div className="profile-activity">
+                <Activity
+                  weeks={track.activity?.weeks || Array(12).fill(false)}
+                />
+                <span>{track.status} · </span>
+                {track.recent_posts ?? 0} kukis{" "}
+                <span>on this track · last 12 weeks</span>
+              </div>
+            </footer>
+          </article>
+        ))}
+      </div>
       {p.is_me && (
-        <Tabs
-          value="tracks"
-          items={[
-            { value: "tracks", label: "Tracks", to: "/@" + p.handle },
-            { value: "saved", label: "Saved", to: "/saved" },
-            { value: "drafts", label: "Drafts", to: "/drafts" },
-          ]}
-        />
-      )}{" "}
-      {p.is_me && <LinkButton to="/tracks/new">New track</LinkButton>}
-      {p.tracks?.map((t) => (
-        <Card key={t.id}>
-          <Stack>
-            <Heading level={2}>
-              <TextLink to={`/@${p.handle}/${t.slug}`}>{t.title}</TextLink>
-            </Heading>
-            <Text>{t.description}</Text>
-            <Row>
-              <Chip>{t.status}</Chip>
-              <Activity weeks={t.activity?.weeks} />
-            </Row>
-            <PostContent html={t.latest_html} />
-          </Stack>
-        </Card>
-      ))}
-    </Stack>
+        <Link to="/tracks/new" className="profile-add">
+          <Plus size={15} />
+          New track
+        </Link>
+      )}
+    </div>
   );
 }
