@@ -1,4 +1,4 @@
-import { BookOpen, Plus, Rss } from "lucide-react";
+import { BookOpen, Rss } from "lucide-react";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -113,12 +113,6 @@ export default function Profile() {
           </article>
         ))}
       </div>
-      {p.is_me && (
-        <Link to="/tracks/new" className="profile-add">
-          <Plus size={15} />
-          New track
-        </Link>
-      )}
     </div>
   );
 }

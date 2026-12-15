@@ -15,7 +15,9 @@ for (const width of [390, 1280]) {
     ]);
     await page.goto("/@ada");
     const main = page.getByRole("main");
-    await expect(main.getByRole("link", { name: "New track" })).toBeVisible();
+    await expect(main.getByRole("link", { name: "New track" })).toBeVisible({
+      visible: width === 1280,
+    });
     const tabs = main.getByRole("navigation", { name: "Profile" });
     for (const name of ["Drafts", "Saved", "Tracks"]) {
       await tabs.getByRole("link", { name, exact: true }).click();

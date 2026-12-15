@@ -344,22 +344,6 @@
     margin-bottom: 10px;
   }
 }
-.profile-add {
-  display: none;
-}
-@media (max-width: 760px) {
-  .profile-add {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-height: 44px;
-    margin-top: 12px;
-    border-radius: 12px;
-    border: 1px dashed var(--border-dashed);
-    font: 600 14px var(--sans);
-  }
-}
 .profile-library {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
