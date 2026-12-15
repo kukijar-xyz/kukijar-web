@@ -1,0 +1,207 @@
+import { useMutation } from "@tanstack/react-query";
+import { Markdown } from "@tiptap/markdown";
+import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
+import { useEffect, useRef } from "react";
+import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
+import { EditorToolbar } from "./toolbar";
+import { client } from "../api/client";
+import { Button, Input, Menu, MenuItem, Stack, Status } from "../components/ui";
+import { AttachmentView } from "./attachment-view";
+import type { Block, Chunk } from "./content";
+import {
+  Attachment,
+  blocksToDoc,
+  docToBlocks,
+  InlineFormula,
+  TextBlock,
+  textKit,
+  visibleLength,
+} from "./converter";
+const attachment = Attachment.extend({
+  addNodeView() {
+    return ReactNodeViewRenderer(AttachmentView);
+  },
+});
+export function ChunkEditor({
+  chunk,
+  active,
+  disabled,
+  onUploading,
+  onChange,
+  onImage,
+}: {
+  chunk: Chunk;
+  active: boolean;
+  disabled: boolean;
+  onUploading: (pending: boolean) => void;
+  onChange: (blocks: Block[]) => void;
+  onImage: (id: string, url: string) => void;
+}) {
+  const upload = useRef<HTMLInputElement>(null);
+
+  const editor = useEditor({
+    extensions: [textKit, TextBlock, attachment, InlineFormula, Markdown],
+    content: blocksToDoc(chunk.blocks),
+    immediatelyRender: false,
+    onUpdate: ({ editor }) => onChange(docToBlocks(editor.getJSON())),
+    editorProps: {
+      attributes: {
+        "aria-label": "Chunk text",
+        role: "textbox",
+        "aria-multiline": "true",
+      },
+      handlePaste(view, event) {
+        const text = event.clipboardData?.getData("text/plain") || "";
+        const m = /^\s*```([\w+-]*)\n([\s\S]*?)\n```\s*$/.exec(text);
+        if (!m) {
+          return false;
+        }
+        const block: Block = {
+          id: crypto.randomUUID(),
+          type: "code",
+          lang: m[1],
+          text: m[2],
+        };
+        view.dispatch(
+          view.state.tr.replaceSelectionWith(
+            view.state.schema.nodes.kukiBlock.create({ block }),
+          ),
+        );
+        return true;
+      },
+    },
+  });
+  useEffect(() => {
+    if (
+      editor &&
+      JSON.stringify(docToBlocks(editor.getJSON())) !==
+        JSON.stringify(chunk.blocks)
+    ) {
+      editor.commands.setContent(blocksToDoc(chunk.blocks), {
+        emitUpdate: false,
+      });
+    }
+  }, [editor, chunk.blocks]);
+  useEffect(() => {
+    editor?.setEditable(!disabled);
+  }, [editor, disabled]);
+  const add = (type: Block["type"], extra: Partial<Block> = {}) => {
+    editor
+      ?.chain()
+      .focus()
+      .insertContentAt(editor.state.doc.content.size, {
+        type: "kukiBlock",
+        attrs: { block: { id: crypto.randomUUID(), type, ...extra } },
+      })
+      .run();
+  };
+  const picture = useMutation({
+    mutationFn: async (file: File) => {
+      if (
+        !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(
+          file.type,
+        )
+      ) {
+        throw new Error("Choose a JPEG, PNG, GIF or WebP picture.");
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        throw new Error("Choose a picture smaller than 5 MB.");
+      }
+      const form = new FormData();
+      form.set("image", file);
+      const { data } = await client.POST("/api/v1/images", {
+        body: form as never,
+      });
+      if (!data?.id || !data.url) {
+        throw new Error(
+          "The server did not confirm the picture upload. Please try again.",
+        );
+      }
+      return data;
+    },
+    onSuccess: (image) => {
+      onImage(image.id!, image.url!);
+      add("picture", { image_id: image.id, alt: "" });
+    },
+    onSettled: () => {
+      if (upload.current) {
+        upload.current.value = "";
+      }
+    },
+  });
+  useEffect(() => {
+    onUploading(picture.isPending);
+  }, [picture.isPending, onUploading]);
+  return (
+    <Stack className="gap-1">
+      <EditorContent editor={editor} />
+      {editor && active && (
+        <EditorToolbar editor={editor}>
+          <Menu
+            trigger={
+              <Button
+                type="button"
+                className="editor-add"
+                disabled={picture.isPending}
+                aria-label="Add a quote, picture, formula, code or diagram"
+              >
+                <Plus size={18} aria-hidden="true" />
+              </Button>
+            }
+          >
+            <MenuItem onSelect={() => add("code")}>
+              <SquareCode size={18} aria-hidden="true" /> Code
+            </MenuItem>
+            <MenuItem onSelect={() => add("quote")}>
+              <Quote size={18} aria-hidden="true" /> Quote
+            </MenuItem>
+            <MenuItem onSelect={() => upload.current?.click()}>
+              <Image size={18} aria-hidden="true" /> Picture
+            </MenuItem>
+            <MenuItem onSelect={() => add("formula")}>
+              <Sigma size={18} aria-hidden="true" /> Formula
+            </MenuItem>
+            <MenuItem onSelect={() => add("diagram")}>
+              <Workflow size={18} aria-hidden="true" /> Diagram
+            </MenuItem>
+          </Menu>
+        </EditorToolbar>
+      )}
+      <Input
+        ref={upload}
+        type="file"
+        accept="image/jpeg,image/png,image/gif,image/webp"
+        className="hidden"
+        aria-label="Choose picture"
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          if (file) {
+            picture.mutate(file);
+          }
+        }}
+      />
+      <Status error={picture.isError}>
+        {picture.error?.message ||
+          (picture.isPending
+            ? "Uploading picture…"
+            : picture.isSuccess
+              ? "Picture added"
+              : null)}
+      </Status>
+      {visibleLength(chunk.blocks) >= 850 && (
+        <span
+          role="status"
+          className={
+            visibleLength(chunk.blocks) > 1000
+              ? "text-sm text-danger"
+              : "text-right text-xs text-muted"
+          }
+        >
+          {visibleLength(chunk.blocks) > 1000
+            ? `${visibleLength(chunk.blocks) - 1000} over the limit`
+            : `${1000 - visibleLength(chunk.blocks)} left`}
+        </span>
+      )}
+    </Stack>
+  );
+}

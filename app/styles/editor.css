@@ -151,3 +151,163 @@
     font-size: 16px;
   }
 }
+
+.composer {
+  gap: 20px;
+}
+.composer-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.composer-card fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.composer-track {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.composer-track select {
+  width: auto;
+  max-width: 240px;
+  height: 36px;
+  min-height: 36px;
+  font-size: 14px;
+}
+.composer-track [role="status"] {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.composer-title-wrap {
+  padding: 20px 20px 0;
+}
+.composer-title {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  resize: none;
+  overflow: hidden;
+  background: transparent;
+  color: var(--text);
+  font: 700 28px/1.25 var(--sans);
+  letter-spacing: -0.02em;
+}
+.composer-title::placeholder {
+  color: var(--text-faint);
+}
+.composer-title-wrap [role="status"] {
+  display: block;
+  text-align: right;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.composer-chunks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 8px 20px 20px;
+}
+.composer-chunk {
+  padding: 4px 0 10px;
+  min-width: 0;
+}
+.composer .tiptap {
+  min-height: 90px;
+  font: 400 16px/1.55 var(--sans);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.composer .tiptap p {
+  margin: 0 0 8px;
+}
+.composer .tiptap ul {
+  padding-left: 20px;
+}
+.composer .tiptap strong {
+  font-weight: 650;
+}
+.composer .tiptap code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  background: var(--border-soft);
+  border-radius: 5px;
+  padding: 1px 6px;
+}
+.composer-chunk-controls {
+  display: flex;
+  justify-content: flex-end;
+}
+.composer-chunk-controls button {
+  width: 26px;
+  height: 26px;
+  min-height: 26px;
+  padding: 0;
+}
+.composer-chunks > button {
+  height: 48px;
+  border: 1px dashed var(--border-dashed);
+  border-radius: 14px;
+  font-size: 14px;
+}
+.composer-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--border-soft);
+}
+.composer-footer > span {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+@media (max-width: 760px) {
+  .composer-title {
+    font-size: 24px;
+  }
+  .composer-title-wrap {
+    padding: 16px 16px 0;
+  }
+  .composer-chunks {
+    padding: 8px 16px 16px;
+  }
+  .composer-track {
+    padding: 12px 16px;
+  }
+  .composer-chunk-controls button {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+  .composer .editor-toolbar {
+    position: sticky;
+    bottom: 72px;
+    z-index: 2;
+    background: var(--bg-card);
+  }
+}
+.composer .tiptap {
+  min-height: 130px;
+  font-size: 18px;
+}
+.composer-multiple .tiptap {
+  min-height: 26px;
+  font-size: 16px;
+}
+.composer-multiple .composer-chunk {
+  border-left: 3px solid var(--border);
+  padding-left: 14px;
+}
+.composer-multiple .composer-chunk:focus-within {
+  border-color: var(--text-faint);
+}

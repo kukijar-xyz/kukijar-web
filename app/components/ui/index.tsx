@@ -325,17 +325,23 @@ export function Dialog({
   trigger,
   children,
   sheet = false,
+  open: controlledOpen,
+  onOpenChange,
 }: {
   title: string;
   description?: string;
-  trigger: ReactNode;
+  trigger?: ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   children: ReactNode;
   sheet?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [localOpen, setLocalOpen] = useState(false);
+  const open = controlledOpen ?? localOpen;
+  const setOpen = onOpenChange ?? setLocalOpen;
   return (
     <D.Root open={open} onOpenChange={setOpen}>
-      <D.Trigger asChild>{trigger}</D.Trigger>
+      {trigger && <D.Trigger asChild>{trigger}</D.Trigger>}
       <AnimatePresence>
         {open && (
           <D.Portal forceMount>
