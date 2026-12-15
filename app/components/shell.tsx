@@ -73,7 +73,7 @@ export function Shell({
   aside,
   children,
 }: Props) {
-  const { pathname, search } = useLocation();
+  const { pathname } = useLocation();
   const navigation = useNavigation();
   const editing = useMatch("/p/:id/edit");
   const writing = pathname === "/write" || !!editing;
@@ -219,19 +219,7 @@ export function Shell({
           )}
         >
           <div className={aside ? "hidden full:block" : ""}>
-            <Form action="/search" role="search" className="rail-search">
-              <Search size={18} aria-hidden="true" />
-              <label htmlFor="rail-search" className="sr-only">
-                Search
-              </label>
-              <input
-                id="rail-search"
-                type="search"
-                name="q"
-                placeholder="Search tracks, topics, people"
-                defaultValue={new URLSearchParams(search).get("q") || ""}
-              />
-            </Form>
+            <RailSearch />
           </div>
           {writing ? (
             <WritingTips />
@@ -370,5 +358,25 @@ function CookieNotice() {
         Privacy policy
       </TextLink>
     </section>
+  );
+}
+
+export function RailSearch() {
+  const id = useId();
+  const { search } = useLocation();
+  return (
+    <Form action="/search" role="search" className="rail-search">
+      <Search size={18} aria-hidden="true" />
+      <label htmlFor={id} className="sr-only">
+        Search
+      </label>
+      <input
+        id={id}
+        type="search"
+        name="q"
+        placeholder="Search tracks, topics, people"
+        defaultValue={new URLSearchParams(search).get("q") || ""}
+      />
+    </Form>
   );
 }

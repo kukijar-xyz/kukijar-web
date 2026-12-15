@@ -449,7 +449,27 @@ export function createDemo({ person, author, track, post, drafts }) {
       }
     }
     if (path === "/api/v1/tracks" && method === "POST") {
-      const item = { ...body, id: ulid(), status: "active" };
+      let slug = body.slug || "track";
+      if (!body.slug) {
+        let suffix = 2;
+        while (tracks.some((t) => t.slug === slug)) {
+          slug = "track-" + suffix++;
+        }
+      }
+      if (tracks.some((t) => t.slug === slug)) {
+        json(
+          {
+            error: {
+              code: "invalid",
+              field: "slug",
+              message: "This link is already taken.",
+            },
+          },
+          422,
+        );
+        return true;
+      }
+      const item = { ...body, slug, id: ulid(), status: "active" };
       tracks.push(item);
       json(item, 201);
       return true;
@@ -573,7 +593,13 @@ export function createDemo({ person, author, track, post, drafts }) {
       });
       return true;
     }
-    if (/^\/api\/v1\/(slugs|handles)\//.test(path)) {
+    if (path.startsWith("/api/v1/slugs/")) {
+      json({
+        available: !tracks.some((t) => t.slug === path.split("/").pop()),
+      });
+      return true;
+    }
+    if (path.startsWith("/api/v1/handles/")) {
       json({ available: true });
       return true;
     }
