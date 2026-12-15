@@ -283,6 +283,15 @@ createServer(async (req, res) => {
     });
     return;
   }
+  if (path === "/api/v1/invites/example") {
+    json({
+      code: "example",
+      inviter: author,
+      note: "Come read together.",
+      state: "valid",
+    });
+    return;
+  }
   if (path === "/api/v1/invites") {
     json({ left: 2, probation: false, invites: [] });
     return;

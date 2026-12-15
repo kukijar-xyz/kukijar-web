@@ -1,8 +1,9 @@
+import { Providers } from "../components/providers";
 import { useEffect } from "react";
 import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { safeNext, viewer } from "../api/http.server";
 import { Brand } from "../components/shell";
-import { LinkButton, Status, TextLink } from "../components/ui";
+import { Status, TextLink } from "../components/ui";
 import { metadata } from "../meta";
 export async function loader({ request }: LoaderFunctionArgs) {
   const u = new URL(request.url);
@@ -42,23 +43,7 @@ export default function Login() {
         <Status error>
           {cancelled ? "Sign-in was cancelled. Try again." : null}
         </Status>
-        <div className="sign-in-providers">
-          <LinkButton
-            reloadDocument
-            to={"/auth/github?next=" + encodeURIComponent(next)}
-            variant="primary"
-          >
-            <span className="github-mark" aria-hidden="true" />
-            Continue with GitHub
-          </LinkButton>
-          <LinkButton
-            reloadDocument
-            to={"/auth/google?next=" + encodeURIComponent(next)}
-          >
-            <img src="/static/google.svg" alt="" width="20" height="20" />
-            Continue with Google
-          </LinkButton>
-        </div>
+        <Providers next={next} />
       </section>
       <aside>
         <span aria-hidden="true">🎟️</span>

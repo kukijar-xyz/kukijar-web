@@ -263,7 +263,23 @@ export function createDemo({ person, author, track, post, drafts }) {
     people: [{ ...person, user_id: person.id, track, host: true }],
     requests: [],
   };
-  const invites = [];
+  const invites = [
+    {
+      code: "sample",
+      state: "valid",
+      for_name: "Devin",
+      created_at: new Date().toISOString(),
+      expires_at: new Date(Date.now() + 14 * 86400000).toISOString(),
+      note: "Your notes on Byzantine coins are exactly what this place is for. Start a track!",
+    },
+    {
+      code: "joined",
+      state: "used",
+      joined: author,
+      used_at: new Date(Date.now() - 86400000).toISOString(),
+    },
+    { code: "old", state: "expired", created_at: "2026-10-02T12:00:00Z" },
+  ];
   const images = new Map();
   const imageUrls = (chunks) =>
     Object.fromEntries(
@@ -823,20 +839,52 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({ available: true });
       return true;
     }
+    const origin = process.env.APP_URL || "http://127.0.0.1:5173";
+    const link = (item) => ({ ...item, url: origin + "/invite/" + item.code });
     if (path === "/api/v1/invites") {
+      const left = 3 - invites.filter((i) => i.state === "valid").length;
       if (method === "POST") {
-        const code = ulid();
+        if (!left) {
+          json({ error: { message: "No invites left." } }, 403);
+          return true;
+        }
         const item = {
           ...body,
-          code,
-          url: `http://127.0.0.1:5173/invite/${code}`,
+          code: ulid(),
+          state: "valid",
           created_at: new Date().toISOString(),
+          expires_at: new Date(Date.now() + 14 * 86400000).toISOString(),
         };
-        invites.push(item);
-        json(item, 201);
+        invites.unshift(item);
+        json(link(item), 201);
       } else {
-        json({ left: 2, probation: false, invites });
+        json({ left, probation: false, invites: invites.map(link) });
       }
+      return true;
+    }
+    const invite = path.match(/^\/api\/v1\/invites\/([^/]+)(\/accept)?$/);
+    if (invite) {
+      const item = invites.find((i) => i.code === invite[1]);
+      if (!item) {
+        json({ error: { message: "Invite not found." } }, 404);
+        return true;
+      }
+      if (method === "DELETE") {
+        item.state = "cancelled";
+      }
+      if (method === "POST" && invite[2]) {
+        item.state = "used";
+        item.joined = person;
+        item.used_at = new Date().toISOString();
+      }
+      const { code, state, note, expires_at } = item;
+      json({
+        code,
+        state,
+        note,
+        expires_at,
+        inviter: code === "sample" ? author : person,
+      });
       return true;
     }
     return false;
