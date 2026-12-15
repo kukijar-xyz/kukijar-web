@@ -1,32 +1,25 @@
-import { Form } from "../components/form";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import {
   redirect,
-  useActionData,
   useLoaderData,
+  useNavigate,
   type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-  useFetcher,
 } from "react-router";
+import { client } from "../api/client";
+import { api, cookie, result, safeNext } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
+import { Brand } from "../components/shell";
 import {
-  api,
-  result,
-  cookie,
-  checkOrigin,
-  safeNext,
-  ApiError,
-} from "../api/http.server";
-import {
+  Button,
   Card,
-  Heading,
   Field,
+  Heading,
   Input,
   Select,
-  Button,
   Stack,
-  Status,
   Text,
 } from "../components/ui";
-import { Brand } from "../components/shell";
 export async function loader({ request }: LoaderFunctionArgs) {
   if (!cookie(request, "kk_at")) throw redirect("/login");
   return {
@@ -34,35 +27,41 @@ export async function loader({ request }: LoaderFunctionArgs) {
     colors: await result(api(request).GET("/api/v1/colors")),
   };
 }
-export async function action({ request }: ActionFunctionArgs) {
-  checkOrigin(request);
-  const f = await request.formData();
-  try {
-    await result(
-      api(request).POST("/api/v1/me", {
-        body: {
-          handle: String(f.get("handle") || ""),
-          display_name: String(f.get("display_name") || ""),
-          color: String(f.get("color") || ""),
-        },
-      }),
-    );
-    return redirect(safeNext(f.get("next")), 303);
-  } catch (e) {
-    if (e instanceof ApiError) return { error: e.message };
-    throw e;
-  }
-}
 export default function Onboarding() {
-  const { next, colors } = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>(),
-    check = useFetcher<{ available?: boolean; message?: string }>();
+  const { next, colors } = useLoaderData<typeof loader>();
+  const [handle, setHandle] = useState("");
+  const check = useQuery({
+    queryKey: ["handle", handle],
+    enabled: Boolean(handle),
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.GET("/api/v1/handles/{handle}", {
+        params: { path: { handle } },
+        signal,
+      });
+      return data!;
+    },
+  });
+  const navigate = useNavigate();
   return (
     <main id="main" className="mx-auto max-w-center px-4 py-12">
       <Stack>
         <Brand />
         <Card>
-          <Form method="post">
+          <ApiForm
+            submit={(form) =>
+              client.POST("/api/v1/me", {
+                body: {
+                  handle: String(form.get("handle") || ""),
+                  display_name: String(form.get("display_name") || ""),
+                  color: String(form.get("color") || ""),
+                },
+              })
+            }
+            refresh={false}
+            onSuccess={() => navigate(next)}
+            pending="Creating profile…"
+          >
             <Stack>
               <Heading>Welcome to kukijar</Heading>
               <input type="hidden" name="next" value={next} />
@@ -73,6 +72,8 @@ export default function Onboarding() {
                 id="handle"
                 label="Handle"
                 help={
+                  check.error?.message ||
+                  (check.isFetching ? "Checking…" : "") ||
                   check.data?.message ||
                   (check.data?.available ? "Available" : undefined)
                 }
@@ -82,13 +83,7 @@ export default function Onboarding() {
                   name="handle"
                   required
                   pattern="[a-z0-9_]+"
-                  onBlur={(e) => {
-                    if (e.target.value)
-                      void check.load(
-                        "/checks/handle?value=" +
-                          encodeURIComponent(e.target.value),
-                      );
-                  }}
+                  onBlur={(event) => setHandle(event.target.value)}
                 />
               </Field>
               <Field id="color" label="Your color">
@@ -98,7 +93,7 @@ export default function Onboarding() {
                   ))}
                 </Select>
               </Field>
-              <Status error>{a?.error}</Status>
+
               <Button type="submit" variant="primary">
                 Continue to your feed
               </Button>
@@ -107,7 +102,7 @@ export default function Onboarding() {
                 probation, your kukis reach only your followers at first.
               </Text>
             </Stack>
-          </Form>
+          </ApiForm>
         </Card>
       </Stack>
     </main>

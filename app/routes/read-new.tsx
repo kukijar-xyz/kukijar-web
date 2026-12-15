@@ -1,15 +1,14 @@
-import { Form } from "../components/form";
-import { useState, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import {
   useLoaderData,
-  useActionData,
-  useFetcher,
-  redirect,
+  useNavigate,
   type LoaderFunctionArgs,
-  type ActionFunctionArgs,
 } from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { page, mutation } from "../api/forms.server";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
 import {
   Button,
   Card,
@@ -18,7 +17,6 @@ import {
   Input,
   Select,
   Stack,
-  Status,
   Text,
   Textarea,
 } from "../components/ui";
@@ -27,55 +25,63 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     await requireViewer(request);
     return result(api(request).GET("/api/v1/me/hosting"));
   });
-export const action = ({ request }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const raw = String(f.get("chapter_lines") || "");
-    f.delete("chapter_lines");
-    for (const title of raw
-      .split("\n")
-      .map((x) => x.trim())
-      .filter(Boolean))
-      f.append("chapters", title);
-    const r = await result(
-      api(request).POST("/api/v1/reads", { body: f as never }),
-    );
-    return redirect("/reads/" + r.slug, 303);
-  });
 export default function NewRead() {
-  const host = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
-  const lookup = useFetcher<{
-    title?: string;
-    authors?: string;
-    chapters?: string[];
-  }>();
+  const host = useLoaderData<typeof loader>();
+  const [isbn, setIsbn] = useState("");
+  const lookup = useQuery({
+    queryKey: ["book", isbn],
+    enabled: Boolean(isbn),
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.GET("/api/v1/books/{isbn}", {
+        params: { path: { isbn } },
+        signal,
+      });
+      return data!;
+    },
+  });
+  const navigate = useNavigate();
   const [book, setBook] = useState({ title: "", authors: "", chapters: "" });
   useEffect(() => {
     if (lookup.data)
-      setBook({
-        title: lookup.data.title || "",
-        authors: lookup.data.authors || "",
-        chapters: lookup.data.chapters?.join("\n") || "",
-      });
+      setBook((current) => ({
+        title: current.title || lookup.data!.title || "",
+        authors: current.authors || lookup.data!.authors || "",
+        chapters: current.chapters || lookup.data!.chapters?.join("\n") || "",
+      }));
   }, [lookup.data]);
   return (
     <Stack>
       <Heading>Start a read</Heading>
       {host.may_host ? (
         <Card>
-          <Form method="post" encType="multipart/form-data">
+          <ApiForm
+            submit={(form) => {
+              const titles = String(form.get("chapter_lines") || "")
+                .split("\n")
+                .map((title) => title.trim())
+                .filter(Boolean);
+              form.delete("chapter_lines");
+              for (const title of titles) form.append("chapters", title);
+              return client.POST("/api/v1/reads", { body: form as never });
+            }}
+            refresh={false}
+            onSuccess={({ data }) => navigate("/reads/" + data!.slug)}
+            pending="Creating read…"
+          >
             <Stack>
-              <Field id="isbn" label="ISBN (optional)">
+              <Field
+                id="isbn"
+                label="ISBN (optional)"
+                help={
+                  lookup.error?.message ||
+                  (lookup.isFetching ? "Looking up book…" : undefined)
+                }
+              >
                 <Input
                   id="isbn"
                   name="isbn"
-                  onBlur={(e) => {
-                    if (e.target.value)
-                      void lookup.load(
-                        "/checks/isbn?value=" +
-                          encodeURIComponent(e.target.value),
-                      );
-                  }}
+                  onBlur={(event) => setIsbn(event.target.value)}
                 />
               </Field>
               <Field id="title" label="Book title">
@@ -140,10 +146,9 @@ export default function NewRead() {
               <Field id="cover" label="Book cover (optional)">
                 <Input id="cover" name="cover" type="file" accept="image/*" />
               </Field>
-              <Status error>{a && "error" in a ? a.error : null}</Status>
               <Button variant="primary">Start read</Button>
             </Stack>
-          </Form>
+          </ApiForm>
         </Card>
       ) : (
         <Text>

@@ -1,15 +1,15 @@
-import { Form } from "../components/form";
 import { useState } from "react";
 import {
   useLoaderData,
-  useActionData,
-  redirect,
+  useNavigate,
   type LoaderFunctionArgs,
-  type ActionFunctionArgs,
 } from "react-router";
-import { api, result, ApiError } from "../api/http.server";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, ApiError, result } from "../api/http.server";
 import { ownedTrack } from "../api/tracks.server";
-import { page, mutation, value } from "../api/forms.server";
+import { ApiForm } from "../components/api-form";
+import { SortableList } from "../components/sortable-list";
 import {
   Button,
   Field,
@@ -17,10 +17,8 @@ import {
   Input,
   LinkButton,
   Stack,
-  Status,
   Text,
 } from "../components/ui";
-import { SortableList } from "../components/sortable-list";
 import { RichText } from "../editor/rich-text";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
@@ -39,32 +37,11 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       throw new Response("Book club chapters are managed by the host.", {
         status: 403,
       });
-    return { track, roadmap };
-  });
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const { me, track } = await ownedTrack(request, params.id!);
-    const ids = f.getAll("step-id").map(String),
-      titles = f.getAll("title").map(String),
-      bodies = f.getAll("body_md").map(String);
-    await result(
-      api(request).PUT("/api/v1/tracks/{id}/roadmap", {
-        params: { path: { id: params.id! } },
-        body: {
-          version: Number(value(f, "version")),
-          steps: ids.map((id, i) => ({
-            id: id.startsWith("new-") ? "" : id,
-            title: titles[i],
-            body_md: bodies[i],
-          })),
-        },
-      }),
-    );
-    return redirect(`/@${me.handle}/${track.slug}/roadmap`, 303);
+    return { me, track, roadmap };
   });
 export default function RoadmapEdit() {
-  const { track, roadmap } = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const { me, track, roadmap } = useLoaderData<typeof loader>();
+  const navigate = useNavigate();
   const [steps, setSteps] = useState(
     () =>
       roadmap?.steps?.map((s) => ({
@@ -80,7 +57,22 @@ export default function RoadmapEdit() {
         Break the track into steps. Step notes can contain up to 2,000 visible
         characters.
       </Text>
-      <Form method="post">
+      <ApiForm
+        submit={() =>
+          client.PUT("/api/v1/tracks/{id}/roadmap", {
+            params: { path: { id: track.id! } },
+            body: {
+              version: roadmap?.version || 0,
+              steps: steps.map((step) => ({
+                ...step,
+                id: step.id.startsWith("new-") ? "" : step.id,
+              })),
+            },
+          })
+        }
+        refresh={false}
+        onSuccess={() => navigate(`/@${me.handle}/${track.slug}/roadmap`)}
+      >
         <Stack>
           <input type="hidden" name="version" value={roadmap?.version || 0} />
           <SortableList items={steps} onChange={setSteps}>
@@ -139,7 +131,6 @@ export default function RoadmapEdit() {
           >
             Add step
           </Button>
-          <Status error>{a && "error" in a ? a.error : null}</Status>
           <Button type="submit" variant="primary">
             Save roadmap
           </Button>
@@ -149,7 +140,7 @@ export default function RoadmapEdit() {
             </LinkButton>
           )}
         </Stack>
-      </Form>
+      </ApiForm>
     </Stack>
   );
 }

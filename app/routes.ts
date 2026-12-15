@@ -9,7 +9,6 @@ export default [
   route("__ui", "routes/gallery.tsx"),
   route("login", "routes/login.tsx"),
   route("invite/:code", "routes/invite.tsx"),
-  route("checks/:kind", "routes/checks.ts"),
   route("onboarding", "routes/onboarding.tsx"),
   route("logout", "routes/logout.ts"),
   layout("routes/app.tsx", [
@@ -27,6 +26,7 @@ export default [
     route("reads/:slug", "routes/read.tsx"),
     route("reads/:slug/chapters/edit", "routes/chapters-edit.tsx"),
     route("reads/:slug/:n", "routes/chapter.tsx"),
+    route("drafts", "routes/drafts.tsx"),
     route("saved", "routes/saved.tsx"),
     route("following", "routes/following.tsx"),
     route("settings/profile", "routes/settings.tsx"),

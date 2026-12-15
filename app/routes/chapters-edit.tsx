@@ -1,24 +1,15 @@
-import { Form } from "../components/form";
 import { useState } from "react";
 import {
   useLoaderData,
-  useActionData,
-  redirect,
+  useNavigate,
   type LoaderFunctionArgs,
-  type ActionFunctionArgs,
 } from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { mutation, page } from "../api/forms.server";
-import {
-  Button,
-  Field,
-  Heading,
-  Input,
-  Stack,
-  Status,
-  Text,
-} from "../components/ui";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
 import { SortableList } from "../components/sortable-list";
+import { Button, Field, Heading, Input, Stack, Text } from "../components/ui";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -30,26 +21,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     if (r.state !== "host") throw new Response("Not allowed", { status: 403 });
     return r;
   });
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const ids = f.getAll("id").map(String),
-      titles = f.getAll("title").map(String);
-    await result(
-      api(request).PUT("/api/v1/reads/{slug}/chapters", {
-        params: { path: { slug: params.slug! } },
-        body: {
-          chapters: ids.map((id, i) => ({
-            id: id.startsWith("new-") ? undefined : id,
-            title: titles[i],
-          })),
-        },
-      }),
-    );
-    return redirect("/reads/" + params.slug, 303);
-  });
 export default function ChaptersEdit() {
-  const r = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const r = useLoaderData<typeof loader>();
+  const navigate = useNavigate();
   const [chapters, setChapters] = useState(
     () =>
       r.chapter_list?.map((c) => ({
@@ -62,7 +36,21 @@ export default function ChaptersEdit() {
     <Stack>
       <Heading>Edit chapters</Heading>
       <Text>Open chapters can’t move or go.</Text>
-      <Form method="post">
+      <ApiForm
+        submit={() =>
+          client.PUT("/api/v1/reads/{slug}/chapters", {
+            params: { path: { slug: r.slug! } },
+            body: {
+              chapters: chapters.map((chapter) => ({
+                id: chapter.id.startsWith("new-") ? undefined : chapter.id,
+                title: chapter.title,
+              })),
+            },
+          })
+        }
+        refresh={false}
+        onSuccess={() => navigate("/reads/" + r.slug)}
+      >
         <Stack>
           <SortableList
             items={chapters}
@@ -115,10 +103,9 @@ export default function ChaptersEdit() {
           >
             Add chapter
           </Button>
-          <Status error>{a && "error" in a ? a.error : null}</Status>
           <Button variant="primary">Save chapters</Button>
         </Stack>
-      </Form>
+      </ApiForm>
     </Stack>
   );
 }

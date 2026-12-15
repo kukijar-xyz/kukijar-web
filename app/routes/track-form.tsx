@@ -1,14 +1,14 @@
-import { Form } from "../components/form";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import {
   useLoaderData,
-  useActionData,
-  useFetcher,
-  redirect,
+  useNavigate,
   type LoaderFunctionArgs,
-  type ActionFunctionArgs,
 } from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { mutation, page, value } from "../api/forms.server";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
 import {
   Button,
   Card,
@@ -16,9 +16,8 @@ import {
   Heading,
   Input,
   Stack,
-  Status,
-  Textarea,
   Text,
+  Textarea,
 } from "../components/ui";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
@@ -32,40 +31,48 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       ? profile.tracks?.find((t) => t.id === params.id)
       : null;
     if (params.id && !track) throw new Response("Not found", { status: 404 });
-    return { track, topics: await result(api(request).GET("/api/v1/topics")) };
-  });
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const me = await requireViewer(request);
-    const body = {
-      title: value(f, "title"),
-      description: value(f, "description"),
-      topics: value(f, "topics")
-        .split(",")
-        .map((t) => t.trim())
-        .filter(Boolean),
-      ...(!params.id ? { slug: value(f, "slug") } : {}),
+    return {
+      me,
+      track,
+      topics: await result(api(request).GET("/api/v1/topics")),
     };
-    const track = params.id
-      ? await result(
-          api(request).PUT("/api/v1/tracks/{id}", {
-            params: { path: { id: params.id } },
-            body,
-          }),
-        )
-      : await result(api(request).POST("/api/v1/tracks", { body }));
-    return redirect(`/@${me.handle}/${track.slug}`, 303);
   });
 export default function TrackForm() {
-  const { track } = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>(),
-    check = useFetcher<{ available?: boolean; message?: string }>();
+  const { me, track } = useLoaderData<typeof loader>();
+  const [slug, setSlug] = useState("");
+  const check = useQuery({
+    queryKey: ["slug", slug],
+    enabled: Boolean(slug),
+    retry: false,
+    queryFn: async ({ signal }) => {
+      const { data } = await client.GET("/api/v1/slugs/{slug}", {
+        params: { path: { slug } },
+        signal,
+      });
+      return data!;
+    },
+  });
+  const navigate = useNavigate();
+  const submit = track
+    ? (form: FormData) =>
+        client.PUT("/api/v1/tracks/{id}", {
+          params: { path: { id: track.id! } },
+          body: trackFields(form),
+        })
+    : (form: FormData) =>
+        client.POST("/api/v1/tracks", {
+          body: { ...trackFields(form), slug: String(form.get("slug") || "") },
+        });
   return (
     <Stack>
       <Heading>{track ? "Edit track" : "New track"}</Heading>
       <Text>A track is one thing you’re learning or building.</Text>
       <Card>
-        <Form method="post">
+        <ApiForm
+          submit={submit}
+          refresh={false}
+          onSuccess={({ data }) => navigate(`/@${me.handle}/${data!.slug}`)}
+        >
           <Stack>
             <Field id="title" label="What are you learning or building?">
               <Input
@@ -81,6 +88,8 @@ export default function TrackForm() {
                 id="slug"
                 label="Link"
                 help={
+                  check.error?.message ||
+                  (check.isFetching ? "Checking…" : "") ||
                   check.data?.message ||
                   (check.data?.available
                     ? "Available"
@@ -91,13 +100,7 @@ export default function TrackForm() {
                   id="slug"
                   name="slug"
                   pattern="[a-z0-9]+(-[a-z0-9]+)*"
-                  onBlur={(e) => {
-                    if (e.target.value)
-                      void check.load(
-                        "/checks/slug?value=" +
-                          encodeURIComponent(e.target.value),
-                      );
-                  }}
+                  onBlur={(event) => setSlug(event.target.value)}
                 />
               </Field>
             )}
@@ -120,13 +123,23 @@ export default function TrackForm() {
                 defaultValue={track?.topics?.join(", ")}
               />
             </Field>
-            <Status error>{a && "error" in a ? a.error : null}</Status>
             <Button type="submit" variant="primary">
               {track ? "Save changes" : "Create track"}
             </Button>
           </Stack>
-        </Form>
+        </ApiForm>
       </Card>
     </Stack>
   );
+}
+
+function trackFields(form: FormData) {
+  return {
+    title: String(form.get("title") || ""),
+    description: String(form.get("description") || ""),
+    topics: String(form.get("topics") || "")
+      .split(",")
+      .map((topic) => topic.trim())
+      .filter(Boolean),
+  };
 }
