@@ -96,7 +96,7 @@
   padding: 12px 20px;
   background: var(--bg-subtle);
 }
-.reader .post-actions-row button[aria-label="Share"] {
+.reader .post-actions-row .share-post {
   height: 36px;
   background: var(--ink);
   color: var(--on-ink);
@@ -234,7 +234,7 @@
     border-color: var(--border);
     padding: 10px 12px max(30px, env(safe-area-inset-bottom));
   }
-  .reader .post-actions-row button[aria-label="Share"] {
+  .reader .post-actions-row .share-post {
     height: 44px;
     border-radius: 50%;
     padding: 0;

@@ -1,4 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { Smile, X } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { useRef, useState } from "react";
@@ -23,7 +25,7 @@ export function ReactionPicker({
   id: string;
   mine?: string | null;
 }) {
-  const current = reactions.find((kind) => kind.id === mine);
+  const reduced = useReducedMotion();
   const [reason, setReason] = useState<string | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const revalidator = useRevalidator();
@@ -47,6 +49,12 @@ export function ReactionPicker({
     },
   });
   const pending = react.isPending || remove.isPending;
+  const selected = remove.isPending
+    ? null
+    : react.isPending
+      ? react.variables
+      : mine;
+  const current = reactions.find((kind) => kind.id === selected);
   return (
     <>
       <DropdownMenu.Root>
@@ -65,15 +73,26 @@ export function ReactionPicker({
                 : "React"
             }
           >
-            {pending ? (
-              "Saving…"
-            ) : current ? (
-              current.emoji
+            {current ? (
+              <m.span
+                key={current.id}
+                className="reaction-emoji"
+                aria-hidden="true"
+                initial={
+                  reduced || react.isError || react.variables !== current.id
+                    ? false
+                    : { scale: 0.45, rotate: -16 }
+                }
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: "spring", stiffness: 510, damping: 14 }}
+              >
+                {current.emoji}
+              </m.span>
             ) : (
-              <>
+              <span key="react" className="reaction-empty">
                 <Smile size={16} />
                 React
-              </>
+              </span>
             )}
           </Button>
         </DropdownMenu.Trigger>
@@ -91,8 +110,9 @@ export function ReactionPicker({
               }
             }}
           >
-            {reactions.map((kind) => (
+            {reactions.map((kind, index) => (
               <DropdownMenu.Item
+                asChild
                 key={kind.id}
                 aria-label={kind.label}
                 data-kind={kind.id}
@@ -113,8 +133,45 @@ export function ReactionPicker({
                   react.mutate(kind.id);
                 }}
               >
-                <span>{kind.emoji}</span>
-                <small>{kind.label}</small>
+                <m.div
+                  whileHover={reduced ? undefined : "lift"}
+                  whileFocus={reduced ? undefined : "lift"}
+                  whileTap={reduced ? undefined : "press"}
+                >
+                  <m.span
+                    aria-hidden="true"
+                    initial={
+                      reduced ? false : { opacity: 0, scale: 0.65, y: 5 }
+                    }
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    transition={{
+                      type: "spring",
+                      stiffness: 480,
+                      damping: 20,
+                      delay: index * 0.022,
+                    }}
+                  >
+                    <m.span
+                      className="reaction-emoji"
+                      variants={{
+                        lift: {
+                          scale: 1.32,
+                          y: -5,
+                          rotate: index % 2 ? 9 : -9,
+                        },
+                        press: { scale: 0.86 },
+                      }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 520,
+                        damping: 18,
+                      }}
+                    >
+                      {kind.emoji}
+                    </m.span>
+                  </m.span>
+                  <small>{kind.label}</small>
+                </m.div>
               </DropdownMenu.Item>
             ))}
           </DropdownMenu.Content>

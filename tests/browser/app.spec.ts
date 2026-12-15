@@ -113,8 +113,13 @@ test("failed saves show an error, prevent double submits, and can be retried", a
   await page.goto("/");
   const button = page.getByRole("button", { name: "Save kuki" });
   await button.click();
-  await expect(button).toBeDisabled();
-  await expect(button).toHaveText("Saving…");
+  const optimistic = page.getByRole("button", {
+    name: "Unsave kuki",
+    exact: true,
+  });
+  await expect(optimistic).toBeDisabled();
+  await expect(optimistic).toHaveAttribute("aria-pressed", "true");
+  await expect(optimistic).toHaveText("Saved");
   expect(calls).toBe(1);
   release();
   await expect(page.getByRole("alert")).toHaveText(

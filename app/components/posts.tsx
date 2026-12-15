@@ -1,13 +1,13 @@
-import { ReactionPicker } from "./reaction-picker";
-import { Bookmark, Share, Smile } from "lucide-react";
-import { useState, type ReactNode } from "react";
-import { useLocation } from "react-router";
+import { useMutation } from "@tanstack/react-query";
+import { Bookmark, Check, Share, Smile } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useLocation, useRevalidator } from "react-router";
 import { client } from "../api/client";
 import type { PostCardData, Schema } from "../api/types";
 import { useViewer } from "../routes/app";
-import { ApiButton } from "./api-form";
 import { FollowButton } from "./follow-button";
 import { PostContent } from "./post-content";
+import { ReactionPicker } from "./reaction-picker";
 import {
   Avatar,
   Button,
@@ -124,14 +124,59 @@ export function ReactBar({
   post: Pick<PostCardData, "id" | "saved" | "own" | "reactions" | "share_url">;
 }) {
   const me = useViewer();
-  const [notice, setNotice] = useState("");
-  const saved = post.saved;
+  const revalidator = useRevalidator();
+  const params = { path: { id: post.id! } };
+  const bookmark = useMutation({
+    mutationFn: async (save: boolean) =>
+      save
+        ? client.PUT("/api/v1/posts/{id}/save", { params })
+        : client.DELETE("/api/v1/posts/{id}/save", { params }),
+    onSuccess: async () => {
+      await revalidator.revalidate();
+    },
+  });
+  const saved = bookmark.isPending ? bookmark.variables : !!post.saved;
+  const [copied, setCopied] = useState(false);
+  const [manualLink, setManualLink] = useState("");
+  useEffect(() => {
+    if (!copied) {
+      return;
+    }
+    const timeout = setTimeout(() => setCopied(false), 1600);
+    return () => clearTimeout(timeout);
+  }, [copied]);
+  async function share() {
+    const url = new URL(postPath(post), location.origin).href;
+    setManualLink("");
+    if (navigator.share) {
+      try {
+        await navigator.share({ url });
+        return;
+      } catch (error) {
+        if (error instanceof Error && error.name === "AbortError") {
+          return;
+        }
+        setManualLink(url);
+        return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+    } catch {
+      setManualLink(url);
+    }
+  }
   return (
     <div className="post-actions">
       <div className="post-actions-row">
         {!post.own &&
           (me ? (
-            <ReactionPicker id={post.id!} mine={post.reactions?.mine} />
+            <ReactionPicker
+              key={post.id}
+              id={post.id!}
+              mine={post.reactions?.mine}
+            />
           ) : (
             <LinkButton to="/login" variant="ghost">
               <Smile size={16} />
@@ -149,37 +194,18 @@ export function ReactBar({
         {children}
         <span className="post-actions-spacer" />
         {me ? (
-          saved ? (
-            <ApiButton
-              variant="ghost"
-              aria-label="Unsave kuki"
-              action={() =>
-                client.DELETE("/api/v1/posts/{id}/save", {
-                  params: { path: { id: post.id! } },
-                })
-              }
-              pending="Unsaving…"
-              success="Removed from saved"
-            >
-              <Bookmark size={17} fill="currentColor" />
-              Saved
-            </ApiButton>
-          ) : (
-            <ApiButton
-              variant="ghost"
-              aria-label="Save kuki"
-              action={() =>
-                client.PUT("/api/v1/posts/{id}/save", {
-                  params: { path: { id: post.id! } },
-                })
-              }
-              pending="Saving…"
-              success="Kuki saved"
-            >
-              <Bookmark size={17} />
-              Save
-            </ApiButton>
-          )
+          <Button
+            variant="ghost"
+            className="bookmark-toggle"
+            aria-label={saved ? "Unsave kuki" : "Save kuki"}
+            aria-pressed={saved}
+            aria-busy={bookmark.isPending}
+            disabled={bookmark.isPending}
+            onClick={() => bookmark.mutate(!saved)}
+          >
+            <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
+            {saved ? "Saved" : "Save"}
+          </Button>
         ) : (
           <LinkButton to="/login" variant="ghost">
             <Bookmark size={17} />
@@ -188,26 +214,30 @@ export function ReactBar({
         )}
         <Button
           variant="ghost"
-          aria-label="Share"
-          onClick={async () => {
-            try {
-              const url = new URL(postPath(post), location.origin).href;
-              if (navigator.share) {
-                await navigator.share({ url });
-              } else {
-                await navigator.clipboard.writeText(url);
-                setNotice("Link copied");
-              }
-            } catch {
-              setNotice("Sharing wasn't completed.");
-            }
-          }}
+          className="share-post"
+          aria-label={copied ? "Link copied" : "Share"}
+          onClick={share}
         >
-          <Share size={17} />
+          {copied ? <Check size={17} /> : <Share size={17} />}
           Share
         </Button>
       </div>
-      <Status>{notice}</Status>
+      {manualLink && (
+        <input
+          aria-label="Copy post link"
+          readOnly
+          autoFocus
+          value={manualLink}
+          onFocus={(e) => e.currentTarget.select()}
+          onBlur={() => setManualLink("")}
+        />
+      )}
+      <Status error={bookmark.isError}>
+        {bookmark.error?.message ||
+          (bookmark.isPaused
+            ? "You’re offline. Waiting for a connection…"
+            : null)}
+      </Status>
     </div>
   );
 }
