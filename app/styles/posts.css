@@ -292,8 +292,7 @@
 }
 .reaction-tray [role="menuitem"][data-highlighted] {
   background: var(--bg-soft);
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
+  outline: none;
 }
 .reaction-tray small {
   font: 600 11px var(--sans);

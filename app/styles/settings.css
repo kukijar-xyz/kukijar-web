@@ -84,10 +84,6 @@
   opacity: 0;
   cursor: pointer;
 }
-.photo-upload:focus-within {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
 .profile-fields {
   padding: 24px;
   display: flex;
@@ -186,10 +182,6 @@
 }
 .color-swatch:has(input:checked) {
   border-color: var(--ink);
-}
-.color-swatch:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
 }
 .color-name {
   font-size: 14px;
@@ -296,10 +288,6 @@
 .appearance-option:has(input:checked) {
   border-color: var(--ink);
   box-shadow: 0 0 0 1px var(--ink);
-}
-.appearance-option:has(input:focus-visible) {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
 }
 .appearance-option input {
   position: absolute;

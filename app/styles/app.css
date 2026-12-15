@@ -207,9 +207,21 @@
     font-family: var(--sans);
     line-height: 1.6;
   }
-  :focus-visible {
-    outline: 2px solid var(--ink);
+  :focus {
+    outline: none;
+  }
+  :focus-visible:not(input, textarea, [contenteditable]),
+  input:is([type="checkbox"], [type="radio"]):focus-visible,
+  :is(.photo-upload, .color-swatch, .appearance-option):has(
+    input:focus-visible
+  ) {
+    outline: 2px solid var(--border-heavy);
     outline-offset: 2px;
+  }
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight;
+    }
   }
   button,
   a,

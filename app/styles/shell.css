@@ -105,10 +105,6 @@
   color: var(--text);
   outline: none;
 }
-.rail-search:focus-within {
-  outline: 2px solid var(--ink);
-  outline-offset: 2px;
-}
 .rail-following {
   gap: 2px;
 }
