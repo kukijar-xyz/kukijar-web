@@ -321,6 +321,26 @@
   font: 600 14px var(--sans);
   cursor: pointer;
 }
+@media (min-width: 761px) {
+  .composer-track:has(.composer-picker + .composer-picker) {
+    display: grid;
+    grid-template-columns: minmax(0, 240px) minmax(0, 240px) minmax(48px, 1fr);
+  }
+  .composer-track:has(.composer-picker + .composer-picker)
+    .composer-track-label {
+    display: none;
+  }
+  .composer-track:has(.composer-picker + .composer-picker) .composer-save {
+    text-align: center;
+    line-height: 1.15;
+  }
+  .composer-track:has(.composer-picker + .composer-picker)
+    .composer-picker
+    select {
+    width: 100%;
+    max-width: 100%;
+  }
+}
 .composer-picker + .composer-picker select {
   font-weight: 500;
 }
@@ -461,9 +481,16 @@
     height: 44px;
     max-width: 100%;
   }
-  .composer-picker + .composer-picker,
-  .composer-picker + .composer-picker select {
-    width: 100%;
+  .composer-track:has(.composer-picker + .composer-picker)
+    .composer-picker
+    select {
+    width: auto;
+    max-width: 100%;
+    field-sizing: content;
+  }
+  .composer-track:has(.composer-picker + .composer-picker) {
+    flex-direction: column;
+    align-items: start;
   }
   .composer-title-wrap {
     padding: 6px 16px 0;

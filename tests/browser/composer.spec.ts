@@ -374,3 +374,34 @@ test("the attachment menu focuses a new quote and keeps its attribution", async 
   await page.getByRole("button", { name: "Remove quote" }).click();
   await expect(quote).toHaveCount(0);
 });
+
+test("the default roadmap step fits beside the track and can be cleared", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/tracks/track-1/steps", (route) =>
+    route.fulfill({
+      json: {
+        selected: "second",
+        steps: [
+          { id: "first", title: "First", checked_at: "2026-12-10" },
+          {
+            id: "second",
+            title: "Continuous batching, PagedAttention and vLLM",
+          },
+        ],
+      },
+    }),
+  );
+  await page
+    .getByRole("combobox", { name: "Track", exact: true })
+    .selectOption("track-1");
+  const steps = page.getByRole("combobox", { name: "Roadmap step (optional)" });
+  await expect(steps).toHaveValue("second");
+  await expect(steps.getByText("✓ First")).toHaveCount(1);
+  await steps.selectOption("");
+  await expect(steps).toHaveValue("");
+  await page.setViewportSize({ width: 320, height: 740 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});

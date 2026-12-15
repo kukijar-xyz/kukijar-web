@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import {
   FoldVertical,
   ChevronDown,
+  BookOpen,
   Bookmark,
   Check,
   Share,
@@ -91,6 +92,12 @@ export function PostCard({
             </TextLink>
           )}
         </div>
+        {onTrack && post.chapter && (
+          <div className="post-chapter">
+            <BookOpen size={13} />
+            Chapter {post.chapter.n} · {post.chapter.title}
+          </div>
+        )}
         {post.title && (
           <h2>
             <TextLink to={path}>{post.title}</TextLink>

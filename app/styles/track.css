@@ -143,18 +143,76 @@
   color: var(--text);
 }
 .track-club {
-  display: block;
-  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  padding: 6px 10px 6px 8px;
   background: var(--bg-subtle);
   border-radius: 10px;
   margin-top: 12px;
-  font-weight: 600;
+  font: 600 14px/1.3 var(--sans);
+}
+.track-club .read-cover {
+  width: 26px;
+  height: 36px;
+  font-size: 6px;
+  padding: 0 0 4px 5px;
+  flex: none;
+  box-shadow: inset 2px 0 var(--border-strong);
+  border-radius: 3px;
+}
+.track-club img.read-cover {
+  padding: 0;
+}
+.track-club > svg {
+  margin-left: auto;
+  flex: none;
+}
+.track-club small,
+.club-managed,
+.post-chapter {
+  display: flex;
+  align-items: center;
+  gap: 5px;
 }
 .track-club small {
-  display: block;
   text-transform: uppercase;
   color: var(--text-muted);
   font-size: 11px;
+  letter-spacing: 0.04em;
+}
+.club-managed {
+  color: var(--text-secondary);
+  gap: 8px;
+}
+.club-managed span:last-child {
+  display: none;
+}
+.track-header:has(.track-club) .track-followers {
+  margin-left: 0;
+}
+.post-chapter {
+  width: fit-content;
+  border-radius: 6px;
+  padding: 5px 9px;
+  background: var(--bg-soft);
+  font: 600 13px var(--sans);
+  color: var(--text-body);
+}
+@media (max-width: 760px) {
+  .track-club {
+    width: 100%;
+    padding: 8px;
+  }
+  .club-managed span:first-of-type {
+    display: none;
+  }
+  .club-managed span:last-child {
+    display: inline;
+  }
 }
 .followers-overlay {
   position: fixed;

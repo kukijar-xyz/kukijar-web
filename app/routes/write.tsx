@@ -2,7 +2,7 @@ import type { DraftData } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Layers, ChevronDown, Route } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   redirect,
   useBlocker,
@@ -100,6 +100,20 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         })
       ).data!,
   });
+  const needsDefault = useRef(!data.revision && !content.step_id);
+  useEffect(() => {
+    if (!draft.ready || !steps.data || !needsDefault.current) {
+      return;
+    }
+    needsDefault.current = false;
+    const step = steps.data.selected;
+    if (step && !content.step_id && !draft.notice) {
+      setSnapshot((current) => ({
+        ...current,
+        content: { ...current.content, step_id: step },
+      }));
+    }
+  }, [steps.data, draft.ready, draft.notice, content.step_id, setSnapshot]);
   const publish = useMutation({
     retry: false,
     networkMode: "always",
@@ -190,13 +204,14 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
               <Select
                 aria-label="Track"
                 value={snapshot.track_id || ""}
-                onChange={(event) =>
+                onChange={(event) => {
+                  needsDefault.current = true;
                   setSnapshot({
                     ...snapshot,
                     track_id: event.target.value || null,
                     content: { ...content, step_id: "" },
-                  })
-                }
+                  });
+                }}
               >
                 <option value="">Choose a track</option>
                 {data.tracks.map((track) => (
@@ -225,6 +240,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                   </option>
                   {steps.data.steps.map((step) => (
                     <option key={step.id} value={step.id}>
+                      {"checked_at" in step && step.checked_at ? "✓ " : ""}
                       {step.title}
                     </option>
                   ))}

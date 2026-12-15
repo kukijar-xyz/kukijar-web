@@ -1,5 +1,8 @@
+import { BookCover } from "./book-cover";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
+  BookOpen,
+  ChevronRight,
   ChevronDown,
   ChevronLeft,
   LockKeyhole,
@@ -24,7 +27,7 @@ type TrackInfo = {
   following?: boolean;
   followers?: number | null;
   is_owner?: boolean;
-  club?: { title: string; slug: string };
+  club?: { title: string; slug: string; cover_url?: string | null };
 };
 
 export function TrackHeader({
@@ -73,8 +76,15 @@ export function TrackHeader({
         </div>
         {club && (
           <Link className="track-club" to={"/reads/" + club.slug}>
-            <small>From a book club</small>
-            {club.title}
+            <BookCover book={club} />
+            <span>
+              <small>
+                <BookOpen size={12} />
+                From a book club
+              </small>
+              {club.title}
+            </span>
+            <ChevronRight size={16} />
           </Link>
         )}
         {!!track.topics?.length && (
@@ -91,7 +101,11 @@ export function TrackHeader({
               Post a kuki
             </Link>
             {club ? (
-              <span>Set by the club</span>
+              <span className="club-managed">
+                <LockKeyhole size={13} />
+                <span>Name, description and roadmap set by the book club</span>
+                <span>Set by the club</span>
+              </span>
             ) : (
               <Link to={"/tracks/" + track.id + "/edit"}>
                 <SquarePen size={15} />

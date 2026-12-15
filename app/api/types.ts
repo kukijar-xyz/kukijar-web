@@ -5,7 +5,10 @@ export type Me = Schema<"Me"> & {
   id?: string;
   theme?: "light" | "dark" | "system";
 };
-export type PostCardData = Schema<"Card"> & { title?: string };
+export type PostCardData = Schema<"Card"> & {
+  title?: string;
+  chapter?: { n: number; title: string };
+};
 export type DraftData = Schema<"Draft"> & {
   image_urls?: Record<string, string>;
 };

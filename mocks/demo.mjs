@@ -349,6 +349,32 @@ export function createDemo({ person, author, track, post, drafts }) {
     ].map((title) => ({ title })),
     "Reading Thinking in Systems",
   );
+  read.track.description =
+    "My notes from the book club, one chapter at a time.";
+  read.track.topics = ["Systems thinking", "Design"];
+  const note =
+    "A system is more than a list of parts. The connections between them change how the whole thing behaves.";
+  posts.set("club-note", {
+    ...post,
+    id: "club-note",
+    author: person,
+    own: true,
+    title: "Looking for feedback loops",
+    html: "<p>" + note + "</p>",
+    share_url: "/p/club-note",
+    track: read.track,
+    step_id: read.chapter_list[2].id,
+    chunks: [
+      {
+        position: 1,
+        html: "<p>" + note + "</p>",
+        content: {
+          ...initialContent.chunks[0],
+          blocks: [{ type: "text", md: note }],
+        },
+      },
+    ],
+  });
   read.requests = [
     {
       ...author,
@@ -843,10 +869,13 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
       if (trackMatch[2] === "steps") {
+        const steps = plan?.steps.filter((step) => step.open !== false) ?? [];
         json({
           club: plan?.club ?? false,
-          selected: "",
-          steps: plan?.steps.filter((step) => step.open !== false) || [],
+          selected:
+            (plan?.club ? steps.at(-1) : steps.find((step) => !step.checked_at))
+              ?.id ?? "",
+          steps,
         });
         return true;
       }
@@ -922,18 +951,24 @@ export function createDemo({ person, author, track, post, drafts }) {
     if (/^\/api\/v1\/users\/ada\/tracks\/[^/]+$/.test(path)) {
       const item = tracks.find((t) => t.slug === path.split("/").pop());
       if (item) {
+        const book = reads.find((r) => r.track?.id === item.id);
         json({
           track: item,
-          club: reads
-            .map(({ slug, title, track }) => ({ slug, title, id: track?.id }))
-            .find((club) => club.id === item.id),
+          club: book && {
+            slug: book.slug,
+            title: book.title,
+            cover_url: book.cover_url,
+          },
           owner: person,
           is_owner: signed,
           followers: signed ? 2 : null,
           following: false,
-          items: [...posts.values()].filter(
-            (p) => !p.deleted && p.track.id === item.id,
-          ),
+          items: [...posts.values()]
+            .filter((p) => !p.deleted && p.track.id === item.id)
+            .map((p) => ({
+              ...p,
+              chapter: book?.chapter_list.find((c) => c.id === p.step_id),
+            })),
         });
         return true;
       }
