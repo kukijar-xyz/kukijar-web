@@ -28,3 +28,35 @@ for (const width of [390, 1280]) {
     ).toBe(width);
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`Search clears, suggests, and filters results at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/explore");
+    const field = page.getByRole("searchbox");
+    await field.fill("missing");
+    await field.press("Enter");
+    await expect(page.getByText("Nothing matches “missing”")).toBeVisible();
+    await page.getByRole("link", { name: "topology", exact: true }).click();
+    await expect(field).toHaveValue("topology");
+    await expect(page.locator(".result-tracks mark")).toHaveText("topology");
+    await expect(page.getByText("A topology & its open sets.")).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Result type" })
+      .getByText("Kukis")
+      .click();
+    await expect(page).toHaveURL(/q=topology&type=kukis/);
+    await expect(page.locator(".result-tracks")).toHaveCount(0);
+    await expect(page.getByText("Match in chunk 3")).toBeVisible();
+    await field.focus();
+    await page.getByRole("button", { name: "Clear search" }).click();
+    await expect(field).toBeFocused();
+    await expect(field).toHaveValue("");
+    await expect(field).toHaveCSS("outline-style", "none");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+  });
+}

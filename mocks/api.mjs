@@ -333,7 +333,25 @@ createServer(async (req, res) => {
     return;
   }
   if (path === "/api/v1/search") {
-    json({ tracks: [], topics: [], people: [], kukis: [], suggest: [] });
+    const filter = u.searchParams.get("type");
+    const match = u.searchParams.get("q") === "topology";
+    json({
+      tracks:
+        match && (!filter || filter === "tracks")
+          ? [{ ...track, owner: author, posts: 1 }]
+          : [],
+      kukis:
+        match && (!filter || filter === "kukis")
+          ? [
+              {
+                ...post,
+                html: "<p>A <strong>topology</strong> &amp; its open sets.</p>",
+                position: 3,
+              },
+            ]
+          : [],
+      suggest: [{ name: "topology", slug: "topology" }],
+    });
     return;
   }
   if (path === "/api/v1/auth/refresh") {

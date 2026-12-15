@@ -8,6 +8,7 @@ import {
   PenLine,
   Search,
   SlidersHorizontal,
+  X,
 } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link, useLocation, useMatch, useNavigation } from "react-router";
@@ -363,7 +364,8 @@ function CookieNotice() {
 
 export function RailSearch() {
   const id = useId();
-  const { search } = useLocation();
+  const { search, pathname } = useLocation();
+  const query = new URLSearchParams(search).get("q") || "";
   return (
     <Form action="/search" role="search" className="rail-search">
       <Search size={18} aria-hidden="true" />
@@ -375,8 +377,24 @@ export function RailSearch() {
         type="search"
         name="q"
         placeholder="Search tracks, topics, people"
-        defaultValue={new URLSearchParams(search).get("q") || ""}
+        key={query}
+        defaultValue={query}
       />
+      {pathname === "/search" && (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={(event) => {
+            const input = event.currentTarget.form?.querySelector("input");
+            if (input) {
+              input.value = "";
+              input.focus();
+            }
+          }}
+        >
+          <X size={15} />
+        </button>
+      )}
     </Form>
   );
 }

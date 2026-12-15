@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./shell.css";
 @import "./discovery.css";
+@import "./search.css";
 @import "./reads.css";
 @import "./notifications.css";
 @import "./sign-in.css";

@@ -33,6 +33,7 @@
     "class-variance-authority": "latest",
     "clsx": "latest",
     "highlight.js": "^11.13.0",
+    "htmlparser2": "^12.0.0",
     "isbot": "^5",
     "katex": "^0.19.1",
     "lucide-react": "latest",

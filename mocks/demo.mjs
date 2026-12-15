@@ -54,7 +54,12 @@ export function createDemo({ person, author, track, post, drafts }) {
   for (const [id, draft] of drafts) {
     draft.id = id;
   }
-  const orkan = { handle: "orkan", name: "Orkan", color: "violet" };
+  const orkan = {
+    handle: "orkan",
+    name: "Orkan",
+    color: "violet",
+    bio: "ML infra engineer. Learning inference engineering in public.",
+  };
   const inference = {
     id: "inference",
     slug: "inference",
@@ -677,18 +682,44 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
     if (path === "/api/v1/search") {
-      const q = (url.searchParams.get("q") || "").toLowerCase();
-      json({
-        tracks: tracks
-          .filter((t) => t.title.toLowerCase().includes(q))
-          .map((t) => ({ ...t, owner: person })),
-        people: [person, author].filter((p) =>
-          p.name.toLowerCase().includes(q),
+      const q = (url.searchParams.get("q") || "").trim().toLowerCase();
+      const type = url.searchParams.get("type");
+      const matches = (...values) =>
+        q && values.some((value) => value?.toLowerCase().includes(q));
+      const topics = [
+        { slug: "inference-engineering", name: topicName, learners: 14 },
+      ];
+      const catalog = [
+        ...discovery.toSorted(
+          (a, b) => Number(matches(b.title)) - Number(matches(a.title)),
         ),
-        topics: [],
-        kukis: [],
-        suggest: [],
-      });
+        measure,
+        records,
+        cuda,
+        ...tracks.map((t) => ({ ...t, owner: person, mine: true })),
+      ];
+      const people = new Map(catalog.map((t) => [t.owner.handle, t.owner]));
+      const results = {
+        tracks: catalog
+          .filter((t) => matches(t.title, ...(t.topics ?? [])))
+          .map((t) => ({
+            ...t,
+            posts: t.posts ?? 0,
+            following: followed.has(t.id),
+          })),
+        people: [...people.values()]
+          .filter((p) => matches(p.name, p.handle, p.bio))
+          .map((p) => ({
+            ...p,
+            tracks: catalog.filter((t) => t.owner.handle === p.handle).length,
+          })),
+        topics: topics.filter((t) => matches(t.name)),
+        kukis: [...posts.values()]
+          .filter((p) => !p.deleted && matches(p.title, p.track.title, p.html))
+          .map((p) => ({ ...p, position: 1 })),
+        suggest: topics,
+      };
+      json(type ? { [type]: results[type] ?? [], suggest: topics } : results);
       return true;
     }
     if (path.startsWith("/api/v1/slugs/")) {
