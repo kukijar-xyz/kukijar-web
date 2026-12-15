@@ -24,3 +24,5 @@ Push every commit immediately, as explicitly requested by the owner.
 The owner requested TanStack Query for interactive requests, direct endpoint calls at each control, no intent-based action dispatchers, and consistent loading/error feedback throughout. This updates the original loaders/actions-only request plan: SSR reads stay in loaders; browser interactions use the same-origin API proxy with server-only credentials and Origin checks.
 
 The supplied HTML artboards are the visual reference. The cookie notice has screenshot baselines rendered directly from the four supplied desktop/mobile, light/dark artboards; these are reference images, not screenshots approved from our implementation.
+
+Profile edits follow API limits, with help text reflecting those limits. Verified in the referenced Go users service: display name 50 Unicode characters and bio 160; 80/280 are invite-name/note limits, not profile limits.

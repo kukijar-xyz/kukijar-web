@@ -451,11 +451,23 @@
   margin: 0;
   min-width: 0;
 }
+.settings-mobile-copy,
 .settings-mobile-header,
 .color-name-mobile {
   display: none;
 }
+.profile-fields .profile-optional {
+  font-weight: 400;
+  color: var(--text-muted);
+}
 @media (max-width: 760px) {
+  .settings-desktop-copy {
+    display: none;
+  }
+  .settings-mobile-copy {
+    display: inline;
+  }
+
   body:has(.settings-page) .mobile-header {
     display: none;
   }

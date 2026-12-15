@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { ChevronLeft, Lock, Upload } from "lucide-react";
+import { ChevronLeft, Lock } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   useLoaderData,
@@ -123,7 +123,19 @@ export default function Settings() {
             <h2 id="photo-heading">Profile picture</h2>
             <Row>
               <label className="photo-upload">
-                <Upload size={16} />
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M12 16V4M7 9l5-5 5 5M5 20h14" />
+                </svg>
                 {photo.isPending
                   ? "Uploading…"
                   : me.photo_url
@@ -132,6 +144,7 @@ export default function Settings() {
                 <input
                   type="file"
                   aria-label="Upload photo"
+                  aria-describedby="photo-help"
                   accept="image/jpeg,image/png,image/webp"
                   disabled={photo.isPending}
                   onChange={(event) => {
@@ -162,9 +175,25 @@ export default function Settings() {
                     ? "Photo updated"
                     : null)}
             </Status>
-            <Text>
-              JPEG, PNG or WebP, up to 5 MB. We crop it to a square. Without a
-              photo, your initials are shown on your color.
+            <Text id="photo-help">
+              {me.photo_url ? (
+                <>
+                  <span className="settings-desktop-copy">
+                    Shown on your profile, kukis and in the top bar.
+                  </span>
+                  <span className="settings-mobile-copy">
+                    Shown on your profile and kukis.
+                  </span>
+                </>
+              ) : (
+                <>
+                  JPEG, PNG or WebP, up to 5 MB.{" "}
+                  <span className="settings-desktop-copy">
+                    We crop it to a square.{" "}
+                  </span>
+                  Without a photo, your initials are shown on your color.
+                </>
+              )}
             </Text>
           </div>
         </section>
@@ -192,6 +221,7 @@ export default function Settings() {
               >
                 <Input
                   id="name"
+                  aria-describedby="name-help"
                   name="display_name"
                   autoComplete="name"
                   required
@@ -202,11 +232,16 @@ export default function Settings() {
               </Field>
               <Field
                 id="bio"
-                label="Bio (optional)"
+                label={
+                  <>
+                    Bio <span className="profile-optional">(optional)</span>
+                  </>
+                }
                 help="Up to 160 characters. What you’re learning, or where you’re coming from."
               >
                 <Textarea
                   id="bio"
+                  aria-describedby="bio-help"
                   name="bio"
                   rows={3}
                   maxLength={160}
@@ -217,11 +252,23 @@ export default function Settings() {
               <Field
                 id="handle"
                 label="Username"
-                help={`Your profile link is kukijar/@${me.handle}. Usernames can’t be changed yet.`}
+                help={
+                  <>
+                    <span className="settings-desktop-copy">
+                      Your profile link is kukijar/@{me.handle}.{" "}
+                    </span>
+                    Usernames can’t be changed yet.
+                  </>
+                }
               >
                 <div className="profile-username">
                   <span aria-hidden="true">@</span>
-                  <Input id="handle" value={me.handle} readOnly />
+                  <Input
+                    id="handle"
+                    aria-describedby="handle-help"
+                    value={me.handle}
+                    readOnly
+                  />
                   <Lock size={16} aria-hidden="true" />
                 </div>
               </Field>

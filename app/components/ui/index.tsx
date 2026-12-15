@@ -143,8 +143,8 @@ export function Field({
   children,
   id,
 }: {
-  label: string;
-  help?: string;
+  label: ReactNode;
+  help?: ReactNode;
   error?: string;
   children: ReactNode;
   id: string;
