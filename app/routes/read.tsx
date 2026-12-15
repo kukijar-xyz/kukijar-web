@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { BookCover } from "../components/book-cover";
 import { date } from "../components/posts";
-import type { Schema } from "../api/types";
+import { Host } from "../components/host";
 import {
   Link,
   useSearchParams,
@@ -16,18 +16,11 @@ import { ApiButton, ApiForm } from "../components/api-form";
 import {
   Avatar,
   Button,
-  Card,
   Dialog,
-  Confirm,
   Field,
-  Heading,
   Input,
   LinkButton,
-  Row,
-  Stack,
-  Text,
   Textarea,
-  TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
@@ -218,97 +211,5 @@ export default function Read() {
         </ApiButton>
       )}
     </div>
-  );
-}
-
-function Host({ read: r }: { read: Schema<"ReadPage"> }) {
-  return (
-    <Stack>
-      <Link to={"/reads/" + r.slug}>See the club page</Link>{" "}
-      <Heading level={2}>Host tools</Heading>
-      <LinkButton to={"/reads/" + r.slug + "/chapters/edit"}>
-        Edit chapters
-      </LinkButton>
-      <Heading level={2}>Requests</Heading>
-      {r.requests?.map((q) => (
-        <Card key={q.user_id}>
-          <Stack>
-            <TextLink to={"/@" + q.handle}>{q.name}</TextLink>
-            <Text>{q.answer}</Text>
-            {q.again && <Text muted>A second decline is final.</Text>}
-            <Row>
-              <ApiButton
-                action={() =>
-                  client.POST("/api/v1/reads/{slug}/requests/{user}/approve", {
-                    params: { path: { slug: r.slug!, user: q.user_id! } },
-                  })
-                }
-                pending="Approving…"
-                success="Approved"
-              >
-                Approve
-              </ApiButton>
-              <ApiButton
-                action={() =>
-                  client.POST("/api/v1/reads/{slug}/requests/{user}/decline", {
-                    params: { path: { slug: r.slug!, user: q.user_id! } },
-                  })
-                }
-                pending="Declining…"
-                success="Declined"
-              >
-                Decline
-              </ApiButton>
-            </Row>
-          </Stack>
-        </Card>
-      ))}
-      <Heading level={2}>Members</Heading>
-      {r.people?.map((p) => (
-        <Card key={p.user_id}>
-          <Row className="justify-between">
-            <TextLink to={"/@" + p.handle}>{p.name}</TextLink>
-            {!p.host && (
-              <Confirm
-                title={"Remove " + p.name + "?"}
-                description="Their kukis stay on their track. They lose access to this read."
-                trigger={<Button>Remove</Button>}
-              >
-                <ApiButton
-                  action={() =>
-                    client.DELETE("/api/v1/reads/{slug}/members/{user}", {
-                      params: { path: { slug: r.slug!, user: p.user_id! } },
-                    })
-                  }
-                  pending="Saving…"
-                  success="Saved"
-                >
-                  Remove member
-                </ApiButton>
-              </Confirm>
-            )}
-          </Row>
-        </Card>
-      ))}
-      {!r.ended && (
-        <Confirm
-          title="End the read early?"
-          description="Every chapter opens today and requests close. Tracks, kukis and chapter pages stay. You can’t undo it."
-          trigger={<Button>End read</Button>}
-        >
-          <ApiButton
-            action={() =>
-              client.POST("/api/v1/reads/{slug}/end", {
-                params: { path: { slug: r.slug! } },
-              })
-            }
-            pending="Saving…"
-            success="Saved"
-          >
-            End read
-          </ApiButton>
-        </Confirm>
-      )}
-    </Stack>
   );
 }

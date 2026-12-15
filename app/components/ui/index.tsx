@@ -390,11 +390,13 @@ export function Dialog({
   );
 }
 export function Confirm({
+  cancel = "Cancel",
   title,
   description,
   trigger,
   children,
 }: {
+  cancel?: string;
   title: string;
   description: string;
   trigger: ReactNode;
@@ -428,7 +430,7 @@ export function Confirm({
                 </A.Description>
                 <Row className="justify-end">
                   <A.Cancel asChild>
-                    <Button>Cancel</Button>
+                    <Button>{cancel}</Button>
                   </A.Cancel>
                   {children}
                 </Row>

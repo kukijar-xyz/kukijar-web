@@ -1,0 +1,262 @@
+.host-page {
+  font: 400 14px/1.5 var(--sans);
+  color: var(--text-body);
+}
+.host-page .club-info {
+  padding: 18px 24px 18px 116px;
+}
+.host-page .read-cover {
+  width: 72px;
+  height: 96px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+}
+.host-page h1 {
+  font-size: 24px;
+  color: var(--text);
+  margin: 4px 0 8px;
+}
+.host-page .club-info nav,
+.host-tools nav,
+.host-list header,
+.host-list footer,
+.host-tools h2,
+.host-end,
+.host-page small {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.host-page .club-info nav {
+  margin: 10px 0 12px;
+  gap: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.host-page .club-info nav a:first-child:not(:only-child) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 10px;
+  border: 1px solid;
+}
+.host-page .club-info nav a:last-child {
+  text-decoration: underline;
+}
+.host-tools,
+.host-end,
+.host-list article,
+.host-list section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.host-page small {
+  font: 400 13px/1.4 var(--sans);
+  gap: 6px;
+  color: var(--text-secondary);
+}
+.host-tools h2 {
+  justify-content: space-between;
+  padding: 16px 24px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+.host-tools nav {
+  padding: 0 24px;
+  gap: 26px;
+  border-bottom: 1px solid var(--border);
+}
+.host-tools nav a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 47px;
+}
+.host-tools nav a[aria-current] {
+  font-weight: 600;
+  color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+.host-tools nav b {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 20px;
+  height: 20px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-size: 12px;
+}
+.host-list {
+  display: grid;
+  gap: 12px;
+  padding: 18px 24px 22px;
+}
+.host-list article {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+  border-color: var(--border-soft);
+}
+.host-list header {
+  gap: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.host-list header a {
+  flex: 1;
+  min-width: 0;
+}
+.host-list header small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.host-list header b {
+  font: 600 12px var(--sans);
+  border-radius: 20px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+}
+.host-list h4 {
+  font: 600 12px var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.host-list article p,
+.host-list [role="status"]:not(:empty) {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  white-space: pre-wrap;
+}
+.host-list footer {
+  margin-top: 2px;
+  flex-wrap: wrap;
+}
+.host-list footer button,
+.host-end button {
+  padding: 0 18px;
+  min-height: 40px;
+  border-radius: 10px;
+}
+.host-list section {
+  padding: 0 16px;
+  min-width: 0;
+}
+.host-list section header {
+  padding: 18px 0;
+}
+.host-list section header + header {
+  border-top: 1px solid var(--border-soft);
+}
+.host-end {
+  justify-content: space-between;
+  padding: 16px 24px;
+  gap: 20px;
+}
+.host-end h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+.host-end button {
+  flex: none;
+  color: var(--danger);
+  border-color: currentColor;
+}
+@media (max-width: 760px) {
+  .host-page .club-back small {
+    margin-left: auto;
+  }
+  .host-page .club-info {
+    display: block;
+    padding: 18px 12px 18px 64px;
+    min-height: 80px;
+    color: var(--text-secondary);
+  }
+  .host-page .club-info .read-cover {
+    width: 40px;
+    height: 54px;
+    left: 12px;
+    font-size: 0;
+  }
+  .host-page .club-info > span,
+  .host-tools h2,
+  .host-page .club-info nav,
+  .host-page .club-info div span {
+    display: none;
+  }
+  .host-page h1 {
+    font-size: 15px;
+    margin: 0 0 2px;
+    min-height: 0;
+  }
+  .host-page .club-info div,
+  .host-page .club-info small,
+  .host-page .club-info strong {
+    display: inline;
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .host-page .club-info div:has(strong):after {
+    content: " · ";
+  }
+  .host-tools {
+    background: transparent;
+    border: 0;
+    min-width: 0;
+  }
+  .host-tools nav {
+    background: var(--bg-soft);
+    border: 0;
+    border-radius: 12px;
+    padding: 4px;
+    gap: 0;
+  }
+  .host-tools nav a {
+    height: 40px;
+    flex: 1;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .host-tools nav a[aria-current] {
+    background: var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border);
+    border-radius: 9px;
+  }
+  .host-list {
+    padding: 10px 0 0;
+    gap: 8px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .host-list article,
+  .host-end {
+    padding: 14px;
+  }
+  .host-end {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .host-list > p {
+    padding-inline: 4px;
+  }
+  .host-list header {
+    gap: 8px;
+  }
+  .host-list footer button {
+    flex: 1;
+  }
+}
