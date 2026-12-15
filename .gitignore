@@ -9,3 +9,5 @@ test-results/
 coverage/
 .DS_Store
 api/openapi.yaml
+
+tests/.visual-output/

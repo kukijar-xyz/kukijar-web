@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test";
 export default defineConfig({
-  snapshotPathTemplate: "{testDir}/../visual/{arg}{ext}",
+  snapshotPathTemplate: "{testDir}/../.visual-output/{arg}{ext}",
   testDir: "tests/browser",
   fullyParallel: false,
   workers: 1,

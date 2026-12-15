@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { renderReference } from "./design-reference";
 import AxeBuilder from "@axe-core/playwright";
 for (const width of [390, 1280]) {
   for (const theme of ["light", "dark"] as const) {
@@ -167,10 +168,11 @@ for (const [size, width, height] of [
   for (const theme of ["light", "dark"] as const) {
     test(`cookie notice matches supplied ${size} ${theme} artboard`, async ({
       page,
-    }) => {
+    }, testInfo) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("/");
+      await renderReference(page, testInfo, `cookie-${size}-${theme}`);
       const notice = page.getByRole("region", { name: "We use cookies" });
       await expect(notice).toBeVisible();
       await expect(notice).toHaveScreenshot(`cookie-${size}-${theme}.png`, {
@@ -197,10 +199,11 @@ for (const [size, width, height] of [
   for (const theme of ["light", "dark"] as const) {
     test(`welcome card matches supplied ${size} ${theme} artboard`, async ({
       page,
-    }) => {
+    }, testInfo) => {
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("/");
+      await renderReference(page, testInfo, `welcome-${size}-${theme}`);
       await expect(page.locator(".feed-welcome")).toHaveScreenshot(
         `welcome-${size}-${theme}.png`,
         { maxDiffPixels: 0 },
@@ -270,8 +273,9 @@ test("an invalid profile picture is rejected without uploading or clearing edits
   ]);
   const uploads: string[] = [];
   page.on("request", (request) => {
-    if (request.url().endsWith("/api/v1/me/avatar"))
+    if (request.url().endsWith("/api/v1/me/avatar")) {
       uploads.push(request.url());
+    }
   });
   await page.goto("/settings/profile");
   await page.getByLabel("Display name", { exact: true }).fill("Unsaved name");
@@ -296,7 +300,7 @@ for (const [size, width, height] of [
   for (const theme of ["light", "dark"] as const) {
     test(`appearance matches supplied ${size} ${theme} artboard`, async ({
       page,
-    }) => {
+    }, testInfo) => {
       await page.context().addCookies([
         {
           name: "kk_at",
@@ -309,6 +313,7 @@ for (const [size, width, height] of [
       await page.setViewportSize({ width, height });
       await page.emulateMedia({ colorScheme: theme });
       await page.goto("/settings/profile");
+      await renderReference(page, testInfo, `appearance-${size}-${theme}`);
       await expect(page.locator(".appearance-panel")).toHaveScreenshot(
         `appearance-${size}-${theme}.png`,
         { maxDiffPixels: 0, stylePath: "tests/visual/isolate-appearance.css" },

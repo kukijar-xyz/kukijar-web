@@ -4,3 +4,5 @@ build/
 api/openapi.yaml
 playwright-report/
 test-results/
+
+tests/.visual-output/

@@ -26,3 +26,7 @@ Appearance baselines come from the profile artboards:
 - Dark mobile: `f478678a-67c9-4613-8187-859a1018596d`
 
 The source light artboards select System; the dark artboards select Dark. Both the source and app appearance regions are placed at integer coordinates (0, 0), retaining their original width, typography and styling, and surrounding content is hidden. This isolates the component from the variable height of profile data above it and from background text behind rounded corners. Desktop viewport: 1280 × 1700; mobile: 390 × 1420.
+
+## Portable comparisons
+
+`references.json` contains the resolved HTML from those original artboards, with their inherited font and colors. The pinned Inter font is the supplied design font. Tests render this source HTML in the same browser and viewport as the app, then compare with **zero differing pixels**. Generated reference renders live in ignored `tests/.visual-output/`. The committed PNGs are original Mac renders for human inspection; Linux does not compare its font rasterization to Mac rasterization. Never replace source HTML with app output.
