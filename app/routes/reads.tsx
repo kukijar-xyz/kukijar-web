@@ -6,11 +6,13 @@ import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
 import { Avatar, LinkButton, Text } from "../components/ui";
 import { metadata } from "../meta";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
     reads: await result(api(request).GET("/api/v1/reads")),
     url: appOrigin(request) + "/reads",
   }));
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -21,8 +23,10 @@ export const meta = ({
     "Read a book together, one chapter at a time.",
     data?.url,
   );
+
 export default function Reads() {
   const { reads } = useLoaderData<typeof loader>();
+
   return (
     <div className="reads-page">
       <header>
@@ -44,12 +48,28 @@ export default function Reads() {
           {reads[group]?.map((read) => {
             const path = "/reads/" + read.slug;
             const joined = read.state === "host" || read.state === "member";
-            const pace =
-              read.pace_days === 7
-                ? "week"
-                : read.pace_days === 14
-                  ? "2 weeks"
-                  : read.pace_days + " days";
+
+            let pace: string;
+            if (read.pace_days === 7) {
+              pace = "week";
+            } else if (read.pace_days === 14) {
+              pace = "2 weeks";
+            } else {
+              pace = read.pace_days + " days";
+            }
+
+            function renderSchedule() {
+              if (group === "soon") {
+                return `starts ${date(read.starts_on)}, a chapter every ${pace}`;
+              }
+
+              if (read.current) {
+                return `now on chapter ${read.current}${read.chapters ? " of " + read.chapters : ""}`;
+              }
+
+              return "under way";
+            }
+
             return (
               <article key={read.slug}>
                 <BookCover book={read} />
@@ -69,11 +89,7 @@ export default function Reads() {
                         ·{" "}
                       </>
                     )}
-                    {group === "soon"
-                      ? `starts ${date(read.starts_on)}, a chapter every ${pace}`
-                      : read.current
-                        ? `now on chapter ${read.current}${read.chapters ? " of " + read.chapters : ""}`
-                        : "under way"}
+                    {renderSchedule()}
                   </span>
                 </div>
                 <div className="read-places">

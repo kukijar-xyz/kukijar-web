@@ -4,6 +4,7 @@ import { date, Pagination, PostCard } from "../components/posts";
 import { LinkButton } from "../components/ui";
 import { page } from "../api/forms.server";
 import { api, result } from "../api/http.server";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(() =>
     result(
@@ -18,6 +19,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       }),
     ),
   );
+
 export default function Chapter() {
   const {
     read,
@@ -32,13 +34,38 @@ export default function Chapter() {
   const upcoming = !chapter?.open;
   const current = chapter?.n === read?.current;
   const start = date(chapter?.opens_on);
-  const end = next?.opens_on
-    ? Date.parse(next.opens_on) - 86400000
-    : Date.parse(read?.ends_on ?? "");
+
+  let end;
+  if (next?.opens_on) {
+    end = Date.parse(next.opens_on) - 86400000;
+  } else {
+    end = Date.parse(read?.ends_on ?? "");
+  }
+
   const total = chapter?.kukis ?? items?.length ?? 0;
   const readers =
     chapter?.readers ?? new Set(items?.map((p) => p.author?.handle)).size;
   const range = start + (end ? " to " + date(new Date(end).toISOString()) : "");
+
+  function renderPosts() {
+    if (!items?.length) {
+      return (
+        <section className="roadmap-empty">
+          <BookOpen />
+          <h2>No kukis on {chapter?.title} yet</h2>
+          <p>
+            {upcoming && "The club starts this chapter on " + start + ". "}
+            Members post what they learn here as they read.
+          </p>
+        </section>
+      );
+    }
+
+    return (
+      <small>Newest first. Each kuki lives on its member’s own track.</small>
+    );
+  }
+
   return (
     <div className="chapter-page">
       <Link to={path} className="club-back">
@@ -95,18 +122,7 @@ export default function Chapter() {
       {items?.map((post) => (
         <PostCard key={post.id} post={post} />
       ))}
-      {!items?.length ? (
-        <section className="roadmap-empty">
-          <BookOpen />
-          <h2>No kukis on {chapter?.title} yet</h2>
-          <p>
-            {upcoming && "The club starts this chapter on " + start + ". "}
-            Members post what they learn here as they read.
-          </p>
-        </section>
-      ) : (
-        <small>Newest first. Each kuki lives on its member’s own track.</small>
-      )}
+      {renderPosts()}
       <Pagination next={cursor} />
     </div>
   );

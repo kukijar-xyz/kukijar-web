@@ -14,6 +14,7 @@ import { SortableList } from "../components/sortable-list";
 import { Button, Confirm } from "../components/ui";
 import { ChevronRight, ChevronLeft, Plus, Trash2 } from "lucide-react";
 import { RichText } from "../editor/rich-text";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     const { me, track } = await ownedTrack(request, params.id!);
@@ -34,8 +35,10 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         status: 403,
       });
     }
+
     return { me, track, roadmap };
   });
+
 export default function RoadmapEdit() {
   const { me, track, roadmap } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
@@ -51,11 +54,19 @@ export default function RoadmapEdit() {
   const [active, setActive] = useState<string | undefined>(
     roadmap?.steps?.find((s) => !s.checked_at)?.id ?? steps[0]?.id,
   );
+
   function update(id: string, patch: { title?: string; body_md?: string }) {
     setSteps((current) =>
-      current.map((step) => (step.id === id ? { ...step, ...patch } : step)),
+      current.map((step) => {
+        if (step.id === id) {
+          return { ...step, ...patch };
+        }
+
+        return step;
+      }),
     );
   }
+
   function add() {
     const id = "new-" + crypto.randomUUID();
     setSteps([...steps, { id, title: "", body_md: "" }]);
@@ -64,6 +75,7 @@ export default function RoadmapEdit() {
   }
   const name = roadmap ? "Edit roadmap" : "Create roadmap";
   const submit = roadmap ? "Save roadmap" : "Create roadmap";
+
   return (
     <div className="plan-editor">
       <ApiForm

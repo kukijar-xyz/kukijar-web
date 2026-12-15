@@ -23,6 +23,7 @@ import {
   Textarea,
 } from "../components/ui";
 import { metadata } from "../meta";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => ({
     read: await result(
@@ -32,6 +33,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     ),
     url: appOrigin(request) + "/reads/" + params.slug,
   }));
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -42,6 +44,7 @@ export const meta = ({
     "Read together, one chapter at a time.",
     data?.url,
   );
+
 export default function Read() {
   const { read: r } = useLoaderData<typeof loader>();
   const [search] = useSearchParams();
@@ -54,6 +57,7 @@ export default function Read() {
   if (r.state === "host" && search.has("host")) {
     return <Host read={r} />;
   }
+
   return (
     <div className="club-page">
       <Link className="club-back" to="/reads">

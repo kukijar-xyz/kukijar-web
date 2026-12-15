@@ -8,11 +8,14 @@ import { page } from "../api/forms.server";
 import { ownedTrack } from "../api/tracks.server";
 import { ApiButton } from "../components/api-form";
 import { Card, Heading, LinkButton, Row, Stack, Text } from "../components/ui";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(() => ownedTrack(request, params.id!));
+
 export default function DeleteRoadmap() {
   const { me, track } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
+
   return (
     <Card>
       <Stack>

@@ -15,6 +15,7 @@ import {
   type ChapterInput,
 } from "../components/chapter-fields";
 import { Button } from "../components/ui";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -26,8 +27,10 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     if (r.state !== "host") {
       throw new Response("Not allowed", { status: 403 });
     }
+
     return r;
   });
+
 export default function ChaptersEdit() {
   const r = useLoaderData<typeof loader>();
   const navigate = useNavigate();
@@ -38,6 +41,7 @@ export default function ChaptersEdit() {
       open: !!c.open,
     })) || [];
   const [chapters, setChapters] = useState<ChapterInput[]>(original);
+
   return (
     <Host read={r}>
       <div className="host-list">
