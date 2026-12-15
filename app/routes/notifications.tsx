@@ -1,20 +1,22 @@
+import { useMutation } from "@tanstack/react-query";
+import { useId, useState } from "react";
+import { useViewer } from "./app";
 import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import type { Schema } from "../api/types";
-import { ApiButton, ApiForm } from "../components/api-form";
+import { ApiButton } from "../components/api-form";
 import { PostContent } from "../components/post-content";
 import { Pagination, relativeDate, date } from "../components/posts";
 import {
   Avatar,
   Button,
   Dialog,
-  Checkbox,
-  Heading,
+  Switch,
+  Status,
   Row,
-  Stack,
   Text,
   TextLink,
 } from "../components/ui";
@@ -73,41 +75,94 @@ function sentence(n: Schema<"Notification">) {
       return "Your account has an update";
   }
 }
+const preferences = [
+  [
+    "reactions",
+    "Reactions to my kukis",
+    "One line per kuki, grouped. No numbers.",
+  ],
+  [
+    "follows",
+    "New followers",
+    "When someone follows one of your tracks or all of them.",
+  ],
+  [
+    "new_tracks",
+    "New tracks from people I follow",
+    "Only for people whose tracks you picked one by one.",
+  ],
+] as const;
+
+function Preference({
+  label,
+  help,
+  ...props
+}: {
+  label: string;
+  help: string;
+  checked: boolean;
+  disabled: boolean;
+  onCheckedChange: (checked: boolean) => void;
+}) {
+  const id = useId();
+  return (
+    <div className="notice-preference">
+      <div>
+        <label htmlFor={id}>{label}</label>
+        <small id={id + "-help"}>{help}</small>
+      </div>
+      <Switch id={id} aria-describedby={id + "-help"} {...props} />
+    </div>
+  );
+}
+
 export default function Notifications() {
   const n = useLoaderData<typeof loader>();
+  const me = useViewer();
+  const [open, setOpen] = useState(false);
+  const [saved, setSaved] = useState(n.settings);
+  const save = useMutation({
+    mutationFn: async (body: Schema<"NotificationSettings">) => {
+      const { data } = await client.PUT("/api/v1/notifications/settings", {
+        body,
+      });
+      return data;
+    },
+    onSuccess: setSaved,
+  });
   const settings = (
-    <ApiForm
-      submit={(form) =>
-        client.PUT("/api/v1/notifications/settings", {
-          body: {
-            reactions: form.has("reactions"),
-            follows: form.has("follows"),
-            new_tracks: form.has("new_tracks"),
-          },
-        })
-      }
-    >
-      <Stack>
-        <Heading level={2}>Notify me about</Heading>
-        <Checkbox
-          label="Reactions to my kukis"
-          name="reactions"
-          defaultChecked={n.settings?.reactions}
+    <div className="notice-settings" aria-busy={save.isPending}>
+      <h2>Notify me about</h2>
+      {preferences.map(([name, label, help]) => (
+        <Preference
+          key={name}
+          label={label}
+          help={help}
+          checked={!!(save.isPending ? save.variables : saved)?.[name]}
+          disabled={save.isPending || !saved}
+          onCheckedChange={(checked) =>
+            save.mutate({ ...saved, [name]: checked })
+          }
         />
-        <Checkbox
-          label="New followers"
-          name="follows"
-          defaultChecked={n.settings?.follows}
-        />
-        <Checkbox
-          label="New tracks from people I follow"
-          name="new_tracks"
-          defaultChecked={n.settings?.new_tracks}
-        />
-        <Text muted>Invites, access and moderation — Always on</Text>
-        <Button type="submit">Save settings</Button>
-      </Stack>
-    </ApiForm>
+      ))}
+      <div className="notice-preference">
+        <div>
+          Invites, access and moderation
+          <small>Slop reasons, folded kukis, probation and invites.</small>
+        </div>
+        <strong>Always on</strong>
+      </div>
+      <Status error={save.isError || !saved}>
+        {save.error?.message ||
+          (!saved
+            ? "Notification settings are unavailable."
+            : save.isPaused
+              ? "You’re offline. Waiting for a connection…"
+              : save.isPending
+                ? "Saving…"
+                : null)}
+      </Status>
+    </div>
   );
   return (
     <div className="notifications-page">
@@ -116,6 +171,8 @@ export default function Notifications() {
         <p>Reactions, follows and invites. Grouped, never counted.</p>
         <Dialog
           sheet
+          open={open}
+          onOpenChange={setOpen}
           title="Notification settings"
           trigger={
             <Button
@@ -128,6 +185,16 @@ export default function Notifications() {
           }
         >
           {settings}
+          <p>
+            No emails or push for now. New kukis are in your feed, not here.
+          </p>
+          <Button
+            variant="primary"
+            disabled={save.isPending}
+            onClick={() => setOpen(false)}
+          >
+            Done
+          </Button>
         </Dialog>
       </header>
       {[true, false].map((isNew) => {
@@ -246,7 +313,20 @@ export default function Notifications() {
         <p>Only you see your trust level.</p>
       )}
       <p>Notifications older than 90 days are cleared.</p>
-      <aside>{settings}</aside>
+      <aside aria-label="Notification settings">
+        {settings}
+        <footer>
+          <p>
+            No emails and no push for now. Everything waits here, and the dot on
+            the bell clears when you open this page.
+          </p>
+          <p>
+            New kukis from tracks you follow are in your{" "}
+            <TextLink to="/">feed</TextLink>, not here.
+          </p>
+          {me && <TextLink to={"/@" + me.handle}>See your standing →</TextLink>}
+        </footer>
+      </aside>
     </div>
   );
 }

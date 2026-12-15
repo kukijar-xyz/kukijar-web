@@ -570,6 +570,11 @@ export function createDemo({ person, author, track, post, drafts }) {
       },
     };
   }
+  let notificationSettings = {
+    reactions: true,
+    follows: true,
+    new_tracks: true,
+  };
   return async ({ req, res, path, url, raw, bytes, json, signed }) => {
     const method = req.method;
     const body =
@@ -1248,6 +1253,15 @@ export function createDemo({ person, author, track, post, drafts }) {
       });
       return true;
     }
+    if (
+      path === "/api/v1/notifications/settings" &&
+      method === "PUT" &&
+      signed
+    ) {
+      notificationSettings = body;
+      json(notificationSettings);
+      return true;
+    }
     if (path === "/api/v1/notifications" && method === "GET") {
       json({
         items: [
@@ -1289,7 +1303,7 @@ export function createDemo({ person, author, track, post, drafts }) {
             at: new Date().toISOString(),
           },
         ],
-        settings: { reactions: true, follows: true, new_tracks: true },
+        settings: notificationSettings,
       });
       return true;
     }

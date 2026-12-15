@@ -200,36 +200,11 @@ export function Checkbox({
     </label>
   );
 }
-export function Switch({
-  label,
-  name,
-  defaultChecked,
-}: {
-  label: string;
-  name: string;
-  defaultChecked?: boolean;
-}) {
-  const id = useId();
+export function Switch(props: ComponentProps<typeof S.Root>) {
   return (
-    <div className="flex min-h-11 items-center justify-between gap-4">
-      <Label.Root htmlFor={id}>{label}</Label.Root>
-      <S.Root
-        id={id}
-        name={name}
-        defaultChecked={defaultChecked}
-        className="h-7 w-12 rounded-full bg-line-strong data-[state=checked]:bg-ink"
-      >
-        <S.Thumb className="block size-5 translate-x-1 rounded-full bg-card transition-transform data-[state=checked]:translate-x-7" />
-      </S.Root>
-      <noscript>
-        <input
-          type="checkbox"
-          name={name}
-          defaultChecked={defaultChecked}
-          aria-label={label}
-        />
-      </noscript>
-    </div>
+    <S.Root {...props}>
+      <S.Thumb />
+    </S.Root>
   );
 }
 export function Avatar({

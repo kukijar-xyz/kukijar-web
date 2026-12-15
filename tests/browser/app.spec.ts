@@ -424,7 +424,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         await expect(dialog).toHaveCSS("transform", "none");
       }
       await expect(
-        dialog.getByRole("button", { name: "Close", exact: true }),
+        dialog.getByRole("switch", { name: "Reactions to my kukis" }),
       ).toBeFocused();
       await page.keyboard.press("Tab");
       expect(
@@ -528,4 +528,45 @@ test("mobile reader uses the article header and keeps actions within reach", asy
   await expect(page.getByRole("menuitem", { name: "Edit kuki" })).toBeVisible();
   await page.getByRole("menuitem", { name: "Delete kuki" }).click();
   await expect(page).toHaveURL(/\/p\/post-1\/delete$/);
+});
+
+test("notification switches save immediately and restore the last saved value on failure", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.goto("/notifications");
+  const followers = page.getByRole("switch", { name: "New followers" });
+  await expect(page.getByRole("switch")).toHaveCount(3);
+  await expect(
+    page
+      .getByText("When someone follows one of your tracks or all of them.")
+      .first(),
+  ).toBeVisible();
+  const endpoint = "**/api/v1/notifications/settings";
+  await page.route(endpoint, async (route) => {
+    expect(route.request().method()).toBe("PUT");
+    const json = route.request().postDataJSON();
+    expect(json).toEqual({ reactions: true, follows: false, new_tracks: true });
+    await route.fulfill({ json });
+  });
+  await followers.click();
+  await expect(followers).not.toBeChecked();
+  await expect(followers).toBeEnabled();
+  await page.route(endpoint, (route) =>
+    route.fulfill({ status: 503, json: { error: { message: "Try again." } } }),
+  );
+  await followers.click();
+  await expect(page.getByRole("alert")).toHaveText("Try again.");
+  await expect(followers).not.toBeChecked();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Notification settings" }).click();
+  await expect(
+    page.getByRole("dialog").getByRole("switch", { name: "New followers" }),
+  ).not.toBeChecked();
+  await page.getByRole("button", { name: "Done" }).click();
+  await expect(page.getByRole("dialog")).toBeHidden();
 });
