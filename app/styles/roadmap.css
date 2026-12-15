@@ -242,3 +242,257 @@
     left: 11px;
   }
 }
+.plan-editor {
+  line-height: normal;
+}
+.plan-editor header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+.plan-editor header > a,
+.plan-editor header > button,
+.plan-step button,
+.plan-add button,
+.plan-editor footer,
+.plan-add,
+.plan-step {
+  display: flex;
+  align-items: center;
+}
+.plan-editor header > a {
+  grid-column: 1/-1;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.plan-editor header > button,
+.plan-step button {
+  width: 36px;
+  height: 36px;
+  justify-content: center;
+  color: var(--text-muted);
+}
+.plan-editor header button[type="submit"],
+.plan-editor header small,
+.plan-help span + span {
+  display: none;
+}
+.plan-editor h1 {
+  font: 700 26px var(--sans);
+  letter-spacing: -0.02em;
+}
+.plan-help {
+  font: 400 14px/1.5 var(--sans);
+  margin: 8px 0 18px;
+  color: var(--text-secondary);
+}
+.plan-steps {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 8px 12px 0;
+}
+.plan-steps .sortable-entry {
+  padding: 0;
+  position: relative;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.plan-steps .sort-handles {
+  position: absolute;
+  left: 0;
+  top: 1px;
+  margin: 0;
+}
+.plan-steps .sort-handles button {
+  width: 36px;
+  min-height: 44px;
+  touch-action: none;
+  cursor: grab;
+  padding: 0;
+}
+.plan-steps .sort-handles svg {
+  width: 16px;
+}
+.plan-steps .sort-handles button + button {
+  display: none;
+}
+.plan-step {
+  min-height: 46px;
+  margin-left: 40px;
+}
+.plan-step input {
+  flex: 1;
+  min-width: 0;
+  font: 600 15px var(--sans);
+}
+.plan-step button[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+.plan-notes {
+  margin: 0 0 14px 48px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.plan-notes .editor-controls {
+  order: -1;
+  border-bottom: 1px solid var(--border-soft);
+  padding: 0 4px;
+}
+.plan-notes .editor-tool[aria-label="Code in a sentence"] {
+  display: none;
+}
+.plan-notes .tiptap {
+  min-height: 116px;
+  font: 400 15px/1.55 var(--sans);
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.plan-notes[data-empty="true"] .tiptap:before {
+  content: "Paste what to learn, read or build, from an AI chat or a doc. Lists and links are kept.";
+  color: var(--text-faint);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+.plan-add {
+  justify-content: space-between;
+  padding: 0 4px;
+}
+.plan-add button {
+  gap: 6px;
+  font: 600 14px var(--sans);
+  height: 50px;
+}
+.plan-editor small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.plan-editor footer {
+  justify-content: flex-end;
+  margin: 0 -12px;
+  gap: 20px;
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-radius: 0 0 16px 16px;
+  border-top: 1px solid var(--border);
+  font: 500 14px var(--sans);
+}
+.plan-editor footer small {
+  margin-right: auto;
+}
+.plan-tips h2 {
+  font: 700 16px var(--sans);
+}
+.plan-tips ul {
+  list-style: disc;
+  padding-left: 18px;
+  color: var(--text-body);
+  font: 400 14px/1.5 var(--sans);
+}
+.plan-tips li {
+  margin-top: 8px;
+}
+@media (hover: hover) and (min-width: 761px) {
+  .plan-steps
+    .sortable-entry:not(:hover, :focus-within)
+    :is(.sort-handles, .plan-step button:last-child) {
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.plan-editor) .mobile-header,
+  .plan-help span:first-child,
+  .plan-editor header > a span,
+  .plan-editor footer {
+    display: none;
+  }
+  .app-shell > main:has(.plan-editor) {
+    padding-top: 0;
+  }
+  .plan-editor header {
+    display: flex;
+    gap: 8px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    padding: 0 14px;
+    min-height: 65px;
+    margin: 0 -12px;
+  }
+  .plan-editor header > div {
+    flex: 1;
+    min-width: 0;
+  }
+  .plan-editor header small,
+  .plan-help span + span {
+    display: block;
+  }
+  .plan-editor header small {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .plan-editor h1 {
+    font-size: 16px;
+  }
+  .plan-editor header button[type="submit"] {
+    display: flex;
+    width: auto;
+    color: var(--on-ink);
+    min-height: 36px;
+  }
+  .plan-help {
+    margin: 12px 4px;
+    font-size: 13px;
+  }
+  .plan-steps {
+    padding: 0 8px;
+    position: relative;
+  }
+  .plan-steps .sort-handles button {
+    width: 22px;
+    height: 48px;
+  }
+  .plan-step {
+    margin-left: 34px;
+    min-height: 48px;
+  }
+  .plan-step input {
+    font-size: 16px;
+  }
+  .plan-step button {
+    width: 44px;
+    height: 44px;
+  }
+  .plan-notes {
+    margin-left: 26px;
+  }
+  .plan-notes .tiptap {
+    font-size: 16px;
+  }
+  .plan-add small {
+    position: absolute;
+    left: 8px;
+    bottom: -26px;
+  }
+  body:has(.plan-editor) [role="alertdialog"] {
+    inset: auto 0 0;
+    translate: none;
+    border-radius: 22px 22px 0 0;
+    padding: 28px 16px 32px;
+  }
+  body:has(.plan-editor) [role="alertdialog"] > div {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+  body:has(.plan-editor) [role="alertdialog"] button {
+    width: 100%;
+    height: 48px;
+  }
+}

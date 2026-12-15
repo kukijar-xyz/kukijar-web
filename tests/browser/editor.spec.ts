@@ -37,7 +37,6 @@ test.beforeEach(async ({ page }) => {
     { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
   ]);
   await page.goto("/tracks/track-1/roadmap/edit");
-  await page.getByRole("button", { name: "Add step", exact: true }).click();
   await expect(
     page.getByRole("textbox", { name: "Step notes" }),
   ).toHaveAttribute("contenteditable", "true");
@@ -151,7 +150,7 @@ test("inserting a link at the caret preserves the rest of the text and saves Mar
       request.method() === "PUT" &&
       request.url().endsWith("/api/v1/tracks/track-1/roadmap"),
   );
-  await page.getByRole("button", { name: "Save roadmap" }).click();
+  await page.getByRole("button", { name: "Create roadmap" }).click();
   const saved = (await request).postDataJSON();
   expect(saved.steps[0].body_md).toContain(
     "[https://example.com/](https://example.com/)",
@@ -177,4 +176,29 @@ test("leaving the link editor cancels without stealing focus or changing the tex
   ).not.toBeVisible();
   await expect(editor).toHaveText("Keep this text");
   await expect(editor.locator("a")).toHaveCount(0);
+});
+
+test("steps retain notes across collapse and removal needs confirmation", async ({
+  page,
+}) => {
+  const title = page.getByRole("textbox", { name: "Step 1", exact: true });
+  await title.fill("Start here");
+  const notes = page.getByRole("textbox", { name: "Step notes" });
+  await notes.fill("Retain this");
+  const toggle = page.getByRole("button", { name: "Step 1 notes" });
+  await toggle.click();
+  await expect(notes).toHaveCount(0);
+  await toggle.click();
+  await expect(notes).toHaveText("Retain this");
+  await page.getByRole("button", { name: "Add step" }).click();
+  await expect(page.getByLabel("Step 3", { exact: true })).toBeFocused();
+  await page.getByRole("button", { name: "Delete step 1" }).click();
+  await page.getByRole("alertdialog").getByText("Cancel").click();
+  await expect(title).toHaveValue("Start here");
+  await page.getByRole("button", { name: "Delete step 1" }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByText("Delete step", { exact: true })
+    .click();
+  await expect(title).toHaveValue("");
 });

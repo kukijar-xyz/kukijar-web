@@ -86,8 +86,8 @@ function SortableItem({
         transition: s.transition,
       }}
     >
-      <Card>
-        <Row className="mb-3">
+      <Card className="sortable-entry">
+        <Row className="sort-handles mb-3">
           <Button
             type="button"
             size="icon"

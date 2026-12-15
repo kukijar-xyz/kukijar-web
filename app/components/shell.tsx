@@ -77,6 +77,7 @@ export function Shell({
   const { pathname } = useLocation();
   const navigation = useNavigation();
   const editing = useMatch("/p/:id/edit");
+  const planning = useMatch("/tracks/:id/roadmap/edit");
   const writing = pathname === "/write" || !!editing;
   const nav = [
     { to: "/", label: "Feed", icon: Home },
@@ -222,7 +223,29 @@ export function Shell({
           <div className={aside ? "hidden full:block" : ""}>
             <RailSearch />
           </div>
-          {writing ? (
+          {planning ? (
+            <Card className="plan-tips">
+              <h2>How roadmaps work</h2>
+              <ul>
+                <li>
+                  Made a plan with AI or in a doc? Paste each part into its
+                  step, as it is.
+                </li>
+                <li>Check a step on the Roadmap tab when it’s done.</li>
+                <li>
+                  Pick a step when you post a kuki. It shows under that step.
+                </li>
+                <li>
+                  A step checked without a kuki shows faint. Show the real work.
+                </li>
+                <li>
+                  Drag a step by its handle to reorder. With a keyboard, press
+                  Space, use the arrow keys, then press Space again.
+                </li>
+                <li>Deleting a step never deletes its kukis.</li>
+              </ul>
+            </Card>
+          ) : writing ? (
             <WritingTips />
           ) : (
             aside ||
@@ -291,7 +314,7 @@ export function Shell({
           </Row>
         </aside>
       </div>
-      {me && !writing && (
+      {me && !writing && !planning && (
         <>
           <nav
             aria-label="Mobile navigation"
