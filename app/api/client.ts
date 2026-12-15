@@ -1,5 +1,5 @@
 import createClient from "openapi-fetch";
-import type { paths } from "./schema";
+import type { ApiPaths } from "./types";
 
 export class RequestError extends Error {
   constructor(
@@ -12,7 +12,7 @@ export class RequestError extends Error {
 }
 
 // Same-origin requests: the server adds the HttpOnly session token.
-export const client = createClient<paths>({
+export const client = createClient<ApiPaths>({
   credentials: "same-origin",
   bodySerializer: (body: unknown) =>
     body instanceof FormData ? body : JSON.stringify(body),

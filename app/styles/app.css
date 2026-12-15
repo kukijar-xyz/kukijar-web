@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./shell.css";
 @import "./posts.css";
+@import "./settings.css";
 @font-face {
   font-family: "Inter";
   src: url(/static/fonts/inter.woff2) format("woff2");

@@ -1,4 +1,4 @@
-import type { components } from "./schema";
+import type { components, paths } from "./schema";
 export type Schema<K extends keyof components["schemas"]> =
   components["schemas"][K];
 export type Me = Schema<"Me"> & {
@@ -10,4 +10,13 @@ export type ThreadData = Schema<"Thread"> & {
   title?: string;
   step_id?: string;
   deleted?: boolean;
+};
+
+// Expected API addition, tracked in docs/api-gaps.md.
+export type ApiPaths = paths & {
+  "/api/v1/me": {
+    patch: {
+      requestBody: { content: { "application/json": { theme?: Me["theme"] } } };
+    };
+  };
 };

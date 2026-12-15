@@ -68,7 +68,7 @@ export default function Onboarding() {
               <Heading>Welcome to kukijar</Heading>
               <input type="hidden" name="next" value={next} />
               <Field id="name" label="Name">
-                <Input id="name" name="display_name" required maxLength={80} />
+                <Input id="name" name="display_name" required maxLength={50} />
               </Field>
               <Field
                 id="handle"

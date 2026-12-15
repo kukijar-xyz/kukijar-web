@@ -4,13 +4,13 @@ const person = {
   id: "user-ada",
   handle: "ada",
   name: "Ada Lovelace",
-  color: "#6d5bd0",
+  color: "violet",
   photo_url: null,
 };
 const author = {
   handle: "tom",
   name: "Tomás Ruiz",
-  color: "#0e8a7e",
+  color: "teal",
   photo_url: null,
 };
 const track = {
@@ -47,7 +47,10 @@ createServer(async (req, res) => {
   for await (const c of req) {
     raw += c;
   }
-  const signed = req.headers.authorization === "Bearer fixture-session";
+  const signed = [
+    "Bearer fixture-session",
+    "Bearer fixture-dark-session",
+  ].includes(req.headers.authorization || "");
   const json = (body, status = 200) => {
     res.writeHead(status, { "content-type": "application/json" });
     res.end(JSON.stringify(body));
@@ -79,7 +82,10 @@ createServer(async (req, res) => {
     json({
       ...person,
       bio: "Learning in public.",
-      theme,
+      theme:
+        req.headers.authorization === "Bearer fixture-dark-session"
+          ? "dark"
+          : theme,
       unread: true,
       provider: "github",
       standing: {
@@ -104,7 +110,7 @@ createServer(async (req, res) => {
     return;
   }
   if (path === "/api/v1/colors") {
-    json({ colors: ["#6d5bd0", "#0e8a7e", "#e0662d"] });
+    json({ colors: ["violet", "teal", "orange", "blue", "pink", "green"] });
     return;
   }
   if (path === "/api/v1/me/following") {

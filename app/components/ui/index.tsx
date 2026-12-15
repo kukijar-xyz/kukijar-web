@@ -18,6 +18,7 @@ import { forwardRef, useId, type ComponentProps, type ReactNode } from "react";
 import { Link, type LinkProps } from "react-router";
 import { twMerge } from "tailwind-merge";
 import { usePendingForm } from "../form";
+import { authorColor } from "./colors";
 
 export const cn = (...values: ClassValue[]) => twMerge(clsx(values));
 const button = cva(
@@ -244,9 +245,7 @@ export function Avatar({
     .slice(0, 2)
     .map((x) => Array.from(x)[0])
     .join("");
-  const color = /^#[\da-f]{6}$/i.test(person?.color || "")
-    ? person!.color
-    : "#6d5bd0";
+  const color = authorColor(person?.color);
   return (
     <span
       style={
