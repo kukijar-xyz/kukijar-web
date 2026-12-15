@@ -15,6 +15,8 @@ The React implementation assumes these additions. Fixtures will exercise them un
 
 - Return optional `club` with `slug` and `title` on GET /api/v1/users/{handle}/tracks/{slug} for the link back to the read and club-managed controls.
 
+- Before profile creation, expose the OAuth provider and suggested display name to the frontend. GET /api/v1/me currently returns only the onboarding_required error. Keep the session token private.
+
 Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
 
 Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.

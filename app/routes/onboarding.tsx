@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   redirect,
   useLoaderData,
@@ -7,106 +7,177 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { client } from "../api/client";
-import { api, cookie, result, safeNext } from "../api/http.server";
+import { api, cookie, result, safeNext, viewer } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
+import { ColorSwatches } from "../components/color-swatches";
 import { Brand } from "../components/shell";
-import {
-  Button,
-  Card,
-  Field,
-  Heading,
-  Input,
-  Select,
-  Stack,
-  Text,
-} from "../components/ui";
+import { Avatar, Button, Field, Input } from "../components/ui";
+
 export async function loader({ request }: LoaderFunctionArgs) {
   if (!cookie(request, "kk_at")) {
     throw redirect("/login");
   }
+  const [me, palette] = await Promise.all([
+    viewer(request),
+    result(api(request).GET("/api/v1/colors")),
+  ]);
   return {
     next: safeNext(new URL(request.url).searchParams.get("next")),
-    colors: await result(api(request).GET("/api/v1/colors")),
+    colors: palette.colors ?? [],
+    name: me?.name ?? "",
+    provider: me?.provider,
   };
 }
 export default function Onboarding() {
-  const { next, colors } = useLoaderData<typeof loader>();
-  const [handle, setHandle] = useState("");
-  const check = useQuery({
-    queryKey: ["handle", handle],
-    enabled: Boolean(handle),
-    retry: false,
-    queryFn: async ({ signal }) => {
-      const { data } = await client.GET("/api/v1/handles/{handle}", {
-        params: { path: { handle } },
-        signal,
-      });
-      return data!;
-    },
-  });
+  const {
+    next,
+    colors,
+    name: initialName,
+    provider,
+  } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
+  const [name, setName] = useState(initialName);
+  const [color, setColor] = useState(colors[0] ?? "");
+  const [handle, setHandle] = useState("");
+  const [checked, setChecked] = useState("");
+  useEffect(() => {
+    const timer = setTimeout(() => setChecked(handle), 250);
+    return () => clearTimeout(timer);
+  }, [handle]);
+  const valid = /^[a-z0-9_]{3,20}$/.test(handle);
+  const check = useQuery({
+    queryKey: ["handle", checked],
+    enabled: valid && checked === handle,
+    retry: false,
+    queryFn: async ({ signal }) =>
+      (
+        await client.GET("/api/v1/handles/{handle}", {
+          params: { path: { handle: checked } },
+          signal,
+        })
+      ).data!,
+  });
+  const checking = valid && (checked !== handle || check.isFetching);
+  const unavailable = valid && !checking && check.data?.available === false;
+  const providerName =
+    provider === "github"
+      ? "GitHub"
+      : provider === "google"
+        ? "Google"
+        : provider;
   return (
-    <main id="main" className="mx-auto max-w-center px-4 py-12">
-      <Stack>
-        <Brand />
-        <Card>
-          <ApiForm
-            submit={(form) =>
-              client.POST("/api/v1/me", {
-                body: {
-                  handle: String(form.get("handle") || ""),
-                  display_name: String(form.get("display_name") || ""),
-                  color: String(form.get("color") || ""),
-                },
-              })
-            }
-            refresh={false}
-            onSuccess={() => navigate(next)}
-            pending="Creating profile…"
-          >
-            <Stack>
-              <Heading>Welcome to kukijar</Heading>
-              <input type="hidden" name="next" value={next} />
-              <Field id="name" label="Name">
-                <Input id="name" name="display_name" required maxLength={50} />
-              </Field>
-              <Field
-                id="handle"
-                label="Handle"
-                help={
-                  check.error?.message ||
-                  (check.isFetching ? "Checking…" : "") ||
-                  check.data?.message ||
-                  (check.data?.available ? "Available" : undefined)
-                }
+    <main id="main" className="sign-in onboarding">
+      <Brand />
+      <ApiForm
+        refresh={false}
+        pending="Creating profile…"
+        submit={() =>
+          client.POST("/api/v1/me", {
+            body: { handle, display_name: name.trim(), color },
+          })
+        }
+        onSuccess={() => navigate(next, { replace: true })}
+      >
+        <header>
+          {providerName && <p>Signed in with {providerName}</p>}
+          <h1>Welcome! How should people see you?</h1>
+        </header>
+        <div className="identity-preview">
+          <Avatar person={{ name: name.trim(), handle, color }} />
+          <div>
+            <strong>{name.trim() || "Your name"}</strong>
+            <p>@{handle || "handle"}</p>
+          </div>
+          <small>Preview</small>
+        </div>
+        <Field id="name" label="Name">
+          <Input
+            id="name"
+            name="display_name"
+            autoComplete="name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            required
+            maxLength={80}
+          />
+        </Field>
+        <div>
+          <label htmlFor="handle">Handle</label>
+          <div className="handle-input">
+            @
+            <input
+              id="handle"
+              name="handle"
+              value={handle}
+              onChange={(e) =>
+                setHandle(e.target.value.replace(/^@/, "").toLowerCase())
+              }
+              autoCapitalize="none"
+              autoComplete="username"
+              spellCheck={false}
+              aria-describedby="handle-feedback"
+              aria-invalid={unavailable || (!!handle && !valid)}
+              required
+              maxLength={20}
+            />
+          </div>
+          <p id="handle-feedback" role="status">
+            {!handle ? null : !valid ? (
+              "Use 3–20 letters, numbers or underscores."
+            ) : checking ? (
+              "Checking…"
+            ) : check.isError ? (
+              <>
+                {check.error.message}{" "}
+                <button type="button" onClick={() => void check.refetch()}>
+                  Retry
+                </button>
+              </>
+            ) : unavailable ? (
+              check.data?.message || "That handle is taken."
+            ) : check.data?.available ? (
+              "✓ @" + handle + " is available"
+            ) : null}
+          </p>
+        </div>
+        <fieldset className="profile-colors">
+          <legend>
+            Your color <span>· shown on your avatar and share cards</span>
+          </legend>
+          <ColorSwatches colors={colors} color={color} setColor={setColor} />
+          <div className="shuffle-color">
+            <span>{color} · on your avatar and share cards</span>
+            {colors.length > 1 && (
+              <button
+                type="button"
+                onClick={() => {
+                  const others = colors.filter((c) => c !== color);
+                  setColor(others[Math.floor(Math.random() * others.length)]);
+                }}
               >
-                <Input
-                  id="handle"
-                  name="handle"
-                  required
-                  pattern="[a-z0-9_]+"
-                  onBlur={(event) => setHandle(event.target.value)}
-                />
-              </Field>
-              <Field id="color" label="Your color">
-                <Select id="color" name="color">
-                  {colors.colors?.map((c) => (
-                    <option key={c}>{c}</option>
-                  ))}
-                </Select>
-              </Field>
-
-              <Button type="submit" variant="primary">
-                Continue to your feed
-              </Button>
-              <Text muted>
-                You can read, follow, react, save and post right away. On
-                probation, your kukis reach only your followers at first.
-              </Text>
-            </Stack>
-          </ApiForm>
-        </Card>
-      </Stack>
+                Shuffle
+              </button>
+            )}
+          </div>
+        </fieldset>
+        <Button
+          variant="primary"
+          type="submit"
+          disabled={
+            !name.trim() ||
+            !valid ||
+            checking ||
+            check.isError ||
+            !check.data?.available
+          }
+        >
+          Continue to your feed
+        </Button>
+      </ApiForm>
+      <p>
+        You can read, follow, react, save and post right away. On probation,
+        your kukis reach only your followers at first.
+      </p>
     </main>
   );
 }

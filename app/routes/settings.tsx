@@ -1,6 +1,6 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft, Lock, Upload } from "lucide-react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   useLoaderData,
   useRevalidator,
@@ -27,7 +27,7 @@ import {
   Textarea,
   TextLink,
 } from "../components/ui";
-import { authorColor } from "../components/ui/colors";
+import { ColorSwatches } from "../components/color-swatches";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
     me: (await requireViewer(request)) as Me,
@@ -262,28 +262,12 @@ export default function Settings() {
                   Your color{" "}
                   <span className="color-name-mobile">· {color}</span>
                 </legend>
-                <div className="color-swatches">
-                  {colors.colors?.map((option) => (
-                    <label
-                      key={option}
-                      className="color-swatch"
-                      style={
-                        { "--swatch": authorColor(option) } as CSSProperties
-                      }
-                    >
-                      <input
-                        type="radio"
-                        name="color"
-                        value={option}
-                        aria-label={option}
-                        checked={color === option}
-                        onChange={() => setColor(option)}
-                      />
-                      <span />
-                    </label>
-                  ))}
-                  <span className="color-name">{color}</span>
-                </div>
+                <ColorSwatches
+                  colors={colors.colors ?? []}
+                  color={color}
+                  setColor={setColor}
+                  showName
+                />
                 <Text>
                   {me.photo_url
                     ? "Used for your share cards and the dot next to your tracks. Your photo replaces the initials."

@@ -1115,7 +1115,15 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
     if (path.startsWith("/api/v1/handles/")) {
-      json({ available: true });
+      const handle = path.split("/").pop();
+      json(
+        ["ada", "amira", "tom"].includes(handle)
+          ? {
+              available: false,
+              message: "@" + handle + " is taken. Try @" + handle + "_reads.",
+            }
+          : { available: true },
+      );
       return true;
     }
     const origin = process.env.APP_URL || "http://127.0.0.1:5173";
