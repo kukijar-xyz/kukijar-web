@@ -1,0 +1,55 @@
+import { describe, expect, it } from "vitest";
+// @ts-expect-error The mock server is a Node script, not application TypeScript.
+import { createDemo } from "../mocks/demo.mjs";
+
+function demo() {
+  const drafts = new Map();
+  const person = { id: "ada", handle: "ada" };
+  const track = { id: "track-1", title: "Topology" };
+  const post = { id: "post-1", track, reactions: {}, html: "<p>Example</p>" };
+  const handler = createDemo({ person, author: person, track, post, drafts });
+  return {
+    drafts,
+    call: async (method: string, path: string, body = {}) => {
+      let response:
+        { body: Record<string, unknown>; status: number } | undefined;
+      const handled = await handler({
+        req: { method, headers: { "content-type": "application/json" } },
+        path,
+        url: new URL(path, "http://localhost"),
+        raw: JSON.stringify(body),
+        signed: true,
+        json: (body: Record<string, unknown>, status = 200) => {
+          response = { body, status };
+        },
+      });
+      return { handled, ...response };
+    },
+  };
+}
+describe("local demo state", () => {
+  it("publishes the saved draft and serves the created post", async () => {
+    const { drafts, call } = demo();
+    const [id, draft] = [...drafts.entries()][0];
+    const posted = await call("POST", `/api/v1/drafts/${id}/post`, {
+      revision: draft.revision,
+    });
+    expect(posted.status).toBe(201);
+    const page = await call("GET", `/api/v1/posts/${posted.body!.id}`);
+    expect(page.body!.title).toBe(draft.content.title);
+    expect(page.body!.chunks).toHaveLength(1);
+  });
+  it("persists a save toggle in the saved list", async () => {
+    const { call } = demo();
+    await call("PUT", "/api/v1/posts/post-1/save");
+    expect((await call("GET", "/api/v1/me/saved")).body!.items).toHaveLength(1);
+    await call("DELETE", "/api/v1/posts/post-1/save");
+    expect((await call("GET", "/api/v1/me/saved")).body!.items).toHaveLength(0);
+  });
+  it("retains a tombstone for discarded drafts", async () => {
+    const { drafts, call } = demo();
+    const id = [...drafts.keys()][0];
+    await call("POST", `/api/v1/drafts/${id}/discard`);
+    expect((await call("PUT", `/api/v1/drafts/${id}`)).status).toBe(410);
+  });
+});

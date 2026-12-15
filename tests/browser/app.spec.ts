@@ -67,7 +67,7 @@ test("buttons call their exact API while credentials stay server-side", async ({
   await expect
     .poll(async () =>
       (
-        await (await request.get("http://127.0.0.1:9198/__requests")).json()
+        await (await request.get("http://127.0.0.1:9298/__requests")).json()
       ).some(
         (r: { path: string; method: string }) =>
           r.path === "/api/v1/posts/post-1/save" && r.method === "PUT",

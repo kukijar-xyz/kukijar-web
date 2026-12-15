@@ -12,7 +12,7 @@ export default defineConfig({
   webServer: [
     {
       command: "node tests/fixtures/api.mjs",
-      url: "http://127.0.0.1:9198/healthz",
+      url: "http://127.0.0.1:9298/healthz",
       reuseExistingServer: false,
     },
     {
@@ -24,7 +24,7 @@ export default defineConfig({
         PORT: "5178",
         HOST: "127.0.0.1",
         APP_URL: "http://127.0.0.1:5178",
-        GO_API_URL: "http://127.0.0.1:9198",
+        GO_API_URL: "http://127.0.0.1:9298",
       },
     },
   ],

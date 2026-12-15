@@ -16,7 +16,8 @@
     "api:generate": "node scripts/generate-api.mjs",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "dev:mock": "node scripts/dev-mock.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
