@@ -21,6 +21,7 @@ export function FollowButton({
   if (!me) {
     return <LinkButton to="/login">{label}</LinkButton>;
   }
+
   if (following) {
     return (
       <ApiButton
@@ -38,6 +39,7 @@ export function FollowButton({
       </ApiButton>
     );
   }
+
   return (
     <ApiButton
       action={() =>

@@ -34,14 +34,34 @@ export function ApiForm<T>({
   });
   useEffect(() => {
     const error = mutation.error;
-    const field =
-      error instanceof RequestError && error.field
-        ? form.current?.elements.namedItem(error.field)
-        : null;
+
+    let field;
+    if (error instanceof RequestError && error.field) {
+      field = form.current?.elements.namedItem(error.field);
+    } else {
+      field = null;
+    }
+
     if (field instanceof HTMLElement) {
       field.focus();
     }
   }, [mutation.error]);
+
+  function renderStatus() {
+    if (mutation.isPaused) {
+      return "You’re offline. Waiting for a connection…";
+    }
+
+    if (mutation.isPending) {
+      return pending;
+    }
+
+    if (mutation.isSuccess) {
+      return success;
+    }
+
+    return null;
+  }
 
   return (
     <PendingContext.Provider value={mutation.isPending}>
@@ -54,6 +74,7 @@ export function ApiForm<T>({
           if (mutation.isPending) {
             return;
           }
+
           mutation.mutate(new FormData(event.currentTarget));
         }}
       >
@@ -64,14 +85,7 @@ export function ApiForm<T>({
           {children}
         </fieldset>
         <Status error={mutation.isError}>
-          {mutation.error?.message ||
-            (mutation.isPaused
-              ? "You’re offline. Waiting for a connection…"
-              : mutation.isPending
-                ? pending
-                : mutation.isSuccess
-                  ? success
-                  : null)}
+          {mutation.error?.message || renderStatus()}
         </Status>
         <noscript>
           Enable JavaScript to make changes. Reading still works without it.
@@ -107,6 +121,19 @@ export function ApiButton<T>({
       }
     },
   });
+
+  function renderStatus() {
+    if (mutation.isPaused) {
+      return "You’re offline. Waiting for a connection…";
+    }
+
+    if (mutation.isSuccess) {
+      return success;
+    }
+
+    return null;
+  }
+
   return (
     <div className="inline-flex flex-col items-start">
       <Button
@@ -119,12 +146,7 @@ export function ApiButton<T>({
         {mutation.isPending ? pending : children}
       </Button>
       <Status error={mutation.isError}>
-        {mutation.error?.message ||
-          (mutation.isPaused
-            ? "You’re offline. Waiting for a connection…"
-            : mutation.isSuccess
-              ? success
-              : null)}
+        {mutation.error?.message || renderStatus()}
       </Status>
     </div>
   );

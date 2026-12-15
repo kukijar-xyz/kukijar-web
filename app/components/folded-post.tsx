@@ -11,6 +11,7 @@ import { Avatar, LinkButton } from "./ui";
 export function FoldedPost({ post }: { post: ThreadData }) {
   const [requested, setRequested] = useState(false);
   const profile = "/@" + post.author?.handle;
+
   return (
     <div className="fold-page">
       <Link to={profile + "/" + post.track?.slug}>

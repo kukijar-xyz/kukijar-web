@@ -13,6 +13,7 @@ export function TrackCard({
 }) {
   const count = track.network ?? 0;
   const others = count - 1;
+
   return (
     <article className="explore-track">
       <Avatar person={track.owner} />

@@ -6,7 +6,8 @@ export function Heading({
   className,
   ...props
 }: ComponentProps<"h1"> & { level?: 1 | 2 | 3 }) {
-  const C = level === 1 ? "h1" : level === 2 ? "h2" : "h3";
+  const C = ({ 1: "h1", 2: "h2", 3: "h3" } as const)[level];
+
   return (
     <C
       {...props}

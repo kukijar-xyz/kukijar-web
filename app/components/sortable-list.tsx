@@ -17,6 +17,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, Card, Row } from "./ui";
+
 export function SortableList<T extends { id: string }>({
   items,
   onChange,
@@ -32,6 +33,7 @@ export function SortableList<T extends { id: string }>({
       coordinateGetter: sortableKeyboardCoordinates,
     }),
   );
+
   return (
     <DndContext
       sensors={sensors}
@@ -64,6 +66,7 @@ export function SortableList<T extends { id: string }>({
     </DndContext>
   );
 }
+
 function SortableItem({
   id,
   index,
@@ -78,6 +81,7 @@ function SortableItem({
   children: ReactNode;
 }) {
   const s = useSortable({ id });
+
   return (
     <div
       ref={s.setNodeRef}

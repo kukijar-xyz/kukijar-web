@@ -13,11 +13,16 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
   const selected = tracks.filter((t) =>
     profile.follow?.tracks?.includes(t.id!),
   );
-  const label = profile.follow?.all
-    ? "Following all tracks"
-    : selected.length
-      ? "Following " + selected.length + " of " + tracks.length + " tracks"
-      : "Follow";
+
+  let label;
+  if (profile.follow?.all) {
+    label = "Following all tracks";
+  } else if (selected.length) {
+    label = "Following " + selected.length + " of " + tracks.length + " tracks";
+  } else {
+    label = "Follow";
+  }
+
   return (
     <Popover.Root
       modal

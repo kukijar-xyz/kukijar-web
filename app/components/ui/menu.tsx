@@ -17,6 +17,7 @@ export function Menu({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+
   return (
     <M.Root open={open} onOpenChange={setOpen}>
       <M.Trigger asChild>{trigger}</M.Trigger>

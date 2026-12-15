@@ -16,6 +16,7 @@ export const reactions = [
   { id: "learned", emoji: "🧠", label: "Learned this" },
   { id: "slop", emoji: "🗑️", label: "Slop" },
 ] as const;
+
 type Kind = (typeof reactions)[number]["id"];
 
 export function ReactionPicker({
@@ -49,12 +50,46 @@ export function ReactionPicker({
     },
   });
   const pending = react.isPending || remove.isPending;
-  const selected = remove.isPending
-    ? null
-    : react.isPending
-      ? react.variables
-      : mine;
+
+  let selected;
+  if (remove.isPending) {
+    selected = null;
+  } else if (react.isPending) {
+    selected = react.variables;
+  } else {
+    selected = mine;
+  }
+
   const current = reactions.find((kind) => kind.id === selected);
+
+  function renderReaction() {
+    if (current) {
+      return (
+        <m.span
+          key={current.id}
+          className="reaction-emoji"
+          aria-hidden="true"
+          initial={
+            reduced || react.isError || react.variables !== current.id
+              ? false
+              : { scale: 0.45, rotate: -16 }
+          }
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 510, damping: 14 }}
+        >
+          {current.emoji}
+        </m.span>
+      );
+    }
+
+    return (
+      <span key="react" className="reaction-empty">
+        <Smile size={16} />
+        React
+      </span>
+    );
+  }
+
   return (
     <>
       <DropdownMenu.Root>
@@ -73,27 +108,7 @@ export function ReactionPicker({
                 : "React"
             }
           >
-            {current ? (
-              <m.span
-                key={current.id}
-                className="reaction-emoji"
-                aria-hidden="true"
-                initial={
-                  reduced || react.isError || react.variables !== current.id
-                    ? false
-                    : { scale: 0.45, rotate: -16 }
-                }
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: "spring", stiffness: 510, damping: 14 }}
-              >
-                {current.emoji}
-              </m.span>
-            ) : (
-              <span key="react" className="reaction-empty">
-                <Smile size={16} />
-                React
-              </span>
-            )}
+            {renderReaction()}
           </Button>
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
@@ -124,12 +139,16 @@ export function ReactionPicker({
                     if (kind.id === mine) {
                       setReason(null);
                       remove.mutate();
+
                       return;
                     }
+
                     if (kind.id === "slop") {
                       setReason("");
+
                       return;
                     }
+
                     setReason(null);
                     react.mutate(kind.id);
                   }}

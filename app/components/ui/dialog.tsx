@@ -8,8 +8,10 @@ import { cn } from "./cn";
 import { Row } from "./row";
 
 const overlay = "fixed inset-0 z-40 bg-(--bg-sheet-overlay)";
+
 const dialog =
   "fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[85dvh] max-w-lg -translate-y-1/2 overflow-auto rounded-card border border-line bg-card p-6 shadow-xl";
+
 export function Dialog({
   className,
   title,
@@ -32,6 +34,7 @@ export function Dialog({
   const [localOpen, setLocalOpen] = useState(false);
   const open = controlledOpen ?? localOpen;
   const setOpen = onOpenChange ?? setLocalOpen;
+
   return (
     <D.Root open={open} onOpenChange={setOpen}>
       {trigger && <D.Trigger asChild>{trigger}</D.Trigger>}

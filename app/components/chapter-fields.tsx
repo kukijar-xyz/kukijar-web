@@ -2,12 +2,17 @@ import { LockKeyhole, Plus, Trash2 } from "lucide-react";
 import { SortableList } from "./sortable-list";
 import { date } from "./posts";
 import { Button } from "./ui";
+
 export type ChapterInput = { id: string; title: string; open?: boolean };
+
 export function dayOfRead(start: string, offset: number) {
-  return start
-    ? date(new Date(Date.parse(start) + offset * 86400000).toISOString())
-    : "";
+  if (start) {
+    return date(new Date(Date.parse(start) + offset * 86400000).toISOString());
+  }
+
+  return "";
 }
+
 export function ChapterFields({
   chapters,
   setChapters,
@@ -21,6 +26,7 @@ export function ChapterFields({
 }) {
   const locked = chapters.filter((c) => c.open);
   const upcoming = chapters.filter((c) => !c.open);
+
   function row(chapter: ChapterInput, index: number) {
     return (
       <div className="chapter-field">
@@ -36,9 +42,13 @@ export function ChapterFields({
           pattern=".*\S.*"
           onChange={(e) =>
             setChapters(
-              chapters.map((c) =>
-                c.id === chapter.id ? { ...c, title: e.target.value } : c,
-              ),
+              chapters.map((c) => {
+                if (c.id === chapter.id) {
+                  return { ...c, title: e.target.value };
+                }
+
+                return c;
+              }),
             )
           }
         />
@@ -64,6 +74,7 @@ export function ChapterFields({
       </div>
     );
   }
+
   return (
     <div className="plan-steps chapter-fields">
       {locked.map((chapter, i) => (

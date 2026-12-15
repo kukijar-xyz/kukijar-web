@@ -12,10 +12,13 @@ import {
   useFormAction,
   useNavigation,
 } from "react-router";
+
 export const PendingContext = createContext(false);
+
 export function usePendingForm() {
   return useContext(PendingContext);
 }
+
 export function Form({
   children,
   ...props
@@ -30,14 +33,19 @@ export function Form({
     { error?: string; saved?: boolean; field?: string } | undefined;
   useEffect(() => {
     if (data?.error) {
-      const field = data.field
-        ? ref.current?.elements.namedItem(data.field)
-        : null;
+      let field;
+      if (data.field) {
+        field = ref.current?.elements.namedItem(data.field);
+      } else {
+        field = null;
+      }
+
       if (field instanceof HTMLElement) {
         field.focus();
       }
     }
   }, [data]);
+
   return (
     <PendingContext.Provider value={busy}>
       <RouterForm {...props} ref={ref} aria-busy={busy}>
@@ -51,6 +59,7 @@ export function Form({
     </PendingContext.Provider>
   );
 }
+
 export function FormFeedback({
   error,
   success,
@@ -58,13 +67,21 @@ export function FormFeedback({
   error?: string;
   success?: ReactNode;
 }) {
-  return error ? (
-    <p role="alert" className="text-sm text-danger">
-      {error}
-    </p>
-  ) : success ? (
-    <p role="status" className="text-sm text-success">
-      {success}
-    </p>
-  ) : null;
+  if (error) {
+    return (
+      <p role="alert" className="text-sm text-danger">
+        {error}
+      </p>
+    );
+  }
+
+  if (success) {
+    return (
+      <p role="status" className="text-sm text-success">
+        {success}
+      </p>
+    );
+  }
+
+  return null;
 }

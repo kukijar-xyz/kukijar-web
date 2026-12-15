@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { X } from "lucide-react";
 import { Button, Input } from "./ui";
+
 export function Topics({
   selected,
   setSelected,
@@ -14,15 +15,38 @@ export function Topics({
 }) {
   const [query, setQuery] = useState("");
   const pendingTopic = query.trim().replace(/\s+/g, " ");
-  const chosen =
+
+  let chosen;
+  if (
     pendingTopic &&
     !selected.some((t) => t.toLowerCase() === pendingTopic.toLowerCase())
-      ? [...selected, pendingTopic]
-      : selected;
+  ) {
+    chosen = [...selected, pendingTopic];
+  } else {
+    chosen = selected;
+  }
+
   const addTopic = () => {
     setSelected(chosen);
     setQuery("");
   };
+
+  function renderTopicHint() {
+    if (selected.length === 3) {
+      return (
+        <>
+          That’s 3, the most a track can have.
+          <span className="hidden desktop:inline">
+            {" "}
+            Remove one to pick another.
+          </span>
+        </>
+      );
+    }
+
+    return "Press Enter or comma to add a topic.";
+  }
+
   return (
     <fieldset className="track-topics">
       {chosen.map((t) => (
@@ -61,10 +85,12 @@ export function Topics({
               if (e.nativeEvent.isComposing) {
                 return;
               }
+
               if (e.key === "Enter" || e.key === ",") {
                 e.preventDefault();
                 addTopic();
               }
+
               if (e.key === "Backspace" && !query) {
                 setSelected(selected.slice(0, -1));
               }
@@ -79,20 +105,7 @@ export function Topics({
             ))}
         </datalist>
       </div>
-      <p id="topic-help">
-        {help ??
-          (selected.length === 3 ? (
-            <>
-              That’s 3, the most a track can have.
-              <span className="hidden desktop:inline">
-                {" "}
-                Remove one to pick another.
-              </span>
-            </>
-          ) : (
-            "Press Enter or comma to add a topic."
-          ))}
-      </p>
+      <p id="topic-help">{help ?? renderTopicHint()}</p>
     </fieldset>
   );
 }

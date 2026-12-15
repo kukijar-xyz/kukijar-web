@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { authorColor } from "./ui/colors";
+
 export function ColorSwatches({
   colors,
   color,

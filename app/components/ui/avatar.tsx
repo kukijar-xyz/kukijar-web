@@ -1,6 +1,13 @@
 import { authorColor, contrastInk } from "./colors";
 import { cn } from "./cn";
 
+const sizes = {
+  tile: "avatar-tile",
+  profile: "size-18 rounded-2xl text-2xl desktop:size-22",
+  small: "size-7 rounded-full text-xs",
+  default: "avatar-post",
+};
+
 export function Avatar({
   person,
   size = "default",
@@ -19,11 +26,26 @@ export function Avatar({
     .trim()
     .split(/\s+/)
     .slice(0, 2);
-  const initials =
-    words.length === 1
-      ? Array.from(words[0]).slice(0, 2).join("")
-      : words.map((x) => Array.from(x)[0]).join("");
+
+  let initials: string;
+  if (words.length === 1) {
+    initials = Array.from(words[0]).slice(0, 2).join("");
+  } else {
+    initials = words.map((x) => Array.from(x)[0]).join("");
+  }
+
   const color = authorColor(person?.color);
+
+  function renderContent() {
+    if (person?.photo_url) {
+      return (
+        <img src={person.photo_url} alt="" className="size-full object-cover" />
+      );
+    }
+
+    return initials.toUpperCase();
+  }
+
   return (
     <span
       style={
@@ -38,20 +60,10 @@ export function Avatar({
       className={cn(
         "inline-flex shrink-0 items-center justify-center overflow-hidden font-bold",
         tint && "avatar-tint",
-        size === "tile"
-          ? "avatar-tile"
-          : size === "profile"
-            ? "size-18 rounded-2xl text-2xl desktop:size-22"
-            : size === "small"
-              ? "size-7 rounded-full text-xs"
-              : "avatar-post",
+        sizes[size],
       )}
     >
-      {person?.photo_url ? (
-        <img src={person.photo_url} alt="" className="size-full object-cover" />
-      ) : (
-        initials.toUpperCase()
-      )}
+      {renderContent()}
     </span>
   );
 }

@@ -13,6 +13,7 @@ export function Reactors({ post }: { post: ThreadData }) {
   const visible = people.filter(
     (person) => person.kind !== "slop" && (!filter || person.kind === filter),
   );
+
   return (
     <Dialog
       sheet
@@ -59,6 +60,7 @@ export function Reactors({ post }: { post: ThreadData }) {
         <ul>
           {visible.map((person) => {
             const kind = positive.find((k) => k.id === person.kind);
+
             return (
               <li key={person.handle}>
                 <Link to={"/@" + person.handle}>

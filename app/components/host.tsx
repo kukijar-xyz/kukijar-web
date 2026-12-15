@@ -7,18 +7,34 @@ import { ApiButton } from "./api-form";
 import { BookCover } from "./book-cover";
 import { date } from "./posts";
 import { Avatar, Button, Confirm } from "./ui";
+
 type Read = Schema<"ReadPage">;
+
 export function Host({ read, children }: { read: Read; children?: ReactNode }) {
   const [search] = useSearchParams();
-  const tab = children
-    ? "chapters"
-    : search.get("host") === "members"
-      ? "members"
-      : "requests";
+
+  let tab: "chapters" | "members" | "requests";
+  if (children) {
+    tab = "chapters";
+  } else if (search.get("host") === "members") {
+    tab = "members";
+  } else {
+    tab = "requests";
+  }
+
   const path = "/reads/" + read.slug;
   const count = read.requests?.length ?? 0;
   const current = read.chapter_list?.find((c) => c.n === read.current);
   const full = read.members === read.cap;
+
+  function renderPanel() {
+    if (tab === "members") {
+      return <Members read={read} />;
+    }
+
+    return <Requests read={read} />;
+  }
+
   return (
     <div className="club-page host-page">
       <Link className="club-back" to={path}>
@@ -81,12 +97,7 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
             Chapters
           </Link>
         </nav>
-        {children ??
-          (tab === "members" ? (
-            <Members read={read} />
-          ) : (
-            <Requests read={read} />
-          ))}
+        {children ?? renderPanel()}
       </section>
       {!read.ended && (
         <section className="host-end">
@@ -125,10 +136,25 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
     </div>
   );
 }
+
 function Requests({ read }: { read: Read }) {
   const requests = read.requests ?? [];
   const full = read.members === read.cap;
   const last = read.chapter_list?.at(-1);
+
+  function renderRequestCount() {
+    if (requests.length === 0) {
+      return "No pending requests.";
+    }
+
+    return (
+      (requests.length === 1
+        ? "1 person asked to join."
+        : requests.length + " people asked to join.") +
+      " Only you see their answers, and each answer is deleted when you decide."
+    );
+  }
+
   return (
     <div className="host-list">
       {full && (
@@ -137,16 +163,10 @@ function Requests({ read }: { read: Read }) {
           leaves or you remove someone. You can still decline.
         </p>
       )}
-      <p>
-        {requests.length === 0
-          ? "No pending requests."
-          : (requests.length === 1
-              ? "1 person asked to join."
-              : requests.length + " people asked to join.") +
-            " Only you see their answers, and each answer is deleted when you decide."}
-      </p>
+      <p>{renderRequestCount()}</p>
       {requests.map((q) => {
         const params = { path: { slug: read.slug!, user: q.user_id! } };
+
         return (
           <article key={q.user_id}>
             <header>
@@ -208,8 +228,10 @@ function Requests({ read }: { read: Read }) {
     </div>
   );
 }
+
 function Members({ read }: { read: Read }) {
   const left = (read.cap ?? 0) - (read.members ?? 0);
+
   return (
     <div className="host-list">
       <p>

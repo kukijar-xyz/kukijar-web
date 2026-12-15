@@ -18,6 +18,7 @@ export function Confirm({
   children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
+
   return (
     <A.Root open={open} onOpenChange={setOpen}>
       <A.Trigger asChild>{trigger}</A.Trigger>

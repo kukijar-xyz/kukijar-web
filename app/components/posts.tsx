@@ -16,6 +16,7 @@ import { useViewer } from "../routes/app";
 import { PostContent } from "./post-content";
 import { ReactionPicker } from "./reaction-picker";
 import { Avatar, Button, LinkButton, Row, Status, TextLink } from "./ui";
+
 export function postPath(post: { id?: string; share_url?: string }) {
   try {
     const path = new URL(post.share_url || "", "https://kukijar.invalid")
@@ -26,8 +27,10 @@ export function postPath(post: { id?: string; share_url?: string }) {
   } catch {
     /* Use the immutable id if a share URL is absent. */
   }
+
   return "/p/" + encodeURIComponent(post.id || "");
 }
+
 export function PostCard({
   post,
   onTrack = false,
@@ -58,6 +61,7 @@ export function PostCard({
       </button>
     );
   }
+
   return (
     <article className="post-card">
       <TextLink
@@ -109,6 +113,7 @@ export function PostCard({
     </article>
   );
 }
+
 const longTime = new Intl.RelativeTimeFormat("en");
 
 export function relativeDate(
@@ -118,6 +123,7 @@ export function relativeDate(
   if (!value) {
     return "";
   }
+
   const minutes = Math.max(
     0,
     Math.floor((Date.now() - Date.parse(value)) / 60000),
@@ -125,30 +131,48 @@ export function relativeDate(
   if (minutes < 1) {
     return "now";
   }
+
   if (minutes < 60) {
-    return style === "long"
-      ? longTime.format(-minutes, "minute")
-      : `${minutes}m`;
+    if (style === "long") {
+      return longTime.format(-minutes, "minute");
+    }
+
+    return `${minutes}m`;
   }
+
   if (minutes < 1440) {
     const count = Math.floor(minutes / 60);
-    return style === "long" ? longTime.format(-count, "hour") : `${count}h`;
+    if (style === "long") {
+      return longTime.format(-count, "hour");
+    }
+
+    return `${count}h`;
   }
+
   if (minutes < 10080) {
     const count = Math.floor(minutes / 1440);
-    return style === "long" ? longTime.format(-count, "day") : `${count}d`;
+    if (style === "long") {
+      return longTime.format(-count, "day");
+    }
+
+    return `${count}d`;
   }
+
   return date(value);
 }
+
 export function date(value?: string) {
-  return value
-    ? new Date(value).toLocaleDateString("en", {
-        day: "numeric",
-        month: "short",
-        timeZone: "UTC",
-      })
-    : "";
+  if (value) {
+    return new Date(value).toLocaleDateString("en", {
+      day: "numeric",
+      month: "short",
+      timeZone: "UTC",
+    });
+  }
+
+  return "";
 }
+
 export function ReactBar({
   post,
   children,
@@ -160,10 +184,13 @@ export function ReactBar({
   const revalidator = useRevalidator();
   const params = { path: { id: post.id! } };
   const bookmark = useMutation({
-    mutationFn: async (save: boolean) =>
-      save
-        ? client.PUT("/api/v1/posts/{id}/save", { params })
-        : client.DELETE("/api/v1/posts/{id}/save", { params }),
+    mutationFn: async (save: boolean) => {
+      if (save) {
+        return client.PUT("/api/v1/posts/{id}/save", { params });
+      }
+
+      return client.DELETE("/api/v1/posts/{id}/save", { params });
+    },
     onSuccess: async () => {
       await revalidator.revalidate();
     },
@@ -175,24 +202,31 @@ export function ReactBar({
     if (!copied) {
       return;
     }
+
     const timeout = setTimeout(() => setCopied(false), 1600);
+
     return () => clearTimeout(timeout);
   }, [copied]);
+
   async function share() {
     const url = new URL(postPath(post), location.origin).href;
     setManualLink("");
     if (navigator.share) {
       try {
         await navigator.share({ url });
+
         return;
       } catch (error) {
         if (error instanceof Error && error.name === "AbortError") {
           return;
         }
+
         setManualLink(url);
+
         return;
       }
     }
+
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -200,22 +234,64 @@ export function ReactBar({
       setManualLink(url);
     }
   }
+
+  function renderReactions() {
+    if (me) {
+      return (
+        <ReactionPicker
+          key={post.id}
+          id={post.id!}
+          mine={post.reactions?.mine}
+        />
+      );
+    }
+
+    return (
+      <LinkButton to="/login" variant="ghost">
+        <Smile size={16} />
+        React
+      </LinkButton>
+    );
+  }
+
+  function renderSaveButton() {
+    if (me) {
+      return (
+        <Button
+          variant="ghost"
+          className="bookmark-toggle"
+          aria-label={saved ? "Unsave kuki" : "Save kuki"}
+          aria-pressed={saved}
+          aria-busy={bookmark.isPending}
+          disabled={bookmark.isPending}
+          onClick={() => bookmark.mutate(!saved)}
+        >
+          <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
+          {saved ? "Saved" : "Save"}
+        </Button>
+      );
+    }
+
+    return (
+      <LinkButton to="/login" variant="ghost">
+        <Bookmark size={17} />
+        Save
+      </LinkButton>
+    );
+  }
+
+  function renderShareIcon() {
+    if (copied) {
+      return <Check size={17} />;
+    }
+
+    return <Share size={17} />;
+  }
+
   return (
     <div className="post-actions">
       <div className="post-actions-row">
-        {!post.own &&
-          (me ? (
-            <ReactionPicker
-              key={post.id}
-              id={post.id!}
-              mine={post.reactions?.mine}
-            />
-          ) : (
-            <LinkButton to="/login" variant="ghost">
-              <Smile size={16} />
-              React
-            </LinkButton>
-          ))}
+        {!post.own && renderReactions()}
         <div className="reaction-summary">
           <span className="reaction-top">
             {post.reactions?.top?.map((reaction) => (
@@ -226,32 +302,14 @@ export function ReactBar({
         </div>
         {children}
         <span className="post-actions-spacer" />
-        {me ? (
-          <Button
-            variant="ghost"
-            className="bookmark-toggle"
-            aria-label={saved ? "Unsave kuki" : "Save kuki"}
-            aria-pressed={saved}
-            aria-busy={bookmark.isPending}
-            disabled={bookmark.isPending}
-            onClick={() => bookmark.mutate(!saved)}
-          >
-            <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
-            {saved ? "Saved" : "Save"}
-          </Button>
-        ) : (
-          <LinkButton to="/login" variant="ghost">
-            <Bookmark size={17} />
-            Save
-          </LinkButton>
-        )}
+        {renderSaveButton()}
         <Button
           variant="ghost"
           className="share-post"
           aria-label={copied ? "Link copied" : "Share"}
           onClick={share}
         >
-          {copied ? <Check size={17} /> : <Share size={17} />}
+          {renderShareIcon()}
           Share
         </Button>
       </div>
@@ -274,6 +332,7 @@ export function ReactBar({
     </div>
   );
 }
+
 export function Activity({ weeks = [] }: { weeks?: boolean[] }) {
   return (
     <Row
@@ -296,9 +355,14 @@ export function Activity({ weeks = [] }: { weeks?: boolean[] }) {
     </Row>
   );
 }
+
 export function Pagination({ next }: { next?: string }) {
   const { pathname, search } = useLocation();
   const q = new URLSearchParams(search);
   q.set("cursor", next || "");
-  return next ? <LinkButton to={pathname + "?" + q}>Older</LinkButton> : null;
+  if (next) {
+    return <LinkButton to={pathname + "?" + q}>Older</LinkButton>;
+  }
+
+  return null;
 }

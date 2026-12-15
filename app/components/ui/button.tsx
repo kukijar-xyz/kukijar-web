@@ -7,10 +7,12 @@ import { cn } from "./cn";
 
 type ButtonProps = ComponentProps<"button"> &
   VariantProps<typeof buttonStyles> & { asChild?: boolean };
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   function Button({ asChild, variant, size, className, ...props }, ref) {
     const pending = usePendingForm();
     const C = asChild ? Slot.Root : "button";
+
     return (
       <C
         ref={ref}

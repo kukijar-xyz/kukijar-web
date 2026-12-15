@@ -17,8 +17,10 @@ export function ReaderRail({
   if (!track) {
     return null;
   }
+
   const path = "/@" + author?.handle + "/" + track.slug;
   const color = authorColor(author?.color);
+
   return (
     <div className="reader-rail">
       <section className="reader-about">

@@ -10,6 +10,7 @@ export function PostContent({ html }: { html?: string }) {
     if (!root) {
       return;
     }
+
     let cancelled = false;
     const cleanups: (() => void)[] = [];
     if (root.querySelector(".math")) {
@@ -17,6 +18,7 @@ export function PostContent({ html }: { html?: string }) {
         if (cancelled) {
           return;
         }
+
         void import("katex/dist/katex.min.css");
         root.querySelectorAll<HTMLElement>(".math").forEach((el) => {
           const text = el.textContent || "";
@@ -31,6 +33,7 @@ export function PostContent({ html }: { html?: string }) {
         });
       });
     }
+
     root.querySelectorAll("pre").forEach((pre) => {
       const code = pre.querySelector("code");
       const toolbar = document.createElement("div");
@@ -61,6 +64,7 @@ export function PostContent({ html }: { html?: string }) {
       pre.before(toolbar);
       cleanups.push(() => toolbar.remove());
     });
+
     return () => {
       cancelled = true;
       cleanups.forEach((f) => f());
@@ -71,6 +75,7 @@ export function PostContent({ html }: { html?: string }) {
     if (!root) {
       return;
     }
+
     let cancelled = false;
     const cleanups: (() => void)[] = [];
     const diagrams = root.querySelectorAll<HTMLElement>(
@@ -89,6 +94,7 @@ export function PostContent({ html }: { html?: string }) {
           if (!pre || cancelled) {
             continue;
           }
+
           try {
             const { svg } = await mermaid.render(
               "diagram-" + crypto.randomUUID(),
@@ -97,6 +103,7 @@ export function PostContent({ html }: { html?: string }) {
             if (cancelled) {
               break;
             }
+
             const drawing = document.createElement("div");
             drawing.innerHTML = svg;
             drawing.setAttribute("role", "img");
@@ -113,6 +120,7 @@ export function PostContent({ html }: { html?: string }) {
         }
       });
     }
+
     return () => {
       cancelled = true;
       cleanups.forEach((cleanup) => cleanup());
