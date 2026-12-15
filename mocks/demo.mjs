@@ -65,6 +65,9 @@ export function createDemo({ person, author, track, post, drafts }) {
     id: "inference",
     slug: "inference",
     short_title: "Inference Eng.",
+    description:
+      "Serving LLMs fast and cheap: batching, KV cache, quantization. Started September.",
+    cadence: "weekly",
     title: "Learning Inference Engineering",
     owner: orkan,
     status: "active",
@@ -201,6 +204,14 @@ export function createDemo({ person, author, track, post, drafts }) {
       number: 12,
       total: 12,
       read_minutes: 3,
+      topic:
+        topic === inference
+          ? {
+              slug: "inference-engineering",
+              name: "Inference Engineering",
+              others: 14,
+            }
+          : null,
       track: topic,
       html,
       chunks: [{ position: 1, html }],

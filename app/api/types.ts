@@ -16,6 +16,7 @@ export type ThreadData = Schema<"Thread"> & {
   image_urls?: Record<string, string>;
   title?: string;
   read_minutes?: number;
+  track?: { description?: string; cadence?: string };
   step_id?: string;
   step_title?: string;
   deleted?: boolean;

@@ -1,3 +1,4 @@
+import { DomUtils, parseDocument } from "htmlparser2";
 import { Reactors } from "../components/reactors";
 import { FoldedPost } from "../components/folded-post";
 import { ChevronLeft, Ellipsis, Pencil, Trash2, Check } from "lucide-react";
@@ -24,15 +25,20 @@ import {
   Stack,
 } from "../components/ui";
 import { metadata } from "../meta";
-export const loader = ({ request, params }: LoaderFunctionArgs) =>
-  page(async () => ({
-    post: (await result(
+export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
+  page(async () => {
+    const post = (await result(
       api(request).GET("/api/v1/posts/{id}", {
         params: { path: { id: params.id! } },
       }),
-    )) as ThreadData,
-    url: appOrigin(request) + new URL(request.url).pathname,
-  }));
+    )) as ThreadData;
+    const excerpt = DomUtils.innerText(
+      parseDocument(post.chunks?.[0]?.html || "").children,
+    )
+      .trim()
+      .slice(0, 260);
+    return { post, excerpt, url: appOrigin(request) + url.pathname };
+  });
 export const meta = ({
   loaderData: data,
 }: {
@@ -175,11 +181,18 @@ export default function Post() {
               {p.prev.excerpt}
             </Link>
           )}
-          {p.next && (
+          {p.next ? (
             <Link to={"/p/" + p.next.id}>
               <span>Next in track →</span>
               {p.next.excerpt}
             </Link>
+          ) : (
+            <div className="no-next">
+              <span>Next in track →</span>
+              {p.following || p.own
+                ? "Nothing yet"
+                : "Nothing yet · follow to get it"}
+            </div>
           )}
         </nav>
       )}
