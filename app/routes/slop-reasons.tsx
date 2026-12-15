@@ -6,6 +6,11 @@ import { api, requireViewer, result } from "../api/http.server";
 import { relativeDate } from "../components/posts";
 import { PostContent } from "../components/post-content";
 import { useViewer } from "./app";
+import policies from "../content/policies.json";
+
+const foldingRule = policies.rules.find((rule) => rule.title === "Folding")!
+  .paragraphs[0];
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -89,7 +94,7 @@ export default function Reasons() {
         );
       })}
       <footer>
-        A kuki folds once enough trusted readers mark it as slop.{" "}
+        {foldingRule}{" "}
         <Link to="/rules#folding">
           How folding works<span> →</span>
         </Link>
