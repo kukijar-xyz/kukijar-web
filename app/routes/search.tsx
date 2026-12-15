@@ -5,7 +5,7 @@ import { api, requireViewer, result } from "../api/http.server";
 import { FollowButton } from "../components/follow-button";
 import { Activity, relativeDate } from "../components/posts";
 import { RailSearch } from "../components/shell";
-import { Avatar, Card, TextLink } from "../components/ui";
+import { TabLink, Avatar, Card, TextLink } from "../components/ui";
 import { metadata } from "../meta";
 
 const filters = {
@@ -99,13 +99,13 @@ export default function Search() {
         </div>
         <nav aria-label="Result type">
           {Object.entries(filters).map(([value, label]) => (
-            <Link
+            <TabLink
               key={value}
               aria-current={type === value ? "page" : undefined}
               to={url(value)}
             >
               {label}
-            </Link>
+            </TabLink>
           ))}
         </nav>
         <p>Best match first · tracks ranked by effort, not popularity</p>

@@ -406,8 +406,11 @@
 }
 .feed-filters nav [aria-current] {
   color: var(--ink);
-  border-color: currentColor;
   font-weight: 700;
+}
+.feed-filters .tab-indicator {
+  height: 3px;
+  bottom: -3px;
 }
 .feed-filters > a {
   width: 44px;

@@ -1,3 +1,5 @@
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useMutation } from "@tanstack/react-query";
 import {
   FoldVertical,
@@ -266,7 +268,17 @@ export function ReactBar({
           disabled={bookmark.isPending}
           onClick={() => bookmark.mutate(!saved)}
         >
-          <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
+          <AnimatePresence initial={false}>
+            <m.span
+              key={String(saved)}
+              className="inline-flex"
+              initial={{ scale: 0.72, rotate: -16, y: 2 }}
+              animate={{ scale: 1, rotate: 0, y: 0 }}
+              transition={{ type: "spring", stiffness: 620, damping: 19 }}
+            >
+              <Bookmark size={17} fill={saved ? "currentColor" : "none"} />
+            </m.span>
+          </AnimatePresence>
           {saved ? "Saved" : "Save"}
         </Button>
       );
@@ -282,7 +294,16 @@ export function ReactBar({
 
   function renderShareIcon() {
     if (copied) {
-      return <Check size={17} />;
+      return (
+        <m.span
+          className="inline-flex"
+          initial={{ scale: 0.6, rotate: -18 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 540, damping: 20 }}
+        >
+          <Check size={17} />
+        </m.span>
+      );
     }
 
     return <Share size={17} />;

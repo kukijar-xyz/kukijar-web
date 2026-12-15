@@ -1,3 +1,4 @@
+import { panelMotion } from "./motion";
 import { X } from "lucide-react";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
@@ -51,9 +52,8 @@ export function Dialog({
             </D.Overlay>
             <D.Content forceMount asChild>
               <m.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
+                {...panelMotion}
+                initial={sheet ? { opacity: 0, y: 32 } : panelMotion.initial}
                 className={cn(
                   dialog,
                   sheet &&

@@ -1,3 +1,4 @@
+import { panelMotion } from "./motion";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { DropdownMenu as M } from "radix-ui";
@@ -26,9 +27,8 @@ export function Menu({
           <M.Portal forceMount>
             <M.Content forceMount asChild sideOffset={6} {...contentProps}>
               <m.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
+                {...panelMotion}
+                initial={{ opacity: 0, scale: 0.94, y: -3 }}
                 style={{
                   transformOrigin:
                     "var(--radix-dropdown-menu-content-transform-origin)",

@@ -23,6 +23,7 @@ export { Select } from "./select";
 export { Stack } from "./stack";
 export { Status } from "./status";
 export { Switch } from "./switch";
+export { TabLink } from "./tab-link";
 export { Tabs } from "./tabs";
 export { Text } from "./text";
 export { Textarea } from "./textarea";

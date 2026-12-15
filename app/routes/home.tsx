@@ -8,6 +8,7 @@ import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
 import { Pagination, PostCard } from "../components/posts";
 import {
+  TabLink,
   Card,
   Heading,
   LinkButton,
@@ -84,17 +85,17 @@ export default function Home() {
         <>
           <div className="feed-filters">
             <nav aria-label="Tracks you follow">
-              <Link to="/" aria-current={!track ? "page" : undefined}>
+              <TabLink to="/" aria-current={!track ? "page" : undefined}>
                 All followed
-              </Link>
+              </TabLink>
               {following?.map((item) => (
-                <Link
+                <TabLink
                   key={item.id}
                   to={"/?track=" + item.id}
                   aria-current={item.id === track ? "page" : undefined}
                 >
                   {item.short_title || item.title}
-                </Link>
+                </TabLink>
               ))}
             </nav>
             <Link to="/following" aria-label="Manage what you follow">

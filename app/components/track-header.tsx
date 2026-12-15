@@ -20,7 +20,7 @@ import { Link, useRevalidator } from "react-router";
 import { client } from "../api/client";
 import type { Schema } from "../api/types";
 import { FollowButton } from "./follow-button";
-import { Avatar, Status } from "./ui";
+import { TabLink, Avatar, Status } from "./ui";
 
 type TrackInfo = {
   track?: Schema<"TrackDetail">;
@@ -132,15 +132,15 @@ export function TrackHeader({
           </div>
         )}
         <nav aria-label="Track sections">
-          <Link to={base} aria-current={!roadmap ? "page" : undefined}>
+          <TabLink to={base} aria-current={!roadmap ? "page" : undefined}>
             Kukis
-          </Link>
-          <Link
+          </TabLink>
+          <TabLink
             to={base + "/roadmap"}
             aria-current={roadmap ? "page" : undefined}
           >
             Roadmap
-          </Link>
+          </TabLink>
         </nav>
       </header>
     </>

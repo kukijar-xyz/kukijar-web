@@ -15,7 +15,7 @@ import type { ReactNode } from "react";
 import { Link } from "react-router";
 import type { Schema } from "../api/types";
 import { useAppContext } from "../context";
-import { Avatar } from "./ui";
+import { TabLink, Avatar } from "./ui";
 
 export function ProfileHeader({
   profile,
@@ -86,21 +86,24 @@ export function ProfileHeader({
       {standing && <ProfileStanding standing={standing} />}
       {tab && (
         <nav className="profile-tabs" aria-label="Profile">
-          <Link
+          <TabLink
             aria-current={tab === "Tracks" ? "page" : undefined}
             to={"/@" + profile.handle}
           >
             Tracks
-          </Link>
-          <Link
+          </TabLink>
+          <TabLink
             aria-current={tab === "Drafts" ? "page" : undefined}
             to="/drafts"
           >
             Drafts <Lock size={11} />
-          </Link>
-          <Link aria-current={tab === "Saved" ? "page" : undefined} to="/saved">
+          </TabLink>
+          <TabLink
+            aria-current={tab === "Saved" ? "page" : undefined}
+            to="/saved"
+          >
             Saved <Lock size={11} />
-          </Link>
+          </TabLink>
           {tab === "Tracks" && (
             <Link className="new-track" to="/tracks/new">
               <Plus size={14} />

@@ -132,7 +132,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
       }
 
       return (
-        <span className={active(n.to) ? "nav-avatar active" : "nav-avatar"}>
+        <span className="nav-avatar">
           <Avatar person={me!} size="small" tint />
         </span>
       );

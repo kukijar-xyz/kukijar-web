@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { TabLink } from "./tab-link";
 import { cn } from "./cn";
 
 export function Tabs({
@@ -14,19 +14,19 @@ export function Tabs({
       className="flex min-h-13 gap-5 overflow-x-auto border-b border-line"
     >
       {items.map((x) => (
-        <Link
+        <TabLink
           key={x.value}
           to={x.to}
           aria-current={x.value === value ? "page" : undefined}
           className={cn(
-            "flex shrink-0 items-center border-b-3 px-1 text-sm font-semibold",
+            "flex shrink-0 items-center border-b-2 px-1 text-sm font-semibold",
             x.value === value
-              ? "border-ink text-ink"
+              ? "border-transparent text-ink"
               : "border-transparent text-secondary",
           )}
         >
           {x.label}
-        </Link>
+        </TabLink>
       ))}
     </nav>
   );

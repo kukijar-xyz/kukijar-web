@@ -546,6 +546,16 @@ test("notification switches save immediately and restore the last saved value on
   await page.goto("/notifications");
   const followers = page.getByRole("switch", { name: "New followers" });
   await expect(page.getByRole("switch")).toHaveCount(3);
+
+  const thumbOffset = () =>
+    followers.evaluate((button) => {
+      const thumb = button.querySelector("span")!;
+      return Math.round(
+        thumb.getBoundingClientRect().left -
+          button.getBoundingClientRect().left,
+      );
+    });
+  await expect.poll(thumbOffset).toBe(21);
   await expect(
     page
       .getByText("When someone follows one of your tracks or all of them.")
@@ -561,12 +571,14 @@ test("notification switches save immediately and restore the last saved value on
   await followers.click();
   await expect(followers).not.toBeChecked();
   await expect(followers).toBeEnabled();
+  await expect.poll(thumbOffset).toBe(3);
   await page.route(endpoint, (route) =>
     route.fulfill({ status: 503, json: { error: { message: "Try again." } } }),
   );
   await followers.click();
   await expect(page.getByRole("alert")).toHaveText("Try again.");
   await expect(followers).not.toBeChecked();
+  await expect.poll(thumbOffset).toBe(3);
   await page.setViewportSize({ width: 390, height: 844 });
   await page.getByRole("button", { name: "Notification settings" }).click();
   await expect(

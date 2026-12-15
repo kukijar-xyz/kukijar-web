@@ -138,9 +138,9 @@
   padding: 0 3px;
 }
 .track-header nav [aria-current] {
-  border-color: var(--ink);
   color: var(--text);
 }
+
 .track-club {
   display: flex;
   align-items: center;

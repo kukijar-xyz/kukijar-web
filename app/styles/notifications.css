@@ -85,14 +85,11 @@
   display: block;
   width: 20px;
   height: 20px;
-  transform: translateX(3px);
+  --switch-travel: 18px;
+  margin-left: 3px;
   background: var(--bg-card);
   border-radius: 50%;
   box-shadow: 0 1px 2px rgb(var(--shade) / calc(0.25 * var(--shade-k)));
-  transition: transform 0.16s;
-}
-.notice-preference [aria-checked="true"] span {
-  transform: translateX(21px);
 }
 .notifications-page aside footer {
   display: grid;
@@ -147,9 +144,7 @@
 [role="dialog"] .notice-preference [role="switch"] span {
   width: 22px;
   height: 22px;
-}
-[role="dialog"] .notice-preference [aria-checked="true"] span {
-  transform: translateX(23px);
+  --switch-travel: 20px;
 }
 [role="dialog"] .notice-settings + p {
   margin: 10px 0 16px;

@@ -1,3 +1,4 @@
+import { panelMotion } from "./motion";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { AlertDialog as A } from "radix-ui";
@@ -34,12 +35,7 @@ export function Confirm({
               />
             </A.Overlay>
             <A.Content forceMount asChild>
-              <m.div
-                className="confirm-panel"
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-              >
+              <m.div className="confirm-panel" {...panelMotion}>
                 <A.Title>{title}</A.Title>
                 <A.Description>{description}</A.Description>
                 <div className="confirm-actions">

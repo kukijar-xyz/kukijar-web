@@ -6,7 +6,7 @@ import type { Schema } from "../api/types";
 import { ApiButton } from "./api-form";
 import { BookCover } from "./book-cover";
 import { date } from "./posts";
-import { Avatar, Button, Confirm } from "./ui";
+import { TabLink, Avatar, Button, Confirm } from "./ui";
 
 type Read = Schema<"ReadPage">;
 
@@ -78,24 +78,24 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
           </small>
         </h2>
         <nav>
-          <Link
+          <TabLink
             to={path + "?host=requests"}
             aria-current={tab === "requests" ? "page" : undefined}
           >
             Requests {!!count && <b>{count}</b>}
-          </Link>
-          <Link
+          </TabLink>
+          <TabLink
             to={path + "?host=members"}
             aria-current={tab === "members" ? "page" : undefined}
           >
             Members
-          </Link>
-          <Link
+          </TabLink>
+          <TabLink
             to={path + "/chapters/edit"}
             aria-current={tab === "chapters" ? "page" : undefined}
           >
             Chapters
-          </Link>
+          </TabLink>
         </nav>
         {children ?? renderPanel()}
       </section>
