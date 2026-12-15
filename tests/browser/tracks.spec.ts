@@ -73,3 +73,39 @@ test("renaming keeps the existing track link and updates the preview", async ({
   expect((await update).postDataJSON()).not.toHaveProperty("slug");
   await expect(page).toHaveURL(/\/@ada\/learning-topology$/);
 });
+
+for (const width of [390, 1280]) {
+  test(`Only owners can open and filter track followers at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    let requests = 0;
+    await page.route("**/api/v1/tracks/track-1/followers", (route) => {
+      requests++;
+      return route.fulfill({
+        json: {
+          total: 2,
+          all_tracks: 1,
+          people: [
+            { handle: "lee", name: "Lee", all_tracks: true },
+            { handle: "tom", name: "Tom", all_tracks: false },
+          ],
+        },
+      });
+    });
+    await page.goto("/@ada/learning-topology");
+    expect(requests).toBe(0);
+    await page.getByRole("button", { name: "2 followers" }).click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog.getByRole("link")).toHaveCount(2);
+    await dialog.getByRole("button", { name: /Only this track/ }).click();
+    await expect(dialog.getByRole("link")).toHaveCount(1);
+    await dialog.getByRole("searchbox").fill("lee");
+    await expect(dialog.getByText("No followers found.")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await page.goto("/@tom/learning-topology");
+    await expect(page.locator(".track-followers")).toHaveCount(0);
+    expect(requests).toBe(1);
+  });
+}

@@ -597,7 +597,22 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
       if (trackMatch[2] === "followers") {
-        json({ followers: [author] });
+        json({
+          total: 2,
+          all_tracks: 1,
+          people: [
+            {
+              ...author,
+              all_tracks: true,
+              followed_at: "2026-12-01T12:00:00Z",
+            },
+            {
+              ...orkan,
+              all_tracks: false,
+              followed_at: "2026-11-26T12:00:00Z",
+            },
+          ],
+        });
         return true;
       }
     }
@@ -612,6 +627,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           track: item,
           owner: person,
           is_owner: signed,
+          followers: signed ? 2 : null,
           following: false,
           items: [...posts.values()].filter(
             (p) => !p.deleted && p.track.id === item.id,

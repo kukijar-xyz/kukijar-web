@@ -208,10 +208,10 @@ createServer(async (req, res) => {
   if (path.match(/^\/api\/v1\/users\/[^/]+\/tracks\/[^/]+$/)) {
     json({
       track,
-      owner: author,
-      is_owner: demo && signed && path.includes("/ada/"),
+      owner: path.includes("/ada/") ? person : author,
+      is_owner: signed && path.includes("/ada/"),
       following: signed,
-      followers: null,
+      followers: signed && path.includes("/ada/") ? 2 : null,
       items: [post],
     });
     return;

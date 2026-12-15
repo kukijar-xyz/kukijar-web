@@ -20,7 +20,13 @@ export function postPath(post: { id?: string; share_url?: string }) {
   }
   return "/p/" + encodeURIComponent(post.id || "");
 }
-export function PostCard({ post }: { post: PostCardData }) {
+export function PostCard({
+  post,
+  onTrack = false,
+}: {
+  post: PostCardData;
+  onTrack?: boolean;
+}) {
   const path = postPath(post);
   return (
     <article className="post-card">
@@ -47,12 +53,14 @@ export function PostCard({ post }: { post: PostCardData }) {
               {relativeDate(post.created_at)}
             </time>
           </div>
-          <TextLink
-            to={`/@${post.author?.handle}/${post.track?.slug}`}
-            className="post-track"
-          >
-            {post.track?.title}
-          </TextLink>
+          {!onTrack && (
+            <TextLink
+              to={`/@${post.author?.handle}/${post.track?.slug}`}
+              className="post-track"
+            >
+              {post.track?.title}
+            </TextLink>
+          )}
         </div>
         {post.title && (
           <h2>
@@ -68,7 +76,7 @@ export function PostCard({ post }: { post: PostCardData }) {
           <PostContent html={post.html} />
         )}
       </div>
-      <ReactBar post={post} />
+      {!onTrack && <ReactBar post={post} />}
     </article>
   );
 }

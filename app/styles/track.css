@@ -1,0 +1,403 @@
+.track-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  line-height: normal;
+  overflow-wrap: anywhere;
+}
+.track-header,
+.roadmap-panel {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 24px 0;
+}
+.track-mobile-head,
+.followers-panel header button svg:last-child {
+  display: none;
+}
+.track-byline,
+.track-byline a,
+.track-status,
+.track-name,
+.track-tools,
+.track-tools a,
+.track-followers,
+.track-header nav,
+.track-topics,
+.followers-panel header,
+.followers-panel label,
+.follower-list a,
+.follower-filters,
+.followers-panel footer {
+  display: flex;
+  align-items: center;
+}
+.track-byline {
+  gap: 22px;
+  font-size: 14px;
+  color: var(--text-body);
+  min-height: 28px;
+}
+.track-byline a {
+  gap: 8px;
+}
+.track-byline .avatar-post {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+.track-status {
+  margin-left: auto;
+  gap: 6px;
+  font-size: 13px;
+  text-transform: capitalize;
+  color: var(--text);
+}
+.track-status:before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  box-shadow: 0 0 0 3px var(--bg-soft);
+}
+.track-status[data-status="active"]:before {
+  background: var(--activity-on);
+  box-shadow: 0 0 0 3px var(--success-bg);
+}
+.track-status select {
+  appearance: none;
+  field-sizing: content;
+  cursor: pointer;
+}
+.track-rss {
+  color: var(--rx-dope-ring);
+}
+.track-name {
+  margin-top: 12px;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+}
+.track-name h1 {
+  font: 700 30px/1.15 var(--sans);
+  letter-spacing: -0.03em;
+}
+.track-name p {
+  margin-top: 8px;
+  font: 400 15px/1.5 var(--sans);
+  color: var(--text-body);
+}
+.track-name > div + * {
+  flex: none;
+}
+.track-topics {
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.track-topics span {
+  background: var(--bg-soft);
+  padding: 6px 10px;
+  border-radius: 6px;
+  font: 500 13px var(--sans);
+}
+.track-tools {
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 12px 0;
+  font: 500 14px var(--sans);
+}
+.track-tools a,
+.track-followers {
+  gap: 7px;
+  min-height: 32px;
+}
+.track-tools a span {
+  margin-left: -4px;
+}
+.track-followers {
+  margin-left: auto;
+}
+.track-tools :is(a, button):hover,
+.follower-list a:hover {
+  text-decoration: underline;
+}
+.track-header nav {
+  margin: 16px -4px 0;
+  gap: 22px;
+  border-top: 1px solid var(--border-soft);
+}
+.track-header nav a {
+  display: grid;
+  place-items: center;
+  height: 46px;
+  border-bottom: 2px solid transparent;
+  font: 600 15px var(--sans);
+  color: var(--text-muted);
+  padding: 0 3px;
+}
+.track-header nav [aria-current] {
+  border-color: var(--ink);
+  color: var(--text);
+}
+.track-club {
+  display: block;
+  padding: 12px;
+  background: var(--bg-subtle);
+  border-radius: 10px;
+  margin-top: 12px;
+  font-weight: 600;
+}
+.track-club small {
+  display: block;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-size: 11px;
+}
+.followers-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-overlay);
+  z-index: 40;
+}
+.followers-panel {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: min(540px, 96vw);
+  max-height: min(760px, 90dvh);
+  z-index: 41;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border-radius: 16px;
+  box-shadow: 0 16px 56px rgb(var(--shade) / 18%);
+  font: 400 14px var(--sans);
+  overflow: hidden;
+}
+.followers-panel header {
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.followers-panel header h2 {
+  font-size: 18px;
+  font-weight: 700;
+}
+.followers-panel header p {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.followers-panel > p {
+  padding: 14px 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.followers-panel > p svg {
+  display: inline;
+  margin-right: 7px;
+}
+.followers-panel label {
+  margin: 0 20px;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0 12px;
+  min-height: 40px;
+  gap: 10px;
+  color: var(--text-muted);
+}
+.followers-panel input {
+  flex: 1;
+  min-width: 0;
+  color: var(--text);
+  font-size: 15px;
+}
+.follower-filters {
+  gap: 6px;
+  margin: 12px 0 8px;
+  padding: 0 20px;
+  overflow-x: auto;
+  flex: none;
+}
+.follower-filters button {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--border-strong);
+  font: 600 13px var(--sans);
+  border-radius: 24px;
+}
+.follower-filters button[aria-pressed="true"] {
+  background: var(--bg-page);
+  border-color: var(--ink);
+}
+.follower-filters span {
+  color: var(--text-muted);
+  margin-left: 3px;
+}
+.follower-list {
+  overflow: auto;
+  padding: 0 20px;
+}
+.follower-list a {
+  gap: 12px;
+  min-height: 64px;
+  font-size: 15px;
+}
+.follower-list .avatar-post {
+  width: 44px;
+  height: 44px;
+  font-size: 14px;
+}
+.follower-list small {
+  display: block;
+  font-size: 13px;
+  margin-top: 2px;
+}
+.follower-list small,
+.follower-list span:not(.avatar-post),
+.followers-panel footer {
+  color: var(--text-secondary);
+}
+.followers-panel footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--border-soft);
+  gap: 14px;
+  font-size: 13px;
+}
+.followers-panel footer button {
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 14px;
+  flex: none;
+}
+@media (max-width: 760px) {
+  body:has(.track-page) .mobile-header,
+  .track-byline .track-rss,
+  .track-name > div + *,
+  .track-tools a span,
+  .followers-panel header button svg:first-child,
+  .followers-panel > p span,
+  .follower-list div span,
+  .followers-panel footer span,
+  .followers-panel footer:not(:has(button)) {
+    display: none;
+  }
+  .app-shell > main:has(.track-page) {
+    padding-top: 0;
+  }
+  .track-page {
+    gap: 12px;
+  }
+  .track-mobile-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 65px;
+    background: var(--bg-subtle);
+    margin: 0 -12px;
+    padding: 0 20px;
+    border-bottom: 1px solid var(--border);
+  }
+  .track-mobile-head strong {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .track-mobile-head :is(button, a) {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .track-mobile-head .follow-suffix {
+    display: none;
+  }
+  .track-header,
+  .roadmap-panel {
+    padding: 14px 16px 0;
+    border-radius: 16px;
+  }
+  .track-byline {
+    min-height: 22px;
+    font-size: 13px;
+  }
+  .track-name {
+    margin-top: 8px;
+  }
+  .track-name h1 {
+    font-size: 24px;
+  }
+  .track-name p {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+  .track-topics span {
+    padding: 7px 10px;
+  }
+  .track-tools {
+    gap: 4px 16px;
+    margin: 10px 0 8px;
+  }
+  .track-tools a,
+  .track-followers {
+    min-height: 44px;
+  }
+  .track-header nav {
+    gap: 0;
+    margin: 10px 0 0;
+  }
+  .track-header nav a {
+    flex: 1;
+  }
+  .track-header:has([aria-current][href$="/roadmap"]) .track-tools {
+    display: none;
+  }
+  .followers-panel {
+    inset: 0;
+    transform: none;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border-radius: 0;
+  }
+  .followers-panel header {
+    justify-content: flex-start;
+    gap: 14px;
+    padding: 0 16px;
+    min-height: 65px;
+    background: var(--bg-subtle);
+  }
+  .followers-panel header button {
+    order: -1;
+  }
+  .followers-panel header button svg:last-child {
+    display: block;
+  }
+  .followers-panel header h2 {
+    font-size: 16px;
+  }
+  .followers-panel label {
+    margin: 0 16px;
+    min-height: 44px;
+    background: var(--bg-page);
+  }
+  .followers-panel input {
+    font-size: 16px;
+  }
+  .follower-filters {
+    padding: 0 16px;
+    margin: 10px 0;
+  }
+  .follower-filters button {
+    padding: 9px 12px;
+  }
+  .follower-list {
+    padding: 0 16px;
+  }
+  .follower-list a {
+    min-height: 60px;
+  }
+}

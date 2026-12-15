@@ -1,23 +1,8 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
-import { ApiForm } from "../components/api-form";
-import { FollowButton } from "../components/follow-button";
+import { TrackHeader } from "../components/track-header";
 import { Pagination, PostCard } from "../components/posts";
-import {
-  Avatar,
-  Button,
-  Dialog,
-  Heading,
-  LinkButton,
-  Row,
-  Select,
-  Stack,
-  Tabs,
-  Text,
-  TextLink,
-} from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
@@ -35,17 +20,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         },
       }),
     );
-    const followers =
-      detail.is_owner && detail.track?.id
-        ? await result(
-            api(request).GET("/api/v1/tracks/{id}/followers", {
-              params: { path: { id: detail.track.id } },
-            }),
-          )
-        : null;
     return {
       detail,
-      followers,
       url: appOrigin(request) + new URL(request.url).pathname,
     };
   });
@@ -62,84 +38,15 @@ export const meta = ({
     data?.url + "/rss.xml",
   );
 export default function Track() {
-  const { detail: d, followers } = useLoaderData<typeof loader>();
-  const base = `/@${d.owner?.handle}/${d.track?.slug}`;
+  const { detail } = useLoaderData<typeof loader>();
   return (
-    <Stack>
-      <Row className="justify-between">
-        <Row>
-          <Avatar person={d.owner} size="small" />
-          <TextLink to={"/@" + d.owner?.handle}>{d.owner?.name}</TextLink>
-        </Row>
-        <TextLink to={base + "/rss.xml"} reloadDocument>
-          RSS
-        </TextLink>
-      </Row>
-      <Heading>{d.track?.title}</Heading>
-      <Text>{d.track?.description}</Text>
-      {d.is_owner ? (
-        <Row>
-          <LinkButton to={"/write?track=" + d.track?.id} variant="ghost">
-            Post a kuki
-          </LinkButton>
-          <LinkButton to={"/tracks/" + d.track?.id + "/edit"} variant="ghost">
-            Edit track
-          </LinkButton>
-          <Dialog
-            title="Track followers"
-            trigger={
-              <Button variant="ghost">
-                {d.followers} followers · Only you
-              </Button>
-            }
-          >
-            <Stack>
-              {followers?.people?.map((p) => (
-                <TextLink key={p.handle} to={"/@" + p.handle}>
-                  {p.name}
-                </TextLink>
-              ))}
-            </Stack>
-          </Dialog>
-          <ApiForm
-            submit={(form) =>
-              client.PUT("/api/v1/tracks/{id}/status", {
-                params: { path: { id: d.track!.id! } },
-                body: {
-                  status: String(form.get("status")) as
-                    "active" | "paused" | "completed",
-                },
-              })
-            }
-          >
-            <Row>
-              <Select
-                aria-label="Track status"
-                name="status"
-                defaultValue={d.track?.status}
-              >
-                <option value="active">Active</option>
-                <option value="paused">Paused</option>
-                <option value="completed">Completed</option>
-              </Select>
-              <Button type="submit">Save status</Button>
-            </Row>
-          </ApiForm>
-        </Row>
-      ) : (
-        <FollowButton id={d.track!.id!} following={d.following} />
-      )}
-      <Tabs
-        value="kukis"
-        items={[
-          { value: "kukis", label: "Kukis", to: base },
-          { value: "roadmap", label: "Roadmap", to: base + "/roadmap" },
-        ]}
-      />
-      {d.items?.map((p) => (
-        <PostCard key={p.id} post={p} />
+    <div className="track-page">
+      <TrackHeader detail={detail} />
+      {detail.items?.map((post) => (
+        <PostCard key={post.id} post={post} onTrack />
       ))}
-      <Pagination next={d.next} />
-    </Stack>
+      {!detail.items?.length && <p>No kukis on this track yet.</p>}
+      <Pagination next={detail.next} />
+    </div>
   );
 }
