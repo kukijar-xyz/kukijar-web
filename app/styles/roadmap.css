@@ -510,8 +510,14 @@
     bottom: -26px;
   }
   body:has(.plan-editor) .confirm-panel {
+    box-shadow: none;
+    gap: 10px;
     padding-bottom: 32px;
     border-radius: 22px 22px 0 0;
+  }
+  body:has(.plan-editor) .confirm-actions {
+    gap: 10px;
+    margin-top: 6px;
   }
   body:has(.plan-editor) .confirm-panel h2 {
     font-size: 18px;
@@ -555,4 +561,10 @@
 
 body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
   background: var(--bg-list-overlay);
+}
+
+@media (max-width: 760px) {
+  body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
+    background: var(--bg-sheet-overlay);
+  }
 }

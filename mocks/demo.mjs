@@ -59,7 +59,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     handle: "orkan",
     name: "Orkan",
     color: "violet",
-    bio: "ML infra engineer. Learning inference engineering in public.",
+    bio: "Learning how LLMs get served in production. Benchmarks, configs, and the mistakes that cost me a weekend.",
   };
   const inference = {
     id: "inference",
@@ -69,6 +69,11 @@ export function createDemo({ person, author, track, post, drafts }) {
       "Serving LLMs fast and cheap: batching, KV cache, quantization. Started September.",
     cadence: "weekly",
     title: "Learning Inference Engineering",
+    topics: [
+      "Inference engineering",
+      "LLM serving in production",
+      "GPU memory management",
+    ],
     owner: orkan,
     status: "active",
   };
@@ -84,6 +89,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     id: "cuda",
     slug: "cuda",
     title: "Profiling CUDA kernels",
+    topics: ["GPU programming"],
     owner: orkan,
     status: "active",
   };
@@ -163,6 +169,23 @@ export function createDemo({ person, author, track, post, drafts }) {
     measure,
     records,
     cuda,
+    {
+      id: "go-concurrency",
+      slug: "go-concurrency",
+      owner: orkan,
+      title: "Go concurrency patterns",
+      topics: ["Go"],
+      status: "completed",
+    },
+    {
+      id: "reading-ddia",
+      slug: "reading-ddia",
+      owner: orkan,
+      title: "Reading DDIA",
+      topics: ["Distributed systems", "Databases"],
+      status: "paused",
+      club: true,
+    },
     ...discovery.filter((t) => t.id !== inference.id),
   ];
   const followAll = new Set();
@@ -621,7 +644,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       .filter((week) => week >= 0 && week < 12);
     return {
       ...t,
-      club: !!roadmaps.get(t.id)?.club,
+      club: t.club || !!roadmaps.get(t.id)?.club,
       latest_html: items[0]?.html,
       recent_posts: recent.length,
       activity: {
