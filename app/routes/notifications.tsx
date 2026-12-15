@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { useId, useState } from "react";
+import { Fragment, useId, useState } from "react";
 import { useViewer } from "./app";
 import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -8,8 +8,8 @@ import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import type { Schema } from "../api/types";
 import { ApiButton } from "../components/api-form";
-import { PostContent } from "../components/post-content";
-import { Pagination, relativeDate, date } from "../components/posts";
+import { DomUtils, parseDocument } from "htmlparser2";
+import { Pagination, relativeDate } from "../components/posts";
 import {
   Avatar,
   Button,
@@ -24,7 +24,7 @@ import { metadata } from "../meta";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
-    return result(
+    const data = await result(
       api(request).GET("/api/v1/notifications", {
         params: {
           query: {
@@ -34,7 +34,20 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         },
       }),
     );
+    return {
+      ...data,
+      items: data.items?.map(({ post_html, ...item }: Notice) => ({
+        ...item,
+        excerpt: post_html
+          ? DomUtils.innerText(parseDocument(post_html).children).trim()
+          : undefined,
+      })),
+    };
   });
+type Notice = Schema<"Notification"> & {
+  post_title?: string;
+  excerpt?: string;
+};
 export const meta = () =>
   metadata(
     "Notifications · kukijar",
@@ -42,29 +55,95 @@ export const meta = () =>
     undefined,
     true,
   );
-function sentence(n: Schema<"Notification">) {
-  const actors =
-    (n.actors || []).map((a) => a.name).join(", ") +
-    (n.has_more ? " and others" : "");
+function sentence(n: Notice) {
+  const actors = (
+    <>
+      {n.actors?.map((actor, index) => (
+        <Fragment key={actor.handle}>
+          {index > 0 && ", "}
+          <strong>{actor.name}</strong>
+        </Fragment>
+      ))}
+      {n.has_more && " and others"}
+    </>
+  );
+  const title = n.post_title && <strong>“{n.post_title}”</strong>;
   switch (n.kind) {
     case "reaction":
-      return actors + " reacted to your kuki";
+      return (
+        <>
+          {actors} reacted to{" "}
+          {n.post_title ? (
+            <>
+              <span className="notice-long">your kuki</span>
+              <strong className="notice-short">{n.post_title}</strong>
+            </>
+          ) : (
+            "your kuki"
+          )}
+        </>
+      );
     case "follow":
-      return actors + " started following " + n.track?.title;
+      return (
+        <>
+          {actors} started following <strong>{n.track?.title}</strong>
+        </>
+      );
     case "new_track":
-      return actors + " started a new track: " + n.track?.title;
+      return (
+        <>
+          {actors} started <span className="notice-long">a new track: </span>
+          <strong>{n.track?.title}</strong>
+          {n.prompt === "open" && (
+            <>
+              <span className="notice-long">
+                . You follow only some of their tracks, so it isn’t in your feed
+                yet.
+              </span>
+              <span className="notice-short">. Add it to your feed?</span>
+            </>
+          )}
+        </>
+      );
     case "invite_accepted":
-      return actors + " accepted your invite and joined kukijar";
+      return <>{actors} accepted your invite and joined kukijar</>;
     case "slop":
-      return "A reader marked your kuki as slop";
+      return (
+        <>
+          A reader marked{" "}
+          {title ? (
+            <>
+              <span className="notice-long">your kuki </span>
+              {title}
+            </>
+          ) : (
+            "your kuki"
+          )}{" "}
+          as slop
+        </>
+      );
     case "folded":
-      return "Readers folded your kuki";
+      return <>Readers folded {title || "your kuki"}</>;
     case "probation_ended":
-      return "Your probation is over. Your kukis now show on Explore and topic pages, and you have invites to give.";
+      return (
+        <>
+          <strong>Your probation is over.</strong> Your kukis now show on
+          Explore
+          <span className="notice-long">
+            {" "}
+            and topic pages, and you have invites to give
+          </span>
+          .
+        </>
+      );
     case "posting_open":
       return "You can post on kukijar";
     case "club_request":
-      return actors + " asked to join " + n.read?.title;
+      return (
+        <>
+          {actors} asked to join {n.read?.title}
+        </>
+      );
     case "club_approved":
       return "You joined " + n.read?.title;
     case "club_removed":
@@ -218,6 +297,9 @@ export default function Notifications() {
                 if (x.kind === "trust_level" && x.trust) {
                   return <TrustNotice key={x.id} item={x} />;
                 }
+                const timestamp = (
+                  <time dateTime={x.at}>{relativeDate(x.at)}</time>
+                );
                 const path = x.read
                   ? "/reads/" + x.read.slug + (x.chapter ? "/" + x.chapter : "")
                   : x.post_id
@@ -248,30 +330,49 @@ export default function Notifications() {
                       )}
                     </div>
                     <div className="notice-copy">
-                      <TextLink to={path}>{sentence(x)}</TextLink>
-                      {x.post_html && (
-                        <div className="notice-excerpt">
-                          <PostContent html={x.post_html} />
-                        </div>
+                      <div>
+                        <TextLink to={path}>{sentence(x)}</TextLink>
+                        {x.kind !== "reaction" &&
+                          x.kind !== "follow" &&
+                          timestamp}
+                      </div>
+                      {x.kind === "follow" && x.actors?.[0]?.tracks?.length ? (
+                        <small className="notice-long">
+                          {x.actors[0].tracks.join(" · ")}
+                        </small>
+                      ) : null}
+                      {x.kind === "folded" && (
+                        <small>
+                          It stays on your track, collapsed in feeds. Open it to
+                          read the reasons and edit.
+                        </small>
+                      )}
+                      {x.kind === "reaction" && x.excerpt && (
+                        <div className="notice-excerpt">{x.excerpt}</div>
                       )}
                       {x.reason && (
                         <>
                           <blockquote>“{x.reason}”</blockquote>
                           <small>
-                            Only you and moderators see this. The reader who
-                            sent it stays anonymous to you.
+                            Only you and moderators see this.
+                            <span className="notice-long">
+                              {" "}
+                              The reader who sent it stays anonymous to you.
+                            </span>
                           </small>
                         </>
                       )}
-                      <div className="notice-meta">
-                        {x.reactions?.top?.map((kind) => (
-                          <span key={kind.id}>{kind.emoji}</span>
-                        ))}
-                        {x.reactions?.summary}
-                        <time dateTime={x.at}>{date(x.at)}</time>
-                      </div>
+                      {(x.kind === "reaction" || x.kind === "follow") && (
+                        <div className="notice-meta">
+                          {x.reactions?.top?.map((kind) => (
+                            <span key={kind.id}>{kind.emoji}</span>
+                          ))}
+                          {x.reactions?.summary}
+                          {timestamp}
+                        </div>
+                      )}
                       {x.kind === "new_track" && x.prompt === "open" && (
-                        <Row>
+                        <Row className="notice-prompt">
                           <ApiButton
                             action={() =>
                               client.POST("/api/v1/follow-prompts/{track}", {
@@ -283,7 +384,8 @@ export default function Notifications() {
                             pending="Adding…"
                             success="Added to your feed"
                           >
-                            Add to my feed
+                            <span className="notice-long">Add to my feed</span>
+                            <span className="notice-short">Add track</span>
                           </ApiButton>
                           <ApiButton
                             action={() =>
@@ -292,6 +394,7 @@ export default function Notifications() {
                                 body: { add: false },
                               })
                             }
+                            variant="ghost"
                             pending="Dismissing…"
                             success="Dismissed"
                           >
@@ -310,7 +413,10 @@ export default function Notifications() {
       {!n.items?.length && <Text muted>No notifications yet.</Text>}
       <Pagination next={n.next} />
       {n.items?.some((item) => item.kind === "trust_level") && (
-        <p>Only you see your trust level.</p>
+        <p>
+          Only you see your trust level.
+          <span className="notice-long"> It never shows as a number.</span>
+        </p>
       )}
       <p>Notifications older than 90 days are cleared.</p>
       <aside aria-label="Notification settings">
@@ -330,7 +436,7 @@ export default function Notifications() {
     </div>
   );
 }
-function TrustNotice({ item }: { item: Schema<"Notification"> }) {
+function TrustNotice({ item }: { item: Notice }) {
   const { level, why, up, until } = item.trust!;
   const tier = ["", "Rebuilding", "Steady", "Trusted"][level ?? 0];
   const icon = ["", "🌧️", "🌤️", "☀️"][level ?? 0];
@@ -361,9 +467,9 @@ function TrustNotice({ item }: { item: Schema<"Notification"> }) {
           <time dateTime={item.at}>{relativeDate(item.at)}</time>
         </div>
         <p>{description[why ?? "gain"]}</p>
-        {item.post_id && item.post_html && (
+        {item.post_id && (item.post_title || item.excerpt) && (
           <TextLink className="notice-excerpt" to={"/p/" + item.post_id}>
-            <PostContent html={item.post_html} />
+            {item.post_title || item.excerpt}
           </TextLink>
         )}
         {why === "fold" && (

@@ -525,3 +525,30 @@
     border-color: transparent;
   }
 }
+
+@media (min-width: 761px) {
+  body:has(.plan-editor) .confirm-panel {
+    top: min(180px, 20dvh);
+    max-height: 75dvh;
+    translate: none;
+    border: 0;
+    padding: 22px 22px 18px;
+    gap: 10px;
+  }
+  body:has(.plan-editor) .confirm-panel h2 {
+    font-size: 19px;
+    letter-spacing: normal;
+  }
+  body:has(.plan-editor) .confirm-panel p {
+    font-size: 15px;
+  }
+  body:has(.plan-editor) .confirm-actions {
+    margin-top: 8px;
+    gap: 8px;
+  }
+  body:has(.plan-editor) .confirm-actions > button:first-child {
+    padding: 0 14px;
+    border: none;
+    color: var(--text-body);
+  }
+}

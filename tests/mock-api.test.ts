@@ -54,6 +54,14 @@ describe("local demo state", () => {
       expect(feed.following).toHaveLength(add ? 4 : 3);
     },
   );
+  it("persists notification preferences across page loads", async () => {
+    const { call } = demo();
+    const settings = { reactions: false, follows: true, new_tracks: false };
+    await call("PUT", "/api/v1/notifications/settings", settings);
+    expect((await call("GET", "/api/v1/notifications")).body!.settings).toEqual(
+      settings,
+    );
+  });
   it("keeps demo reactions local to each post", async () => {
     const { call } = demo();
     await call("PUT", "/api/v1/posts/measure/reaction", { kind: "insight" });

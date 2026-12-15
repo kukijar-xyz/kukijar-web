@@ -259,10 +259,11 @@
 }
 .reader-step {
   font: 500 13px/1.45 var(--sans);
-  color: var(--text-secondary);
+  color: var(--text-body);
   overflow-wrap: anywhere;
 }
 .reader-step strong {
+  color: var(--text-secondary);
   font-weight: 500;
   text-decoration: underline;
 }

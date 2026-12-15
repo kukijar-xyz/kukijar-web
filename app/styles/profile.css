@@ -615,12 +615,44 @@
 }
 .profile-follow button,
 .profile-follow a {
-  border-radius: 10px;
+  border-radius: 9px;
   min-height: 36px;
+  height: 36px;
+  font-size: 13px;
 }
 .profile-follow [aria-pressed="true"] {
+  border-color: var(--border-dashed);
   background: var(--bg-soft);
 }
+@media (max-width: 760px) {
+  .profile-tracks article:has(.profile-follow) {
+    position: relative;
+  }
+  .profile-tracks article:has(.profile-follow) header {
+    padding-right: 88px;
+  }
+  .profile-follow {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+  }
+  .profile-follow button {
+    border: none;
+    padding: 0;
+    background: none;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .profile-follow [aria-pressed="true"] {
+    background: none;
+  }
+  .profile-follow svg {
+    display: none;
+  }
+}
+
 .follow-picker,
 .probation-progress {
   border-radius: 16px;

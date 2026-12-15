@@ -71,6 +71,11 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
   const { viewer: me } = useAppContext();
   const { pathname } = useLocation();
   const editing = useMatch("/p/:id/edit");
+  const profile = useMatch("/:handle");
+  const track = useMatch("/:handle/:track/*");
+  const visiting = (profile || track)?.params.handle;
+  const otherMember =
+    visiting?.startsWith("@") && visiting !== "@" + me?.handle;
   const nav = [
     { to: "/", label: "Feed", icon: Home },
     { to: "/explore", label: "Explore", icon: Search },
@@ -81,9 +86,12 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
   ];
   const active = (to: string) =>
     pathname === to ||
-    (to === "/" && pathname.startsWith("/p/") && !editing) ||
+    (to === "/" &&
+      ((pathname.startsWith("/p/") && !editing) ||
+        (otherMember && track !== null))) ||
     (to === "/reads" && pathname.startsWith("/reads/")) ||
-    (to === "/explore" && pathname.startsWith("/t/")) ||
+    (to === "/explore" &&
+      (pathname.startsWith("/t/") || (otherMember && profile !== null))) ||
     (to === "/@" + me?.handle &&
       (pathname.startsWith(to + "/") ||
         pathname.startsWith("/tracks/") ||

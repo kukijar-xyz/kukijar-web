@@ -110,6 +110,9 @@
   gap: 10px;
   border-radius: 14px;
 }
+.result-topics strong {
+  font-weight: 600;
+}
 .result-topics a > span {
   display: grid;
   place-items: center;
@@ -376,7 +379,8 @@
     margin: 0;
     padding: 0;
     background: none;
-    font: inherit;
+    color: var(--text-muted);
+    font: 400 13px var(--sans);
   }
   .result-post time:before,
   .result-post-track:before {

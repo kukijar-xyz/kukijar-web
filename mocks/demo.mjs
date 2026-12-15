@@ -1297,10 +1297,50 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({
         items: [
           {
+            id: "notice-1",
+            kind: "reaction",
+            new: true,
+            actors: [orkan, author],
+            has_more: true,
+            post_id: post.id,
+            post_title: post.title,
+            post_html: post.html,
+            reactions: post.reactions,
+            at: ago(1),
+          },
+          {
+            id: "follow",
+            kind: "follow",
+            new: true,
+            actors: [{ ...author, tracks: [measure.title] }],
+            track: { ...track, handle: person.handle },
+            at: ago(3),
+          },
+          ...(showPrompt
+            ? [
+                {
+                  id: "new-track",
+                  kind: "new_track",
+                  new: true,
+                  actors: [orkan],
+                  track: { ...cuda, handle: orkan.handle },
+                  prompt: "open",
+                  at: ago(5),
+                },
+              ]
+            : []),
+          {
+            id: "private-reason",
+            kind: "slop",
+            post_id: "folded",
+            reason: reasons.get("folded")[0].text,
+            at: ago(48),
+          },
+          {
             id: "trusted",
             kind: "trust_level",
             new: true,
-            at: ago(0),
+            at: ago(6),
             trust: { level: 3, up: true },
           },
           {
@@ -1322,16 +1362,6 @@ export function createDemo({ person, author, track, post, drafts }) {
             kind: "trust_level",
             at: ago(72),
             trust: { level: 2, why: "break", up: false },
-          },
-          {
-            id: "notice-1",
-            kind: "reaction",
-            actors: [author],
-            post_id: post.id,
-            post_html: post.html,
-            track,
-            reactions: post.reactions,
-            at: new Date().toISOString(),
           },
         ],
         settings: notificationSettings,

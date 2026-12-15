@@ -222,10 +222,12 @@
   gap: 8px;
   font: 400 15px/1.5 var(--sans);
 }
-.notice-copy > a {
+.notice-copy > a,
+.notice-copy > div > a {
   text-decoration: none;
 }
-.notice-copy > a:hover {
+.notice-copy > a:hover,
+.notice-copy > div > a:hover {
   text-decoration: underline;
 }
 .notice-excerpt {
@@ -233,8 +235,7 @@
   padding: 8px 12px;
   border: 1px solid var(--border-soft);
   border-radius: 10px;
-}
-.notice-excerpt p {
+  color: var(--text-body);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -243,6 +244,8 @@
 }
 .notice-copy blockquote {
   font: italic 16px/1.4 var(--serif);
+  border-left: 3px solid var(--border-strong);
+  padding: 8px 12px;
   color: var(--text-body);
 }
 .notice-meta,
@@ -260,8 +263,66 @@
   align-items: center;
   gap: 4px;
 }
-.notice-meta time {
-  margin-left: auto;
+@media (min-width: 761px) {
+  .notice-meta {
+    gap: 8px;
+  }
+  .notice-meta > span {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--bg-card);
+    box-shadow: 0 0 0 1px var(--border);
+    font-size: 14px;
+  }
+  .notice-meta > span + span {
+    margin-left: -14px;
+  }
+}
+.notice-copy strong {
+  font-weight: 600;
+}
+.notice-copy small {
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+.notice-short {
+  display: none;
+}
+.notice-prompt {
+  gap: 8px;
+}
+.notice-prompt button {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font: 600 13px var(--sans);
+}
+.notice-prompt > div + div button {
+  padding: 0 12px;
+  font-weight: 500;
+}
+.notifications-page aside footer a {
+  color: var(--text);
+}
+@media (min-width: 761px) {
+  li:not(.trust-notice) .notice-copy {
+    padding-right: 44px;
+  }
+  li:not(.trust-notice) .notice-copy time {
+    position: absolute;
+    right: 20px;
+    top: 16px;
+    color: var(--text-muted);
+    font: 400 13px var(--sans);
+  }
+  .notice-meta:not(:has(span)) {
+    height: 0;
+    margin-top: -8px;
+  }
 }
 @media (max-width: 760px) {
   body:has(.notifications-page) .mobile-header,
@@ -314,8 +375,44 @@
     font: 400 14px/1.45 var(--sans);
     gap: 6px;
   }
-  .notice-meta time {
-    margin-left: 0;
+  .notice-copy blockquote {
+    border: 0;
+    padding: 0;
+    font-size: 15px;
+  }
+  .notice-copy small {
+    font-size: 12px;
+  }
+  .notifications-page li[data-new="false"] {
+    padding-inline: 14px;
+  }
+  .notice-long {
+    display: none;
+  }
+  .notice-short {
+    display: inline;
+  }
+  .notice-meta {
+    gap: 0;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .notice-meta span:last-of-type {
+    margin-right: 4px;
+  }
+  .notice-copy > div > time {
+    color: var(--text-muted);
+    font-size: 13px;
+  }
+  .notice-copy > div:not(.notice-meta) time:before,
+  .notice-meta:has(span) time:before {
+    content: " · ";
+  }
+  .notice-prompt button {
+    height: 44px;
+    padding: 0 16px;
+    border-radius: 10px;
+    font-size: 14px;
   }
 }
 .trust-notice .notice-actors {
@@ -355,10 +452,6 @@
 .trust-notice .notice-excerpt {
   display: block;
   overflow: hidden;
-}
-.trust-notice .notice-excerpt > div {
-  overflow: hidden;
-  max-height: 22px;
 }
 .trust-notice .notice-copy > a[href="/write"] {
   align-self: start;
