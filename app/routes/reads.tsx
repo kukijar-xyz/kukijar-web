@@ -1,3 +1,4 @@
+import { BookCover } from "../components/book-cover";
 import { ArrowRight, Plus } from "lucide-react";
 import { date } from "../components/posts";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -51,7 +52,7 @@ export default function Reads() {
                   : read.pace_days + " days";
             return (
               <article key={read.slug}>
-                <div className="read-cover" aria-hidden="true" />
+                <BookCover book={read} />
                 <div className="read-title">
                   <Link to={path}>{read.title}</Link>
                   <span>{read.authors}</span>

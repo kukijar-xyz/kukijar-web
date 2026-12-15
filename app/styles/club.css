@@ -1,0 +1,339 @@
+.read-cover {
+  object-fit: cover;
+  display: flex;
+  align-items: end;
+  padding: 0 0 10px 12px;
+  color: var(--text-secondary);
+  font: 700 10px var(--sans);
+  overflow: hidden;
+}
+img.read-cover {
+  padding: 0;
+}
+.club-page,
+.chapter-page {
+  display: grid;
+  gap: 16px;
+  line-height: normal;
+}
+.club-back {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 14px var(--sans);
+  color: var(--text-body);
+  min-height: 32px;
+}
+.club-page > .club-back {
+  display: none;
+}
+.club-info,
+.club-chapters,
+.chapter-page header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.club-info,
+.chapter-page header {
+  padding: 22px 24px;
+  position: relative;
+}
+.club-info {
+  padding-left: 142px;
+}
+.club-info .read-cover {
+  position: absolute;
+  top: 22px;
+  left: 24px;
+  width: 96px;
+  height: 128px;
+  padding: 0 0 12px 16px;
+  font-size: 12px;
+  box-shadow: inset 6px 0 var(--border-strong);
+}
+.club-info img.read-cover {
+  padding: 0;
+}
+.club-info > span,
+.join-form small {
+  font: 600 12px var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.club-host {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-body);
+}
+.club-host:before {
+  content: "·";
+  margin-left: 8px;
+}
+.club-host > span {
+  width: 20px;
+  height: 20px;
+  font-size: 9px;
+}
+.club-info h1,
+.chapter-page h1 {
+  margin: 8px 0;
+  font: 700 28px/1.14 var(--sans);
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.club-info p,
+.chapter-page header p {
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+.club-info p + p {
+  margin-top: 12px;
+  color: var(--text-body);
+  font: 400 14px/1.5 var(--sans);
+}
+.club-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.club-actions button,
+.club-actions a,
+.chapter-page header > a,
+.join-form button {
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+.club-chapters {
+  overflow: hidden;
+}
+.club-chapters h2,
+.club-chapters > a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 24px;
+}
+.club-chapters h2 {
+  height: 46px;
+  padding-top: 8px;
+  font: 700 16px var(--sans);
+}
+.club-chapters h2 span,
+.club-chapters small,
+.club-chapters > a > span,
+.club-chapters p,
+.chapter-page > small {
+  color: var(--text-secondary);
+  font: 400 13px var(--sans);
+}
+.club-chapters > a {
+  min-height: 69px;
+  padding-block: 12px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 15px;
+}
+.club-chapters > a > span {
+  width: 22px;
+}
+.club-chapters > a div {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  overflow-wrap: anywhere;
+}
+.club-chapters > a:hover,
+.club-chapters > a[aria-current] {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+.club-chapters b,
+.club-chapters strong {
+  flex: none;
+  font: 600 12px var(--sans);
+  padding: 4px 9px;
+  border-radius: 99px;
+  border: 1px solid currentColor;
+}
+.club-chapters strong {
+  background: var(--rx-sweet);
+  color: var(--rx-sweet-text);
+  border-color: var(--rx-sweet-ring);
+}
+.club-chapters button {
+  border-top: 1px solid var(--border);
+  width: 100%;
+  padding: 20px 24px 6px;
+  text-align: left;
+  font: 600 14px var(--sans);
+}
+.club-chapters p {
+  padding: 14px 24px;
+}
+.join-form fieldset {
+  display: grid;
+  gap: 14px;
+}
+.join-form small {
+  margin-bottom: -8px;
+}
+.join-form fieldset > div:last-child,
+.chapter-page nav,
+.chapter-page nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: end;
+}
+.chapter-page header > div,
+.chapter-page nav {
+  color: var(--text-body);
+  font: 400 13px/28px var(--sans);
+}
+.chapter-page nav {
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  gap: 24px;
+}
+.chapter-page nav a {
+  gap: 4px;
+}
+.chapter-page header > a {
+  margin-top: 16px;
+}
+.chapter-page header p span {
+  display: none;
+}
+@media (max-width: 760px) {
+  body:has(.club-page, .chapter-page) .mobile-header {
+    display: none;
+  }
+  .app-shell > main:has(.club-page, .chapter-page) {
+    padding-top: 0;
+  }
+  .club-page,
+  .chapter-page {
+    gap: 12px;
+  }
+  .club-page > .club-back,
+  .chapter-page > .club-back {
+    display: flex;
+    gap: 14px;
+    min-height: 65px;
+    padding: 0 20px;
+    margin: 0 -12px;
+    border-bottom: 1px solid var(--border);
+    font: 700 16px var(--sans);
+    color: var(--text);
+  }
+  .club-back svg {
+    flex: none;
+    width: 22px;
+    height: 22px;
+  }
+  .club-info,
+  .chapter-page header {
+    padding: 16px;
+  }
+  .club-info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .club-info .read-cover {
+    width: 64px;
+    height: 88px;
+    left: 16px;
+    top: 16px;
+    padding: 0 0 8px 12px;
+    font-size: 10px;
+  }
+  .club-info > span {
+    margin-left: 78px;
+    font-size: 11px;
+  }
+  .club-info h1 {
+    margin: -4px 0 0 78px;
+    font-size: 21px;
+    min-height: 68px;
+  }
+  .club-host {
+    order: 1;
+    margin: 4px 0;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .club-host:before {
+    display: none;
+  }
+  .club-info p + p,
+  .club-actions {
+    order: 2;
+    margin: 0;
+  }
+  .club-actions {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .club-actions button,
+  .club-actions a,
+  .chapter-page header > a {
+    width: 100%;
+    min-height: 48px;
+    font-size: 15px;
+  }
+  .club-chapters h2,
+  .club-chapters > a,
+  .club-chapters p,
+  .club-chapters button {
+    padding-inline: 16px;
+  }
+  .club-chapters h2 {
+    height: 42px;
+  }
+  .club-chapters > a {
+    min-height: 73px;
+    gap: 10px;
+  }
+  .club-chapters > a div {
+    display: grid;
+  }
+  .club-chapters strong span,
+  .chapter-page header > div span {
+    display: none;
+  }
+  .club-chapters b {
+    border: 0;
+    padding: 0;
+  }
+  .chapter-page header > div {
+    line-height: 18px;
+  }
+  .chapter-page header p span {
+    display: inline;
+  }
+  .chapter-page h1 {
+    font-size: 26px;
+  }
+  .chapter-page nav {
+    position: static;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .chapter-page nav a:first-child:has(svg:first-child) {
+    margin-right: auto;
+  }
+}
