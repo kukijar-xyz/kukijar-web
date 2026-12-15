@@ -1,15 +1,8 @@
+import { Check, X, Trash2, Info } from "lucide-react";
+import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import {
-  Button,
-  Field,
-  Input,
-  Popover,
-  Row,
-  Stack,
-  Status,
-  Textarea,
-} from "../components/ui";
+import { Button, Input, Row, Stack, Status, Textarea } from "../components/ui";
 import { useAppContext } from "../context";
 import { CodeAttachment } from "./code-attachment";
 import type { Block } from "./content";
@@ -21,12 +14,14 @@ export function AttachmentView({
 }: NodeViewProps) {
   const block = node.attrs.block as Block;
   const images = useContext(ImageContext);
+  const url = images[block.image_id || ""];
+  const [failed, setFailed] = useState(false);
   const change = (patch: Partial<Block>) =>
     updateAttributes({ block: { ...block, ...patch } });
   return (
     <NodeViewWrapper className="my-4" contentEditable={false}>
       <Stack className="gap-2">
-        {block.type !== "code" && (
+        {block.type === "quote" && (
           <Row className="justify-between">
             <span className="text-xs capitalize text-muted">{block.type}</span>
             <Button
@@ -64,67 +59,98 @@ export function AttachmentView({
           </>
         )}
         {block.type === "picture" && (
-          <>
-            <div className="relative w-fit">
-              {images[block.image_id || ""] ? (
-                <img
-                  src={images[block.image_id || ""]}
-                  alt={block.alt || ""}
-                  className="max-h-48 max-w-full rounded-lg object-contain"
+          <div className="editor-picture">
+            {url && !failed ? (
+              <img
+                src={url}
+                alt={block.alt || ""}
+                onError={() => setFailed(true)}
+              />
+            ) : (
+              <Status>
+                Picture preview unavailable. The saved picture is preserved.
+              </Status>
+            )}
+            <button
+              type="button"
+              className="picture-remove"
+              aria-label="Remove picture"
+              onClick={deleteNode}
+            >
+              <X size={12} />
+            </button>
+            <Popover.Root>
+              <Popover.Trigger
+                className="picture-alt"
+                aria-label={block.alt ? "Edit alt text" : "Add alt text"}
+              >
+                {block.alt && <Check size={11} strokeWidth={3} />} ALT
+              </Popover.Trigger>
+              <Popover.Portal>
+                <Popover.Content
+                  className="picture-description"
+                  aria-label="Picture description"
+                  align="start"
+                  alignOffset={-6}
+                  sideOffset={10}
+                  collisionPadding={12}
+                >
+                  <form
+                    onSubmit={(event) => {
+                      event.preventDefault();
+                      event.stopPropagation();
+                    }}
+                  >
+                    <input
+                      aria-label="Describe the picture"
+                      placeholder="Describe the picture"
+                      maxLength={300}
+                      value={block.alt || ""}
+                      onChange={(e) => change({ alt: e.target.value })}
+                    />
+                    <Popover.Close type="submit">Done</Popover.Close>
+                  </form>
+                </Popover.Content>
+              </Popover.Portal>
+            </Popover.Root>
+          </div>
+        )}
+        {(block.type === "formula" || block.type === "diagram") && (
+          <div className="editor-notation">
+            <div className="notation-source">
+              {block.type === "formula" ? (
+                <input
+                  aria-label="Formula"
+                  placeholder="Type a formula, like x^2"
+                  spellCheck={false}
+                  value={block.tex || ""}
+                  onChange={(e) => change({ tex: e.target.value })}
                 />
               ) : (
-                <Status>
-                  Picture preview unavailable. The saved picture is preserved.
-                </Status>
+                <textarea
+                  aria-label="Diagram"
+                  rows={1}
+                  wrap="off"
+                  spellCheck={false}
+                  placeholder="Type a diagram, like A --> B"
+                  value={block.text || ""}
+                  onChange={(e) => change({ text: e.target.value })}
+                />
               )}
-              <Popover
-                label="Picture description"
-                trigger={
-                  <Button
-                    type="button"
-                    size="small"
-                    variant="secondary"
-                    aria-label={block.alt ? "Edit alt text" : "Add alt text"}
-                  >
-                    {block.alt ? "✓ ALT" : "ALT"}
-                  </Button>
-                }
+              <button
+                type="button"
+                aria-label={"Remove " + block.type}
+                onClick={deleteNode}
               >
-                <Field id={"alt-" + block.id} label="Describe the picture">
-                  <Textarea
-                    id={"alt-" + block.id}
-                    value={block.alt || ""}
-                    maxLength={300}
-                    onChange={(e) => change({ alt: e.target.value })}
-                  />
-                </Field>
-              </Popover>
+                <Trash2 size={14} />
+              </button>
             </div>
-          </>
-        )}
-        {block.type === "formula" && (
-          <>
-            <Input
-              aria-label="Formula"
-              placeholder="Type a formula, like x^2"
-              className="font-mono"
-              value={block.tex || ""}
-              onChange={(e) => change({ tex: e.target.value })}
-            />
-            <Formula tex={block.tex || ""} />
-          </>
-        )}
-        {block.type === "diagram" && (
-          <>
-            <Textarea
-              aria-label="Diagram"
-              className="font-mono"
-              placeholder="Type a diagram, like flowchart LR; A --> B"
-              value={block.text || ""}
-              onChange={(e) => change({ text: e.target.value })}
-            />
-            <Diagram text={block.text || ""} />
-          </>
+            {block.type === "formula" ? (
+              <Formula tex={block.tex || ""} />
+            ) : (
+              <Diagram text={block.text || ""} />
+            )}
+          </div>
         )}
       </Stack>
     </NodeViewWrapper>
@@ -170,11 +196,15 @@ export function Diagram({ text }: { text: string }) {
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
+    if (!text.trim()) {
+      return;
+    }
     const timer = setTimeout(() => {
       void import("mermaid").then(async ({ default: mermaid }) => {
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
+          suppressErrorRendering: true,
           theme: resolvedTheme === "dark" ? "dark" : "neutral",
         });
         try {
@@ -186,10 +216,15 @@ export function Diagram({ text }: { text: string }) {
             setSvg(out.svg);
             setError("");
           }
-        } catch {
+        } catch (reason) {
           if (active) {
+            const line =
+              reason instanceof Error &&
+              reason.message.match(/line (\d+)/i)?.[1];
             setError(
-              "Can't draw this yet. The last drawing stays until it works.",
+              line
+                ? "Can't draw line " + line + " yet."
+                : "Can't draw this yet.",
             );
           }
         }
@@ -205,12 +240,17 @@ export function Diagram({ text }: { text: string }) {
       <div
         role="img"
         aria-label={"Diagram: " + text}
-        className={
-          error ? "max-h-64 overflow-auto opacity-45" : "max-h-64 overflow-auto"
-        }
+        className="diagram-preview"
+        data-stale={!!error}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <Status>{error}</Status>
+      {error && (
+        <div role="status" className="diagram-note">
+          <Info size={15} />
+          {error}
+          {svg && " The last drawing stays until it works."}
+        </div>
+      )}
     </>
   ) : null;
 }

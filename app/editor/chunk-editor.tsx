@@ -182,11 +182,7 @@ export function ChunkEditor({
       />
       <Status error={picture.isError}>
         {picture.error?.message ||
-          (picture.isPending
-            ? "Uploading picture…"
-            : picture.isSuccess
-              ? "Picture added"
-              : null)}
+          (picture.isPending ? "Uploading picture…" : null)}
       </Status>
       {visibleLength(chunk.blocks) >= 850 && (
         <span

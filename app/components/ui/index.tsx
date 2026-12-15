@@ -8,7 +8,6 @@ import {
   Dialog as D,
   Label,
   DropdownMenu as M,
-  Popover as P,
   RadioGroup,
   Switch as S,
   Slot,
@@ -489,45 +488,6 @@ export function MenuItem({
     >
       {children}
     </M.Item>
-  );
-}
-export function Popover({
-  trigger,
-  children,
-  label,
-}: {
-  trigger: ReactNode;
-  children: ReactNode;
-  label: string;
-}) {
-  const [open, setOpen] = useState(false);
-  return (
-    <P.Root open={open} onOpenChange={setOpen}>
-      <P.Trigger asChild>{trigger}</P.Trigger>
-      <AnimatePresence>
-        {open && (
-          <P.Portal forceMount>
-            <P.Content forceMount asChild aria-label={label} sideOffset={8}>
-              <m.div
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.98 }}
-                style={{
-                  transformOrigin:
-                    "var(--radix-popover-content-transform-origin)",
-                }}
-                className="z-50 w-72 rounded-card border border-line bg-card p-4 shadow-lg"
-              >
-                {children}
-                <P.Close asChild>
-                  <Button className="mt-3">Done</Button>
-                </P.Close>
-              </m.div>
-            </P.Content>
-          </P.Portal>
-        )}
-      </AnimatePresence>
-    </P.Root>
   );
 }
 export function Tooltip({

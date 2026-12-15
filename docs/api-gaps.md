@@ -3,6 +3,7 @@
 Backend snapshot: 71672053d65ef165d30a4964208630b5cd5998cb. No Go source belongs in this repository.
 The React implementation assumes these additions. Fixtures will exercise them until the owner updates the Go API.
 
+- Return an optional `image_urls` map from picture ID to same-origin media path on Draft and author Thread responses. The upload response includes a URL, but an image ID alone cannot restore the preview after reopening.
 - Explore can show the network count today. Return optional `network_name` for the first visible follower. Weekly activity currently supplies booleans, so only active and inactive colors are possible until the API supplies weekly counts or intensity levels.
 - The feed artboards use abbreviated filter labels (for example “Inference Eng.”). Optional `short_title` on followed tracks would supply that copy. The frontend falls back to the full title.
 - Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.

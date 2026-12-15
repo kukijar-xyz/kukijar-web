@@ -6,7 +6,11 @@ export type Me = Schema<"Me"> & {
   theme?: "light" | "dark" | "system";
 };
 export type PostCardData = Schema<"Card"> & { title?: string };
+export type DraftData = Schema<"Draft"> & {
+  image_urls?: Record<string, string>;
+};
 export type ThreadData = Schema<"Thread"> & {
+  image_urls?: Record<string, string>;
   title?: string;
   read_minutes?: number;
   step_id?: string;

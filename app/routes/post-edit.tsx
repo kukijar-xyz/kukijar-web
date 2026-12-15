@@ -51,7 +51,13 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         return chunk.content;
       }),
     };
-    return { id, track: post.track, content, folded: post.folded };
+    return {
+      id,
+      images: post.image_urls,
+      track: post.track,
+      content,
+      folded: post.folded,
+    };
   });
 
 export default function EditPost() {
@@ -113,6 +119,7 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
             {data.track?.title}
           </div>
           <ComposerFields
+            initialImages={data.images}
             snapshot={snapshot}
             setSnapshot={setSnapshot}
             busy={change.isPending}

@@ -280,3 +280,70 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+for (const width of [390, 1280]) {
+  test(`Picture description is kept on Enter and Escape at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.route("**/api/v1/images", (route) =>
+      route.fulfill({ json: { id: "test-image", url: "/media/test-image" } }),
+    );
+    await page.route("**/media/test-image", (route) =>
+      route.fulfill({
+        contentType: "image/svg+xml",
+        body: '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400"><rect width="500" height="400" fill="teal"/></svg>',
+      }),
+    );
+    await page.getByLabel("Choose picture").setInputFiles({
+      name: "picture.png",
+      mimeType: "image/png",
+      buffer: Buffer.from("fixture"),
+    });
+    const picture = page.locator(".editor-picture img");
+    await expect(picture).toHaveCSS(
+      "height",
+      width === 390 ? "180px" : "200px",
+    );
+    await page.getByRole("button", { name: "Add alt text" }).click();
+    const input = page.getByRole("textbox", { name: "Describe the picture" });
+    await expect(input).toBeFocused();
+    await input.fill("First description");
+    await input.press("Enter");
+    await expect(input).toBeHidden();
+    await expect(picture).toHaveAttribute("alt", "First description");
+    await page.getByRole("button", { name: "Edit alt text" }).click();
+    await input.fill("A B-tree splits");
+    await input.press("Escape");
+    await expect(input).toBeHidden();
+    await expect(picture).toHaveAttribute("alt", "A B-tree splits");
+    await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Remove picture" }).click();
+    await expect(picture).toHaveCount(0);
+  });
+}
+
+test("formula and diagram previews update, retain the last drawing and can be removed", async ({
+  page,
+}) => {
+  const add = page.getByRole("button", { name: /Add a quote/ });
+  await add.click();
+  await page.getByRole("menuitem", { name: "Formula" }).click();
+  await page.getByLabel("Formula", { exact: true }).fill("x^2");
+  await expect(page.locator(".editor-notation .katex")).toBeVisible();
+  await page.getByRole("button", { name: "Remove formula" }).click();
+  await expect(page.locator(".editor-notation")).toHaveCount(0);
+  await add.click();
+  await page.getByRole("menuitem", { name: "Diagram" }).click();
+  const source = page.getByLabel("Diagram", { exact: true });
+  await source.fill("flowchart LR\nA --> B");
+  const drawing = page.locator(".diagram-preview svg");
+  await expect(drawing).toBeVisible({ timeout: 10000 });
+  await source.fill("flowchart LR\nA --> [");
+  await expect(page.getByText(/last drawing stays/)).toBeVisible();
+  await expect(drawing).toBeVisible();
+  await source.fill("flowchart LR\nA --> C");
+  await expect(page.getByText(/last drawing stays/)).toBeHidden();
+  await page.getByRole("button", { name: "Remove diagram" }).click();
+  await expect(drawing).toHaveCount(0);
+});

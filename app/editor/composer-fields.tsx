@@ -7,11 +7,13 @@ import type { Chunk } from "./content";
 import type { DraftSnapshot } from "./use-draft";
 
 export function ComposerFields({
+  initialImages = {},
   snapshot,
   setSnapshot,
   busy,
   setUploading,
 }: {
+  initialImages?: Record<string, string>;
   snapshot: DraftSnapshot;
   setSnapshot: Dispatch<SetStateAction<DraftSnapshot>>;
   busy: boolean;
@@ -19,7 +21,7 @@ export function ComposerFields({
 }) {
   const content = snapshot.content;
   const editorArea = useRef<HTMLDivElement>(null);
-  const [images, setImages] = useState<Record<string, string>>({});
+  const [images, setImages] = useState(initialImages);
   const [activeChunk, setActiveChunk] = useState(content.chunks[0]?.id);
   const updateChunks = (chunks: Chunk[]) =>
     setSnapshot({ ...snapshot, content: { ...content, chunks } });
@@ -78,6 +80,7 @@ export function ComposerFields({
               key={chunk.id}
               aria-label={`Chunk ${index + 1}`}
               className="composer-chunk"
+              data-active={activeChunk === chunk.id}
               data-empty={!chunk.blocks.length}
               onFocusCapture={() => setActiveChunk(chunk.id)}
             >

@@ -264,6 +264,13 @@ export function createDemo({ person, author, track, post, drafts }) {
   };
   const invites = [];
   const images = new Map();
+  const imageUrls = (chunks) =>
+    Object.fromEntries(
+      chunks
+        .flatMap((chunk) => chunk.blocks)
+        .filter((b) => images.has(b.image_id))
+        .map((b) => [b.image_id, "/media/demo/" + b.image_id]),
+    );
 
   const escape = (text = "") =>
     text.replace(
@@ -282,10 +289,19 @@ export function createDemo({ person, author, track, post, drafts }) {
       position: index + 1,
       content: chunk,
       html: chunk.blocks
-        .map(
-          (block) =>
-            `<p>${escape(block.md || block.text || block.tex || "Picture")}</p>`,
-        )
+        .map((block) => {
+          if (block.type === "picture" && images.has(block.image_id)) {
+            return `<img src="/media/demo/${block.image_id}" alt="${escape(block.alt)}">`;
+          }
+          if (block.type === "formula") {
+            return `<div class="math display">${escape(block.tex)}</div>`;
+          }
+          if (block.type === "diagram" || block.type === "code") {
+            const lang = block.type === "diagram" ? "mermaid" : block.lang;
+            return `<div class="code" data-lang="${escape(lang)}"><pre><code>${escape(block.text)}</code></pre></div>`;
+          }
+          return `<p>${escape(block.md || block.text || "")}</p>`;
+        })
         .join(""),
     }));
   return async ({ req, res, path, url, raw, bytes, json, signed }) => {
@@ -323,7 +339,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         type: file.type,
         bytes: Buffer.from(await file.arrayBuffer()),
       });
-      json({ id, url: `http://127.0.0.1:5173/media/demo/${id}` }, 201);
+      json({ id, url: `/media/demo/${id}` }, 201);
       return true;
     }
     if (method !== "GET" && !signed) {
@@ -436,6 +452,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         Object.assign(item, {
           chunks,
           html: chunks[0]?.html,
+          image_urls: imageUrls(body.content.chunks),
           title: body.content.title,
           step_id: body.content.step_id,
           folded: false,
@@ -494,6 +511,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         );
         return true;
       }
+      if (signed && method === "GET" && draft?.status === "editing") {
+        json({ ...draft, image_urls: imageUrls(draft.content.chunks) });
+        return true;
+      }
       if (
         draftMatch[2] === "post" &&
         draft &&
@@ -508,6 +529,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           reactions: { top: [], mine: null },
           author: person,
           own: true,
+          image_urls: imageUrls(draft.content.chunks),
           title: draft.content.title,
           step_id: draft.content.step_id,
           track: tracks.find((t) => t.id === draft.track_id) || track,

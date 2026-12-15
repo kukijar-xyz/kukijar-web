@@ -1,3 +1,4 @@
+import type { DraftData } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Layers, ChevronDown, Route } from "lucide-react";
@@ -45,7 +46,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         params: { path: { handle: me.handle! } },
       }),
     );
-    let draft;
+    let draft: DraftData | undefined;
     try {
       draft = await result(
         api(request).GET("/api/v1/drafts/{id}", { params: { path: { id } } }),
@@ -62,6 +63,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       id,
       me,
       tracks: profile.tracks || [],
+      images: draft?.image_urls,
       revision: draft?.revision || 0,
       initial: {
         content: draft?.content || emptyContent(),
@@ -241,6 +243,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
             </Status>
           )}
           <ComposerFields
+            initialImages={data.images}
             snapshot={snapshot}
             setSnapshot={setSnapshot}
             busy={busy}
