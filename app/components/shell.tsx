@@ -93,6 +93,7 @@ export function Shell({
     (to === "/explore" && pathname.startsWith("/t/")) ||
     (to === "/@" + me?.handle &&
       ["/drafts", "/saved", "/tracks/new"].includes(pathname));
+  const policy = pathname === "/privacy" || pathname === "/rules";
   const roots = [
     "/",
     "/explore",
@@ -149,7 +150,7 @@ export function Shell({
         className="mobile-header border-b border-line bg-subtle desktop:hidden"
       >
         <Row className="justify-between">
-          {roots.includes(pathname) ? (
+          {policy || roots.includes(pathname) ? (
             <Brand />
           ) : (
             <TextLink to="/">
@@ -157,7 +158,14 @@ export function Shell({
             </TextLink>
           )}
           <Row>
-            {!me ? (
+            {me && policy ? (
+              <>
+                <LinkButton to="/search" variant="ghost" aria-label="Search">
+                  <Search size={20} />
+                </LinkButton>
+                <LinkButton to="/">Done</LinkButton>
+              </>
+            ) : !me ? (
               <>
                 <LinkButton to="/explore" variant="ghost" aria-label="Explore">
                   <Search size={20} />

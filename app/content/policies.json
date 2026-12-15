@@ -7,7 +7,8 @@
         "👥 Only your followers see you",
         "✍️ 1 kuki a day",
         "🔒 No invites yet"
-      ]
+      ],
+      "icon": "🌱"
     },
     {
       "title": "Leaving probation",
@@ -16,9 +17,10 @@
         "👥 3 different members value your kukis: any good reaction, or a save",
         "🍪 Across at least 2 of your kukis",
         "📁 Nothing of yours is folded",
-        "📅 A week since your first kuki",
-        "Slow and steady works too: 🐢 5 kukis over 30 days, nothing folded. Or skip it: 🎟️ accept an invite from a full member."
-      ]
+        "📅 A week since your first kuki"
+      ],
+      "icon": "🎓",
+      "note": "Slow and steady works too: 🐢 5 kukis over 30 days, nothing folded. Or skip it: 🎟️ accept an invite from a full member."
     },
     {
       "title": "Reactions",
@@ -29,17 +31,21 @@
         "🔥 Dope",
         "👀 Interesting",
         "🧠 Learned this",
-        "🗑️ Slop",
-        "The five good ones count the same; pick the one that fits. No counts, ever. A kuki just shows its top 3 and “Mostly insightful”."
-      ]
+        "🗑️ Slop"
+      ],
+      "icon": "✨",
+      "note": "The five good ones count the same; pick the one that fits. No counts, ever. A kuki just shows its top 3 and “Mostly insightful”."
     },
     {
       "title": "Reaction weight",
       "paragraphs": [
-        "Not every reaction weighs the same. Yours counts as much as your trust.",
-        "🌧️ Rebuildingless than 1×",
-        "🌤️ Steady1×",
-        "☀️ Trustedup to 2×"
+        "Not every reaction weighs the same. Yours counts as much as your trust."
+      ],
+      "icon": "⚖️",
+      "weights": [
+        ["🌧️ Rebuilding", "less than 1×"],
+        ["🌤️ Steady", "1×"],
+        ["☀️ Trusted", "up to 2×"]
       ]
     },
     {
@@ -47,14 +53,16 @@
       "paragraphs": [
         "For low-effort, filler or off-topic kukis. You must say why, in a few words.",
         "🤫 Only the author and moderators see the reason, and never who sent it."
-      ]
+      ],
+      "icon": "🗑️"
     },
     {
       "title": "Folding",
       "paragraphs": [
         "When over half the reaction weight is Slop, from at least 2 people and at least 3 people’s worth, the kuki folds:",
         "Not deleted. The author sees the reasons and can fix it. ✏️"
-      ]
+      ],
+      "icon": "📁"
     },
     {
       "title": "Trust",
@@ -64,7 +72,8 @@
         "⬇️ A fold costs trust. It comes back when the kuki unfolds, or after 90 days",
         "💤 After 60 days without a kuki, trust drifts back toward 🌤️ Steady",
         "👁️ Only you can see your level"
-      ]
+      ],
+      "icon": "🌡️"
     },
     {
       "title": "Invites",
@@ -73,14 +82,15 @@
         "⏳ Each link works once, for 14 days",
         "🫡 You vouch for them: “Invited by you”",
         "🎓 They skip probation and start as full members"
-      ]
+      ],
+      "icon": "🎟️"
     }
   ],
   "privacy": [
     {
       "title": "What we collect",
       "paragraphs": [
-        "Sign-in details. Your email and name from GitHub, Google or an email link. We never use your GitHub or Google photo.",
+        "Sign-in details. Your email and name from GitHub or Google. We never use your GitHub or Google photo.",
         "Your profile. Handle, display name, bio, and a photo if you upload one. We remove location data from photos.",
         "What you do here. Your kukis and tracks, reactions, saves, follows and invites.",
         "Basic logs. The page, time, result and your user ID for each request, to fix errors and stop abuse.",
