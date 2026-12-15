@@ -2,7 +2,7 @@ import { Check, X, Trash2, Info } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { Button, Input, Row, Stack, Status, Textarea } from "../components/ui";
+import { Stack, Status } from "../components/ui";
 import { useAppContext } from "../context";
 import { CodeAttachment } from "./code-attachment";
 import type { Block } from "./content";
@@ -19,22 +19,12 @@ export function AttachmentView({
   const change = (patch: Partial<Block>) =>
     updateAttributes({ block: { ...block, ...patch } });
   return (
-    <NodeViewWrapper className="my-4" contentEditable={false}>
+    <NodeViewWrapper
+      data-block-id={block.id}
+      className="editor-attachment"
+      contentEditable={false}
+    >
       <Stack className="gap-2">
-        {block.type === "quote" && (
-          <Row className="justify-between">
-            <span className="text-xs capitalize text-muted">{block.type}</span>
-            <Button
-              type="button"
-              variant="ghost"
-              size="small"
-              onClick={deleteNode}
-              aria-label={"Remove " + block.type}
-            >
-              Remove
-            </Button>
-          </Row>
-        )}
         {block.type === "code" && (
           <CodeAttachment
             block={block}
@@ -43,20 +33,31 @@ export function AttachmentView({
           />
         )}
         {block.type === "quote" && (
-          <>
-            <Textarea
+          <div className="editor-quote">
+            <textarea
+              rows={1}
+              placeholder="Quote"
               aria-label="Quote"
-              className="font-serif"
               value={block.text || ""}
               onChange={(e) => change({ text: e.target.value })}
             />
-            <Input
-              aria-label="Quote source"
-              placeholder="Source"
-              value={block.source || ""}
-              onChange={(e) => change({ source: e.target.value })}
-            />
-          </>
+            <div>
+              <span aria-hidden="true">—</span>
+              <input
+                aria-label="Quote source"
+                placeholder="Source"
+                value={block.source || ""}
+                onChange={(e) => change({ source: e.target.value })}
+              />
+              <button
+                type="button"
+                aria-label="Remove quote"
+                onClick={deleteNode}
+              >
+                <Trash2 size={14} />
+              </button>
+            </div>
+          </div>
         )}
         {block.type === "picture" && (
           <div className="editor-picture">

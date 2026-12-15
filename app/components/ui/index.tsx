@@ -443,7 +443,12 @@ export function Confirm({
 export function Menu({
   trigger,
   children,
-}: {
+  className,
+  ...contentProps
+}: Pick<
+  ComponentProps<typeof M.Content>,
+  "align" | "sideOffset" | "collisionPadding" | "onCloseAutoFocus" | "className"
+> & {
   trigger: ReactNode;
   children: ReactNode;
 }) {
@@ -454,7 +459,7 @@ export function Menu({
       <AnimatePresence>
         {open && (
           <M.Portal forceMount>
-            <M.Content forceMount asChild sideOffset={6}>
+            <M.Content forceMount asChild sideOffset={6} {...contentProps}>
               <m.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -463,7 +468,10 @@ export function Menu({
                   transformOrigin:
                     "var(--radix-dropdown-menu-content-transform-origin)",
                 }}
-                className="z-50 min-w-44 rounded-card border border-line bg-card p-2 shadow-lg"
+                className={cn(
+                  "z-50 min-w-44 rounded-card border border-line bg-card p-2 shadow-lg",
+                  className,
+                )}
               >
                 {children}
               </m.div>

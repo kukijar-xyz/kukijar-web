@@ -347,3 +347,30 @@ test("formula and diagram previews update, retain the last drawing and can be re
   await page.getByRole("button", { name: "Remove diagram" }).click();
   await expect(drawing).toHaveCount(0);
 });
+
+test("the attachment menu focuses a new quote and keeps its attribution", async ({
+  page,
+}) => {
+  await page.getByLabel("Chunk text").pressSequentially("An introduction.");
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await expect(page.getByRole("menuitem")).toHaveText([
+    "Quote",
+    "Picture",
+    "Formula",
+    "Code",
+    "Diagram",
+  ]);
+  await page.getByRole("menuitem", { name: "Quote" }).click();
+  const quote = page.getByRole("textbox", { name: "Quote", exact: true });
+  await expect(quote).toBeFocused();
+  await expect(page.locator(".tiptap > p + .node-kukiBlock")).toHaveCount(0);
+  await quote.fill("A quotation");
+  const source = page.getByLabel("Quote source");
+  await source.fill("Author, page 42");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(quote).toHaveValue("A quotation");
+  await expect(source).toHaveValue("Author, page 42");
+  await page.getByRole("button", { name: "Remove quote" }).click();
+  await expect(quote).toHaveCount(0);
+});

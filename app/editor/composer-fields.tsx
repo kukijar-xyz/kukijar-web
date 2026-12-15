@@ -82,6 +82,7 @@ export function ComposerFields({
               className="composer-chunk"
               data-active={activeChunk === chunk.id}
               data-empty={!chunk.blocks.length}
+              onPointerDown={() => setActiveChunk(chunk.id)}
               onFocusCapture={() => setActiveChunk(chunk.id)}
             >
               <ChunkEditor

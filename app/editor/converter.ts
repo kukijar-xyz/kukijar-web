@@ -80,6 +80,7 @@ export const Attachment = Node.create({
   },
 });
 export const textKit = StarterKit.configure({
+  trailingNode: { notAfter: ["kukiText"] },
   heading: false,
   blockquote: false,
   codeBlock: false,

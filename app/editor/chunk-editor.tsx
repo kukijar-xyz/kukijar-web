@@ -37,6 +37,7 @@ export function ChunkEditor({
   onChange: (blocks: Block[]) => void;
   onImage: (id: string, url: string) => void;
 }) {
+  const addedBlock = useRef<string | null>(null);
   const upload = useRef<HTMLInputElement>(null);
 
   const editor = useEditor({
@@ -86,12 +87,25 @@ export function ChunkEditor({
     editor?.setEditable(!disabled);
   }, [editor, disabled]);
   const add = (type: Block["type"], extra: Partial<Block> = {}) => {
+    if (!editor) {
+      return;
+    }
+    const { doc } = editor.state;
+    const last = doc.lastChild;
+    const position =
+      last?.type.name === "paragraph" && !last.content.size
+        ? doc.content.size - last.nodeSize
+        : doc.content.size;
+    const id = crypto.randomUUID();
+    if (type !== "picture") {
+      addedBlock.current = id;
+    }
     editor
-      ?.chain()
+      .chain()
       .focus()
-      .insertContentAt(editor.state.doc.content.size, {
+      .insertContentAt(position, {
         type: "kukiBlock",
-        attrs: { block: { id: crypto.randomUUID(), type, ...extra } },
+        attrs: { block: { id, type, ...extra } },
       })
       .run();
   };
@@ -138,6 +152,24 @@ export function ChunkEditor({
       {editor && active && (
         <EditorToolbar editor={editor}>
           <Menu
+            className="attachment-menu"
+            align="start"
+            sideOffset={8}
+            collisionPadding={12}
+            onCloseAutoFocus={(event) => {
+              const id = addedBlock.current;
+              addedBlock.current = null;
+              if (!id || editor.isDestroyed) {
+                return;
+              }
+              const input = editor.view.dom.querySelector<HTMLElement>(
+                `[data-block-id="${id}"] :is(textarea,input)`,
+              );
+              if (input) {
+                event.preventDefault();
+                input.focus();
+              }
+            }}
             trigger={
               <Button
                 type="button"
@@ -149,9 +181,6 @@ export function ChunkEditor({
               </Button>
             }
           >
-            <MenuItem onSelect={() => add("code")}>
-              <SquareCode size={18} aria-hidden="true" /> Code
-            </MenuItem>
             <MenuItem onSelect={() => add("quote")}>
               <Quote size={18} aria-hidden="true" /> Quote
             </MenuItem>
@@ -160,6 +189,9 @@ export function ChunkEditor({
             </MenuItem>
             <MenuItem onSelect={() => add("formula")}>
               <Sigma size={18} aria-hidden="true" /> Formula
+            </MenuItem>
+            <MenuItem onSelect={() => add("code")}>
+              <SquareCode size={18} aria-hidden="true" /> Code
             </MenuItem>
             <MenuItem onSelect={() => add("diagram")}>
               <Workflow size={18} aria-hidden="true" /> Diagram
