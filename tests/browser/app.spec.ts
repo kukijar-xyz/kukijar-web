@@ -355,3 +355,43 @@ test("system theme follows the device while an explicit preference stays fixed",
   await page.getByRole("radio", { name: "System", exact: false }).check();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
+
+for (const reducedMotion of ["no-preference", "reduce"] as const) {
+  test(`animated dialogs retain keyboard focus and close cleanly (${reducedMotion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.context().addCookies([
+      {
+        name: "kk_at",
+        value: "fixture-session",
+        url: "http://127.0.0.1:5178",
+        httpOnly: true,
+      },
+      { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+    ]);
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: "React", exact: true });
+    const dialog = page.getByRole("dialog", { name: "React to this kuki" });
+    for (let attempt = 0; attempt < 2; attempt++) {
+      await trigger.click();
+      await expect(dialog).toBeVisible();
+      if (reducedMotion === "reduce") {
+        await expect(dialog).toHaveCSS("transform", "none");
+      }
+      await expect(
+        dialog.getByRole("button", { name: "Close", exact: true }),
+      ).toBeFocused();
+      await page.keyboard.press("Tab");
+      expect(
+        await dialog.evaluate((element) =>
+          element.contains(document.activeElement),
+        ),
+      ).toBe(true);
+      await page.keyboard.press("Escape");
+      await expect(dialog).not.toBeVisible();
+      await expect(trigger).toBeFocused();
+    }
+    await expect(page.locator("body")).not.toHaveCSS("pointer-events", "none");
+  });
+}

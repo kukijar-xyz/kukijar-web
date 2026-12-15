@@ -1,6 +1,8 @@
 import { cva, type VariantProps } from "class-variance-authority";
 import { clsx, type ClassValue } from "clsx";
 import { X } from "lucide-react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import {
   AlertDialog as A,
   Dialog as D,
@@ -14,7 +16,13 @@ import {
   Tabs as TabsPrimitive,
   Toast as ToastPrimitive,
 } from "radix-ui";
-import { forwardRef, useId, type ComponentProps, type ReactNode } from "react";
+import {
+  forwardRef,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import { Link, type LinkProps } from "react-router";
 import { twMerge } from "tailwind-merge";
 import { usePendingForm } from "../form";
@@ -291,14 +299,22 @@ export function Status({
   children?: ReactNode;
   error?: boolean;
 }) {
-  return children ? (
-    <p
-      role={error ? "alert" : "status"}
-      className={cn("text-sm", error ? "text-danger" : "text-success")}
-    >
-      {children}
-    </p>
-  ) : null;
+  return (
+    <AnimatePresence initial={false}>
+      {children && (
+        <m.p
+          key={error ? "error" : "status"}
+          role={error ? "alert" : "status"}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          className={cn("text-sm", error ? "text-danger" : "text-success")}
+        >
+          {children}
+        </m.p>
+      )}
+    </AnimatePresence>
+  );
 }
 const overlay = "fixed inset-0 z-40 bg-black/50";
 const dialog =
@@ -316,34 +332,53 @@ export function Dialog({
   children: ReactNode;
   sheet?: boolean;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <D.Root>
+    <D.Root open={open} onOpenChange={setOpen}>
       <D.Trigger asChild>{trigger}</D.Trigger>
-      <D.Portal>
-        <D.Overlay className={overlay} />
-        <D.Content
-          className={cn(
-            dialog,
-            sheet &&
-              "max-desktop:inset-x-0 max-desktop:top-auto max-desktop:bottom-0 max-desktop:translate-y-0 max-desktop:rounded-b-none",
-          )}
-        >
-          <Row className="mb-4 justify-between">
-            <D.Title className="text-xl font-bold">{title}</D.Title>
-            <D.Close asChild>
-              <Button size="icon" variant="ghost" aria-label="Close">
-                <X size={20} />
-              </Button>
-            </D.Close>
-          </Row>
-          <D.Description
-            className={description ? "mb-4 text-sm text-muted" : "sr-only"}
-          >
-            {description || title}
-          </D.Description>
-          {children}
-        </D.Content>
-      </D.Portal>
+      <AnimatePresence>
+        {open && (
+          <D.Portal forceMount>
+            <D.Overlay forceMount asChild>
+              <m.div
+                className={overlay}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              />
+            </D.Overlay>
+            <D.Content forceMount asChild>
+              <m.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                className={cn(
+                  dialog,
+                  sheet &&
+                    "max-desktop:inset-x-0 max-desktop:top-auto max-desktop:bottom-0 max-desktop:translate-y-0 max-desktop:rounded-b-none",
+                )}
+              >
+                <Row className="mb-4 justify-between">
+                  <D.Title className="text-xl font-bold">{title}</D.Title>
+                  <D.Close asChild>
+                    <Button size="icon" variant="ghost" aria-label="Close">
+                      <X size={20} />
+                    </Button>
+                  </D.Close>
+                </Row>
+                <D.Description
+                  className={
+                    description ? "mb-4 text-sm text-muted" : "sr-only"
+                  }
+                >
+                  {description || title}
+                </D.Description>
+                {children}
+              </m.div>
+            </D.Content>
+          </D.Portal>
+        )}
+      </AnimatePresence>
     </D.Root>
   );
 }
@@ -358,24 +393,43 @@ export function Confirm({
   trigger: ReactNode;
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <A.Root>
+    <A.Root open={open} onOpenChange={setOpen}>
       <A.Trigger asChild>{trigger}</A.Trigger>
-      <A.Portal>
-        <A.Overlay className={overlay} />
-        <A.Content className={dialog}>
-          <A.Title className="text-xl font-bold">{title}</A.Title>
-          <A.Description className="my-4 text-body">
-            {description}
-          </A.Description>
-          <Row className="justify-end">
-            <A.Cancel asChild>
-              <Button>Cancel</Button>
-            </A.Cancel>
-            {children}
-          </Row>
-        </A.Content>
-      </A.Portal>
+      <AnimatePresence>
+        {open && (
+          <A.Portal forceMount>
+            <A.Overlay forceMount asChild>
+              <m.div
+                className={overlay}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+              />
+            </A.Overlay>
+            <A.Content forceMount asChild>
+              <m.div
+                className={dialog}
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+              >
+                <A.Title className="text-xl font-bold">{title}</A.Title>
+                <A.Description className="my-4 text-body">
+                  {description}
+                </A.Description>
+                <Row className="justify-end">
+                  <A.Cancel asChild>
+                    <Button>Cancel</Button>
+                  </A.Cancel>
+                  {children}
+                </Row>
+              </m.div>
+            </A.Content>
+          </A.Portal>
+        )}
+      </AnimatePresence>
     </A.Root>
   );
 }
@@ -386,17 +440,30 @@ export function Menu({
   trigger: ReactNode;
   children: ReactNode;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <M.Root>
+    <M.Root open={open} onOpenChange={setOpen}>
       <M.Trigger asChild>{trigger}</M.Trigger>
-      <M.Portal>
-        <M.Content
-          sideOffset={6}
-          className="z-50 min-w-44 rounded-card border border-line bg-card p-2 shadow-lg"
-        >
-          {children}
-        </M.Content>
-      </M.Portal>
+      <AnimatePresence>
+        {open && (
+          <M.Portal forceMount>
+            <M.Content forceMount asChild sideOffset={6}>
+              <m.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                style={{
+                  transformOrigin:
+                    "var(--radix-dropdown-menu-content-transform-origin)",
+                }}
+                className="z-50 min-w-44 rounded-card border border-line bg-card p-2 shadow-lg"
+              >
+                {children}
+              </m.div>
+            </M.Content>
+          </M.Portal>
+        )}
+      </AnimatePresence>
     </M.Root>
   );
 }
@@ -425,21 +492,33 @@ export function Popover({
   children: ReactNode;
   label: string;
 }) {
+  const [open, setOpen] = useState(false);
   return (
-    <P.Root>
+    <P.Root open={open} onOpenChange={setOpen}>
       <P.Trigger asChild>{trigger}</P.Trigger>
-      <P.Portal>
-        <P.Content
-          aria-label={label}
-          sideOffset={8}
-          className="z-50 w-72 rounded-card border border-line bg-card p-4 shadow-lg"
-        >
-          {children}
-          <P.Close asChild>
-            <Button className="mt-3">Done</Button>
-          </P.Close>
-        </P.Content>
-      </P.Portal>
+      <AnimatePresence>
+        {open && (
+          <P.Portal forceMount>
+            <P.Content forceMount asChild aria-label={label} sideOffset={8}>
+              <m.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.98 }}
+                style={{
+                  transformOrigin:
+                    "var(--radix-popover-content-transform-origin)",
+                }}
+                className="z-50 w-72 rounded-card border border-line bg-card p-4 shadow-lg"
+              >
+                {children}
+                <P.Close asChild>
+                  <Button className="mt-3">Done</Button>
+                </P.Close>
+              </m.div>
+            </P.Content>
+          </P.Portal>
+        )}
+      </AnimatePresence>
     </P.Root>
   );
 }

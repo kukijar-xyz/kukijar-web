@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import { useState, type ReactNode } from "react";
 import {
   Links,
@@ -60,7 +61,14 @@ export default function App() {
   const [queryClient] = useState(() => new QueryClient());
   return (
     <QueryClientProvider client={queryClient}>
-      <Outlet />
+      <MotionConfig
+        reducedMotion="user"
+        transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <LazyMotion features={domAnimation} strict>
+          <Outlet />
+        </LazyMotion>
+      </MotionConfig>
     </QueryClientProvider>
   );
 }
