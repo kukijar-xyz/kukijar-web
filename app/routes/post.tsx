@@ -1,3 +1,4 @@
+import { FoldedPost } from "../components/folded-post";
 import { ChevronLeft, Ellipsis, Pencil, Trash2, Check } from "lucide-react";
 import {
   Link,
@@ -16,7 +17,6 @@ import { ReactBar, date, relativeDate } from "../components/posts";
 import {
   Avatar,
   Button,
-  Card,
   Dialog,
   Menu,
   MenuItem,
@@ -50,6 +50,9 @@ export default function Post() {
   const { post: p } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   const me = useViewer();
+  if (p.own && p.folded) {
+    return <FoldedPost post={p} />;
+  }
   const track = "/@" + p.author?.handle + "/" + p.track?.slug;
   const age = relativeDate(p.created_at);
   const followParams = { path: { id: p.track?.id || "" } };
@@ -174,11 +177,6 @@ export default function Post() {
           )}
         </ReactBar>
       </article>
-      {p.slop_reasons?.map((r, i) => (
-        <Card key={i}>
-          <Text>{r.text}</Text>
-        </Card>
-      ))}
       {(p.prev || p.next) && (
         <nav aria-label="More in this track">
           {p.prev && (

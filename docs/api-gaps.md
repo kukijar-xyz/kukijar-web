@@ -17,6 +17,8 @@ The React implementation assumes these additions. Fixtures will exercise them un
 
 - Before profile creation, expose the OAuth provider and suggested display name to the frontend. GET /api/v1/me currently returns only the onboarding_required error. Keep the session token private.
 
+- Proposed POST /api/v1/posts/{id}/review for the author’s “Ask a moderator to look” button on a folded kuki. The demo accepts the request. The production API needs to authorize the author, queue the review once, and return 204.
+
 Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
 
 Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.

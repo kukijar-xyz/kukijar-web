@@ -19,6 +19,12 @@ export type ThreadData = Schema<"Thread"> & {
 
 // Expected API addition, tracked in docs/api-gaps.md.
 export type ApiPaths = paths & {
+  "/api/v1/posts/{id}/review": {
+    post: {
+      parameters: { path: { id: string } };
+      responses: { 204: { content?: never } };
+    };
+  };
   "/api/v1/me": {
     patch: {
       requestBody: { content: { "application/json": { theme?: Me["theme"] } } };

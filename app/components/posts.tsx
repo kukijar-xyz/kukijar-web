@@ -1,5 +1,12 @@
 import { useMutation } from "@tanstack/react-query";
-import { Bookmark, Check, Share, Smile } from "lucide-react";
+import {
+  FoldVertical,
+  ChevronDown,
+  Bookmark,
+  Check,
+  Share,
+  Smile,
+} from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocation, useRevalidator } from "react-router";
 import { client } from "../api/client";
@@ -28,6 +35,28 @@ export function PostCard({
   onTrack?: boolean;
 }) {
   const path = postPath(post);
+  const [revealed, setRevealed] = useState(false);
+  if (post.folded && !revealed) {
+    return (
+      <button
+        type="button"
+        className="fold-summary"
+        onClick={() => setRevealed(true)}
+      >
+        <span>
+          <FoldVertical size={15} />
+        </span>
+        <span>
+          <strong>Folded by readers.</strong> <i>A kuki from </i>
+          <em>{post.author?.name}</em> · {post.track?.title} ·{" "}
+          {relativeDate(post.created_at)}
+        </span>
+        <span>
+          Show <ChevronDown size={14} />
+        </span>
+      </button>
+    );
+  }
   return (
     <article className="post-card">
       <TextLink
@@ -67,14 +96,7 @@ export function PostCard({
             <TextLink to={path}>{post.title}</TextLink>
           </h2>
         )}
-        {post.folded ? (
-          <details>
-            <summary>Readers folded this kuki. Open to read.</summary>
-            <PostContent html={post.html} />
-          </details>
-        ) : (
-          <PostContent html={post.html} />
-        )}
+        <PostContent html={post.html} />
       </div>
       {!onTrack && <ReactBar post={post} />}
     </article>

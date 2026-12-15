@@ -219,6 +219,46 @@ export function createDemo({ person, author, track, post, drafts }) {
           : { ...post.reactions },
     });
   }
+  const ago = (hours) => new Date(Date.now() - hours * 3600000).toISOString();
+  const foldedText =
+    "10 topology tips every student needs to know this year. Number 7 will surprise you.";
+  posts.set("folded", {
+    ...posts.get(post.id),
+    id: "folded",
+    title: "",
+    step_id: "",
+    share_url: "/p/folded",
+    folded: true,
+    created_at: ago(3),
+    html: "<p>" + foldedText + "</p>",
+    chunks: [
+      {
+        position: 1,
+        html: "<p>" + foldedText + "</p>",
+        content: {
+          ...initialContent.chunks[0],
+          blocks: [{ type: "text", md: foldedText }],
+        },
+      },
+    ],
+  });
+  const reasons = new Map([
+    [
+      "folded",
+      [
+        {
+          text: "It’s a list of tips with no examples of your own.",
+          at: ago(2),
+        },
+        {
+          text: "The first chunk is a teaser. Tell us what you learned instead.",
+          at: ago(1),
+        },
+      ],
+    ],
+    [post.id, [{ text: "Show the proof behind the drawing.", at: ago(5) }]],
+  ]);
+
   const thread = posts.get(inference.id);
   thread.chunks[0].html = thread.html.replace(
     'max_num_seqs=<span class="mi">64</span>,\n    gpu_memory_utilization=<span class="mf">0.90</span>,',
@@ -575,6 +615,11 @@ export function createDemo({ person, author, track, post, drafts }) {
       });
       return true;
     }
+    if (path === "/api/v1/posts/folded/review" && method === "POST") {
+      res.writeHead(204);
+      res.end();
+      return true;
+    }
     const postMatch = path.match(
       /^\/api\/v1\/posts\/([^/]+)(?:\/(save|reaction|restore))?$/,
     );
@@ -613,7 +658,13 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (method === "DELETE" && !postMatch[2]) {
         item.deleted = true;
       }
-      json({ ...item, following: followed.has(item.track.id) });
+      json({
+        ...item,
+        own: signed && item.own,
+        slop_reasons:
+          signed && item.own && item.folded ? reasons.get(item.id) : undefined,
+        following: followed.has(item.track.id),
+      });
       return true;
     }
     const draftMatch = path.match(
@@ -1017,7 +1068,27 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
     if (path === "/api/v1/me/slop-reasons") {
-      json({ posts: [] });
+      if (!signed) {
+        json({ error: { message: "Sign in first." } }, 401);
+        return true;
+      }
+      json({
+        posts: [...reasons].flatMap(([id, feedback]) => {
+          const item = posts.get(id);
+          return item && !item.deleted
+            ? [
+                {
+                  post_id: id,
+                  track_title: item.track.title,
+                  posted_at: item.created_at,
+                  folded: item.folded,
+                  post_html: item.html,
+                  reasons: feedback,
+                },
+              ]
+            : [];
+        }),
+      });
       return true;
     }
     if (path === "/api/v1/notifications" && method === "GET") {

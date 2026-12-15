@@ -39,6 +39,7 @@ export default function AppLayout() {
       {...data}
       aside={
         post &&
+        !(post.folded && post.own) &&
         track && (
           <Card className="reader-about">
             <Heading level={2}>
