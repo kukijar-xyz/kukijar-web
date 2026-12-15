@@ -1,0 +1,19 @@
+body * {
+  visibility: hidden !important;
+}
+.appearance-panel,
+.appearance-panel * {
+  visibility: visible !important;
+}
+.appearance-panel {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 600px !important;
+  z-index: 100 !important;
+}
+@media (max-width: 760px) {
+  .appearance-panel {
+    width: calc(100vw - 32px) !important;
+  }
+}

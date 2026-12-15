@@ -149,15 +149,15 @@ test("profile validation keeps entered values and focuses the invalid field", as
     }),
   );
   await page.goto("/settings/profile");
-  await page.getByLabel("Name", { exact: true }).fill("My edited name");
+  await page.getByLabel("Display name", { exact: true }).fill("My edited name");
   await page.getByRole("button", { name: "Save changes" }).click();
   await expect(page.getByRole("alert")).toHaveText(
     "That name is not available.",
   );
-  await expect(page.getByLabel("Name", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
     "My edited name",
   );
-  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
+  await expect(page.getByLabel("Display name", { exact: true })).toBeFocused();
 });
 
 for (const [size, width, height] of [
@@ -204,6 +204,114 @@ for (const [size, width, height] of [
       await expect(page.locator(".feed-welcome")).toHaveScreenshot(
         `welcome-${size}-${theme}.png`,
         { maxDiffPixels: 0 },
+      );
+    });
+  }
+}
+
+test("appearance calls PATCH directly and rolls back after a failed save", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  await page.emulateMedia({ colorScheme: "light" });
+  let release: () => void = () => {};
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let body: unknown;
+  await page.route("**/api/v1/me", async (route) => {
+    expect(route.request().method()).toBe("PATCH");
+    body = route.request().postDataJSON();
+    await waiting;
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        error: { message: "Appearance could not be saved." },
+      }),
+    });
+  });
+  await page.goto("/settings/profile");
+  await page.getByRole("radio", { name: "Dark", exact: false }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(
+    page.getByRole("radio", { name: "Light", exact: false }),
+  ).toBeDisabled();
+  expect(body).toEqual({ theme: "dark" });
+  release();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Appearance could not be saved.",
+  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.getByRole("radio", { name: "System", exact: false }),
+  ).toBeChecked();
+});
+
+test("an invalid profile picture is rejected without uploading or clearing edits", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  const uploads: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().endsWith("/api/v1/me/avatar"))
+      uploads.push(request.url());
+  });
+  await page.goto("/settings/profile");
+  await page.getByLabel("Display name", { exact: true }).fill("Unsaved name");
+  await page.getByLabel("Upload photo", { exact: true }).setInputFiles({
+    name: "notes.txt",
+    mimeType: "text/plain",
+    buffer: Buffer.from("not a picture"),
+  });
+  await expect(page.getByRole("alert")).toHaveText(
+    "That file type isn’t supported. Use a JPEG, PNG or WebP image.",
+  );
+  await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
+    "Unsaved name",
+  );
+  expect(uploads).toEqual([]);
+});
+
+for (const [size, width, height] of [
+  ["desktop", 1280, 1700],
+  ["mobile", 390, 1420],
+] as const) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`appearance matches supplied ${size} ${theme} artboard`, async ({
+      page,
+    }) => {
+      await page.context().addCookies([
+        {
+          name: "kk_at",
+          value: theme === "dark" ? "fixture-dark-session" : "fixture-session",
+          url: "http://127.0.0.1:5178",
+          httpOnly: true,
+        },
+        { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+      ]);
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/settings/profile");
+      await expect(page.locator(".appearance-panel")).toHaveScreenshot(
+        `appearance-${size}-${theme}.png`,
+        { maxDiffPixels: 0, stylePath: "tests/visual/isolate-appearance.css" },
       );
     });
   }

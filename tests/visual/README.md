@@ -17,3 +17,12 @@ Welcome-card baselines were rendered from the signed-out feed artboards:
 - Light mobile: `b93702e4-335f-4ed0-a3fa-5b2339448514`
 - Dark desktop: `02d982cd-3872-43eb-8dfe-3e6fbcd1c224`
 - Dark mobile: `b0700a20-3efd-4bb9-8f52-16353fb6cde7`
+
+Appearance baselines come from the profile artboards:
+
+- Light desktop: `0c617bed-c88f-43c1-88ee-7cd61d4b586e`
+- Light mobile: `0e43cabe-f22a-4aa0-b4c5-d5bc89cbd513`
+- Dark desktop: `d5ce5153-203d-49aa-a3b7-3b9afb16dddb`
+- Dark mobile: `f478678a-67c9-4613-8187-859a1018596d`
+
+The source light artboards select System; the dark artboards select Dark. Both the source and app appearance regions are placed at integer coordinates (0, 0), retaining their original width, typography and styling, and surrounding content is hidden. This isolates the component from the variable height of profile data above it and from background text behind rounded corners. Desktop viewport: 1280 × 1700; mobile: 390 × 1420.
