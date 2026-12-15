@@ -25,6 +25,10 @@ for (const width of [390, 1280]) {
       await expect(
         tabs.getByRole("link", { name, exact: true }),
       ).toHaveAttribute("aria-current", "page");
+      await expect(tabs.getByRole("link", { name, exact: true })).toHaveCSS(
+        "box-shadow",
+        /inset/,
+      );
       await expect(
         main.getByRole("heading", { name: "Ada Lovelace" }),
       ).toBeVisible();

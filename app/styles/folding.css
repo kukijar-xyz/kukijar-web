@@ -171,6 +171,8 @@
   color: var(--text-muted);
 }
 .fold-summary > span:last-child {
+  flex: none;
+  white-space: nowrap;
   font: 500 13px var(--sans);
   color: var(--text-body);
   display: flex;

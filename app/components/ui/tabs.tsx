@@ -19,9 +19,9 @@ export function Tabs({
           to={x.to}
           aria-current={x.value === value ? "page" : undefined}
           className={cn(
-            "flex shrink-0 items-center border-b-2 px-1 text-sm font-semibold",
+            "flex shrink-0 items-center border-b-3 px-1 text-sm font-semibold",
             x.value === value
-              ? "border-transparent text-ink"
+              ? "border-ink text-ink"
               : "border-transparent text-secondary",
           )}
         >

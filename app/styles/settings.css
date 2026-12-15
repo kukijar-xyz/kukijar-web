@@ -154,7 +154,15 @@
   flex-wrap: wrap;
   margin-bottom: 10px;
 }
+.profile-photo-avatar > span,
+.profile-preview .avatar-post,
+.onboarding .avatar-post {
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
 .color-swatch {
+  transition: border-color 160ms ease;
   position: relative;
   display: block;
   flex: none;

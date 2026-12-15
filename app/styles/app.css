@@ -276,23 +276,37 @@
     scroll-behavior: auto !important;
   }
 }
-.tab-link {
-  position: relative;
-}
-.tab-indicator {
-  position: absolute;
-  inset: auto 0 -2px;
-  height: 2px;
-  pointer-events: none;
-  background: var(--ink);
-}
 @media (prefers-reduced-motion: no-preference) {
-  .tab-indicator {
-    view-transition-name: tab-underline;
+  .changing-theme,
+  .changing-theme body,
+  .changing-theme body * {
+    transition-property:
+      color, background-color, border-color, box-shadow, fill, stroke;
+    transition-duration: 220ms;
+    transition-timing-function: ease-in-out;
   }
-  ::view-transition-group(tab-underline) {
-    animation-duration: 230ms;
-    animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.12);
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 220ms;
+    animation-timing-function: ease-in-out;
+  }
+  details::details-content {
+    interpolate-size: allow-keywords;
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition:
+      height 220ms ease-out,
+      opacity 160ms,
+      content-visibility 220ms allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  .roadmap-panel summary svg,
+  .plan-step button[aria-expanded] svg {
+    transition: transform 180ms ease-out;
   }
   @view-transition {
     navigation: auto;

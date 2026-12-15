@@ -1,4 +1,4 @@
-import { AnimatePresence } from "motion/react";
+import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useMutation } from "@tanstack/react-query";
 import {
@@ -41,13 +41,15 @@ export function PostCard({
   onTrack?: boolean;
 }) {
   const path = postPath(post);
-  const [revealed, setRevealed] = useState(false);
-  if (post.folded && !revealed) {
+  const reduced = useReducedMotion();
+  const [foldHeight, setFoldHeight] = useState<number>();
+
+  if (post.folded && foldHeight == null) {
     return (
       <button
         type="button"
         className="fold-summary"
-        onClick={() => setRevealed(true)}
+        onClick={(event) => setFoldHeight(event.currentTarget.offsetHeight)}
       >
         <span>
           <FoldVertical size={15} />
@@ -65,7 +67,24 @@ export function PostCard({
   }
 
   return (
-    <article className="post-card">
+    <m.article
+      className="post-card"
+      initial={
+        foldHeight && !reduced
+          ? { height: foldHeight, opacity: 0.6, overflow: "hidden" }
+          : false
+      }
+      animate={
+        foldHeight
+          ? {
+              height: "auto",
+              opacity: 1,
+              transitionEnd: { overflow: "visible" },
+            }
+          : undefined
+      }
+      transition={{ duration: reduced ? 0 : 0.26, ease: [0.2, 0.8, 0.25, 1] }}
+    >
       <TextLink
         to={path}
         className="post-open"
@@ -112,7 +131,7 @@ export function PostCard({
         <PostContent html={post.html} />
       </div>
       {!onTrack && <ReactBar post={post} />}
-    </article>
+    </m.article>
   );
 }
 

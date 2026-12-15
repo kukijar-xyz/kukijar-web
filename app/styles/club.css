@@ -117,7 +117,7 @@ img.read-cover {
   overflow: hidden;
 }
 .club-chapters h2,
-.club-chapters > a {
+.club-chapters a {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -131,22 +131,22 @@ img.read-cover {
 }
 .club-chapters h2 span,
 .club-chapters small,
-.club-chapters > a > span,
+.club-chapters a > span,
 .club-chapters p,
 .chapter-page > small {
   color: var(--text-muted);
   font: 400 13px var(--sans);
 }
-.club-chapters > a {
+.club-chapters a {
   min-height: 69px;
   padding-block: 12px;
   border-top: 1px solid var(--border-soft);
   font-size: 15px;
 }
-.club-chapters > a > span {
+.club-chapters a > span {
   width: 22px;
 }
-.club-chapters > a div {
+.club-chapters a div {
   flex: 1;
   display: flex;
   align-items: center;
@@ -154,8 +154,8 @@ img.read-cover {
   gap: 6px;
   overflow-wrap: anywhere;
 }
-.club-chapters > a:hover,
-.club-chapters > a[aria-current] {
+.club-chapters a:hover,
+.club-chapters a[aria-current] {
   background: var(--bg-subtle);
   font-weight: 600;
 }
@@ -316,7 +316,7 @@ img.read-cover {
     font-size: 15px;
   }
   .club-chapters h2,
-  .club-chapters > a,
+  .club-chapters a,
   .club-chapters p,
   .club-chapters button {
     padding-inline: 16px;
@@ -324,11 +324,11 @@ img.read-cover {
   .club-chapters h2 {
     height: 42px;
   }
-  .club-chapters > a {
+  .club-chapters a {
     min-height: 73px;
     gap: 10px;
   }
-  .club-chapters > a div {
+  .club-chapters a div {
     display: grid;
   }
   .club-chapters strong span,

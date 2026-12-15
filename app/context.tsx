@@ -2,6 +2,8 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
@@ -28,6 +30,8 @@ export function AppProvider({
   const savedTheme = viewer?.theme || "system";
   const [theme, setTheme] = useState<Theme>(savedTheme);
   const [systemTheme, setSystemTheme] = useState<"light" | "dark" | null>(null);
+  const previousTheme = useRef<string | undefined>(undefined);
+
   useEffect(() => setTheme(savedTheme), [savedTheme]);
   useEffect(() => {
     const media = matchMedia("(prefers-color-scheme: dark)");
@@ -37,15 +41,32 @@ export function AppProvider({
 
     return () => media.removeEventListener("change", update);
   }, []);
+
   const resolvedTheme = theme === "system" ? systemTheme || "light" : theme;
-  useEffect(() => {
+
+  useLayoutEffect(() => {
     // Leave the pre-hydration theme intact until the device preference is known.
     if (theme === "system" && systemTheme === null) {
       return;
     }
 
-    document.documentElement.dataset.pick = theme;
-    document.documentElement.dataset.theme = resolvedTheme;
+    const root = document.documentElement;
+    const previous = previousTheme.current;
+    previousTheme.current = resolvedTheme;
+    root.dataset.theme = resolvedTheme;
+
+    if (!previous || previous === resolvedTheme) {
+      return;
+    }
+
+    root.classList.add("changing-theme");
+    const clear = () => root.classList.remove("changing-theme");
+    const timeout = window.setTimeout(clear, 250);
+
+    return () => {
+      window.clearTimeout(timeout);
+      clear();
+    };
   }, [theme, resolvedTheme, systemTheme]);
 
   return (

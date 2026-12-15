@@ -104,6 +104,12 @@ for (const width of [390, 1280]) {
       });
     });
     await page.goto("/@ada/learning-topology");
+    const activeTab = page.locator(".track-header nav [aria-current]");
+    await expect(activeTab).toHaveCSS("border-bottom-width", "2px");
+    await expect(activeTab).not.toHaveCSS(
+      "border-bottom-color",
+      "rgba(0, 0, 0, 0)",
+    );
     expect(requests).toBe(0);
     await page.getByRole("button", { name: "2 followers" }).click();
     const dialog = page.getByRole("dialog");

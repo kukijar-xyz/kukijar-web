@@ -1,3 +1,5 @@
+import { useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useState } from "react";
 import { ChevronLeft } from "lucide-react";
 import { BookCover } from "../components/book-cover";
@@ -48,7 +50,8 @@ export const meta = ({
 export default function Read() {
   const { read: r } = useLoaderData<typeof loader>();
   const [search] = useSearchParams();
-  const [all, setAll] = useState(false);
+  const reduced = useReducedMotion();
+  const [showAllHeight, setShowAllHeight] = useState<number>();
   const [join, setJoin] = useState(false);
   const chapters = r.chapter_list ?? [];
   const current = chapters.find((c) => c.n === r.current);
@@ -56,6 +59,31 @@ export default function Read() {
   const path = "/reads/" + r.slug;
   if (r.state === "host" && search.has("host")) {
     return <Host read={r} />;
+  }
+
+  const visibleCount = Math.max(8, r.current ?? 0);
+
+  function renderChapter(c: (typeof chapters)[number]) {
+    return (
+      <Link
+        key={c.id}
+        to={path + "/" + c.n}
+        aria-current={c.n === r.current ? "step" : undefined}
+      >
+        <span>{c.n}</span>
+        <div>
+          {c.title}
+          {c.n === r.current && <b>This week</b>}
+        </div>
+        {c.open && c.kukis != null && c.kukis > 0 && (
+          <strong>
+            🍪 {c.kukis}
+            <span> {c.kukis === 1 ? "kuki" : "kukis"}</span>
+          </strong>
+        )}
+        {!c.open && <small>Opens {date(c.opens_on)}</small>}
+      </Link>
+    );
   }
 
   return (
@@ -181,30 +209,23 @@ export default function Read() {
         <h2>
           Chapters <span>{chapters.length}</span>
         </h2>
-        {chapters
-          .slice(0, all ? undefined : Math.max(8, r.current ?? 0))
-          .map((c) => (
-            <Link
-              key={c.id}
-              to={path + "/" + c.n}
-              aria-current={c.n === r.current ? "step" : undefined}
-            >
-              <span>{c.n}</span>
-              <div>
-                {c.title}
-                {c.n === r.current && <b>This week</b>}
-              </div>
-              {c.open && c.kukis != null && c.kukis > 0 && (
-                <strong>
-                  🍪 {c.kukis}
-                  <span> {c.kukis === 1 ? "kuki" : "kukis"}</span>
-                </strong>
-              )}
-              {!c.open && <small>Opens {date(c.opens_on)}</small>}
-            </Link>
-          ))}
-        {chapters.length > Math.max(8, r.current ?? 0) && !all && (
-          <button onClick={() => setAll(true)}>
+        {chapters.slice(0, visibleCount).map(renderChapter)}
+        {showAllHeight != null && (
+          <m.div
+            initial={reduced ? false : { height: showAllHeight, opacity: 0 }}
+            animate={{ height: "auto", opacity: 1 }}
+            transition={{ duration: reduced ? 0 : 0.25 }}
+            style={{ overflow: "clip" }}
+          >
+            {chapters.slice(visibleCount).map(renderChapter)}
+          </m.div>
+        )}
+        {chapters.length > visibleCount && showAllHeight == null && (
+          <button
+            onClick={(event) =>
+              setShowAllHeight(event.currentTarget.offsetHeight)
+            }
+          >
             Show all {chapters.length} chapters
           </button>
         )}

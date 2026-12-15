@@ -1,3 +1,4 @@
+import * as m from "motion/react-m";
 import type { CSSProperties } from "react";
 import { authorColor } from "./ui/colors";
 
@@ -28,7 +29,15 @@ export function ColorSwatches({
             checked={color === option}
             onChange={() => setColor(option)}
           />
-          <span />
+          <m.span
+            initial={false}
+            animate={color === option ? "selected" : "idle"}
+            variants={{
+              selected: { scale: [1, 0.82, 1.09, 1] },
+              idle: { scale: 1 },
+            }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+          />
         </label>
       ))}
       {showName && <span className="color-name">{color}</span>}

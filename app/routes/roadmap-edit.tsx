@@ -1,3 +1,5 @@
+import { AnimatePresence, useReducedMotion } from "motion/react";
+import * as m from "motion/react-m";
 import { useState } from "react";
 import {
   Link,
@@ -51,6 +53,7 @@ export default function RoadmapEdit() {
         body_md: s.body_md || "",
       })) ?? [1, 2].map((n) => ({ id: "new-" + n, title: "", body_md: "" })),
   );
+  const reduced = useReducedMotion();
   const [active, setActive] = useState<string | undefined>(
     roadmap?.steps?.find((s) => !s.checked_at)?.id ?? steps[0]?.id,
   );
@@ -200,15 +203,25 @@ export default function RoadmapEdit() {
                     </Button>
                   </Confirm>
                 </div>
-                {active === step.id && (
-                  <div className="plan-notes" data-empty={!step.body_md}>
-                    <RichText
-                      label="Step notes"
-                      value={step.body_md}
-                      onChange={(body_md) => update(step.id, { body_md })}
-                    />
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {active === step.id && (
+                    <m.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: "auto", opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: reduced ? 0 : 0.2 }}
+                      style={{ overflow: "clip" }}
+                    >
+                      <div className="plan-notes" data-empty={!step.body_md}>
+                        <RichText
+                          label="Step notes"
+                          value={step.body_md}
+                          onChange={(body_md) => update(step.id, { body_md })}
+                        />
+                      </div>
+                    </m.div>
+                  )}
+                </AnimatePresence>
               </>
             )}
           </SortableList>
