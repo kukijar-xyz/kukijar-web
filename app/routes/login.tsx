@@ -2,15 +2,7 @@ import { useEffect } from "react";
 import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { safeNext, viewer } from "../api/http.server";
 import { Brand } from "../components/shell";
-import {
-  Card,
-  Heading,
-  LinkButton,
-  Stack,
-  Status,
-  Text,
-  TextLink,
-} from "../components/ui";
+import { LinkButton, Status, TextLink } from "../components/ui";
 import { metadata } from "../meta";
 export async function loader({ request }: LoaderFunctionArgs) {
   const u = new URL(request.url);
@@ -37,43 +29,46 @@ export default function Login() {
     }
   }, [signedout]);
   return (
-    <main id="main" className="mx-auto max-w-center px-4 py-12">
-      <Stack>
-        <Brand />
-        <Card>
-          <Stack>
-            <Heading>Sign in to kukijar</Heading>
-            <Text>
-              Learn and build in public. Follow the tracks you want, react and
-              save. New here? Signing in creates your account.
-            </Text>
-            <Status error>
-              {cancelled ? "Sign-in was cancelled. Try again." : null}
-            </Status>
-            <LinkButton
-              reloadDocument
-              to={"/auth/github?next=" + encodeURIComponent(next)}
-              variant="primary"
-              size="large"
-            >
-              Continue with GitHub
-            </LinkButton>
-            <LinkButton
-              reloadDocument
-              to={"/auth/google?next=" + encodeURIComponent(next)}
-              size="large"
-            >
-              Continue with Google
-            </LinkButton>
-          </Stack>
-        </Card>
-        <Text muted>
-          Want to post? Anyone can post. Sign in, then start a track. New
-          members start on probation. Got an invite from a member? Open its link
-          to skip probation.
-        </Text>
-        <TextLink to="/explore">Explore kukijar</TextLink>
-      </Stack>
+    <main id="main" className="sign-in">
+      <Brand />
+      <section aria-labelledby="sign-in-title">
+        <header>
+          <h1 id="sign-in-title">Sign in to kukijar</h1>
+          <p>
+            Learn and build in public. Follow the tracks you want, react and
+            save. New here? Signing in creates your account.
+          </p>
+        </header>
+        <Status error>
+          {cancelled ? "Sign-in was cancelled. Try again." : null}
+        </Status>
+        <div className="sign-in-providers">
+          <LinkButton
+            reloadDocument
+            to={"/auth/github?next=" + encodeURIComponent(next)}
+            variant="primary"
+          >
+            <span className="github-mark" aria-hidden="true" />
+            Continue with GitHub
+          </LinkButton>
+          <LinkButton
+            reloadDocument
+            to={"/auth/google?next=" + encodeURIComponent(next)}
+          >
+            <img src="/static/google.svg" alt="" width="20" height="20" />
+            Continue with Google
+          </LinkButton>
+        </div>
+      </section>
+      <aside>
+        <span aria-hidden="true">🎟️</span>
+        <p>
+          <strong>Want to post?</strong> Anyone can post. Sign in, then start a
+          track. New members start on probation. Got an invite from a member?
+          Open its link to skip probation.
+        </p>
+      </aside>
+      <TextLink to="/privacy">Privacy policy</TextLink>
     </main>
   );
 }

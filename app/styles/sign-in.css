@@ -1,0 +1,115 @@
+.sign-in {
+  --provider-ink: #17151f;
+  --google-line: #747775;
+  --google-text: #1f1f1f;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px;
+  gap: 28px;
+  line-height: normal;
+}
+[data-theme="dark"] .sign-in {
+  --provider-ink: var(--ink);
+  --google-line: #8e918f;
+  --google-text: #e3e3e3;
+}
+.sign-in > a svg {
+  width: 28px;
+  height: 28px;
+}
+.sign-in section,
+.sign-in aside {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+}
+.sign-in section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px;
+  flex-direction: column;
+  gap: 20px;
+}
+.sign-in h1 {
+  font: 700 26px var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--provider-ink);
+  margin-bottom: 6px;
+}
+.sign-in header p {
+  font: 400 15px/1.5 var(--sans);
+  color: var(--text-secondary);
+}
+.sign-in-providers {
+  display: grid;
+  gap: 12px;
+}
+.sign-in-providers a {
+  height: 48px;
+  border-radius: 12px;
+  gap: 10px;
+  font: 600 15px var(--sans);
+}
+.sign-in-providers a:first-child {
+  background: var(--provider-ink);
+  color: var(--on-ink);
+  border: 0;
+}
+.sign-in-providers a:last-child {
+  background: var(--bg-card);
+  border: 1px solid var(--google-line);
+  color: var(--google-text);
+}
+.sign-in-providers a:hover {
+  filter: brightness(0.94);
+}
+.github-mark {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url(/static/github.svg) center/contain no-repeat;
+}
+.sign-in aside {
+  padding: 16px 20px;
+  border: 1px dashed var(--border-strong);
+  border-radius: 14px;
+  gap: 12px;
+  align-items: flex-start;
+}
+.sign-in aside span {
+  font-size: 20px;
+  line-height: 1.2;
+}
+.sign-in aside p {
+  font: 400 14px/1.5 var(--sans);
+  color: var(--text-body);
+}
+.sign-in aside strong {
+  font-weight: 600;
+}
+.sign-in > a:last-child {
+  font: 400 13px/1.5 var(--sans);
+  color: var(--text-body);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .sign-in {
+    padding: 28px 16px 40px;
+    gap: 20px;
+  }
+  .sign-in section {
+    border-radius: 18px;
+    padding: 22px 18px;
+  }
+  .sign-in h1 {
+    font-size: 23px;
+  }
+}
+
+.sign-in .brand-wordmark {
+  font-size: 23px;
+}
