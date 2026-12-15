@@ -52,7 +52,6 @@ export default function Drafts() {
   return (
     <div className="profile-page">
       <ProfileHeader profile={profile} tab="Drafts" />
-      <p className="profile-private">Only you can see your drafts</p>
       {recovery.length > 0 && (
         <Card>
           <Heading level={2}>Unsaved on this device</Heading>

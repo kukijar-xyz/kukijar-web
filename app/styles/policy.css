@@ -130,8 +130,9 @@
 }
 .rules section:first-of-type li,
 .rule-note b {
-  font: 500 13px/1.4 var(--sans);
-  padding: 7px 10px;
+  font: 500 13px var(--sans);
+  color: var(--text);
+  padding: 6px 10px;
   border-radius: 16px;
   background: var(--bg-soft);
 }

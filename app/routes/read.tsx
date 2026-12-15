@@ -89,11 +89,20 @@ export default function Read() {
               onOpenChange={setJoin}
               trigger={<Button variant="primary">Join this read</Button>}
               title="Join this read"
+              className="join-read"
               description={
-                first +
-                " reads your answer and approves members. As a member you get your own track with the " +
-                r.chapters +
-                " chapters as its roadmap. Kukis you post to a chapter also show on that chapter’s page."
+                <>
+                  {" "}
+                  {first} reads your answer and approves members.{" "}
+                  <span>As a member you</span>
+                  <span>You</span> get your own track with the {r.chapters}{" "}
+                  chapters as its roadmap.
+                  <span>
+                    {" "}
+                    Kukis you post to a chapter also show on that chapter's
+                    page.
+                  </span>
+                </>
               }
             >
               <ApiForm
@@ -116,13 +125,15 @@ export default function Read() {
                   id="answer"
                   label={r.question || "Why would you like to join?"}
                   help={
-                    "Only " +
-                    first +
-                    " sees your answer. It is deleted after the decision."
+                    <>
+                      Only {first} sees your answer.
+                      <span> It is deleted after the decision.</span>
+                    </>
                   }
                 >
                   <Textarea
                     id="answer"
+                    rows={3}
                     name="answer"
                     required
                     maxLength={1000}

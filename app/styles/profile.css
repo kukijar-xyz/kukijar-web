@@ -139,6 +139,7 @@
 }
 .profile-tabs .new-track {
   margin: 0 0 8px auto;
+  color: var(--ink);
   background: var(--bg-card);
   height: 38px;
   border-radius: 9px;
@@ -238,9 +239,15 @@
   height: 12px;
 }
 .profile-private {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin: 0 4px 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 12px auto;
+}
+@media (min-width: 761px) {
+  .profile-tabs:has(.profile-private) {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
 }
 @media (max-width: 760px) {
   body:has(.profile-page) .mobile-header {
@@ -367,9 +374,17 @@
     width: 10px;
     height: 10px;
   }
+  .profile-tabs:has(.profile-private) {
+    flex-wrap: wrap;
+    row-gap: 12px;
+    border-bottom: 0;
+  }
   .profile-private {
-    font-size: 13px;
-    margin-bottom: 10px;
+    width: 100%;
+    margin: 0 4px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: -12px;
   }
 }
 .profile-library {
@@ -725,7 +740,7 @@
   font: 600 12px var(--sans);
   border: 1px solid var(--border);
   background: var(--bg-card);
-  color: var(--text-body);
+  color: var(--text);
   padding: 5px 9px;
   border-radius: 6px;
   letter-spacing: normal;

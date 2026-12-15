@@ -16,7 +16,12 @@
   color: var(--text-secondary);
   background: var(--bg-soft);
 }
-.roadmap-empty h2,
+.roadmap-empty h2 {
+  font: 700 17px var(--sans);
+}
+.roadmap-empty a {
+  font-size: 13px;
+}
 .roadmap-panel h2 {
   font: 700 18px var(--sans);
 }
@@ -201,13 +206,19 @@
     gap: 10px;
   }
   .roadmap-empty p {
+    color: var(--text-muted);
     font-size: 14px;
   }
   .roadmap-empty a {
+    font-size: 14px;
     width: 100%;
   }
   .roadmap-empty h2 {
     font-size: 16px;
+  }
+  .roadmap-panel header a {
+    font: 600 13px var(--sans);
+    color: var(--text-body);
   }
   .roadmap-panel header div {
     display: block;
@@ -388,20 +399,28 @@
 .plan-editor button[type="submit"] {
   font-size: 13px;
 }
+.plan-editor footer a {
+  color: var(--text-body);
+  font: 600 13px var(--sans);
+}
 .plan-editor footer small {
+  font-weight: 400;
   margin-right: auto;
 }
+.plan-tips {
+  padding: 16px 18px;
+}
 .plan-tips h2 {
-  font: 700 16px var(--sans);
+  font: 700 14px var(--sans);
 }
 .plan-tips ul {
   list-style: disc;
   padding-left: 18px;
-  color: var(--text-body);
-  font: 400 14px/1.5 var(--sans);
-}
-.plan-tips li {
-  margin-top: 8px;
+  color: var(--text-secondary);
+  font: 400 13px/1.5 var(--sans);
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
 }
 @media (hover: hover) and (min-width: 761px) {
   .plan-steps

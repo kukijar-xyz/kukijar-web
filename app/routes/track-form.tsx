@@ -300,21 +300,24 @@ export default function TrackForm() {
         </Stack>
         <Card>
           <h3>{track ? "Before you change it" : "What makes a good track"}</h3>
-          <p>
-            {track
-              ? "Keep it about the same subject. For a new subject or project, start a new track so followers can choose."
-              : "One thing you’re learning or building, named so a stranger knows what to expect."}
-          </p>
-          <p>
-            {track
-              ? "Renaming doesn’t move kukis or followers, and the link stays the same."
-              : "Separate tracks for separate subjects and projects. People follow tracks, not you, so they pick only what they care about."}
-          </p>
-          <p>
-            {track
-              ? "Topics only affect Explore, never anyone’s feed."
-              : "Every kuki goes in a track. Show the real work: code, a proof, a source, a mistake."}
-          </p>
+          <ul>
+            {" "}
+            <li>
+              {track
+                ? "Keep it about the same subject. For a new subject or project, start a new track so followers can choose."
+                : "One thing you’re learning or building, named so a stranger knows what to expect."}
+            </li>
+            <li>
+              {track
+                ? "Renaming doesn’t move kukis or followers, and the link stays the same."
+                : "Separate tracks for separate subjects and projects. People follow tracks, not you, so they pick only what they care about."}
+            </li>
+            <li>
+              {track
+                ? "Topics only affect Explore, never anyone’s feed."
+                : "Every kuki goes in a track. Show the real work: code, a proof, a source, a mistake."}
+            </li>
+          </ul>{" "}
         </Card>
         <div className="rail-links">
           <Link to="/rules">House rules</Link> ·{" "}

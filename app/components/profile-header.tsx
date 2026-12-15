@@ -140,6 +140,13 @@ export function ProfileHeader({
               New track
             </Link>
           )}
+          {tab !== "Tracks" && (
+            <span className="profile-private">
+              {tab === "Drafts"
+                ? "Only you can see your drafts"
+                : "Only you can see what you save"}
+            </span>
+          )}
         </nav>
       )}
     </>

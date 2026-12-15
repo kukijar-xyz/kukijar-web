@@ -331,6 +331,8 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         </TextLink>
       )}
       <Dialog
+        sheet
+        className="draft-confirm"
         title="Keep this as a draft?"
         description="You can finish it later, on any device. If you discard it, it’s gone for good."
         open={blocker.state === "blocked"}
@@ -343,11 +345,15 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         <Button variant="primary" disabled={busy} onClick={() => keep.mutate()}>
           {keep.isPending ? "Saving…" : "Keep draft"}
         </Button>
-        <Button disabled={busy} onClick={() => blocker.reset?.()}>
-          Continue writing
-        </Button>
         <Button disabled={busy} onClick={() => discard.mutate()}>
           {discard.isPending ? "Discarding…" : "Discard"}
+        </Button>
+        <Button
+          variant="ghost"
+          disabled={busy}
+          onClick={() => blocker.reset?.()}
+        >
+          Continue writing
         </Button>
         <Status error>{keep.error?.message || discard.error?.message}</Status>
       </Dialog>

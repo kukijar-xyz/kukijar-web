@@ -38,7 +38,6 @@ export default function Saved() {
   return (
     <div className="profile-page">
       <ProfileHeader profile={profile} tab="Saved" />
-      <p className="profile-private">Only you can see what you save</p>
       {removed && (
         <div role="status">
           Removed from saved{" "}

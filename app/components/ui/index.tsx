@@ -296,6 +296,7 @@ const overlay = "fixed inset-0 z-40 bg-black/50";
 const dialog =
   "fixed inset-x-4 top-1/2 z-50 mx-auto max-h-[85dvh] max-w-lg -translate-y-1/2 overflow-auto rounded-card border border-line bg-card p-6 shadow-xl";
 export function Dialog({
+  className,
   title,
   description,
   trigger,
@@ -304,8 +305,9 @@ export function Dialog({
   open: controlledOpen,
   onOpenChange,
 }: {
+  className?: string;
   title: string;
-  description?: string;
+  description?: ReactNode;
   trigger?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -338,6 +340,7 @@ export function Dialog({
                   dialog,
                   sheet &&
                     "max-desktop:inset-x-0 max-desktop:top-auto max-desktop:bottom-0 max-desktop:translate-y-0 max-desktop:rounded-b-none",
+                  className,
                 )}
               >
                 <Row className="mb-4 justify-between">

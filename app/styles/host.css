@@ -131,7 +131,7 @@
   border-radius: 20px;
   padding: 4px 8px;
   border: 1px solid var(--border);
-  color: var(--text-secondary);
+  color: var(--text-body);
 }
 .host-list h4 span:last-child {
   display: none;
@@ -389,6 +389,9 @@
   .chapter-buttons button {
     flex: 1;
     padding: 0 6px;
+  }
+  .chapter-fields footer button {
+    font-size: 14px;
   }
   .chapter-fields footer small {
     font-size: 12px;
