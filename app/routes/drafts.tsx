@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import type { Me } from "../api/types";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
@@ -22,6 +23,27 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
 
 export default function Drafts() {
   const { me, drafts } = useLoaderData<typeof loader>();
+  const [recovery, setRecovery] = useState<{ id: string; title: string }[]>([]);
+  useEffect(() => {
+    try {
+      const prefix = `kk-draft:${(me as Me).id || me.handle}:`;
+      const copies = Object.keys(localStorage)
+        .filter((key) => key.startsWith(prefix))
+        .map((key) => {
+          const value = JSON.parse(localStorage.getItem(key) || "{}");
+          return {
+            id: key.slice(prefix.length),
+            title:
+              typeof value.content?.title === "string" && value.content.title
+                ? value.content.title
+                : "Untitled draft",
+          };
+        });
+      setRecovery(copies);
+    } catch {
+      /* Server drafts remain available when device storage is unavailable. */
+    }
+  }, [me]);
   const [deletedId, setDeletedId] = useState<string>();
   return (
     <Stack>
@@ -34,6 +56,22 @@ export default function Drafts() {
           { value: "drafts", label: "Drafts", to: "/drafts" },
         ]}
       />
+      {recovery.length > 0 && (
+        <Card>
+          <Heading level={2}>Unsaved on this device</Heading>
+          <Text>
+            These drafts have changes that haven't reached the server yet.
+          </Text>
+          {recovery.map((copy) => (
+            <TextLink
+              key={copy.id}
+              to={"/write?draft=" + encodeURIComponent(copy.id)}
+            >
+              {copy.title}
+            </TextLink>
+          ))}
+        </Card>
+      )}
       {deletedId && (
         <Row>
           <Text>Draft deleted</Text>

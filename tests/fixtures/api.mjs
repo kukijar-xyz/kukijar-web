@@ -40,6 +40,7 @@ const post = {
 };
 let theme = "system";
 const seen = [];
+const drafts = new Map();
 createServer(async (req, res) => {
   const u = new URL(req.url, "http://127.0.0.1:9198");
   const path = u.pathname;
@@ -203,6 +204,41 @@ createServer(async (req, res) => {
   if (path === "/api/v1/invites") {
     json({ left: 2, probation: false, invites: [] });
     return;
+  }
+  const draftMatch = path.match(/^\/api\/v1\/drafts\/([^/]+)(\/post)?$/);
+  if (draftMatch && signed) {
+    const id = draftMatch[1];
+    const draft = drafts.get(id);
+    const body = JSON.parse(raw || "{}");
+    if (req.method === "PUT") {
+      if (body.base_revision !== (draft?.revision || 0)) {
+        json(
+          { error: { code: "conflict", message: "Draft changed elsewhere." } },
+          409,
+        );
+        return;
+      }
+      const revision = (draft?.revision || 0) + 1;
+      drafts.set(id, { ...body, id, revision, status: "editing" });
+      json({ revision });
+      return;
+    }
+    if (req.method === "POST" && draftMatch[2]) {
+      if (!draft || body.revision !== draft.revision) {
+        json(
+          { error: { code: "conflict", message: "Save before posting." } },
+          409,
+        );
+        return;
+      }
+      drafts.set(id, { ...draft, status: "posted", post_id: "post-1" });
+      json({ id: "post-1" }, 201);
+      return;
+    }
+    if (draft) {
+      json(draft);
+      return;
+    }
   }
   if (path === "/api/v1/drafts") {
     json({ drafts: [] });

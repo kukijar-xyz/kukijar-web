@@ -1,0 +1,234 @@
+import { test, expect } from "@playwright/test";
+
+test.beforeEach(async ({ page }) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  await page.goto("/write");
+  await expect(
+    page.getByRole("textbox", { name: "Title", exact: true }),
+  ).toBeEnabled();
+});
+
+test("autosaves, reopens and publishes the latest revision", async ({
+  page,
+}) => {
+  await page
+    .getByRole("combobox", { name: "Track", exact: true })
+    .selectOption("track-1");
+  await page
+    .getByRole("textbox", { name: "Title", exact: true })
+    .fill("My first proof");
+  const editor = page.getByRole("textbox", { name: "Chunk text" });
+  await editor.fill("The first idea.");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(
+    page.getByRole("textbox", { name: "Title", exact: true }),
+  ).toHaveValue("My first proof");
+  await expect(editor).toHaveText("The first idea.");
+  await editor.fill("The corrected idea.");
+  const save = page.waitForRequest(
+    (request) =>
+      request.method() === "PUT" &&
+      request.url().includes("/api/v1/drafts/") &&
+      request.postData()!.includes("corrected"),
+  );
+  await page.getByRole("button", { name: "Post", exact: true }).click();
+  await save;
+  await expect(page).toHaveURL(/\/p\/post-1$/);
+});
+
+test("failed saves retain text and can be retried", async ({ page }) => {
+  await page.route("**/api/v1/drafts/*", (route) =>
+    route.request().method() === "PUT"
+      ? route.fulfill({
+          status: 422,
+          json: { error: { message: "Please check your content." } },
+        })
+      : route.continue(),
+  );
+  await page
+    .getByRole("textbox", { name: "Chunk text" })
+    .fill("Keep this important note.");
+  await expect(
+    page.getByText("Please check your content.", { exact: true }),
+  ).toBeVisible();
+  const id = new URL(page.url()).searchParams.get("draft")!;
+  await expect
+    .poll(() =>
+      page.evaluate(
+        (id) => localStorage.getItem(`kk-draft:user-ada:${id}`),
+        id,
+      ),
+    )
+    .toContain("important note");
+  await page.unroute("**/api/v1/drafts/*");
+  await page.getByRole("button", { name: "Retry save" }).click();
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
+    "Keep this important note.",
+  );
+});
+
+test("a conflict creates a copy without overwriting the original", async ({
+  page,
+}) => {
+  const original = new URL(page.url()).searchParams.get("draft")!;
+  const ids: string[] = [];
+  await page.route("**/api/v1/drafts/*", async (route) => {
+    if (route.request().method() !== "PUT") {
+      await route.continue();
+      return;
+    }
+    ids.push(new URL(route.request().url()).pathname.split("/").pop()!);
+    if (ids.length === 1) {
+      await route.fulfill({
+        status: 409,
+        json: { error: { message: "Conflict" } },
+      });
+      return;
+    }
+    await route.continue();
+  });
+  await page
+    .getByRole("textbox", { name: "Chunk text" })
+    .fill("My independent changes.");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  expect(ids[0]).toBe(original);
+  expect(ids[1]).not.toBe(original);
+  expect(new URL(page.url()).searchParams.get("draft")).toBe(ids[1]);
+  await page.reload();
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
+    "My independent changes.",
+  );
+});
+
+test("title Enter focuses the body; code language choice remains manual", async ({
+  page,
+}) => {
+  await page
+    .getByRole("textbox", { name: "Title", exact: true })
+    .fill("A code example");
+  await page
+    .getByRole("textbox", { name: "Title", exact: true })
+    .press("Enter");
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toBeFocused();
+  await page
+    .getByRole("button", {
+      name: "Add a quote, picture, formula, code or diagram",
+    })
+    .click();
+  await page.getByRole("menuitem", { name: "Code", exact: true }).click();
+  await page
+    .getByRole("textbox", { name: "Code", exact: true })
+    .fill("SELECT name, count(*) FROM users GROUP BY name;");
+  await expect(
+    page.getByRole("combobox", { name: "Code language" }),
+  ).toContainText("Auto · SQL");
+  await page
+    .getByRole("combobox", { name: "Code language" })
+    .selectOption("plaintext");
+  await page
+    .getByRole("textbox", { name: "Code", exact: true })
+    .fill("const answer = 42;");
+  await expect(
+    page.getByRole("combobox", { name: "Code language" }),
+  ).toHaveValue("plaintext");
+});
+
+test("a deleted draft is not resurrected by retry or further typing", async ({
+  page,
+}) => {
+  let attempts = 0;
+  await page.route("**/api/v1/drafts/*", async (route) => {
+    if (route.request().method() !== "PUT") {
+      await route.continue();
+      return;
+    }
+    attempts++;
+    await route.fulfill({
+      status: 410,
+      json: { error: { message: "Deleted elsewhere" } },
+    });
+  });
+  const editor = page.getByRole("textbox", { name: "Chunk text" });
+  await editor.fill("Preserve this after deletion.");
+  await expect(
+    page.getByText(/Another device deleted this draft/),
+  ).toBeVisible();
+  await editor.fill("Preserve the newer text too.");
+  await expect(
+    page.getByText(/Another device deleted this draft/),
+  ).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => Object.values(localStorage).join("")))
+    .toContain("newer text");
+  expect(attempts).toBe(1);
+});
+
+test("leaving offers keep/discard and failed saving stays in the editor", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/drafts/*", (route) =>
+    route.request().method() === "PUT"
+      ? route.fulfill({
+          status: 503,
+          json: { error: { message: "Service unavailable" } },
+        })
+      : route.continue(),
+  );
+  await page
+    .getByRole("textbox", { name: "Chunk text" })
+    .fill("Do not lose this.");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Keep this as a draft?" });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole("button", { name: "Keep draft", exact: true }).click();
+  await expect(
+    dialog.getByText("Service unavailable", { exact: true }),
+  ).toBeVisible();
+  await dialog.getByRole("button", { name: "Continue writing" }).click();
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
+    "Do not lose this.",
+  );
+});
+
+test("reload recovers the unsaved device copy into the actual editor", async ({
+  page,
+}) => {
+  await page.route("**/api/v1/drafts/*", (route) =>
+    route.request().method() === "PUT"
+      ? route.fulfill({
+          status: 503,
+          json: { error: { message: "Offline save" } },
+        })
+      : route.continue(),
+  );
+  await page
+    .getByRole("textbox", { name: "Title", exact: true })
+    .fill("Recover me");
+  await page
+    .getByRole("textbox", { name: "Chunk text" })
+    .fill("The text that never reached the server.");
+  await expect(page.getByText("Offline save", { exact: true })).toBeVisible();
+  page.on("dialog", (dialog) => dialog.accept());
+  await page.reload();
+  await expect(
+    page.getByRole("textbox", { name: "Title", exact: true }),
+  ).toHaveValue("Recover me");
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
+    "The text that never reached the server.",
+  );
+  await expect(
+    page.getByText("Recovered your unsaved draft from this device.", {
+      exact: true,
+    }),
+  ).toBeVisible();
+});

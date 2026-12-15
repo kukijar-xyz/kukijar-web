@@ -26,6 +26,7 @@ export default [
     route("reads/:slug", "routes/read.tsx"),
     route("reads/:slug/chapters/edit", "routes/chapters-edit.tsx"),
     route("reads/:slug/:n", "routes/chapter.tsx"),
+    route("write", "routes/write.tsx"),
     route("drafts", "routes/drafts.tsx"),
     route("saved", "routes/saved.tsx"),
     route("following", "routes/following.tsx"),
