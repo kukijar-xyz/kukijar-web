@@ -1,6 +1,6 @@
-import { useEditor, EditorContent } from "@tiptap/react";
-import StarterKit from "@tiptap/starter-kit";
 import { Markdown } from "@tiptap/markdown";
+import { EditorContent, useEditor } from "@tiptap/react";
+import StarterKit from "@tiptap/starter-kit";
 import { Button, Row, Textarea } from "../components/ui";
 export const textExtensions = [
   StarterKit.configure({
@@ -40,7 +40,7 @@ export function RichText({
     },
     onUpdate: ({ editor }) => onChange(editor.getMarkdown()),
   });
-  if (!editor)
+  if (!editor) {
     return (
       <Textarea
         aria-label={label}
@@ -49,6 +49,7 @@ export function RichText({
         onChange={(e) => onChange(e.target.value)}
       />
     );
+  }
   return (
     <>
       <Row>
@@ -60,11 +61,15 @@ export function RichText({
             variant="ghost"
             aria-pressed={editor.isActive(mark)}
             onClick={() => {
-              if (mark === "bold") editor.chain().focus().toggleBold().run();
-              if (mark === "italic")
+              if (mark === "bold") {
+                editor.chain().focus().toggleBold().run();
+              }
+              if (mark === "italic") {
                 editor.chain().focus().toggleItalic().run();
-              if (mark === "bulletList")
+              }
+              if (mark === "bulletList") {
                 editor.chain().focus().toggleBulletList().run();
+              }
             }}
           >
             {mark === "bold" ? "Bold" : mark === "italic" ? "Italic" : "List"}
@@ -79,8 +84,9 @@ export function RichText({
               "Link address",
               editor.getAttributes("link").href || "https://",
             );
-            if (href && /^https?:\/\//i.test(href))
+            if (href && /^https?:\/\//i.test(href)) {
               editor.chain().focus().setLink({ href }).run();
+            }
           }}
         >
           Link

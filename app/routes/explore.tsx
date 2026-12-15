@@ -1,9 +1,9 @@
-import { useLoaderData } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { api, result, appOrigin } from "../api/http.server";
+import { useLoaderData } from "react-router";
 import { page } from "../api/forms.server";
-import { Stack, Heading, Tabs, Text } from "../components/ui";
+import { api, appOrigin, result } from "../api/http.server";
 import { TrackCard } from "../components/posts";
+import { Heading, Stack, Tabs, Text } from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {

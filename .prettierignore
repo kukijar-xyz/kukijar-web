@@ -1,3 +1,6 @@
 app/api/schema.d.ts
 build/
 .react-router/
+api/openapi.yaml
+playwright-report/
+test-results/

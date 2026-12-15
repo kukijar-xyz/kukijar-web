@@ -1,6 +1,6 @@
 import { useEffect } from "react";
-import { useLoaderData, redirect, type LoaderFunctionArgs } from "react-router";
-import { viewer, safeNext } from "../api/http.server";
+import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { safeNext, viewer } from "../api/http.server";
 import { Brand } from "../components/shell";
 import {
   Card,
@@ -14,8 +14,9 @@ import {
 import { metadata } from "../meta";
 export async function loader({ request }: LoaderFunctionArgs) {
   const u = new URL(request.url);
-  if (await viewer(request))
+  if (await viewer(request)) {
     throw redirect(safeNext(u.searchParams.get("next")));
+  }
   return {
     next: safeNext(u.searchParams.get("next")),
     cancelled: u.searchParams.get("cancelled") === "1",
@@ -27,9 +28,13 @@ export const meta = () =>
 export default function Login() {
   const { next, cancelled, signedout } = useLoaderData<typeof loader>();
   useEffect(() => {
-    if (signedout)
-      for (const k of Object.keys(localStorage))
-        if (k.startsWith("kk-draft:")) localStorage.removeItem(k);
+    if (signedout) {
+      for (const k of Object.keys(localStorage)) {
+        if (k.startsWith("kk-draft:")) {
+          localStorage.removeItem(k);
+        }
+      }
+    }
   }, [signedout]);
   return (
     <main id="main" className="mx-auto max-w-center px-4 py-12">

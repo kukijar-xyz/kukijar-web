@@ -43,12 +43,13 @@ export default function NewRead() {
   const navigate = useNavigate();
   const [book, setBook] = useState({ title: "", authors: "", chapters: "" });
   useEffect(() => {
-    if (lookup.data)
+    if (lookup.data) {
       setBook((current) => ({
         title: current.title || lookup.data!.title || "",
         authors: current.authors || lookup.data!.authors || "",
         chapters: current.chapters || lookup.data!.chapters?.join("\n") || "",
       }));
+    }
   }, [lookup.data]);
   return (
     <Stack>
@@ -62,7 +63,9 @@ export default function NewRead() {
                 .map((title) => title.trim())
                 .filter(Boolean);
               form.delete("chapter_lines");
-              for (const title of titles) form.append("chapters", title);
+              for (const title of titles) {
+                form.append("chapters", title);
+              }
               return client.POST("/api/v1/reads", { body: form as never });
             }}
             refresh={false}

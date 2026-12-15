@@ -43,8 +43,9 @@ describe("request boundaries", () => {
       "//evil.test",
       "/\\\\evil.test",
       "/x\ny",
-    ])
+    ]) {
       expect(safeNext(value)).toBe("/");
+    }
     expect(safeNext("/@ada?tab=saved")).toBe("/@ada?tab=saved");
   });
   it("handles broken cookies and invalid timezones", () => {

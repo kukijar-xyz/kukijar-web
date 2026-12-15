@@ -1,1 +1,1 @@
-export { loader, meta, default } from "./explore";
+export { default, loader, meta } from "./explore";

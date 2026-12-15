@@ -27,7 +27,9 @@ export function ApiForm<T>({
     retry: false,
     onSuccess: async (result) => {
       await onSuccess?.(result);
-      if (refresh) await revalidator.revalidate();
+      if (refresh) {
+        await revalidator.revalidate();
+      }
     },
   });
   useEffect(() => {
@@ -36,7 +38,9 @@ export function ApiForm<T>({
       error instanceof RequestError && error.field
         ? form.current?.elements.namedItem(error.field)
         : null;
-    if (field instanceof HTMLElement) field.focus();
+    if (field instanceof HTMLElement) {
+      field.focus();
+    }
   }, [mutation.error]);
 
   return (
@@ -47,7 +51,9 @@ export function ApiForm<T>({
         aria-busy={mutation.isPending}
         onSubmit={(event) => {
           event.preventDefault();
-          if (mutation.isPending) return;
+          if (mutation.isPending) {
+            return;
+          }
           mutation.mutate(new FormData(event.currentTarget));
         }}
       >
@@ -96,7 +102,9 @@ export function ApiButton<T>({
     retry: false,
     onSuccess: async (result) => {
       await onSuccess?.(result);
-      if (refresh) await revalidator.revalidate();
+      if (refresh) {
+        await revalidator.revalidate();
+      }
     },
   });
   return (

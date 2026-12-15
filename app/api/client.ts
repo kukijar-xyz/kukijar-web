@@ -19,7 +19,9 @@ export const client = createClient<paths>({
 });
 client.use({
   async onResponse({ response }) {
-    if (response.ok) return response;
+    if (response.ok) {
+      return response;
+    }
     const body = await response
       .clone()
       .json()

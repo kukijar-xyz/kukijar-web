@@ -24,8 +24,9 @@ import { metadata } from "../meta";
 import { useViewer } from "./app";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
-    if (!params.handle?.startsWith("@"))
+    if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
+    }
     return {
       profile: await result(
         api(request).GET("/api/v1/users/{handle}", {

@@ -77,8 +77,9 @@ export default function Settings() {
         <ApiForm
           submit={(form) => {
             const photo = form.get("photo");
-            if (!(photo instanceof File) || !photo.size)
+            if (!(photo instanceof File) || !photo.size) {
               throw new Error("Choose a photo first.");
+            }
             return client.PUT("/api/v1/me/avatar", { body: form as never });
           }}
           pending="Uploading photo…"

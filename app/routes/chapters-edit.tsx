@@ -18,7 +18,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         params: { path: { slug: params.slug! } },
       }),
     );
-    if (r.state !== "host") throw new Response("Not allowed", { status: 403 });
+    if (r.state !== "host") {
+      throw new Response("Not allowed", { status: 403 });
+    }
     return r;
   });
 export default function ChaptersEdit() {
@@ -55,8 +57,9 @@ export default function ChaptersEdit() {
           <SortableList
             items={chapters}
             onChange={(next) => {
-              if (chapters.some((c, i) => c.open && next[i]?.id !== c.id))
+              if (chapters.some((c, i) => c.open && next[i]?.id !== c.id)) {
                 return;
+              }
               setChapters(next);
             }}
           >

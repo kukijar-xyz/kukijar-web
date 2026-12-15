@@ -17,7 +17,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         params: { path: { id: params.id! } },
       }),
     );
-    if (!p.own) throw new Response("Not allowed", { status: 403 });
+    if (!p.own) {
+      throw new Response("Not allowed", { status: 403 });
+    }
     return p;
   });
 export default function DeletePost() {

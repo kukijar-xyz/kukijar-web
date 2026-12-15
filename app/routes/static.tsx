@@ -1,8 +1,8 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import content from "../content/policies.json";
-import { Card, Heading, Stack, Text } from "../components/ui";
-import { metadata } from "../meta";
 import { appOrigin } from "../api/http.server";
+import { Card, Heading, Stack, Text } from "../components/ui";
+import content from "../content/policies.json";
+import { metadata } from "../meta";
 export function loader({ request }: LoaderFunctionArgs) {
   const kind =
     new URL(request.url).pathname === "/privacy" ? "privacy" : "rules";

@@ -13,6 +13,7 @@ export default ts.config(
   },
   js.configs.recommended,
   ...ts.configs.recommended,
+  { rules: { "one-var": ["error", "never"], curly: ["error", "all"] } },
   {
     files: ["**/*.{js,mjs}"],
     languageOptions: {

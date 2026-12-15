@@ -27,7 +27,9 @@ export function postPath(post: { id?: string; share_url?: string }) {
   try {
     const path = new URL(post.share_url || "", "https://kukijar.invalid")
       .pathname;
-    if (path.startsWith("/p/")) return path;
+    if (path.startsWith("/p/")) {
+      return path;
+    }
   } catch {
     /* Use the immutable id if a share URL is absent. */
   }
@@ -225,8 +227,9 @@ export function ReactBar({
             onClick={async () => {
               try {
                 const url = new URL(postPath(post), location.origin).href;
-                if (navigator.share) await navigator.share({ url });
-                else {
+                if (navigator.share) {
+                  await navigator.share({ url });
+                } else {
                   await navigator.clipboard.writeText(url);
                   setNotice("Link copied");
                 }

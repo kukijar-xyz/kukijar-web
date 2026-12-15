@@ -21,8 +21,9 @@ import {
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
-    if (!params.handle?.startsWith("@"))
+    if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
+    }
     const detail = await result(
       api(request).GET("/api/v1/users/{handle}/tracks/{slug}", {
         params: {

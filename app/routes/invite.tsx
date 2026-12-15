@@ -1,13 +1,14 @@
-import { Form } from "../components/form";
 import {
-  useLoaderData,
-  useActionData,
   redirect,
-  type LoaderFunctionArgs,
+  useActionData,
+  useLoaderData,
   type ActionFunctionArgs,
+  type LoaderFunctionArgs,
 } from "react-router";
-import { api, result, viewer, checkOrigin } from "../api/http.server";
 import { page } from "../api/forms.server";
+import { api, checkOrigin, result, viewer } from "../api/http.server";
+import { Form } from "../components/form";
+import { Brand } from "../components/shell";
 import {
   Avatar,
   Button,
@@ -18,7 +19,6 @@ import {
   Text,
   TextLink,
 } from "../components/ui";
-import { Brand } from "../components/shell";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => ({
     invite: await result(

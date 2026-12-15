@@ -69,7 +69,9 @@ export function api(request: Request) {
           signal: AbortSignal.any([request.signal, AbortSignal.timeout(15000)]),
         });
       } catch (error) {
-        if (request.signal.aborted) throw error;
+        if (request.signal.aborted) {
+          throw error;
+        }
         throw new Response("We couldn't reach kukijar. Please try again.", {
           status: 502,
         });
@@ -116,25 +118,31 @@ export function safeNext(
     !value.startsWith("/") ||
     /[\\\\\r\n]/.test(value) ||
     value.startsWith("//")
-  )
+  ) {
     return fallback;
+  }
   return value;
 }
 
 export async function viewer(request: Request) {
-  if (!cookie(request, "kk_at")) return null;
+  if (!cookie(request, "kk_at")) {
+    return null;
+  }
   try {
     return await result(api(request).GET("/api/v1/me"));
   } catch (error) {
-    if (error instanceof ApiError && error.status === 401) return null;
+    if (error instanceof ApiError && error.status === 401) {
+      return null;
+    }
     if (error instanceof ApiError && error.code === "onboarding_required") {
       const path = new URL(request.url).pathname;
       if (
         path === "/onboarding" ||
         path.startsWith("/auth/") ||
         path === "/logout"
-      )
+      ) {
         return null;
+      }
       throw redirect(
         "/onboarding?next=" +
           encodeURIComponent(
@@ -148,12 +156,13 @@ export async function viewer(request: Request) {
 
 export async function requireViewer(request: Request) {
   const me = await viewer(request);
-  if (!me)
+  if (!me) {
     throw redirect(
       "/login?next=" +
         encodeURIComponent(
           new URL(request.url).pathname + new URL(request.url).search,
         ),
     );
+  }
   return me;
 }

@@ -1,8 +1,9 @@
-import type { Schema } from "../api/types";
-import { useLoaderData } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { api, result, viewer, appOrigin } from "../api/http.server";
+import { useLoaderData } from "react-router";
 import { page } from "../api/forms.server";
+import { api, appOrigin, result, viewer } from "../api/http.server";
+import type { Schema } from "../api/types";
+import { Pagination, PostCard } from "../components/posts";
 import {
   Card,
   Heading,
@@ -12,7 +13,6 @@ import {
   Tabs,
   Text,
 } from "../components/ui";
-import { Pagination, PostCard } from "../components/posts";
 import { metadata } from "../meta";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {

@@ -1,8 +1,8 @@
-import { Outlet, useLoaderData, useRouteLoaderData } from "react-router";
 import type { LoaderFunctionArgs } from "react-router";
-import { api, viewer, result, ApiError } from "../api/http.server";
-import { Shell } from "../components/shell";
+import { Outlet, useLoaderData, useRouteLoaderData } from "react-router";
+import { api, ApiError, result, viewer } from "../api/http.server";
 import type { Me } from "../api/types";
+import { Shell } from "../components/shell";
 export async function loader({ request }: LoaderFunctionArgs) {
   try {
     const me = (await viewer(request)) as Me | null;
@@ -16,8 +16,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
       topics: topics?.topics || [],
     };
   } catch (e) {
-    if (e instanceof ApiError)
+    if (e instanceof ApiError) {
       throw new Response(e.message, { status: e.status });
+    }
     throw e;
   }
 }

@@ -4,12 +4,16 @@ export function PostContent({ html }: { html?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
-    if (!root) return;
+    if (!root) {
+      return;
+    }
     let cancelled = false;
     const cleanups: (() => void)[] = [];
-    if (root.querySelector(".math"))
+    if (root.querySelector(".math")) {
       void import("katex").then(({ default: katex }) => {
-        if (cancelled) return;
+        if (cancelled) {
+          return;
+        }
         void import("katex/dist/katex.min.css");
         root.querySelectorAll<HTMLElement>(".math").forEach((el) => {
           const text = el.textContent || "";
@@ -23,7 +27,8 @@ export function PostContent({ html }: { html?: string }) {
           });
         });
       });
-    if (root.querySelector("code.language-mermaid"))
+    }
+    if (root.querySelector("code.language-mermaid")) {
       void import("mermaid").then(async ({ default: mermaid }) => {
         mermaid.initialize({
           startOnLoad: false,
@@ -37,13 +42,17 @@ export function PostContent({ html }: { html?: string }) {
           "code.language-mermaid",
         )) {
           const pre = code.closest("pre");
-          if (!pre || cancelled) continue;
+          if (!pre || cancelled) {
+            continue;
+          }
           try {
             const { svg } = await mermaid.render(
               "diagram-" + crypto.randomUUID(),
               code.textContent || "",
             );
-            if (cancelled) break;
+            if (cancelled) {
+              break;
+            }
             const drawing = document.createElement("div");
             drawing.innerHTML = svg;
             drawing.setAttribute("role", "img");
@@ -55,6 +64,7 @@ export function PostContent({ html }: { html?: string }) {
           }
         }
       });
+    }
     root.querySelectorAll("pre").forEach((pre) => {
       const b = document.createElement("button");
       b.type = "button";

@@ -8,8 +8,9 @@ import { PostCard } from "../components/posts";
 import { Card, Heading, LinkButton, Stack, Tabs, Text } from "../components/ui";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
-    if (!params.handle?.startsWith("@"))
+    if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
+    }
     const path = { handle: params.handle.slice(1), slug: params.slug! };
     const detail = await result(
       api(request).GET("/api/v1/users/{handle}/tracks/{slug}", {
@@ -24,7 +25,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         }),
       );
     } catch (e) {
-      if (!(e instanceof ApiError && e.status === 404)) throw e;
+      if (!(e instanceof ApiError && e.status === 404)) {
+        throw e;
+      }
     }
     return { detail, roadmap };
   });

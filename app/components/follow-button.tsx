@@ -11,8 +11,10 @@ export function FollowButton({
   following?: boolean;
 }) {
   const me = useViewer();
-  if (!me) return <LinkButton to="/login">Follow track</LinkButton>;
-  if (following)
+  if (!me) {
+    return <LinkButton to="/login">Follow track</LinkButton>;
+  }
+  if (following) {
     return (
       <ApiButton
         action={() =>
@@ -26,6 +28,7 @@ export function FollowButton({
         Unfollow
       </ApiButton>
     );
+  }
   return (
     <ApiButton
       action={() =>

@@ -1,6 +1,7 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { api, result } from "../api/http.server";
 import { page } from "../api/forms.server";
+import { api, result } from "../api/http.server";
+import { Pagination, PostCard } from "../components/posts";
 import {
   Heading,
   LinkButton,
@@ -9,7 +10,6 @@ import {
   Text,
   TextLink,
 } from "../components/ui";
-import { PostCard, Pagination } from "../components/posts";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(() =>
     result(

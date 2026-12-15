@@ -26,14 +26,20 @@ export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
   ) {
     return new Response(null, { status: 404 });
   }
-  if (!["GET", "HEAD"].includes(request.method)) checkOrigin(request);
+  if (!["GET", "HEAD"].includes(request.method)) {
+    checkOrigin(request);
+  }
   const headers = new Headers();
   const token = cookie(request, "kk_at");
-  if (token) headers.set("Authorization", `Bearer ${token}`);
+  if (token) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
   headers.set("X-Timezone", timezone(request));
   headers.set("Accept", "application/json");
   const contentType = request.headers.get("content-type");
-  if (contentType) headers.set("Content-Type", contentType);
+  if (contentType) {
+    headers.set("Content-Type", contentType);
+  }
   try {
     const response = await fetch(apiOrigin() + url.pathname + url.search, {
       method: request.method,
@@ -52,7 +58,9 @@ export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
       },
     });
   } catch (error) {
-    if (request.signal.aborted) throw error;
+    if (request.signal.aborted) {
+      throw error;
+    }
     return Response.json(
       { error: { message: "We couldn’t reach kukijar. Please try again." } },
       { status: 502 },

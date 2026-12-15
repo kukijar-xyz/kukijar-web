@@ -1,20 +1,20 @@
 import {
+  closestCenter,
   DndContext,
   KeyboardSensor,
   PointerSensor,
   useSensor,
   useSensors,
-  closestCenter,
 } from "@dnd-kit/core";
 import {
+  arrayMove,
   SortableContext,
+  sortableKeyboardCoordinates,
   useSortable,
   verticalListSortingStrategy,
-  sortableKeyboardCoordinates,
-  arrayMove,
 } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
-import { GripVertical, ArrowUp, ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowUp, GripVertical } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, Card, Row } from "./ui";
 export function SortableList<T extends { id: string }>({
@@ -37,7 +37,7 @@ export function SortableList<T extends { id: string }>({
       sensors={sensors}
       collisionDetection={closestCenter}
       onDragEnd={({ active, over }) => {
-        if (over && active.id !== over.id)
+        if (over && active.id !== over.id) {
           onChange(
             arrayMove(
               items,
@@ -45,6 +45,7 @@ export function SortableList<T extends { id: string }>({
               items.findIndex((i) => i.id === over.id),
             ),
           );
+        }
       }}
     >
       <SortableContext items={items} strategy={verticalListSortingStrategy}>

@@ -1,8 +1,8 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
 import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
+import { Pagination, PostCard } from "../components/posts";
 import { Heading, Stack, Tabs, Text } from "../components/ui";
-import { PostCard, Pagination } from "../components/posts";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await requireViewer(request);

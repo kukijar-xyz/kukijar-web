@@ -4,8 +4,9 @@ import { execFileSync } from "node:child_process";
 const source =
   "https://raw.githubusercontent.com/orkhan-huseyn/kukijar/71672053d65ef165d30a4964208630b5cd5998cb/api/openapi.yaml";
 const response = await fetch(source);
-if (!response.ok)
+if (!response.ok) {
   throw new Error(`OpenAPI download failed: ${response.status}`);
+}
 await mkdir("api", { recursive: true });
 await writeFile("api/openapi.yaml", await response.text());
 execFileSync(

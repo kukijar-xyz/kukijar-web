@@ -31,12 +31,15 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         }),
       );
     } catch (e) {
-      if (!(e instanceof ApiError && e.status === 404)) throw e;
+      if (!(e instanceof ApiError && e.status === 404)) {
+        throw e;
+      }
     }
-    if (roadmap?.club)
+    if (roadmap?.club) {
       throw new Response("Book club chapters are managed by the host.", {
         status: 403,
       });
+    }
     return { me, track, roadmap };
   });
 export default function RoadmapEdit() {

@@ -12,9 +12,11 @@
     "typecheck": "react-router typegen && tsc --noEmit",
     "test": "vitest run",
     "lint": "eslint .",
-    "check": "npm run lint && npm run typecheck && npm test && npm run build",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
     "api:generate": "node scripts/generate-api.mjs",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

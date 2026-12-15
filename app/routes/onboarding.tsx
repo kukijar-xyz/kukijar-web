@@ -21,7 +21,9 @@ import {
   Text,
 } from "../components/ui";
 export async function loader({ request }: LoaderFunctionArgs) {
-  if (!cookie(request, "kk_at")) throw redirect("/login");
+  if (!cookie(request, "kk_at")) {
+    throw redirect("/login");
+  }
   return {
     next: safeNext(new URL(request.url).searchParams.get("next")),
     colors: await result(api(request).GET("/api/v1/colors")),

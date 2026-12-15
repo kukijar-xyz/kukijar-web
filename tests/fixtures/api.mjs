@@ -41,10 +41,12 @@ const post = {
 let theme = "system";
 const seen = [];
 createServer(async (req, res) => {
-  const u = new URL(req.url, "http://127.0.0.1:9198"),
-    path = u.pathname;
+  const u = new URL(req.url, "http://127.0.0.1:9198");
+  const path = u.pathname;
   let raw = "";
-  for await (const c of req) raw += c;
+  for await (const c of req) {
+    raw += c;
+  }
   const signed = req.headers.authorization === "Bearer fixture-session";
   const json = (body, status = 200) => {
     res.writeHead(status, { "content-type": "application/json" });

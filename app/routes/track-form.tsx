@@ -30,7 +30,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     const track = params.id
       ? profile.tracks?.find((t) => t.id === params.id)
       : null;
-    if (params.id && !track) throw new Response("Not found", { status: 404 });
+    if (params.id && !track) {
+      throw new Response("Not found", { status: 404 });
+    }
     return {
       me,
       track,

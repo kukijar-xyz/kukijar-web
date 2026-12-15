@@ -8,9 +8,9 @@ import {
 } from "react";
 import {
   Form as RouterForm,
-  useNavigation,
-  useFormAction,
   useActionData,
+  useFormAction,
+  useNavigation,
 } from "react-router";
 export const PendingContext = createContext(false);
 export function usePendingForm() {
@@ -20,8 +20,8 @@ export function Form({
   children,
   ...props
 }: ComponentProps<typeof RouterForm>) {
-  const navigation = useNavigation(),
-    action = useFormAction(props.action);
+  const navigation = useNavigation();
+  const action = useFormAction(props.action);
   const busy =
     navigation.state !== "idle" &&
     navigation.formAction === new URL(action, "http://local").pathname;
@@ -33,7 +33,9 @@ export function Form({
       const field = data.field
         ? ref.current?.elements.namedItem(data.field)
         : null;
-      if (field instanceof HTMLElement) field.focus();
+      if (field instanceof HTMLElement) {
+        field.focus();
+      }
     }
   }, [data]);
   return (
