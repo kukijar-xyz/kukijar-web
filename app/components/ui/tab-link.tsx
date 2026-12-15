@@ -1,7 +1,6 @@
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { Link, type LinkProps } from "react-router";
-import { press } from "./motion";
 
 const MotionLink = m.create(Link);
 
@@ -14,8 +13,8 @@ export function TabLink(
     <MotionLink
       {...props}
       viewTransition={!reduced}
-      whileTap={press}
-      transition={{ type: "spring", stiffness: 540, damping: 22 }}
+      whileTap={{ opacity: 0.7 }}
+      transition={{ duration: 0.12 }}
     />
   );
 }

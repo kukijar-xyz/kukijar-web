@@ -20,11 +20,22 @@ for (const width of [390, 1280]) {
       visible: width === 1280,
     });
     const tabs = main.getByRole("navigation", { name: "Profile" });
+    await page.evaluate(() => document.fonts.ready);
+    const tabPositions = () =>
+      tabs.locator("a:not(.new-track)").evaluateAll((links) =>
+        links.map((link) => {
+          const { x, y, width, height } = link.getBoundingClientRect();
+          return { x, y, width, height };
+        }),
+      );
+    const initialPositions = await tabPositions();
+
     for (const name of ["Drafts", "Saved", "Tracks"]) {
       await tabs.getByRole("link", { name, exact: true }).click();
       await expect(
         tabs.getByRole("link", { name, exact: true }),
       ).toHaveAttribute("aria-current", "page");
+      expect(await tabPositions()).toEqual(initialPositions);
       await expect(tabs.getByRole("link", { name, exact: true })).toHaveCSS(
         "box-shadow",
         /inset/,

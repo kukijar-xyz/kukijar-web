@@ -405,9 +405,6 @@
   .track-header nav a {
     flex: 1;
   }
-  .track-header:has([aria-current][href$="/roadmap"]) .track-tools {
-    display: none;
-  }
   .followers-panel {
     inset: 0;
     transform: none;

@@ -1,5 +1,3 @@
-export const press = { scale: 0.96 };
-
 export const panelMotion = {
   initial: { opacity: 0, scale: 0.96, y: 12 },
   animate: {

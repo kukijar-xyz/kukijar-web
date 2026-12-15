@@ -122,7 +122,7 @@ export function TrackHeader({
               Post a kuki
             </Link>
             {renderTrackControls()}
-            {!roadmap && detail.followers != null && (
+            {detail.followers != null && (
               <Followers
                 id={track.id!}
                 title={track.title}

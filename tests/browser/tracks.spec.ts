@@ -111,7 +111,14 @@ for (const width of [390, 1280]) {
       "rgba(0, 0, 0, 0)",
     );
     expect(requests).toBe(0);
-    await page.getByRole("button", { name: "2 followers" }).click();
+    const followerButton = page.getByRole("button", { name: "2 followers" });
+    await expect(followerButton).toBeVisible();
+    await page
+      .getByRole("navigation", { name: "Track sections" })
+      .getByRole("link", { name: "Roadmap" })
+      .click();
+    await expect(page).toHaveURL(/\/roadmap$/);
+    await followerButton.click();
     const dialog = page.getByRole("dialog");
     const followers = dialog.locator(".follower-list").getByRole("link");
     await expect(followers).toHaveCount(2);
@@ -135,6 +142,7 @@ test("A reader can expand a step and open its kuki without owner actions", async
   page,
 }) => {
   await page.goto("/@tom/learning-topology/roadmap");
+  await expect(page.locator(".track-followers")).toHaveCount(0);
   await expect(page.getByRole("progressbar")).toHaveAttribute("value", "0");
   await expect(page.getByText("Start with a circle.")).toBeVisible();
   await page.locator("summary").click();
