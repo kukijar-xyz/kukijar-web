@@ -321,3 +321,37 @@ for (const [size, width, height] of [
     });
   }
 }
+
+test("system theme follows the device while an explicit preference stays fixed", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/settings/profile");
+  await expect(
+    page.getByRole("radio", { name: "System", exact: false }),
+  ).toBeChecked();
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.route("**/api/v1/me", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "{}" }),
+  );
+  await page.getByRole("radio", { name: "Light", exact: false }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(
+    page.getByRole("radio", { name: "Light", exact: false }),
+  ).toBeEnabled();
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await page.getByRole("radio", { name: "System", exact: false }).check();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});

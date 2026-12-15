@@ -10,6 +10,7 @@ import { client, RequestError } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import type { Me } from "../api/types";
+import { useAppContext } from "../context";
 import { ApiButton } from "../components/api-form";
 import { Form } from "../components/form";
 import {
@@ -38,9 +39,7 @@ export default function Settings() {
   const [name, setName] = useState(me.name || "");
   const [bio, setBio] = useState(me.bio || "");
   const [color, setColor] = useState(me.color || "violet");
-  const [mode, setMode] = useState<NonNullable<Me["theme"]>>(
-    me.theme || "system",
-  );
+  const { theme: mode, setTheme } = useAppContext();
   const dirty = name !== me.name || bio !== me.bio || color !== me.color;
   const preview = { ...me, name, color };
   const form = useRef<HTMLFormElement>(null);
@@ -80,14 +79,12 @@ export default function Settings() {
       client.PATCH("/api/v1/me", { body: { theme } }),
     onMutate: (theme) => {
       const previous = mode;
-      setMode(theme);
-      applyTheme(theme);
+      setTheme(theme);
       return previous;
     },
     onError: (_error, _theme, previous) => {
       const restored = previous || me.theme || "system";
-      setMode(restored);
-      applyTheme(restored);
+      setTheme(restored);
     },
     onSuccess: () => revalidator.revalidate(),
   });
@@ -408,16 +405,6 @@ export default function Settings() {
     </Stack>
   );
 }
-function applyTheme(theme: NonNullable<Me["theme"]>) {
-  document.documentElement.dataset.pick = theme;
-  document.documentElement.dataset.theme =
-    theme === "system"
-      ? matchMedia("(prefers-color-scheme: dark)").matches
-        ? "dark"
-        : "light"
-      : theme;
-}
-
 function ThemePreview({ theme }: { theme: "light" | "dark" | "system" }) {
   const miniature = (palette: string) => (
     <span className={`theme-miniature theme-miniature-${palette}`}>

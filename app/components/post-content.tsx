@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
 
+import { useAppContext } from "../context";
+
 export function PostContent({ html }: { html?: string }) {
+  const { resolvedTheme } = useAppContext();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const root = ref.current;
@@ -26,43 +29,6 @@ export function PostContent({ html }: { html?: string }) {
             displayMode: el.classList.contains("display"),
           });
         });
-      });
-    }
-    if (root.querySelector("code.language-mermaid")) {
-      void import("mermaid").then(async ({ default: mermaid }) => {
-        mermaid.initialize({
-          startOnLoad: false,
-          securityLevel: "strict",
-          theme:
-            document.documentElement.dataset.theme === "dark"
-              ? "dark"
-              : "neutral",
-        });
-        for (const code of root.querySelectorAll<HTMLElement>(
-          "code.language-mermaid",
-        )) {
-          const pre = code.closest("pre");
-          if (!pre || cancelled) {
-            continue;
-          }
-          try {
-            const { svg } = await mermaid.render(
-              "diagram-" + crypto.randomUUID(),
-              code.textContent || "",
-            );
-            if (cancelled) {
-              break;
-            }
-            const drawing = document.createElement("div");
-            drawing.innerHTML = svg;
-            drawing.setAttribute("role", "img");
-            drawing.setAttribute("aria-label", "Diagram: " + code.textContent);
-            pre.after(drawing);
-            cleanups.push(() => drawing.remove());
-          } catch {
-            /* Source remains readable if a diagram is invalid. */
-          }
-        }
       });
     }
     root.querySelectorAll("pre").forEach((pre) => {
@@ -92,6 +58,52 @@ export function PostContent({ html }: { html?: string }) {
       cleanups.forEach((f) => f());
     };
   }, [html]);
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) {
+      return;
+    }
+    let cancelled = false;
+    const cleanups: (() => void)[] = [];
+    if (root.querySelector("code.language-mermaid")) {
+      void import("mermaid").then(async ({ default: mermaid }) => {
+        mermaid.initialize({
+          startOnLoad: false,
+          securityLevel: "strict",
+          theme: resolvedTheme === "dark" ? "dark" : "neutral",
+        });
+        for (const code of root.querySelectorAll<HTMLElement>(
+          "code.language-mermaid",
+        )) {
+          const pre = code.closest("pre");
+          if (!pre || cancelled) {
+            continue;
+          }
+          try {
+            const { svg } = await mermaid.render(
+              "diagram-" + crypto.randomUUID(),
+              code.textContent || "",
+            );
+            if (cancelled) {
+              break;
+            }
+            const drawing = document.createElement("div");
+            drawing.innerHTML = svg;
+            drawing.setAttribute("role", "img");
+            drawing.setAttribute("aria-label", "Diagram: " + code.textContent);
+            pre.after(drawing);
+            cleanups.push(() => drawing.remove());
+          } catch {
+            /* Source remains readable if a diagram is invalid. */
+          }
+        }
+      });
+    }
+    return () => {
+      cancelled = true;
+      cleanups.forEach((cleanup) => cleanup());
+    };
+  }, [html, resolvedTheme]);
   // Only sanitized HTML returned by the Go API is accepted here.
   return (
     <div

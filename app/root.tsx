@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import {
   Links,
   Meta,
@@ -10,10 +10,11 @@ import {
   useMatches,
   useRouteError,
 } from "react-router";
+import { AppProvider, useAppContext } from "./context";
 import type { Me } from "./api/types";
 import "./styles/app.css";
 
-const themeScript = `(()=>{const h=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");const apply=()=>{if(h.dataset.pick==="system")h.dataset.theme=m.matches?"dark":"light"};apply();m.addEventListener("change",apply)})()`;
+const themeScript = `(()=>{const h=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");if(h.dataset.pick==="system")h.dataset.theme=m.matches?"dark":"light"})()`;
 
 export function Layout({ children }: { children: ReactNode }) {
   const matches = useMatches();
@@ -21,16 +22,14 @@ export function Layout({ children }: { children: ReactNode }) {
     matches.find((m) => m.id === "routes/app")?.loaderData as
       { me?: Me } | undefined
   )?.me;
-  const pick = me?.theme || "system";
-  useEffect(() => {
-    document.documentElement.dataset.pick = pick;
-    document.documentElement.dataset.theme =
-      pick === "system"
-        ? matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light"
-        : pick;
-  }, [pick]);
+  return (
+    <AppProvider viewer={me || null}>
+      <Document>{children}</Document>
+    </AppProvider>
+  );
+}
+function Document({ children }: { children: ReactNode }) {
+  const { theme: pick } = useAppContext();
   return (
     <html
       lang="en"
