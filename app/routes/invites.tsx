@@ -18,29 +18,23 @@ import {
   Status,
 } from "../components/ui";
 import type { Schema } from "../api/types";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
+
     return result(api(request).GET("/api/v1/invites"));
   });
+
 export default function Invites() {
   const data = useLoaderData<typeof loader>();
   const me = useViewer();
   const [created, setCreated] = useState<string>();
   const profile = "/@" + me?.handle;
-  return (
-    <div className="invite-page">
-      <header>
-        <Link to={profile} aria-label="Your profile">
-          <ChevronLeft size={18} />
-          <span>Your profile</span>
-        </Link>
-        <h1>Invite someone</h1>
-      </header>
-      <p>
-        You have {data.left} {data.left === 1 ? "invite" : "invites"} to give.
-      </p>
-      {!data.probation && !!data.left ? (
+
+  function renderInviteForm() {
+    if (!data.probation && !!data.left) {
+      return (
         <ApiForm
           key={created}
           success=""
@@ -75,13 +69,31 @@ export default function Invites() {
             <small>Uses 1 invite. Works once, for 14 days.</small>
           </div>
         </ApiForm>
-      ) : (
-        <p>
-          {data.probation
-            ? "Invites unlock when your probation ends."
-            : "No invites left. You earn more when readers value your kukis."}
-        </p>
-      )}
+      );
+    }
+
+    return (
+      <p>
+        {data.probation
+          ? "Invites unlock when your probation ends."
+          : "No invites left. You earn more when readers value your kukis."}
+      </p>
+    );
+  }
+
+  return (
+    <div className="invite-page">
+      <header>
+        <Link to={profile} aria-label="Your profile">
+          <ChevronLeft size={18} />
+          <span>Your profile</span>
+        </Link>
+        <h1>Invite someone</h1>
+      </header>
+      <p>
+        You have {data.left} {data.left === 1 ? "invite" : "invites"} to give.
+      </p>
+      {renderInviteForm()}
       <h2>Your invites</h2>
       <section>
         {data.invites?.map((item) => (
@@ -115,6 +127,7 @@ export default function Invites() {
     </div>
   );
 }
+
 function InviteRow({
   invite: i,
   created,
@@ -135,24 +148,45 @@ function InviteRow({
   });
   const pending = i.state === "valid";
   const copyLabel = copy.isSuccess ? "Copied" : "Copy link";
+
+  function renderAvatar() {
+    if (i.joined) {
+      return <Avatar person={i.joined} tint />;
+    }
+
+    return <span className="invite-avatar">{pending ? "?" : "–"}</span>;
+  }
+
+  function renderRecipient() {
+    if (i.joined) {
+      return <Link to={"/@" + i.joined.handle}>{i.joined.name}</Link>;
+    }
+
+    if (i.for_name) {
+      return "For " + i.for_name;
+    }
+
+    return "No name";
+  }
+
+  function renderState() {
+    if (pending) {
+      return "Pending";
+    }
+
+    if (i.state === "used") {
+      return "Accepted";
+    }
+
+    return i.state;
+  }
+
   return (
     <article>
       <div>
-        {i.joined ? (
-          <Avatar person={i.joined} tint />
-        ) : (
-          <span className="invite-avatar">{pending ? "?" : "–"}</span>
-        )}
+        {renderAvatar()}
         <div>
-          <strong>
-            {i.joined ? (
-              <Link to={"/@" + i.joined.handle}>{i.joined.name}</Link>
-            ) : i.for_name ? (
-              "For " + i.for_name
-            ) : (
-              "No name"
-            )}
-          </strong>
+          <strong>{renderRecipient()}</strong>
           <small>
             {i.used_at ? "Joined " + date(i.used_at) : date(i.created_at)}
             {pending && " · expires " + date(i.expires_at)}
@@ -160,7 +194,7 @@ function InviteRow({
           </small>
         </div>
         <span className="invite-state" data-state={i.state}>
-          {pending ? "Pending" : i.state === "used" ? "Accepted" : i.state}
+          {renderState()}
         </span>
         {pending && (
           <>

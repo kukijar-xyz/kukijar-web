@@ -17,10 +17,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
   if (!cookie(request, "kk_at")) {
     throw redirect("/login");
   }
+
   const [me, palette] = await Promise.all([
     viewer(request),
     result(api(request).GET("/api/v1/colors")),
   ]);
+
   return {
     next: safeNext(new URL(request.url).searchParams.get("next")),
     colors: palette.colors ?? [],
@@ -28,6 +30,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
     provider: me?.provider,
   };
 }
+
 export default function Onboarding() {
   const {
     next,
@@ -42,6 +45,7 @@ export default function Onboarding() {
   const [checked, setChecked] = useState("");
   useEffect(() => {
     const timer = setTimeout(() => setChecked(handle), 250);
+
     return () => clearTimeout(timer);
   }, [handle]);
   const valid = /^[a-z0-9_]{3,20}$/.test(handle);
@@ -59,12 +63,51 @@ export default function Onboarding() {
   });
   const checking = valid && (checked !== handle || check.isFetching);
   const unavailable = valid && !checking && check.data?.available === false;
-  const providerName =
-    provider === "github"
-      ? "GitHub"
-      : provider === "google"
-        ? "Google"
-        : provider;
+
+  let providerName;
+  if (provider === "github") {
+    providerName = "GitHub";
+  } else if (provider === "google") {
+    providerName = "Google";
+  } else {
+    providerName = provider;
+  }
+
+  function renderHandleFeedback() {
+    if (!handle) {
+      return null;
+    }
+
+    if (!valid) {
+      return "Use 3–20 letters, numbers or underscores.";
+    }
+
+    if (checking) {
+      return "Checking…";
+    }
+
+    if (check.isError) {
+      return (
+        <>
+          {check.error.message}{" "}
+          <button type="button" onClick={() => void check.refetch()}>
+            Retry
+          </button>
+        </>
+      );
+    }
+
+    if (unavailable) {
+      return check.data?.message || "That handle is taken.";
+    }
+
+    if (check.data?.available) {
+      return "✓ @" + handle + " is available";
+    }
+
+    return null;
+  }
+
   return (
     <main id="main" className="sign-in onboarding">
       <Brand />
@@ -122,22 +165,7 @@ export default function Onboarding() {
             />
           </div>
           <p id="handle-feedback" role="status">
-            {!handle ? null : !valid ? (
-              "Use 3–20 letters, numbers or underscores."
-            ) : checking ? (
-              "Checking…"
-            ) : check.isError ? (
-              <>
-                {check.error.message}{" "}
-                <button type="button" onClick={() => void check.refetch()}>
-                  Retry
-                </button>
-              </>
-            ) : unavailable ? (
-              check.data?.message || "That handle is taken."
-            ) : check.data?.available ? (
-              "✓ @" + handle + " is available"
-            ) : null}
+            {renderHandleFeedback()}
           </p>
         </div>
         <fieldset className="profile-colors">

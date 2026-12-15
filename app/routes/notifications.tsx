@@ -20,6 +20,7 @@ import {
   TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -33,6 +34,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         },
       }),
     );
+
     return {
       ...data,
       items: data.items?.map(({ post_html, ...item }: Notice) => ({
@@ -43,10 +45,12 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       })),
     };
   });
+
 type Notice = Schema<"Notification"> & {
   post_title?: string;
   excerpt?: string;
 };
+
 export const meta = () =>
   metadata(
     "Notifications · kukijar",
@@ -54,6 +58,7 @@ export const meta = () =>
     undefined,
     true,
   );
+
 function sentence(n: Notice) {
   const actors = (
     <>
@@ -69,17 +74,14 @@ function sentence(n: Notice) {
   const title = n.post_title && <strong>“{n.post_title}”</strong>;
   switch (n.kind) {
     case "reaction":
+      if (!n.post_title) {
+        return <>{actors} reacted to your kuki</>;
+      }
+
       return (
         <>
-          {actors} reacted to{" "}
-          {n.post_title ? (
-            <>
-              <span className="notice-long">your kuki</span>
-              <strong className="notice-short">{n.post_title}</strong>
-            </>
-          ) : (
-            "your kuki"
-          )}
+          {actors} reacted to <span className="notice-long">your kuki</span>
+          <strong className="notice-short">{n.post_title}</strong>
         </>
       );
     case "follow":
@@ -107,18 +109,14 @@ function sentence(n: Notice) {
     case "invite_accepted":
       return <>{actors} accepted your invite and joined kukijar</>;
     case "slop":
+      if (!title) {
+        return "A reader marked your kuki as slop";
+      }
+
       return (
         <>
-          A reader marked{" "}
-          {title ? (
-            <>
-              <span className="notice-long">your kuki </span>
-              {title}
-            </>
-          ) : (
-            "your kuki"
-          )}{" "}
-          as slop
+          A reader marked <span className="notice-long">your kuki </span>
+          {title} as slop
         </>
       );
     case "folded":
@@ -153,6 +151,7 @@ function sentence(n: Notice) {
       return "Your account has an update";
   }
 }
+
 const preferences = [
   [
     "reactions",
@@ -183,6 +182,7 @@ function Preference({
   onCheckedChange: (checked: boolean) => void;
 }) {
   const id = useId();
+
   return (
     <div className="notice-preference">
       <div>
@@ -203,10 +203,28 @@ export default function Notifications() {
       const { data } = await client.PUT("/api/v1/notifications/settings", {
         body,
       });
+
       return data;
     },
     onSuccess: setSaved,
   });
+
+  function renderSaveStatus() {
+    if (!saved) {
+      return "Notification settings are unavailable.";
+    }
+
+    if (save.isPaused) {
+      return "You’re offline. Waiting for a connection…";
+    }
+
+    if (save.isPending) {
+      return "Saving…";
+    }
+
+    return null;
+  }
+
   const settings = (
     <div className="notice-settings" aria-busy={save.isPending}>
       <h2>Notify me about</h2>
@@ -230,17 +248,11 @@ export default function Notifications() {
         <strong>Always on</strong>
       </div>
       <Status error={save.isError || !saved}>
-        {save.error?.message ||
-          (!saved
-            ? "Notification settings are unavailable."
-            : save.isPaused
-              ? "You’re offline. Waiting for a connection…"
-              : save.isPending
-                ? "Saving…"
-                : null)}
+        {save.error?.message || renderSaveStatus()}
       </Status>
     </div>
   );
+
   return (
     <div className="notifications-page">
       <header>
@@ -279,53 +291,87 @@ export default function Notifications() {
         if (!items?.length) {
           return null;
         }
+
+        function renderGroupTitle() {
+          if (isNew) {
+            return (
+              <>
+                New<span> since your last visit</span>
+              </>
+            );
+          }
+
+          return "Earlier";
+        }
+
         return (
           <section key={String(isNew)}>
-            <h2>
-              {isNew ? (
-                <>
-                  New<span> since your last visit</span>
-                </>
-              ) : (
-                "Earlier"
-              )}
-            </h2>
+            <h2>{renderGroupTitle()}</h2>
             <ul>
               {items.map((x) => {
                 if (x.kind === "trust_level" && x.trust) {
                   return <TrustNotice key={x.id} item={x} />;
                 }
+
                 const timestamp = (
                   <time dateTime={x.at}>{relativeDate(x.at)}</time>
                 );
-                const path = x.read
-                  ? "/reads/" + x.read.slug + (x.chapter ? "/" + x.chapter : "")
-                  : x.post_id
-                    ? "/p/" + x.post_id
-                    : x.track?.handle
-                      ? `/@${x.track.handle}/${x.track.slug}`
-                      : "/rules";
+
+                let path;
+                if (x.read) {
+                  path =
+                    "/reads/" +
+                    x.read.slug +
+                    (x.chapter ? "/" + x.chapter : "");
+                } else if (x.post_id) {
+                  path = "/p/" + x.post_id;
+                } else if (x.track?.handle) {
+                  path = `/@${x.track.handle}/${x.track.slug}`;
+                } else {
+                  path = "/rules";
+                }
+
+                function renderActors() {
+                  if (x.actors?.length) {
+                    return x.actors
+                      .slice(0, 2)
+                      .map((actor) => (
+                        <Avatar
+                          key={actor.handle}
+                          person={actor}
+                          tint
+                          size="small"
+                        />
+                      ));
+                  }
+
+                  if (x.kind === "slop") {
+                    return <Trash2 size={18} />;
+                  }
+
+                  if (x.kind === "probation_ended") {
+                    return <CheckCircle2 size={18} />;
+                  }
+
+                  return <Bell size={18} />;
+                }
+
+                function renderDetails() {
+                  if (x.kind === "follow" && x.actors?.[0]?.tracks?.length) {
+                    return (
+                      <small className="notice-long">
+                        {x.actors[0].tracks.join(" · ")}
+                      </small>
+                    );
+                  }
+
+                  return null;
+                }
+
                 return (
                   <li key={x.id} data-new={isNew}>
                     <div className="notice-actors" aria-hidden="true">
-                      {x.actors?.length ? (
-                        x.actors
-                          .slice(0, 2)
-                          .map((actor) => (
-                            <Avatar
-                              key={actor.handle}
-                              person={actor}
-                              tint
-                              size="small"
-                            />
-                          ))
-                      ) : x.kind === "slop" ? (
-                        <Trash2 size={18} />
-                      ) : x.kind === "probation_ended" ? (
-                        <CheckCircle2 size={18} />
-                      ) : (
-                        <Bell size={18} />
-                      )}
+                      {renderActors()}
                     </div>
                     <div className="notice-copy">
                       <div>
@@ -334,11 +380,7 @@ export default function Notifications() {
                           x.kind !== "follow" &&
                           timestamp}
                       </div>
-                      {x.kind === "follow" && x.actors?.[0]?.tracks?.length ? (
-                        <small className="notice-long">
-                          {x.actors[0].tracks.join(" · ")}
-                        </small>
-                      ) : null}
+                      {renderDetails()}
                       {x.kind === "folded" && (
                         <small>
                           It stays on your track, collapsed in feeds. Open it to
@@ -433,6 +475,7 @@ export default function Notifications() {
     </div>
   );
 }
+
 function TrustNotice({ item }: { item: Notice }) {
   const { level, why, up, until } = item.trust!;
   const tier = ["", "Rebuilding", "Steady", "Trusted"][level ?? 0];
@@ -450,6 +493,26 @@ function TrustNotice({ item }: { item: Notice }) {
       "You haven’t posted a kuki in over 60 days, so your trust drifted back. It stops as soon as you post.",
     gain: "Months of weekly kukis that members reacted to and saved got you here. Your reactions now count for more.",
   };
+
+  function renderRecovery() {
+    if (level === 1) {
+      return "Each fold’s trust comes back when the kuki unfolds, or after 90 days. Editing it is the fastest way back.";
+    }
+
+    return (
+      "The trust comes back when it unfolds, or " +
+      (until
+        ? "on " +
+          new Date(until).toLocaleDateString("en", {
+            month: "long",
+            day: "numeric",
+            timeZone: "UTC",
+          }) +
+          " at the latest."
+        : "after 90 days.")
+    );
+  }
+
   return (
     <li className="trust-notice" data-new={!!item.new}>
       <div className="notice-actors" aria-hidden="true">
@@ -469,22 +532,7 @@ function TrustNotice({ item }: { item: Notice }) {
             {item.post_title || item.excerpt}
           </TextLink>
         )}
-        {why === "fold" && (
-          <small>
-            {level === 1
-              ? "Each fold’s trust comes back when the kuki unfolds, or after 90 days. Editing it is the fastest way back."
-              : "The trust comes back when it unfolds, or " +
-                (until
-                  ? "on " +
-                    new Date(until).toLocaleDateString("en", {
-                      month: "long",
-                      day: "numeric",
-                      timeZone: "UTC",
-                    }) +
-                    " at the latest."
-                  : "after 90 days.")}
-          </small>
-        )}
+        {why === "fold" && <small>{renderRecovery()}</small>}
         {why === "break" && <TextLink to="/write">Post a kuki</TextLink>}
       </div>
     </li>

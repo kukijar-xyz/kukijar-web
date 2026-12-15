@@ -28,11 +28,13 @@ import {
   TextLink,
 } from "../components/ui";
 import { ColorSwatches } from "../components/color-swatches";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
     me: (await requireViewer(request)) as Me,
     colors: await result(api(request).GET("/api/v1/colors")),
   }));
+
 export default function Settings() {
   const { me, colors } = useLoaderData<typeof loader>();
   const revalidator = useRevalidator();
@@ -50,10 +52,14 @@ export default function Settings() {
   });
   useEffect(() => {
     const error = profile.error;
-    const field =
-      error instanceof RequestError && error.field
-        ? form.current?.elements.namedItem(error.field)
-        : null;
+
+    let field;
+    if (error instanceof RequestError && error.field) {
+      field = form.current?.elements.namedItem(error.field);
+    } else {
+      field = null;
+    }
+
     if (field instanceof HTMLElement) {
       field.focus();
     }
@@ -65,11 +71,14 @@ export default function Settings() {
           "That file type isn’t supported. Use a JPEG, PNG or WebP image.",
         );
       }
+
       if (file.size > 5 * 1024 * 1024) {
         throw new Error("That image is over 5 MB. Try a smaller one.");
       }
+
       const form = new FormData();
       form.set("photo", file);
+
       return client.PUT("/api/v1/me/avatar", { body: form as never });
     },
     onSuccess: () => revalidator.revalidate(),
@@ -80,6 +89,7 @@ export default function Settings() {
     onMutate: (theme) => {
       const previous = mode;
       setTheme(theme);
+
       return previous;
     },
     onError: (_error, _theme, previous) => {
@@ -88,6 +98,82 @@ export default function Settings() {
     },
     onSuccess: () => revalidator.revalidate(),
   });
+
+  function renderPhotoLabel() {
+    if (photo.isPending) {
+      return "Uploading…";
+    }
+
+    if (me.photo_url) {
+      return "Change photo";
+    }
+
+    return "Upload photo";
+  }
+
+  function renderPhotoStatus() {
+    if (photo.isPending) {
+      return "Uploading photo…";
+    }
+
+    if (photo.isSuccess) {
+      return "Photo updated";
+    }
+
+    return null;
+  }
+
+  function renderPhotoHelp() {
+    if (me.photo_url) {
+      return (
+        <>
+          <span className="settings-desktop-copy">
+            Shown on your profile, kukis and in the top bar.
+          </span>
+          <span className="settings-mobile-copy">
+            Shown on your profile and kukis.
+          </span>
+        </>
+      );
+    }
+
+    return (
+      <>
+        JPEG, PNG or WebP, up to 5 MB.{" "}
+        <span className="settings-desktop-copy">We crop it to a square. </span>
+        Without a photo, your initials are shown on your color.
+      </>
+    );
+  }
+
+  function renderSaveStatus() {
+    if (profile.isPending) {
+      return "Saving…";
+    }
+
+    if (profile.isSuccess && !dirty) {
+      return "Changes saved";
+    }
+
+    return null;
+  }
+
+  function renderAppearanceStatus() {
+    if (appearance.isPending) {
+      return "Saving appearance…";
+    }
+
+    if (appearance.isSuccess) {
+      if (mode === "system") {
+        return "Saved. Following your device.";
+      }
+
+      return `Saved. ${mode === "dark" ? "Dark" : "Light"} on all your devices.`;
+    }
+
+    return null;
+  }
+
   return (
     <Stack className="settings-page">
       <header className="settings-mobile-header">
@@ -121,11 +207,7 @@ export default function Settings() {
             <Row>
               <label className="photo-upload">
                 <Upload size={16} aria-hidden="true" />
-                {photo.isPending
-                  ? "Uploading…"
-                  : me.photo_url
-                    ? "Change photo"
-                    : "Upload photo"}
+                {renderPhotoLabel()}
                 <input
                   type="file"
                   aria-label="Upload photo"
@@ -137,6 +219,7 @@ export default function Settings() {
                     if (file) {
                       photo.mutate(file);
                     }
+
                     event.currentTarget.value = "";
                   }}
                 />
@@ -153,33 +236,9 @@ export default function Settings() {
               )}
             </Row>
             <Status error={photo.isError}>
-              {photo.error?.message ||
-                (photo.isPending
-                  ? "Uploading photo…"
-                  : photo.isSuccess
-                    ? "Photo updated"
-                    : null)}
+              {photo.error?.message || renderPhotoStatus()}
             </Status>
-            <Text id="photo-help">
-              {me.photo_url ? (
-                <>
-                  <span className="settings-desktop-copy">
-                    Shown on your profile, kukis and in the top bar.
-                  </span>
-                  <span className="settings-mobile-copy">
-                    Shown on your profile and kukis.
-                  </span>
-                </>
-              ) : (
-                <>
-                  JPEG, PNG or WebP, up to 5 MB.{" "}
-                  <span className="settings-desktop-copy">
-                    We crop it to a square.{" "}
-                  </span>
-                  Without a photo, your initials are shown on your color.
-                </>
-              )}
-            </Text>
+            <Text id="photo-help">{renderPhotoHelp()}</Text>
           </div>
         </section>
         <form
@@ -310,12 +369,7 @@ export default function Settings() {
             </div>
           </fieldset>
           <Status error={profile.isError}>
-            {profile.error?.message ||
-              (profile.isPending
-                ? "Saving…"
-                : profile.isSuccess && !dirty
-                  ? "Changes saved"
-                  : null)}
+            {profile.error?.message || renderSaveStatus()}
           </Status>
         </form>
       </Card>
@@ -367,14 +421,7 @@ export default function Settings() {
         <div className="appearance-status">
           {" "}
           <Status error={appearance.isError}>
-            {appearance.error?.message ||
-              (appearance.isPending
-                ? "Saving appearance…"
-                : appearance.isSuccess
-                  ? mode === "system"
-                    ? "Saved. Following your device."
-                    : `Saved. ${mode === "dark" ? "Dark" : "Light"} on all your devices.`
-                  : null)}
+            {appearance.error?.message || renderAppearanceStatus()}
           </Status>
         </div>
       </Card>
@@ -389,6 +436,7 @@ export default function Settings() {
     </Stack>
   );
 }
+
 function ThemePreview({ theme }: { theme: "light" | "dark" | "system" }) {
   const miniature = (palette: string) => (
     <span className={`theme-miniature theme-miniature-${palette}`}>
@@ -407,9 +455,10 @@ function ThemePreview({ theme }: { theme: "light" | "dark" | "system" }) {
       </span>
     </span>
   );
-  return (
-    <span aria-hidden="true" className={`theme-preview theme-preview-${theme}`}>
-      {theme === "system" ? (
+
+  function renderThemePreview() {
+    if (theme === "system") {
+      return (
         <>
           <span className="theme-half theme-half-light">
             {miniature("light")}
@@ -418,9 +467,15 @@ function ThemePreview({ theme }: { theme: "light" | "dark" | "system" }) {
             {miniature("dark")}
           </span>
         </>
-      ) : (
-        miniature(theme)
-      )}
+      );
+    }
+
+    return miniature(theme);
+  }
+
+  return (
+    <span aria-hidden="true" className={`theme-preview theme-preview-${theme}`}>
+      {renderThemePreview()}
     </span>
   );
 }

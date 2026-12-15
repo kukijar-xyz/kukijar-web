@@ -11,11 +11,13 @@ import { Activity } from "../components/posts";
 import { LinkButton } from "../components/ui";
 import { metadata } from "../meta";
 import { useViewer } from "./app";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
     }
+
     return {
       profile: await result(
         api(request).GET("/api/v1/users/{handle}", {
@@ -25,6 +27,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       url: appOrigin(request) + "/" + params.handle,
     };
   });
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -35,9 +38,19 @@ export const meta = ({
     data?.profile.bio,
     data?.url,
   );
+
 export default function Profile() {
   const { profile: p } = useLoaderData<typeof loader>();
   const me = useViewer();
+
+  function renderFollowAction() {
+    if (me) {
+      return <FollowPicker profile={p} />;
+    }
+
+    return <LinkButton to="/login">Follow</LinkButton>;
+  }
+
   return (
     <div className="profile-page">
       {!p.is_me && (
@@ -46,12 +59,7 @@ export default function Profile() {
         </Link>
       )}
       <ProfileHeader profile={p} tab={p.is_me ? "Tracks" : undefined}>
-        {!p.is_me &&
-          (me ? (
-            <FollowPicker profile={p} />
-          ) : (
-            <LinkButton to="/login">Follow</LinkButton>
-          ))}
+        {!p.is_me && renderFollowAction()}
       </ProfileHeader>
       {!p.is_me && (
         <div className="other-tracks">
