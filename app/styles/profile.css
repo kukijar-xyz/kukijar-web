@@ -490,3 +490,215 @@
     margin: 0;
   }
 }
+.profile-head:has(.profile-action > button) > span {
+  grid-column: 1;
+}
+.profile-action:has(> button) {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+}
+.profile-action > button {
+  height: 44px;
+  padding-inline: 20px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+.profile-head:has(.profile-action > button) .profile-name {
+  grid-column: 1/-1;
+}
+.other-tracks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.other-tracks h2 {
+  font: 700 22px var(--sans);
+  color: var(--text);
+}
+.profile-follow,
+.profile-follow > div,
+.profile-follow button,
+.profile-follow a {
+  width: 100%;
+}
+.profile-follow button,
+.profile-follow a {
+  border-radius: 10px;
+  min-height: 36px;
+}
+.profile-follow [aria-pressed="true"] {
+  background: var(--bg-soft);
+}
+.follow-picker,
+.probation-progress {
+  border-radius: 16px;
+  background: var(--bg-card);
+  box-shadow: 0 14px 48px var(--bg-overlay);
+  border: 1px solid var(--border);
+  padding: 16px;
+  width: min(374px, calc(100vw - 24px));
+  z-index: 60;
+  font: 400 14px/1.4 var(--sans);
+  max-height: min(85dvh, var(--radix-popover-content-available-height));
+  overflow: auto;
+}
+.follow-picker h2 {
+  font: 700 17px var(--sans);
+  margin-bottom: 12px;
+}
+.follow-picker label,
+.probation-progress li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.follow-picker label {
+  min-height: 38px;
+  cursor: pointer;
+  padding: 0 16px;
+}
+.follow-picker fieldset > label {
+  align-items: start;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-weight: 600;
+  padding: 10px 16px;
+  margin-bottom: 10px;
+}
+.follow-picker fieldset > label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--bg-page);
+}
+.follow-picker small {
+  display: block;
+  font: 400 13px/1.4 var(--sans);
+  color: var(--text-secondary);
+}
+.follow-picker input {
+  accent-color: var(--ink);
+  height: 16px;
+  width: 16px;
+  flex: none;
+}
+.follow-picker input[type="radio"] {
+  margin-top: 3px;
+}
+.follow-picker label span {
+  overflow-wrap: anywhere;
+}
+.follow-picker fieldset > div small {
+  margin-left: auto;
+  text-transform: capitalize;
+}
+.follow-picker fieldset > div span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  background: var(--border-strong);
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 10px;
+}
+.follow-picker button {
+  margin-top: 12px;
+  min-height: 40px;
+  width: 100%;
+}
+.profile-standing .probation {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  border-radius: 99px;
+  padding: 0 8px;
+  height: 28px;
+  background: var(--bg-page);
+  color: var(--text);
+}
+.probation span {
+  display: flex;
+  gap: 3px;
+}
+.probation i {
+  border-radius: 50%;
+  background: var(--border-strong);
+  width: 7px;
+  height: 7px;
+}
+.probation i[data-met="true"] {
+  background: var(--ink);
+}
+.probation-progress {
+  width: min(300px, calc(100vw - 24px));
+  font-size: 13px;
+}
+.probation-progress p {
+  margin: 6px 0 10px;
+}
+.probation-progress li {
+  margin: 4px 0;
+  gap: 8px;
+}
+.probation-progress footer {
+  margin-top: 10px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 10px;
+  font-weight: 600;
+}
+@media (max-width: 760px) {
+  .other-tracks,
+  .profile-action > button svg,
+  .follow-picker fieldset > div small {
+    display: none;
+  }
+  .profile-action > button {
+    padding-inline: 14px;
+    font-size: 14px;
+    min-height: 40px;
+    height: auto;
+  }
+  .profile-head:has(.profile-action > button) > span {
+    max-width: 18vw;
+    max-height: 18vw;
+  }
+  [data-radix-popper-content-wrapper]:has(.follow-picker) {
+    inset: auto 0 0 !important;
+    transform: none !important;
+  }
+  .follow-picker {
+    max-height: 85dvh;
+    width: 100vw;
+    padding: 10px 16px 32px;
+    border-radius: 22px 22px 0 0;
+    box-shadow: 0 0 0 100vmax var(--bg-overlay);
+    font-size: 15px;
+  }
+  .follow-picker:before {
+    content: "";
+    display: block;
+    width: 40px;
+    height: 4px;
+    background: var(--bg-strong);
+    border-radius: 4px;
+    margin: 0 auto 12px;
+  }
+  .follow-picker h2 {
+    font-size: 20px;
+  }
+  .follow-picker label {
+    min-height: 44px;
+    padding-inline: 12px;
+  }
+  .follow-picker button {
+    min-height: 48px;
+  }
+  .follow-picker input {
+    height: 18px;
+    width: 18px;
+  }
+}

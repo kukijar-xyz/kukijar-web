@@ -1,4 +1,8 @@
+import { Popover } from "radix-ui";
 import {
+  Clock,
+  Check,
+  Circle,
   CheckCircle2,
   ChevronRight,
   CircleHelp,
@@ -67,16 +71,20 @@ export function ProfileHeader({
             <span>Your standing</span>
             <span>Only you</span>
           </strong>
-          <span className={standing.probation ? "probation" : "member"}>
-            <CheckCircle2 size={14} />
-            {standing.probation ? "Probation" : "Full member"}
-          </span>
+          {standing.probation ? (
+            <Probation progress={standing.probation} />
+          ) : (
+            <span className="member">
+              <CheckCircle2 size={14} />
+              Full member
+            </span>
+          )}
           <span>
             {standing.trust === "Steady"
               ? "🌤️"
               : standing.trust === "Trusted"
                 ? "☀️"
-                : "🌱"}{" "}
+                : "🌧️"}{" "}
             {standing.trust}
           </span>
           <span>
@@ -119,5 +127,69 @@ export function ProfileHeader({
         </nav>
       )}
     </>
+  );
+}
+function Probation({
+  progress,
+}: {
+  progress: NonNullable<Schema<"Standing">["probation"]>;
+}) {
+  const { people = 0, posts = 0, folded, days_left: days = 0 } = progress;
+  const goals = [
+    {
+      met: people >= 3,
+      label:
+        people +
+        " " +
+        (people === 1 ? "member" : "members") +
+        " valued your kukis",
+    },
+    {
+      met: posts >= 2,
+      label: "Across " + posts + " " + (posts === 1 ? "kuki" : "kukis"),
+    },
+    { met: !folded, label: folded ? "A kuki is folded" : "Nothing folded" },
+    {
+      met: !days,
+      label: days
+        ? days + " more " + (days === 1 ? "day" : "days")
+        : "A week since your first kuki",
+    },
+  ];
+  return (
+    <Popover.Root>
+      <Popover.Trigger className="probation">
+        <Clock size={13} /> Probation{" "}
+        <span aria-hidden="true">
+          {goals.map((goal) => (
+            <i key={goal.label} data-met={goal.met} />
+          ))}
+        </span>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          className="probation-progress"
+          sideOffset={9}
+          collisionPadding={12}
+          aria-label="Probation progress"
+        >
+          <strong>On probation</strong>
+          <p>Your kukis reach only your followers for now.</p>
+          <ul>
+            {goals.map((goal) => (
+              <li key={goal.label}>
+                {goal.met ? (
+                  <Check size={13} aria-label="Complete" />
+                ) : (
+                  <Circle size={11} aria-label="Pending" />
+                )}
+                {goal.label}
+              </li>
+            ))}
+          </ul>
+          <footer>An invite from a full member ends it now.</footer>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

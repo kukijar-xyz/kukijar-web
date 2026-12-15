@@ -60,6 +60,7 @@ createServer(async (req, res) => {
   const signed = [
     "Bearer fixture-session",
     "Bearer fixture-dark-session",
+    "Bearer fixture-probation",
   ].includes(req.headers.authorization || "");
   const json = (body, status = 200) => {
     res.writeHead(status, { "content-type": "application/json" });
@@ -133,7 +134,10 @@ createServer(async (req, res) => {
         posts_left: 3,
         posts_limit: 3,
         invites_left: 2,
-        probation: null,
+        probation:
+          req.headers.authorization === "Bearer fixture-probation"
+            ? { people: 3, posts: 2, folded: false, days_left: 4 }
+            : null,
       },
       notification_settings: {
         reactions: true,

@@ -34,3 +34,40 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test("the follow picker saves only checked tracks and closes", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route("**/api/v1/users/tom/follows", (route) =>
+    route.fulfill({ json: {} }),
+  );
+  await page.goto("/@tom");
+  await page.getByRole("button", { name: "Follow", exact: true }).click();
+  const picker = page.getByRole("dialog");
+  await picker.getByRole("checkbox").check();
+  const request = page.waitForRequest((r) =>
+    r.url().endsWith("/users/tom/follows"),
+  );
+  await picker.getByRole("button", { name: "Save" }).click();
+  expect((await request).postDataJSON()).toEqual({ tracks: ["track-1"] });
+  await expect(picker).toBeHidden();
+});
+
+test("probation shows the viewer’s remaining time", async ({ page }) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-probation", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.goto("/@ada");
+  await page.getByRole("button", { name: "Probation" }).click();
+  await expect(page.getByText("4 more days")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByText("4 more days")).toBeHidden();
+});

@@ -2,13 +2,13 @@ import { Plus, Rss } from "lucide-react";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { client } from "../api/client";
+import { FollowPicker } from "../components/follow-picker";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
-import { ApiForm } from "../components/api-form";
+import { FollowButton } from "../components/follow-button";
 import { PostContent } from "../components/post-content";
 import { Activity } from "../components/posts";
-import { Button, Checkbox, Dialog, LinkButton, Stack } from "../components/ui";
+import { LinkButton } from "../components/ui";
 import { metadata } from "../meta";
 import { useViewer } from "./app";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
@@ -43,47 +43,16 @@ export default function Profile() {
       <ProfileHeader profile={p} tab={p.is_me ? "Tracks" : undefined}>
         {!p.is_me &&
           (me ? (
-            <Dialog
-              sheet
-              title={"Follow " + p.name}
-              trigger={<Button>Follow</Button>}
-            >
-              <ApiForm
-                submit={(form) =>
-                  client.PUT("/api/v1/users/{handle}/follows", {
-                    params: { path: { handle: p.handle! } },
-                    body: {
-                      all: form.has("all"),
-                      tracks: form.getAll("tracks").map(String),
-                    },
-                  })
-                }
-              >
-                <Stack>
-                  <Checkbox
-                    name="all"
-                    label="All followed tracks"
-                    defaultChecked={p.follow?.all}
-                  />
-                  {p.tracks?.map((t) => (
-                    <Checkbox
-                      key={t.id}
-                      name="tracks"
-                      value={t.id}
-                      label={t.title || ""}
-                      defaultChecked={p.follow?.tracks?.includes(t.id || "")}
-                    />
-                  ))}
-                  <Button type="submit" variant="primary">
-                    Save
-                  </Button>
-                </Stack>
-              </ApiForm>
-            </Dialog>
+            <FollowPicker profile={p} />
           ) : (
             <LinkButton to="/login">Follow</LinkButton>
           ))}
       </ProfileHeader>
+      {!p.is_me && (
+        <div className="other-tracks">
+          <h2>Tracks</h2>Follow a whole person or just the tracks you care about
+        </div>
+      )}
       <div className="profile-tracks">
         {p.tracks?.map((track) => (
           <article key={track.id}>
@@ -123,6 +92,16 @@ export default function Profile() {
                 {track.recent_posts ?? 0} kukis{" "}
                 <span>on this track · last 12 weeks</span>
               </div>
+              {!p.is_me && track.id && (
+                <div className="profile-follow">
+                  <FollowButton
+                    id={track.id}
+                    following={
+                      p.follow?.all || p.follow?.tracks?.includes(track.id)
+                    }
+                  />
+                </div>
+              )}
             </footer>
           </article>
         ))}

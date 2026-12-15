@@ -128,7 +128,7 @@
   --bg-soft: #26262c;
   --bg-muted: #34343b;
   --bg-strong: #45454d;
-  --bg-overlay: rgb(var(--shade) / calc(0.84 * var(--shade-k)));
+  --bg-overlay: rgb(var(--shade) / 0.84);
   --border: #2e2e35;
   --border-soft: #26262c;
   --border-strong: #3e3e46;

@@ -162,6 +162,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     cuda,
     ...discovery.filter((t) => t.id !== inference.id),
   ];
+  const followAll = new Set();
   const followed = new Set([inference.id, measure.id, records.id]);
   let showPrompt = true;
   const posts = new Map([
@@ -538,6 +539,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       (t) => path === "/api/v1/tracks/" + t.id + "/follow",
     );
     if (follow) {
+      followAll.delete(follow.owner.handle);
       if (method === "PUT") {
         followed.add(follow.id);
       }
@@ -549,12 +551,38 @@ export function createDemo({ person, author, track, post, drafts }) {
     }
     for (const topic of otherTracks) {
       const profile = "/api/v1/users/" + topic.owner.handle;
+      const owned = otherTracks.filter(
+        (t) => t.owner.handle === topic.owner.handle,
+      );
+      if (path === profile + "/follows" && method === "PUT") {
+        if (body.all) {
+          followAll.add(topic.owner.handle);
+        } else {
+          followAll.delete(topic.owner.handle);
+        }
+        for (const t of owned) {
+          if (body.all || body.tracks?.includes(t.id)) {
+            followed.add(t.id);
+          } else {
+            followed.delete(t.id);
+          }
+        }
+        json({});
+        return true;
+      }
       if (path === profile) {
         json({
           ...topic.owner,
           is_me: false,
-          tracks: otherTracks.filter((t) => t.owner === topic.owner),
-          follow: { all: false, tracks: [...followed] },
+          tracks: owned,
+          follow: signed
+            ? {
+                all: followAll.has(topic.owner.handle),
+                tracks: owned
+                  .filter((t) => followed.has(t.id))
+                  .map((t) => t.id),
+              }
+            : undefined,
         });
         return true;
       }
