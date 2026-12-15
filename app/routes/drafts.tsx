@@ -1,3 +1,7 @@
+import { Trash2 } from "lucide-react";
+import { date } from "../components/posts";
+import { Link } from "react-router";
+import { ProfileHeader } from "../components/profile-header";
 import { useEffect, useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import type { Me } from "../api/types";
@@ -5,24 +9,24 @@ import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiButton } from "../components/api-form";
-import {
-  Card,
-  Heading,
-  Row,
-  Stack,
-  Tabs,
-  Text,
-  TextLink,
-} from "../components/ui";
+import { Card, Heading, Row, Text, TextLink } from "../components/ui";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
-  page(async () => ({
-    me: await requireViewer(request),
-    drafts: await result(api(request).GET("/api/v1/drafts")),
-  }));
+  page(async () => {
+    const me = await requireViewer(request);
+    return {
+      me,
+      profile: await result(
+        api(request).GET("/api/v1/users/{handle}", {
+          params: { path: { handle: me.handle! } },
+        }),
+      ),
+      drafts: await result(api(request).GET("/api/v1/drafts")),
+    };
+  });
 
 export default function Drafts() {
-  const { me, drafts } = useLoaderData<typeof loader>();
+  const { me, drafts, profile } = useLoaderData<typeof loader>();
   const [recovery, setRecovery] = useState<{ id: string; title: string }[]>([]);
   useEffect(() => {
     try {
@@ -46,16 +50,9 @@ export default function Drafts() {
   }, [me]);
   const [deletedId, setDeletedId] = useState<string>();
   return (
-    <Stack>
-      <Heading>{me.name}</Heading>
-      <Tabs
-        value="drafts"
-        items={[
-          { value: "tracks", label: "Tracks", to: "/@" + me.handle },
-          { value: "saved", label: "Saved", to: "/saved" },
-          { value: "drafts", label: "Drafts", to: "/drafts" },
-        ]}
-      />
+    <div className="profile-page">
+      <ProfileHeader profile={profile} tab="Drafts" />
+      <p className="profile-private">Only you can see your drafts</p>
       {recovery.length > 0 && (
         <Card>
           <Heading level={2}>Unsaved on this device</Heading>
@@ -88,33 +85,41 @@ export default function Drafts() {
           </ApiButton>
         </Row>
       )}
-      {drafts.drafts?.map((draft) => (
-        <Card key={draft.id}>
-          <Row className="justify-between">
-            <TextLink to={"/write?draft=" + draft.id}>
-              {draft.title || "Untitled draft"}
-            </TextLink>
-            <ApiButton
-              action={() =>
-                client.DELETE("/api/v1/drafts/{id}", {
-                  params: { path: { id: draft.id! } },
-                })
-              }
-              onSuccess={() => setDeletedId(draft.id)}
-              pending="Deleting…"
-              variant="ghost"
-            >
-              Delete
-            </ApiButton>
-          </Row>
-          <Text muted>{draft.track}</Text>
-        </Card>
-      ))}
+      <div className="profile-library draft-list">
+        {drafts.drafts?.map((draft) => (
+          <article key={draft.id}>
+            <Link to={"/write?draft=" + draft.id}>
+              <small>{draft.track}</small>
+              <h2>{draft.title || "Untitled draft"}</h2>
+              <span>
+                {date(draft.updated_at)}
+                {draft.track && " · " + draft.track}
+              </span>
+            </Link>
+            <footer>
+              <span>Edited {date(draft.updated_at)}</span>
+              <ApiButton
+                variant="ghost"
+                aria-label={"Delete " + (draft.title || "draft")}
+                action={() =>
+                  client.DELETE("/api/v1/drafts/{id}", {
+                    params: { path: { id: draft.id! } },
+                  })
+                }
+                onSuccess={() => setDeletedId(draft.id)}
+                pending="Deleting…"
+              >
+                <Trash2 size={15} />
+              </ApiButton>
+            </footer>
+          </article>
+        ))}
+      </div>
       {!drafts.drafts?.length && (
         <Text>
           No drafts yet. <TextLink to="/write">Post a kuki</TextLink>
         </Text>
       )}
-    </Stack>
+    </div>
   );
 }
