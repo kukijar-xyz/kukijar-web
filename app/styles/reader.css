@@ -297,17 +297,41 @@
 [role="dialog"]:has(.reactors) {
   max-width: 540px;
   padding: 14px 20px 18px;
+  border: 0;
+  box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
+  display: flex;
+  flex-direction: column;
+}
+[role="dialog"]:has(.reactors) > div:first-child {
+  margin: 0;
+  flex: none;
+}
+[role="dialog"]:has(.reactors) h2 {
+  font: 700 18px var(--sans);
+}
+@media (min-width: 761px) {
+  [role="dialog"]:has(.reactors) {
+    top: min(96px, 10dvh);
+    translate: none;
+    max-height: min(760px, 85dvh);
+    padding-top: 5px;
+  }
 }
 .reactors {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
   font: 400 14px/1.4 var(--sans);
 }
 .reactors > p:first-child {
-  margin: -18px 28px 6px 0;
+  margin: -4px 28px 2px 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .reactors [role="group"] {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -336,10 +360,16 @@
   font-size: 13px;
 }
 .reactors > small {
+  font: 400 12px var(--sans);
   display: flex;
   gap: 6px;
   align-items: center;
   margin: 10px 0 4px;
+}
+.reactors ul {
+  min-height: 0;
+  overflow: auto;
+  flex: 0 1 auto;
 }
 .reactors li a {
   display: flex;
@@ -382,11 +412,28 @@
   white-space: nowrap;
 }
 .reactors footer {
-  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin: 8px -20px -2px;
   border-top: 1px solid var(--border-soft);
-  padding-top: 14px;
+  padding: 12px 20px 0;
+  font: 400 13px/1.45 var(--sans);
+  color: var(--text-body);
+}
+.reactors footer > span:first-child {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  background: var(--bg-soft);
+  border-radius: 50%;
+  font-size: 16px;
 }
 .reactors footer a {
+  color: var(--text);
+  text-underline-offset: 2px;
   text-decoration: underline;
   font-weight: 600;
 }
@@ -398,7 +445,7 @@
   .kuki-menu {
     padding: 10px 16px 32px;
     border-radius: 22px 22px 0 0;
-    box-shadow: 0 0 0 100vmax var(--bg-overlay);
+    box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
   }
   .kuki-menu:before,
   [role="dialog"]:has(.reactors):before {
@@ -428,9 +475,29 @@
   }
   [role="dialog"]:has(.reactors) {
     padding: 10px 16px 28px;
+    height: calc(100dvh - 96px);
     max-height: calc(100dvh - 96px);
     border-radius: 22px 22px 0 0;
     border: none;
+  }
+  [role="dialog"]:has(.reactors) > div:first-child {
+    height: 36px;
+    margin-bottom: 4px;
+  }
+  [role="dialog"]:has(.reactors) h2 {
+    font-size: 19px;
+  }
+  [role="dialog"]:has(.reactors) [aria-label="Close"] {
+    margin-right: -8px;
+    margin-top: -8px;
+  }
+  .reactors > small span span {
+    display: none;
+  }
+  .reactors footer {
+    margin: 8px -8px 0;
+    padding: 12px 8px 0;
+    align-items: flex-start;
   }
   .reactors small,
   .reactors time {
@@ -450,7 +517,7 @@
     line-height: 1;
   }
   .reactors > small {
-    margin: 10px 0 6px;
+    margin: 10px 0 2px;
   }
   .reactors > p:first-child,
   .reactors li div > strong + span {

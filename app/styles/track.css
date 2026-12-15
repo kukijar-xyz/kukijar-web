@@ -216,13 +216,13 @@
 .followers-overlay {
   position: fixed;
   inset: 0;
-  background: var(--bg-overlay);
+  background: var(--bg-list-overlay);
   z-index: 40;
 }
 .followers-panel {
   position: fixed;
-  inset: 50% auto auto 50%;
-  transform: translate(-50%, -50%);
+  inset: min(88px, 8dvh) auto auto 50%;
+  transform: translateX(-50%);
   width: min(540px, 96vw);
   max-height: min(760px, 90dvh);
   z-index: 41;
@@ -230,7 +230,7 @@
   flex-direction: column;
   background: var(--bg-card);
   border-radius: 16px;
-  box-shadow: 0 16px 56px rgb(var(--shade) / 18%);
+  box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
   font: 400 14px var(--sans);
   overflow: hidden;
 }

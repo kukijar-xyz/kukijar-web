@@ -397,3 +397,11 @@
     font-size: 12px;
   }
 }
+
+@media (min-width: 761px) {
+  body:has(.host-page) .confirm-panel {
+    top: min(200px, 15dvh);
+    max-height: 80dvh;
+    translate: none;
+  }
+}

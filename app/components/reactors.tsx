@@ -45,8 +45,16 @@ export function Reactors({ post }: { post: ThreadData }) {
           ))}
         </div>
         <small>
-          <LockKeyhole size={12} />
-          Only you see who reacted and how many.
+          <LockKeyhole size={13} />
+          <span>
+            Only you see who reacted and how many.
+            {post.reactions?.summary && (
+              <span>
+                {" "}
+                Readers see the top 3 and “{post.reactions.summary}”.
+              </span>
+            )}
+          </span>
         </small>
         <ul>
           {visible.map((person) => {
@@ -75,11 +83,14 @@ export function Reactors({ post }: { post: ThreadData }) {
         {!visible.length && <p role="status">No reactions here yet.</p>}
         {!!counts.slop && (
           <footer>
-            🗑️ {counts.slop} {counts.slop === 1 ? "reader" : "readers"} marked
-            this as slop. Readers stay anonymous.{" "}
-            <Link to="/slop-reasons">
-              Read the {counts.slop === 1 ? "reason" : "reasons"}
-            </Link>
+            <span aria-hidden="true">🗑️</span>
+            <span>
+              {counts.slop} {counts.slop === 1 ? "reader" : "readers"} marked
+              this as slop. Readers stay anonymous.{" "}
+              <Link to="/slop-reasons">
+                Read the {counts.slop === 1 ? "reason" : "reasons"}
+              </Link>
+            </span>
           </footer>
         )}
       </div>

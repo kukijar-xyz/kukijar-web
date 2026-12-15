@@ -233,6 +233,39 @@ export function createDemo({ person, author, track, post, drafts }) {
   }
   const ago = (hours) => new Date(Date.now() - hours * 3600000).toISOString();
   Object.assign(posts.get(measure.id), { saved: true, saved_at: ago(24) });
+  const readers = [
+    {
+      ...discovery[0].owner,
+      kind: "dope",
+      at: ago(0.2),
+      track_title: "Quantization",
+    },
+    {
+      ...discovery[2].owner,
+      kind: "sweet",
+      at: ago(0.4),
+      track_title: "GPU programming",
+    },
+    { ...author, kind: "insight", at: ago(0.67), track_title: "topology" },
+    {
+      ...discovery[3].owner,
+      kind: "sweet",
+      at: ago(1),
+      track_title: "Speculative decoding",
+    },
+    {
+      ...records.owner,
+      kind: "learned",
+      at: ago(1.2),
+      track_title: "Ottoman court records",
+    },
+    {
+      ...orkan,
+      kind: "curious",
+      at: ago(2),
+      track_title: "Inference Engineering",
+    },
+  ];
   const foldedText =
     "10 topology tips every student needs to know this year. Number 7 will surprise you.";
   posts.set("folded", {
@@ -818,22 +851,9 @@ export function createDemo({ person, author, track, post, drafts }) {
         reactors:
           signed && item.own && item.id === post.id
             ? {
-                total: 2,
-                counts: { insight: 1, sweet: 1, slop: 1 },
-                people: [
-                  {
-                    ...author,
-                    kind: "sweet",
-                    at: ago(1),
-                    track_title: "topology",
-                  },
-                  {
-                    ...orkan,
-                    kind: "insight",
-                    at: ago(2),
-                    track_title: "Inference Engineering",
-                  },
-                ],
+                total: readers.length,
+                counts: { slop: 1 },
+                people: readers,
               }
             : undefined,
         slop_reasons:

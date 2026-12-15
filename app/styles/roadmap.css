@@ -552,3 +552,7 @@
     color: var(--text-body);
   }
 }
+
+body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
+  background: var(--bg-list-overlay);
+}

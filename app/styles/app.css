@@ -55,7 +55,10 @@
   --bg-soft: #f0ece4;
   --bg-muted: #e2ddd3;
   --bg-strong: #d6d0c4;
-  --bg-overlay: rgb(var(--shade) / calc(0.42 * var(--shade-k)));
+  --overlay-ink: 22 22 26;
+  --bg-overlay: rgb(var(--overlay-ink) / calc(0.42 * var(--shade-k)));
+  --bg-sheet-overlay: rgb(var(--shade) / calc(0.38 * var(--shade-k)));
+  --bg-list-overlay: rgb(var(--overlay-ink) / calc(0.38 * var(--shade-k)));
   --bg-photo-overlay: rgb(var(--shade) / calc(0.78 * var(--shade-k)));
   --border: #e6e1d6;
   --border-soft: #f0ece4;
@@ -129,7 +132,7 @@
   --bg-soft: #26262c;
   --bg-muted: #34343b;
   --bg-strong: #45454d;
-  --bg-overlay: rgb(var(--shade) / 0.84);
+  --overlay-ink: 0 0 0;
   --border: #2e2e35;
   --border-soft: #26262c;
   --border-strong: #3e3e46;
@@ -552,4 +555,8 @@
     font-size: 15px;
     border-radius: 12px;
   }
+}
+
+[data-state]:has(+ :is(.draft-confirm, .join-read)) {
+  background: var(--bg-overlay);
 }
