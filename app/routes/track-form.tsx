@@ -1,5 +1,6 @@
+import { Topics } from "../components/topics";
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronLeft, X } from "lucide-react";
+import { Check, ChevronLeft } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -56,7 +57,7 @@ export default function TrackForm() {
   const [title, setTitle] = useState(track?.title || "");
   const [description, setDescription] = useState(track?.description || "");
   const [selected, setSelected] = useState(track?.topics || []);
-  const [query, setQuery] = useState("");
+
   const [custom, setCustom] = useState<string>();
   const slug = track?.slug ?? custom ?? linkFromTitle(title);
   const [checked, setChecked] = useState("");
@@ -117,33 +118,25 @@ export default function TrackForm() {
   }
   const profile = "/@" + me.handle;
   const back = track ? profile + "/" + track.slug : profile;
-  const pendingTopic = query.trim().replace(/\s+/g, " ");
-  const chosen =
-    pendingTopic &&
-    !selected.some((t) => t.toLowerCase() === pendingTopic.toLowerCase())
-      ? [...selected, pendingTopic]
-      : selected;
   const fields = {
     title: title.trim(),
     description: description.trim(),
-    topics: chosen,
   };
   const submit = track
-    ? () =>
+    ? (form: FormData) =>
         client.PUT("/api/v1/tracks/{id}", {
           params: { path: { id: track.id! } },
-          body: fields,
+          body: { ...fields, topics: form.getAll("topics").map(String) },
         })
-    : () => client.POST("/api/v1/tracks", { body: { ...fields, slug } });
+    : (form: FormData) =>
+        client.POST("/api/v1/tracks", {
+          body: { ...fields, slug, topics: form.getAll("topics").map(String) },
+        });
   const disabled =
     !fields.title ||
     (!track && (checking || unavailable || (!valid && !!slug)));
   const status = track?.status || "active";
   const heading = track ? "Edit track" : "New track";
-  const addTopic = () => {
-    setSelected(chosen);
-    setQuery("");
-  };
   return (
     <div className="track-editor">
       <ApiForm
@@ -259,74 +252,11 @@ export default function TrackForm() {
               placeholder="What you’re after, and how you’ll show the work."
             />
           </Field>
-          <fieldset className="track-topics">
-            <legend>
-              Topics <span>(up to 3)</span>
-            </legend>
-            <div>
-              {selected.map((topic) => (
-                <span key={topic}>
-                  {topic}
-                  <Button
-                    variant="ghost"
-                    type="button"
-                    aria-label={"Remove " + topic}
-                    onClick={() =>
-                      setSelected(selected.filter((t) => t !== topic))
-                    }
-                  >
-                    <X size={14} />
-                  </Button>
-                </span>
-              ))}
-              {selected.length < 3 && (
-                <Input
-                  id="topics"
-                  name="topics"
-                  maxLength={40}
-                  value={query}
-                  placeholder="Add a topic"
-                  aria-label="Add a topic"
-                  aria-describedby="topic-help"
-                  list="topic-suggestions"
-                  autoComplete="off"
-                  onChange={(e) => setQuery(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.nativeEvent.isComposing) {
-                      return;
-                    }
-                    if (e.key === "Enter" || e.key === ",") {
-                      e.preventDefault();
-                      addTopic();
-                    }
-                    if (e.key === "Backspace" && !query) {
-                      setSelected(selected.slice(0, -1));
-                    }
-                  }}
-                />
-              )}
-              <datalist id="topic-suggestions">
-                {topics.topics
-                  ?.filter((t) => t.name && !selected.includes(t.name))
-                  .map((t) => (
-                    <option key={t.slug} value={t.name} />
-                  ))}
-              </datalist>
-            </div>
-            <p id="topic-help">
-              {selected.length === 3 ? (
-                <>
-                  That’s 3, the most a track can have.
-                  <span className="hidden desktop:inline">
-                    {" "}
-                    Remove one to pick another.
-                  </span>
-                </>
-              ) : (
-                "Press Enter or comma to add a topic."
-              )}
-            </p>
-          </fieldset>
+          <Topics
+            selected={selected}
+            setSelected={setSelected}
+            topics={topics.topics}
+          />
           <p className="track-state">
             <span>
               {track ? "Status: " : "Starts as "}

@@ -1,0 +1,98 @@
+import { useState } from "react";
+import { X } from "lucide-react";
+import { Button, Input } from "./ui";
+export function Topics({
+  selected,
+  setSelected,
+  topics,
+  help,
+}: {
+  selected: string[];
+  setSelected: (items: string[]) => void;
+  topics?: { slug?: string; name?: string }[];
+  help?: string;
+}) {
+  const [query, setQuery] = useState("");
+  const pendingTopic = query.trim().replace(/\s+/g, " ");
+  const chosen =
+    pendingTopic &&
+    !selected.some((t) => t.toLowerCase() === pendingTopic.toLowerCase())
+      ? [...selected, pendingTopic]
+      : selected;
+  const addTopic = () => {
+    setSelected(chosen);
+    setQuery("");
+  };
+  return (
+    <fieldset className="track-topics">
+      {chosen.map((t) => (
+        <input type="hidden" name="topics" key={t} value={t} />
+      ))}
+      <legend>
+        Topics <span>(up to 3)</span>
+      </legend>
+      <div>
+        {selected.map((topic) => (
+          <span key={topic}>
+            {topic}
+            <Button
+              variant="ghost"
+              type="button"
+              aria-label={"Remove " + topic}
+              onClick={() => setSelected(selected.filter((t) => t !== topic))}
+            >
+              <X size={14} />
+            </Button>
+          </span>
+        ))}
+        {selected.length < 3 && (
+          <Input
+            id="topics"
+
+            maxLength={40}
+            value={query}
+            placeholder="Add a topic"
+            aria-label="Add a topic"
+            aria-describedby="topic-help"
+            list="topic-suggestions"
+            autoComplete="off"
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.nativeEvent.isComposing) {
+                return;
+              }
+              if (e.key === "Enter" || e.key === ",") {
+                e.preventDefault();
+                addTopic();
+              }
+              if (e.key === "Backspace" && !query) {
+                setSelected(selected.slice(0, -1));
+              }
+            }}
+          />
+        )}
+        <datalist id="topic-suggestions">
+          {topics
+            ?.filter((t) => t.name && !selected.includes(t.name))
+            .map((t) => (
+              <option key={t.slug} value={t.name} />
+            ))}
+        </datalist>
+      </div>
+      <p id="topic-help">
+        {help ??
+          (selected.length === 3 ? (
+            <>
+              That’s 3, the most a track can have.
+              <span className="hidden desktop:inline">
+                {" "}
+                Remove one to pick another.
+              </span>
+            </>
+          ) : (
+            "Press Enter or comma to add a topic."
+          ))}
+      </p>
+    </fieldset>
+  );
+}

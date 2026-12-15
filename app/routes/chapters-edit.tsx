@@ -9,8 +9,12 @@ import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
-import { SortableList } from "../components/sortable-list";
-import { Button, Field, Input, Stack, Text } from "../components/ui";
+import {
+  ChapterFields,
+  dayOfRead,
+  type ChapterInput,
+} from "../components/chapter-fields";
+import { Button } from "../components/ui";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -27,18 +31,20 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 export default function ChaptersEdit() {
   const r = useLoaderData<typeof loader>();
   const navigate = useNavigate();
-  const [chapters, setChapters] = useState(
-    () =>
-      r.chapter_list?.map((c) => ({
-        id: c.id!,
-        title: c.title || "",
-        open: !!c.open,
-      })) || [],
-  );
+  const original =
+    r.chapter_list?.map((c) => ({
+      id: c.id!,
+      title: c.title || "",
+      open: !!c.open,
+    })) || [];
+  const [chapters, setChapters] = useState<ChapterInput[]>(original);
   return (
     <Host read={r}>
       <div className="host-list">
-        <Text>Open chapters can’t move or go.</Text>
+        <p>
+          Rename a chapter any time. The new name shows on every member’s track.
+          Add, move or delete a chapter until it opens.
+        </p>
         <ApiForm
           submit={() =>
             client.PUT("/api/v1/reads/{slug}/chapters", {
@@ -54,61 +60,27 @@ export default function ChaptersEdit() {
           refresh={false}
           onSuccess={() => navigate("/reads/" + r.slug)}
         >
-          <Stack>
-            <SortableList
-              items={chapters}
-              onChange={(next) => {
-                if (chapters.some((c, i) => c.open && next[i]?.id !== c.id)) {
-                  return;
-                }
-                setChapters(next);
-              }}
-            >
-              {(c, i) => (
-                <Stack>
-                  <input type="hidden" name="id" value={c.id} />
-                  <Field id={c.id} label={"Chapter " + (i + 1)}>
-                    <Input
-                      id={c.id}
-                      name="title"
-                      value={c.title}
-                      maxLength={80}
-                      required
-                      onChange={(e) =>
-                        setChapters(
-                          chapters.map((x) =>
-                            x.id === c.id ? { ...x, title: e.target.value } : x,
-                          ),
-                        )
-                      }
-                    />
-                  </Field>
-                  <Button
-                    type="button"
-                    disabled={c.open}
-                    onClick={() =>
-                      setChapters(chapters.filter((x) => x.id !== c.id))
-                    }
-                  >
-                    Remove
-                  </Button>
-                </Stack>
-              )}
-            </SortableList>
-            <Button
-              type="button"
-              disabled={chapters.length >= 40}
-              onClick={() =>
-                setChapters([
-                  ...chapters,
-                  { id: "new-" + crypto.randomUUID(), title: "", open: false },
-                ])
-              }
-            >
-              Add chapter
+          <ChapterFields
+            chapters={chapters}
+            setChapters={setChapters}
+            start={r.starts_on}
+            pace={r.pace_days}
+          />
+          {r.starts_on && r.pace_days && (
+            <p className="chapter-dates">
+              Chapter {chapters.length} opens{" "}
+              {dayOfRead(r.starts_on, (chapters.length - 1) * r.pace_days)}. The
+              read ends{" "}
+              {dayOfRead(r.starts_on, chapters.length * r.pace_days - 1)}. New
+              chapters go at the end, and the dates move with the order.
+            </p>
+          )}
+          <footer className="chapter-buttons">
+            <Button type="button" onClick={() => setChapters(original)}>
+              Discard changes
             </Button>
             <Button variant="primary">Save chapters</Button>
-          </Stack>
+          </footer>
         </ApiForm>
       </div>
     </Host>
