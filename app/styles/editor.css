@@ -280,10 +280,38 @@
 }
 .composer-multiple .composer-chunk {
   border-left: 3px solid var(--border);
-  padding-left: 14px;
+  padding: 0 0 0 14px;
 }
-.composer-multiple .composer-chunk:focus-within {
+.composer-multiple .composer-chunk[data-active="true"] {
   border-color: var(--text-faint);
+}
+.composer-multiple .tiptap > p:last-child {
+  margin-bottom: 0;
+}
+.composer-multiple {
+  gap: 24px;
+}
+@media (min-width: 761px) {
+  .composer-multiple .composer-chunk[data-active="true"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    row-gap: 10px;
+  }
+  .composer-multiple .chunk-content {
+    display: contents;
+  }
+  .composer-multiple .chunk-content > :not(.editor-controls),
+  .composer-multiple .editor-controls:has(.editor-link-address) {
+    grid-column: 1/-1;
+  }
+  .composer-chunk-controls {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  .composer-chunk:has(.editor-link-address) .composer-chunk-controls {
+    grid-row: auto;
+  }
 }
 .composer > h1 {
   font: 700 30px/1.2 var(--sans);
@@ -503,6 +531,9 @@
   }
   .composer-chunk {
     padding-bottom: 8px;
+  }
+  .composer-multiple .composer-chunk {
+    padding-left: 12px;
   }
   .composer-chunk-controls button {
     width: 44px;

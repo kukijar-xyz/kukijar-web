@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Cookie, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Cookie, X } from "lucide-react";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Button } from "../components/ui";
 import { ImageContext } from "./attachment-view";
@@ -105,7 +105,7 @@ export function ComposerFields({
                   setImages((current) => ({ ...current, [id]: url }))
                 }
               />
-              {content.chunks.length > 1 && (
+              {content.chunks.length > 1 && activeChunk === chunk.id && (
                 <div className="composer-chunk-controls">
                   <Button
                     type="button"
@@ -129,13 +129,17 @@ export function ComposerFields({
                     type="button"
                     variant="ghost"
                     aria-label={`Remove chunk ${index + 1}`}
-                    onClick={() =>
-                      updateChunks(
-                        content.chunks.filter((item) => item.id !== chunk.id),
-                      )
-                    }
+                    onClick={() => {
+                      const remaining = content.chunks.filter(
+                        (item) => item.id !== chunk.id,
+                      );
+                      setActiveChunk(
+                        (remaining[index] ?? remaining[index - 1]).id,
+                      );
+                      updateChunks(remaining);
+                    }}
                   >
-                    <Trash2 size={16} />
+                    <X size={16} />
                   </Button>
                 </div>
               )}

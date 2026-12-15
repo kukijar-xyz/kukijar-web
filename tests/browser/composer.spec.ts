@@ -405,3 +405,33 @@ test("the default roadmap step fits beside the track and can be cleared", async 
     320,
   );
 });
+
+for (const width of [390, 1280]) {
+  test(`only the active chunk has move and remove controls at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    const add = page.getByRole("button", { name: "Add another chunk" });
+    const chunks = page.getByRole("textbox", { name: "Chunk text" });
+    await chunks.first().fill("First note");
+    await add.click();
+    await chunks.last().fill("Second note");
+    await expect(
+      page.getByRole("button", { name: /Remove chunk/ }),
+    ).toHaveCount(1);
+    await expect(
+      page.getByRole("button", { name: "Remove chunk 2" }),
+    ).toBeVisible();
+    await chunks.first().focus();
+    await page.getByRole("button", { name: "Move chunk 1 down" }).click();
+    await expect(chunks.last()).toHaveText("First note");
+    await page.getByRole("button", { name: "Remove chunk 2" }).click();
+    await expect(chunks).toHaveText("Second note");
+    await expect(
+      page.getByRole("toolbar", { name: "Add and format" }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: /Remove chunk/ }),
+    ).toHaveCount(0);
+  });
+}
