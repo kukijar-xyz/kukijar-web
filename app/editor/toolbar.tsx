@@ -12,7 +12,7 @@ import {
 } from "react";
 import { Button } from "../components/ui";
 
-export function linkAddress(value: string) {
+function linkAddress(value: string) {
   const trimmed = value.trim();
   if (!trimmed || /\s/.test(trimmed)) {
     return null;
@@ -44,6 +44,7 @@ export function EditorToolbar({
   const [error, setError] = useState("");
   const [editing, setEditing] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const controls = useRef<HTMLDivElement>(null);
   const selection = useRef({ from: 0, to: 0 });
   const errorId = useId();
   const active = useEditorState({
@@ -89,6 +90,22 @@ export function EditorToolbar({
       input.current?.select();
     }
   }, [linking]);
+  useEffect(() => {
+    if (!linking) {
+      return;
+    }
+    const dismiss = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !controls.current?.contains(event.target)
+      ) {
+        setLinking(false);
+        setError("");
+      }
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [linking]);
   const cancel = () => {
     setLinking(false);
     setError("");
@@ -121,7 +138,7 @@ export function EditorToolbar({
     setError("");
   };
   return (
-    <div className="editor-controls">
+    <div className="editor-controls" ref={controls}>
       <Toolbar.Root
         className="editor-toolbar"
         aria-label="Add and format"

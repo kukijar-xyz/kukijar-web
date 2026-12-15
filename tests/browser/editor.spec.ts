@@ -158,3 +158,23 @@ test("inserting a link at the caret preserves the rest of the text and saves Mar
   );
   expect(saved.steps[0].body_md).toContain("Source:");
 });
+
+test("leaving the link editor cancels without stealing focus or changing the text", async ({
+  page,
+}) => {
+  const editor = page.getByRole("textbox", { name: "Step notes" });
+  await editor.fill("Keep this text");
+  await selectText(editor, "this text");
+  await editor.press("ControlOrMeta+k");
+  await page
+    .getByRole("textbox", { name: "Link address" })
+    .fill("https://example.com");
+  const title = page.getByRole("textbox", { name: "Step 1", exact: true });
+  await title.click();
+  await expect(title).toBeFocused();
+  await expect(
+    page.getByRole("textbox", { name: "Link address" }),
+  ).not.toBeVisible();
+  await expect(editor).toHaveText("Keep this text");
+  await expect(editor.locator("a")).toHaveCount(0);
+});
