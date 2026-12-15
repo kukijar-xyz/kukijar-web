@@ -118,3 +118,28 @@ test("authors can filter positive reactions while Slop stays anonymous", async (
     dialog.getByRole("link", { name: "Read the reason" }),
   ).toHaveAttribute("href", "/slop-reasons");
 });
+
+for (const width of [390, 1280]) {
+  test(`reaction choices align in one row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.getByRole("button", { name: "React", exact: true }).click();
+    const menu = page.getByRole("menu");
+    await expect(menu.getByRole("menuitem")).toHaveCount(6);
+    await expect(menu.getByRole("separator")).toHaveCount(1);
+    const positions = await menu
+      .locator(".reaction-emoji")
+      .evaluateAll((icons) =>
+        icons.map((icon) => icon.getBoundingClientRect().top),
+      );
+    expect(new Set(positions).size).toBe(1);
+    const label = menu.getByText("Learned this", { exact: true });
+    if (width === 390) {
+      await expect(label).toBeHidden();
+    } else {
+      await expect(label).toHaveCSS("white-space", "nowrap");
+    }
+    await expect(menu).toHaveCSS("width", width === 390 ? "319px" : "427px");
+  });
+}

@@ -3,7 +3,7 @@ import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { Smile, X } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
-import { useRef, useState } from "react";
+import { Fragment, useRef, useState } from "react";
 import { useRevalidator } from "react-router";
 import { client } from "../api/client";
 import { Button, Input, Status } from "./ui";
@@ -101,7 +101,7 @@ export function ReactionPicker({
             className="reaction-tray"
             side="top"
             align="start"
-            sideOffset={8}
+            sideOffset={current ? 8 : 14}
             collisionPadding={8}
             loop
             onCloseAutoFocus={(event) => {
@@ -111,68 +111,70 @@ export function ReactionPicker({
             }}
           >
             {reactions.map((kind, index) => (
-              <DropdownMenu.Item
-                asChild
-                key={kind.id}
-                aria-label={kind.label}
-                data-kind={kind.id}
-                data-selected={kind.id === mine}
-                onSelect={() => {
-                  react.reset();
-                  remove.reset();
-                  if (kind.id === mine) {
-                    setReason(null);
-                    remove.mutate();
-                    return;
-                  }
-                  if (kind.id === "slop") {
-                    setReason("");
-                    return;
-                  }
-                  setReason(null);
-                  react.mutate(kind.id);
-                }}
-              >
-                <m.div
-                  whileHover={reduced ? undefined : "lift"}
-                  whileFocus={reduced ? undefined : "lift"}
-                  whileTap={reduced ? undefined : "press"}
-                >
-                  <m.span
-                    aria-hidden="true"
-                    initial={
-                      reduced ? false : { opacity: 0, scale: 0.65, y: 5 }
+              <Fragment key={kind.id}>
+                {kind.id === "slop" && <DropdownMenu.Separator />}
+                <DropdownMenu.Item
+                  asChild
+                  aria-label={kind.label}
+                  data-kind={kind.id}
+                  data-selected={kind.id === mine}
+                  onSelect={() => {
+                    react.reset();
+                    remove.reset();
+                    if (kind.id === mine) {
+                      setReason(null);
+                      remove.mutate();
+                      return;
                     }
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    transition={{
-                      type: "spring",
-                      stiffness: 480,
-                      damping: 20,
-                      delay: index * 0.022,
-                    }}
+                    if (kind.id === "slop") {
+                      setReason("");
+                      return;
+                    }
+                    setReason(null);
+                    react.mutate(kind.id);
+                  }}
+                >
+                  <m.div
+                    whileHover={reduced ? undefined : "lift"}
+                    whileFocus={reduced ? undefined : "lift"}
+                    whileTap={reduced ? undefined : "press"}
                   >
                     <m.span
-                      className="reaction-emoji"
-                      variants={{
-                        lift: {
-                          scale: 1.32,
-                          y: -5,
-                          rotate: index % 2 ? 9 : -9,
-                        },
-                        press: { scale: 0.86 },
-                      }}
+                      aria-hidden="true"
+                      initial={
+                        reduced ? false : { opacity: 0, scale: 0.65, y: 5 }
+                      }
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
                       transition={{
                         type: "spring",
-                        stiffness: 520,
-                        damping: 18,
+                        stiffness: 480,
+                        damping: 20,
+                        delay: index * 0.022,
                       }}
                     >
-                      {kind.emoji}
+                      <m.span
+                        className="reaction-emoji"
+                        variants={{
+                          lift: {
+                            scale: 1.32,
+                            y: -5,
+                            rotate: index % 2 ? 9 : -9,
+                          },
+                          press: { scale: 0.86 },
+                        }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 520,
+                          damping: 18,
+                        }}
+                      >
+                        {kind.emoji}
+                      </m.span>
                     </m.span>
-                  </m.span>
-                  <small>{kind.label}</small>
-                </m.div>
-              </DropdownMenu.Item>
+                    <small>{kind.label}</small>
+                  </m.div>
+                </DropdownMenu.Item>
+              </Fragment>
             ))}
           </DropdownMenu.Content>
         </DropdownMenu.Portal>
