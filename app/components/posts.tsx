@@ -3,24 +3,11 @@ import { Bookmark, Check, Share, Smile } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useLocation, useRevalidator } from "react-router";
 import { client } from "../api/client";
-import type { PostCardData, Schema } from "../api/types";
+import type { PostCardData } from "../api/types";
 import { useViewer } from "../routes/app";
-import { FollowButton } from "./follow-button";
 import { PostContent } from "./post-content";
 import { ReactionPicker } from "./reaction-picker";
-import {
-  Avatar,
-  Button,
-  Card,
-  Chip,
-  Heading,
-  LinkButton,
-  Row,
-  Stack,
-  Status,
-  Text,
-  TextLink,
-} from "./ui";
+import { Avatar, Button, LinkButton, Row, Status, TextLink } from "./ui";
 export function postPath(post: { id?: string; share_url?: string }) {
   try {
     const path = new URL(post.share_url || "", "https://kukijar.invalid")
@@ -239,39 +226,6 @@ export function ReactBar({
             : null)}
       </Status>
     </div>
-  );
-}
-export function TrackCard({ track }: { track: Schema<"ExploreTrack"> }) {
-  return (
-    <Card>
-      <Stack>
-        <Row className="flex-nowrap items-start">
-          <Avatar person={track.owner} />
-          <Stack className="min-w-0 flex-1 gap-0">
-            <Heading level={2}>
-              <TextLink
-                to={`/@${track.owner?.handle}/${track.slug}`}
-                className="no-underline"
-              >
-                {track.title}
-              </TextLink>
-            </Heading>
-            <Text muted>
-              by{" "}
-              <TextLink to={"/@" + track.owner?.handle}>
-                {track.owner?.name}
-              </TextLink>
-            </Text>
-          </Stack>
-          <FollowButton id={track.id!} following={track.following} />
-        </Row>
-        {track.latest_html && <PostContent html={track.latest_html} />}
-        <Row>
-          {track.topic && <Chip>{track.topic.name}</Chip>}
-          <Activity weeks={track.activity?.weeks} />
-        </Row>
-      </Stack>
-    </Card>
   );
 }
 export function Activity({ weeks = [] }: { weeks?: boolean[] }) {

@@ -86,7 +86,76 @@ export function createDemo({ person, author, track, post, drafts }) {
     owner: { handle: "amira", name: "Amira Haddad", color: "orange" },
     status: "active",
   };
-  const otherTracks = [inference, measure, records, cuda];
+  const topicName = "Inference engineering";
+  const discovery = [
+    {
+      id: "quantizing",
+      slug: "quantizing",
+      title: "Quantizing models on a budget",
+      owner: {
+        handle: "mei",
+        name: "Mei Wong",
+        color: "teal",
+        bio: "Running inference on one small GPU and writing down what breaks.",
+      },
+      topics: ["Quantization", topicName],
+      status: "active",
+      posts: 23,
+      saves_total: 88,
+      network: 3,
+      network_name: "Lena Park",
+      latest_html: "<p>AWQ vs GPTQ on a 7B: what actually changed</p>",
+      weeks: "111111111111",
+    },
+    {
+      ...inference,
+      topics: [topicName, "LLM serving in production", "GPU memory management"],
+      posts: 12,
+      saves_total: 41,
+      latest_html: "<p>KV cache was eating my GPU memory</p>",
+      weeks: "110111011111",
+    },
+    {
+      id: "triton",
+      slug: "triton",
+      title: "Writing Triton kernels",
+      owner: { handle: "sam", name: "Sam Adeyemi", color: "orange" },
+      topics: ["GPU programming"],
+      status: "active",
+      posts: 9,
+      saves_total: 30,
+      network: 1,
+      network_name: "Dev Raman",
+      latest_html:
+        "<p>My fused softmax is slower than PyTorch. Here is why.</p>",
+      weeks: "001101110111",
+    },
+    {
+      id: "speculative",
+      slug: "speculative",
+      title: "Speculative decoding from scratch",
+      owner: { handle: "ana", name: "Ana Kovač", color: "blue" },
+      topics: [topicName],
+      status: "paused",
+      posts: 5,
+      saves_total: 12,
+      latest_html: "<p>Draft model acceptance rate, measured</p>",
+      weeks: "000000110111",
+    },
+  ].map(({ weeks, ...item }) => ({
+    ...item,
+    activity: {
+      weeks: Array.from(weeks, (week) => week === "1"),
+      active: weeks.split("1").length - 1,
+    },
+  }));
+  const otherTracks = [
+    inference,
+    measure,
+    records,
+    cuda,
+    ...discovery.filter((t) => t.id !== inference.id),
+  ];
   const followed = new Set([inference.id, measure.id, records.id]);
   let showPrompt = true;
   const posts = new Map([
@@ -575,6 +644,35 @@ export function createDemo({ person, author, track, post, drafts }) {
           },
         ],
         settings: { reactions: true, follows: true, new_tracks: true },
+      });
+      return true;
+    }
+    if (path === "/api/v1/explore") {
+      const sort = url.searchParams.get("sort") || "consistent";
+      const slug = url.searchParams.get("topic");
+      const topic = slug
+        ? { slug, name: slug === "inference-engineering" ? topicName : slug }
+        : null;
+      const items = discovery.filter(
+        (t) => !topic || t.topics.includes(topic.name),
+      );
+      if (sort === "new") {
+        items.reverse();
+      }
+      if (sort === "network") {
+        items.sort((a, b) => (b.network ?? 0) - (a.network ?? 0));
+      }
+      if (sort === "saved") {
+        items.sort((a, b) => b.saves_total - a.saves_total);
+      }
+      json({
+        sort,
+        topic,
+        tracks: items.map((t) => ({
+          ...t,
+          following: signed && followed.has(t.id),
+          network: signed ? t.network : 0,
+        })),
       });
       return true;
     }

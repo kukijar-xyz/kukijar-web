@@ -1,3 +1,4 @@
+import { Check, Plus } from "lucide-react";
 import { client } from "../api/client";
 import { useViewer } from "../routes/app";
 import { ApiButton } from "./api-form";
@@ -11,8 +12,16 @@ export function FollowButton({
   following?: boolean;
 }) {
   const me = useViewer();
+  const label = (
+    <>
+      <Plus size={14} aria-hidden="true" />
+      <span>
+        Follow<span className="follow-suffix"> track</span>
+      </span>
+    </>
+  );
   if (!me) {
-    return <LinkButton to="/login">Follow track</LinkButton>;
+    return <LinkButton to="/login">{label}</LinkButton>;
   }
   if (following) {
     return (
@@ -23,9 +32,11 @@ export function FollowButton({
           })
         }
         pending="Unfollowing…"
-        success="Unfollowed"
+        aria-pressed={true}
+        aria-label="Unfollow track"
       >
-        Unfollow
+        <Check size={14} aria-hidden="true" />
+        Following
       </ApiButton>
     );
   }
@@ -35,9 +46,9 @@ export function FollowButton({
         client.PUT("/api/v1/tracks/{id}/follow", { params: { path: { id } } })
       }
       pending="Following…"
-      success="Following"
+      aria-pressed={false}
     >
-      Follow track
+      {label}
     </ApiButton>
   );
 }
