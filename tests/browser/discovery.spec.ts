@@ -31,19 +31,15 @@ for (const width of [390, 1280]) {
     expect((await request).method()).toBe("DELETE");
   });
 
-  test(`Explore sorts within the selected topic at ${width}px`, async ({
+  test(`Explore shows tracks without sort controls at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/explore?topic=math");
     await expect(page.getByRole("article")).not.toContainText("Latest:");
-    const sort = page.getByRole("navigation", { name: "Sort tracks" });
-    await sort.getByText("Newest").click();
-    await expect(page).toHaveURL(/sort=new&topic=math/);
-    await expect(sort.getByText("Newest")).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await expect(
+      page.getByRole("navigation", { name: "Sort tracks" }),
+    ).toHaveCount(0);
     await expect(page.getByRole("searchbox")).toHaveCount(1);
     await expect(page.getByRole("img", { name: /Posted in 8/ })).toBeVisible();
     expect(
