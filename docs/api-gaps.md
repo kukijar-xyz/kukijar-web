@@ -1,0 +1,14 @@
+# Frontend API additions
+
+Backend snapshot: 71672053d65ef165d30a4964208630b5cd5998cb. No Go source belongs in this repository.
+The React implementation assumes these additions. Fixtures will exercise them until the owner updates the Go API.
+
+- Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.
+- Return the original `step_id` on Thread so editing cannot silently detach a kuki from its roadmap step. Title and step_id already exist in the saved Content model.
+- Return immutable user `id` and `theme` (`light`, `dark`, `system`) on GET /api/v1/me. id namespaces existing kk-draft:<uid>:<id> browser recovery copies.
+- Accept `theme` on PATCH /api/v1/me and include it in the response.
+- GET /api/v1/posts/{id} should describe a deleted post with its owner/track context, or provide a documented tombstone endpoint; the current API returns 404, preventing the old deleted-link view.
+
+Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
+
+Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.

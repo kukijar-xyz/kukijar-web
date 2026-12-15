@@ -14,3 +14,7 @@ The user approved these in the December 15, 2026 conversation:
 The provided build-plan.md was unavailable. Source behavior and supplied specs fill that gap.
 
 Latest steering: implement the React pages against expected missing API fields; use test fixtures for those fields. Do not fall back to Go pages because a field is missing. The owner will supply API changes separately.
+
+The user subsequently requested all work directly on main and authorized pushing progress to the existing remote.
+
+Push every commit immediately, as explicitly requested by the owner.

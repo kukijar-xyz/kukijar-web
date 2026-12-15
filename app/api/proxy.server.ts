@@ -3,34 +3,59 @@ import { apiOrigin, checkOrigin, cookie } from "./http.server";
 // Keep legacy HTML, assets, redirects and every Set-Cookie intact during migration.
 export async function proxy(request: Request) {
   const url = new URL(request.url);
-  if (/^\/(?:api|internal)(?:\/|$)/.test(url.pathname)) return new Response("Not found", { status: 404 });
-  if (!["GET", "HEAD", "OPTIONS"].includes(request.method)) checkOrigin(request);
+  if (/^\/(?:api|internal)(?:\/|$)/.test(url.pathname))
+    return new Response("Not found", { status: 404 });
+  if (!["GET", "HEAD", "OPTIONS"].includes(request.method))
+    checkOrigin(request);
   const target = new URL(apiOrigin());
   target.pathname = url.pathname;
   target.search = url.search;
   const headers = new Headers(request.headers);
-  for (const name of ["host", "connection", "content-length", "authorization", "forwarded", "x-forwarded-host", "x-forwarded-proto"]) headers.delete(name);
+  for (const name of [
+    "host",
+    "connection",
+    "content-length",
+    "authorization",
+    "forwarded",
+    "x-forwarded-host",
+    "x-forwarded-proto",
+  ])
+    headers.delete(name);
   // Signed-in legacy mutations may use Bearer authentication after our Origin check.
   const token = cookie(request, "kk_at");
-  if (token && !["GET", "HEAD", "OPTIONS"].includes(request.method)) headers.set("authorization", "Bearer " + token);
+  if (token && !["GET", "HEAD", "OPTIONS"].includes(request.method))
+    headers.set("authorization", "Bearer " + token);
   headers.set("accept-encoding", "identity");
   let upstream: Response;
   try {
     upstream = await fetch(target, {
-      method: request.method, headers, redirect: "manual",
+      method: request.method,
+      headers,
+      redirect: "manual",
       body: ["GET", "HEAD"].includes(request.method) ? undefined : request.body,
-      duplex: "half", signal: AbortSignal.any([request.signal, AbortSignal.timeout(30000)]),
+      duplex: "half",
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(30000)]),
     } as RequestInit);
   } catch (error) {
     if (request.signal.aborted) throw error;
-    return new Response("We couldn't reach kukijar. Please try again.", { status: 502 });
+    return new Response("We couldn't reach kukijar. Please try again.", {
+      status: 502,
+    });
   }
   const out = new Headers(upstream.headers);
-  for (const name of ["connection", "transfer-encoding", "content-encoding", "content-length"]) out.delete(name);
+  for (const name of [
+    "connection",
+    "transfer-encoding",
+    "content-encoding",
+    "content-length",
+  ])
+    out.delete(name);
   const location = out.get("location");
-  if (location?.startsWith(apiOrigin() + "/")) out.set("location", location.slice(apiOrigin().length));
+  if (location?.startsWith(apiOrigin() + "/"))
+    out.set("location", location.slice(apiOrigin().length));
   // Node's Fetch preserves distinct Set-Cookie values; never combine them with a comma.
   out.delete("set-cookie");
-  for (const value of upstream.headers.getSetCookie()) out.append("set-cookie", value);
+  for (const value of upstream.headers.getSetCookie())
+    out.append("set-cookie", value);
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }

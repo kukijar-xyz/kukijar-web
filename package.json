@@ -52,6 +52,7 @@
     "@types/react-dom": "latest",
     "eslint": "latest",
     "openapi-typescript": "latest",
+    "prettier": "^3.10.3",
     "tailwindcss": "latest",
     "typescript": "latest",
     "typescript-eslint": "latest",
