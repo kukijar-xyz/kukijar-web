@@ -189,3 +189,22 @@ for (const [size, width, height] of [
     });
   }
 }
+
+for (const [size, width, height] of [
+  ["desktop", 1280, 1000],
+  ["mobile", 390, 844],
+] as const) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`welcome card matches supplied ${size} ${theme} artboard`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/");
+      await expect(page.locator(".feed-welcome")).toHaveScreenshot(
+        `welcome-${size}-${theme}.png`,
+        { maxDiffPixels: 0 },
+      );
+    });
+  }
+}

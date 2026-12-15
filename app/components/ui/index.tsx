@@ -227,6 +227,7 @@ export function Switch({
 export function Avatar({
   person,
   size = "default",
+  tint = false,
 }: {
   person?: {
     name?: string;
@@ -234,7 +235,8 @@ export function Avatar({
     color?: string;
     photo_url?: string | null;
   };
-  size?: "small" | "default" | "profile";
+  size?: "small" | "default" | "profile" | "tile";
+  tint?: boolean;
 }) {
   const initials = (person?.name || person?.handle || "?")
     .trim()
@@ -247,14 +249,25 @@ export function Avatar({
     : "#6d5bd0";
   return (
     <span
-      style={{ backgroundColor: color, color: contrastInk(color!) }}
+      style={
+        tint
+          ? ({
+              "--avatar-color": color,
+              "--avatar-ink": contrastInk(color!),
+            } as React.CSSProperties)
+          : { backgroundColor: color, color: contrastInk(color!) }
+      }
+      data-color={color?.toLowerCase()}
       className={cn(
         "inline-flex shrink-0 items-center justify-center overflow-hidden font-bold",
-        size === "profile"
-          ? "size-18 rounded-2xl text-2xl desktop:size-22"
-          : size === "small"
-            ? "size-7 rounded-full text-xs"
-            : "size-11 rounded-xl text-sm",
+        tint && "avatar-tint",
+        size === "tile"
+          ? "avatar-tile"
+          : size === "profile"
+            ? "size-18 rounded-2xl text-2xl desktop:size-22"
+            : size === "small"
+              ? "size-7 rounded-full text-xs"
+              : "avatar-post",
       )}
     >
       {person?.photo_url ? (

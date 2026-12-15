@@ -10,3 +10,10 @@ These PNGs were rendered with Chromium from the supplied Claude HTML artboards, 
 Desktop viewport: 1280 × 1000. Mobile viewport: 390 × 844. Each screenshot is cropped to the cookie region after fonts load. `isolate-cookie.css` hides unrelated page content behind the rounded corners during the React comparison. It does not change the notice's styles.
 
 Do not update these baselines from the app to hide a mismatch. Regenerate from an approved source design when that design changes.
+
+Welcome-card baselines were rendered from the signed-out feed artboards:
+
+- Light desktop: `d9bccf20-31f5-4c23-999a-4d206c9d7f21`
+- Light mobile: `b93702e4-335f-4ed0-a3fa-5b2339448514`
+- Dark desktop: `02d982cd-3872-43eb-8dfe-3e6fbcd1c224`
+- Dark mobile: `b0700a20-3efd-4bb9-8f52-16353fb6cde7`

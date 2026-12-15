@@ -8,7 +8,7 @@ import {
   Search,
   SlidersHorizontal,
 } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigation } from "react-router";
 import type { Me, Schema } from "../api/types";
 import { Form } from "./form";
@@ -17,7 +17,6 @@ import {
   Button,
   Card,
   Heading,
-  Input,
   LinkButton,
   Row,
   Stack,
@@ -27,27 +26,35 @@ import {
 } from "./ui";
 
 export function Brand() {
+  const mask = useId();
   return (
     <Link
       to="/"
       className="flex items-center gap-2 text-ink"
       aria-label="kukijar home"
     >
-      <svg
-        width="32"
-        height="32"
-        viewBox="0 0 100 100"
-        fill="currentColor"
-        aria-hidden="true"
-      >
-        <path d="M29 7h42a5 5 0 015 5v8H24v-8a5 5 0 015-5ZM28 25h44v9c12 6 17 15 17 29v17a13 13 0 01-13 13H24A13 13 0 0111 80V63c0-14 5-23 17-29Z" />
-        <path
-          fill="var(--bg-page)"
-          d="M64 44a22 22 0 10 8 29 11 11 0 01-8-18 9 9 0 01-8-9Z"
+      <svg width="32" height="32" viewBox="0 0 100 100" aria-hidden="true">
+        <defs>
+          <mask id={mask}>
+            <rect width="100" height="100" fill="black" />
+            <rect x="24" y="4" width="52" height="13" rx="4" fill="white" />
+            <rect x="31" y="15" width="38" height="10" fill="white" />
+            <rect x="12" y="22" width="76" height="74" rx="20" fill="white" />
+            <circle cx="50" cy="60" r="25" fill="black" />
+            <circle cx="71" cy="41" r="9" fill="white" />
+            <circle cx="76" cy="52" r="6" fill="white" />
+            <rect x="36" y="52" width="11" height="11" rx="2" fill="white" />
+            <rect x="53" y="64" width="10" height="10" rx="2" fill="white" />
+          </mask>
+        </defs>
+        <rect
+          width="100"
+          height="100"
+          fill="currentColor"
+          mask={`url(#${mask})`}
         />
-        <path d="M34 54h7v7h-7zm12 18h7v7h-7z" />
       </svg>
-      <span className="text-2xl font-extrabold tracking-tighter">kukijar</span>
+      <span className="brand-wordmark">kukijar</span>
     </Link>
   );
 }
@@ -103,27 +110,27 @@ export function Shell({
       }
       aria-current={active(n.to) ? "page" : undefined}
       className={cn(
-        "relative flex min-h-12 items-center gap-3 rounded-xl px-3 hover:bg-soft",
+        "sidebar-link",
         active(n.to) ? "font-bold text-ink" : "font-medium text-content",
-        mobile ? "flex-1 justify-center px-1" : "text-lg",
+        mobile ? "mobile-tab" : "",
       )}
     >
       {n.icon ? (
         <n.icon
           size={26}
-          strokeWidth={active(n.to) ? 2.6 : 1.7}
+          strokeWidth={active(n.to) && n.label === "Explore" ? 2.8 : 1.9}
+          fill={active(n.to) && n.label !== "Explore" ? "currentColor" : "none"}
           aria-hidden="true"
         />
       ) : (
-        <Avatar person={me!} size="small" />
+        <span className={active(n.to) ? "nav-avatar active" : "nav-avatar"}>
+          <Avatar person={me!} size="small" tint />
+        </span>
       )}
       {n.label === "Notifications" &&
         me?.unread &&
         pathname !== "/notifications" && (
-          <span
-            className="absolute top-2 left-7 size-2 rounded-full bg-ink"
-            aria-hidden="true"
-          />
+          <span className="unread-dot" aria-hidden="true" />
         )}
       {!mobile && <span className="hidden wide:inline">{n.label}</span>}
     </Link>
@@ -132,7 +139,7 @@ export function Shell({
     <>
       <div
         role="banner"
-        className="border-b border-line bg-subtle p-3 desktop:hidden"
+        className="mobile-header border-b border-line bg-subtle desktop:hidden"
       >
         <Row className="justify-between">
           {roots.includes(pathname) ? (
@@ -164,9 +171,9 @@ export function Shell({
           </Row>
         </Row>
       </div>
-      <div className="mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
-        <header className="sticky top-0 hidden max-h-dvh flex-col gap-2 overflow-auto py-5 desktop:flex">
-          <div className="mb-4 overflow-hidden wide:px-3">
+      <div className="app-shell mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
+        <header className="desktop-sidebar">
+          <div className="sidebar-brand">
             <Brand />
           </div>
           <nav aria-label="Main">
@@ -178,9 +185,9 @@ export function Shell({
             to={me ? "/write" : "/login"}
             variant="primary"
             size="large"
-            className="mt-4 px-3 wide:mx-3"
+            className="sidebar-post"
           >
-            <PenLine size={20} />
+            {me && <PenLine size={20} />}
             <span className="hidden wide:inline">
               {me ? "Post a kuki" : "Sign in"}
             </span>
@@ -194,6 +201,11 @@ export function Shell({
           aria-busy={navigation.state !== "idle"}
           className="min-w-0 py-5 pb-28 desktop:pb-10"
         >
+          {navigation.state !== "idle" && (
+            <p role="status" className="navigation-progress">
+              Loading…
+            </p>
+          )}
           {children}
         </main>
         <aside
@@ -203,74 +215,79 @@ export function Shell({
           )}
         >
           <div className={aside ? "hidden full:block" : ""}>
-            <Form action="/search" role="search">
+            <Form action="/search" role="search" className="rail-search">
+              <Search size={18} aria-hidden="true" />
               <label htmlFor="rail-search" className="sr-only">
                 Search
               </label>
-              <Input
+              <input
                 id="rail-search"
+                type="search"
                 name="q"
                 placeholder="Search tracks, topics, people"
                 defaultValue={new URLSearchParams(search).get("q") || ""}
-                className="border-0 bg-soft text-sm"
               />
             </Form>
           </div>
           {aside ||
             (me ? (
-              <Stack>
-                <Heading
-                  level={2}
-                  className="text-xs uppercase tracking-wider text-muted"
-                >
+              <Stack className="rail-following">
+                <Heading level={2} className="rail-label">
                   Tracks you follow
                 </Heading>
                 {following.map((t) => (
                   <Link
                     key={t.id}
                     to={`/@${t.owner?.handle}/${t.slug}`}
-                    className="flex items-center gap-3 rounded-xl p-2 hover:bg-soft"
+                    className="rail-track"
                   >
-                    <Avatar person={t.owner} size="small" />
+                    <Avatar person={t.owner} size="tile" tint />
                     <span>
-                      <strong className="block text-sm">{t.title}</strong>
-                      <span className="text-xs text-muted">
+                      <strong className="rail-track-title">{t.title}</strong>
+                      <span className="rail-track-detail">
                         {t.owner?.name} · {t.status}
                       </span>
                     </span>
                   </Link>
                 ))}
-                <TextLink to="/following" className="text-sm">
+                <TextLink to="/following" className="rail-track rail-manage">
+                  <span className="rail-manage-icon">
+                    <SlidersHorizontal size={16} />
+                  </span>
                   Manage what you follow
                 </TextLink>
               </Stack>
             ) : (
-              <Stack>
-                <Card>
-                  <Stack>
-                    <Heading level={2}>New to kukijar?</Heading>
-                    <Text>
-                      Follow the tracks you care about, not everything people
-                      post.
-                    </Text>
-                    <LinkButton to="/login" variant="primary" size="large">
-                      Sign in
-                    </LinkButton>
-                  </Stack>
+              <Stack className="rail-signed-out">
+                <Card className="rail-welcome">
+                  <Heading level={2}>New to kukijar?</Heading>
+                  <Text>
+                    Reading is free. Sign in to follow just the tracks you want,
+                    react and post. New members start on probation, so the feed
+                    stays real.
+                  </Text>
+                  <LinkButton to="/login" variant="primary">
+                    Sign in
+                  </LinkButton>
                 </Card>
-                <Heading level={2} className="text-xs uppercase text-muted">
-                  Topics
-                </Heading>
-                {topics.map((t) => (
-                  <TextLink key={t.slug} to={"/t/" + t.slug}>
-                    {t.name}
-                  </TextLink>
-                ))}
+                <nav aria-labelledby="rail-topics" className="rail-topics">
+                  <Heading level={2} id="rail-topics" className="rail-label">
+                    Topics
+                  </Heading>
+                  {topics.map((topic) => (
+                    <TextLink
+                      key={topic.slug}
+                      to={"/t/" + topic.slug}
+                      className="rail-topic"
+                    >
+                      <strong>{topic.name}</strong>
+                      <span>{topic.learners} learning</span>
+                    </TextLink>
+                  ))}
+                </nav>
               </Stack>
             ))}
-          <Row
-            className={cn("text-sm text-muted", aside && "hidden full:flex")}
-          >
+          <Row className={cn("rail-links", aside && "hidden full:flex")}>
             <TextLink to="/rules">House rules</TextLink>
             <span>·</span>
             <TextLink to="/privacy">Privacy</TextLink>
@@ -283,7 +300,7 @@ export function Shell({
             aria-label="Mobile navigation"
             className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
           >
-            {nav.filter((n) => n.to !== "/saved").map((n) => item(n, true))}
+            {[nav[0], nav[1], nav[3], nav[2], nav[5]].map((n) => item(n, true))}
           </nav>
           {roots.includes(pathname) && (
             <LinkButton

@@ -12,6 +12,7 @@ import {
   Stack,
   Tabs,
   Text,
+  TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
 export const loader = ({ request }: LoaderFunctionArgs) =>
@@ -75,7 +76,7 @@ export default function Home() {
           ]}
         />
       ) : (
-        <Card>
+        <Card className="feed-welcome">
           <Stack>
             <Heading>Learn and build in public.</Heading>
             <Text>
@@ -89,7 +90,11 @@ export default function Home() {
               <LinkButton to="/rules">How it works</LinkButton>
             </Row>
             <Text muted>
-              Free to read. Anyone can post: start a track, or join a book club.
+              Free to read. Anyone can post: start a track, or{" "}
+              <TextLink to="/reads">join a book club</TextLink>.{" "}
+              <TextLink to="/rules" className="welcome-mobile-rules">
+                How it works
+              </TextLink>
             </Text>
           </Stack>
         </Card>
