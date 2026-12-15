@@ -1,10 +1,10 @@
 import { Trash2 } from "lucide-react";
-import { date } from "../components/posts";
+import { relativeDate } from "../components/posts";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useEffect, useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import type { Me } from "../api/types";
+import type { Me, Schema } from "../api/types";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
@@ -85,34 +85,37 @@ export default function Drafts() {
         </Row>
       )}
       <div className="profile-library draft-list">
-        {drafts.drafts?.map((draft) => (
-          <article key={draft.id}>
-            <Link to={"/write?draft=" + draft.id}>
-              <small>{draft.track}</small>
-              <h2>{draft.title || "Untitled draft"}</h2>
-              <span>
-                {date(draft.updated_at)}
-                {draft.track && " · " + draft.track}
-              </span>
-            </Link>
-            <footer>
-              <span>Edited {date(draft.updated_at)}</span>
-              <ApiButton
-                variant="ghost"
-                aria-label={"Delete " + (draft.title || "draft")}
-                action={() =>
-                  client.DELETE("/api/v1/drafts/{id}", {
-                    params: { path: { id: draft.id! } },
-                  })
-                }
-                onSuccess={() => setDeletedId(draft.id)}
-                pending="Deleting…"
-              >
-                <Trash2 size={15} />
-              </ApiButton>
-            </footer>
-          </article>
-        ))}
+        {drafts.drafts?.map(
+          (draft: Schema<"DraftItem"> & { preview?: string }) => (
+            <article key={draft.id}>
+              <Link to={"/write?draft=" + draft.id}>
+                <small>{draft.track}</small>
+                <h2>{draft.title || draft.preview || "Untitled draft"}</h2>
+                {draft.preview && draft.title && <p>{draft.preview}</p>}
+                <span>
+                  {relativeDate(draft.updated_at, "long")}
+                  {draft.track && " · " + draft.track}
+                </span>
+              </Link>
+              <footer>
+                <span>Edited {relativeDate(draft.updated_at, "long")}</span>
+                <ApiButton
+                  variant="ghost"
+                  aria-label={"Delete " + (draft.title || "draft")}
+                  action={() =>
+                    client.DELETE("/api/v1/drafts/{id}", {
+                      params: { path: { id: draft.id! } },
+                    })
+                  }
+                  onSuccess={() => setDeletedId(draft.id)}
+                  pending="Deleting…"
+                >
+                  <Trash2 size={17} />
+                </ApiButton>
+              </footer>
+            </article>
+          ),
+        )}
       </div>
       {!drafts.drafts?.length && (
         <Text>

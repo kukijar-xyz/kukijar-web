@@ -30,6 +30,19 @@ for (const width of [390, 1280]) {
       await expect(
         main.getByRole("region", { name: "Your standing" }),
       ).toBeVisible();
+      if (name === "Saved") {
+        const card = main.getByRole("article").first();
+        await expect(
+          card.getByRole("button", { name: "Remove from saved" }),
+        ).toBeVisible();
+        await expect(
+          card.getByRole("link", { name: "Tomás Ruiz", exact: false }),
+        ).toBeVisible({ visible: width === 1280 });
+        if (width === 1280) {
+          await expect(card).toHaveCSS("width", "600px");
+          await expect(card).toHaveCSS("height", "180px");
+        }
+      }
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

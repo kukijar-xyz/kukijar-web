@@ -232,6 +232,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     });
   }
   const ago = (hours) => new Date(Date.now() - hours * 3600000).toISOString();
+  Object.assign(posts.get(measure.id), { saved: true, saved_at: ago(24) });
   const foldedText =
     "10 topology tips every student needs to know this year. Number 7 will surprise you.";
   posts.set("folded", {
@@ -465,6 +466,31 @@ export function createDemo({ person, author, track, post, drafts }) {
     ].map((title) => ({ title })),
   );
   reads.push(publicBook);
+  const upcoming = {
+    slug: "crafting-interpreters",
+    title: "Crafting Interpreters",
+    authors: "Robert Nystrom",
+    host: author,
+    starts_on: offsetDate(ago(0), 7),
+    pace_days: 7,
+    current: 0,
+    members: 12,
+    cap: 30,
+    state: "none",
+    question: "What do you hope to build?",
+  };
+  schedule(
+    upcoming,
+    [
+      "Introduction",
+      "A Map of the Territory",
+      "The Lox Language",
+      "Scanning",
+      "Representing Code",
+      "Parsing Expressions",
+    ].map((title) => ({ title })),
+  );
+  reads.push(upcoming);
   posts.set("replication-note", {
     ...post,
     id: "replication-note",
@@ -724,7 +750,11 @@ export function createDemo({ person, author, track, post, drafts }) {
             ? p.track.id === filter
             : p.own || followed.has(p.track.id);
         })
-        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+        .sort((a, b) =>
+          path === "/api/v1/me/saved"
+            ? Date.parse(b.saved_at) - Date.parse(a.saved_at)
+            : Date.parse(b.created_at) - Date.parse(a.created_at),
+        );
       json({
         items,
         following,
@@ -768,6 +798,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       }
       if (postMatch[2] === "save") {
         item.saved = method === "PUT";
+        item.saved_at = item.saved ? ago(0) : undefined;
       }
       if (postMatch[2] === "reaction") {
         item.reactions.mine = method === "DELETE" ? null : body.kind;

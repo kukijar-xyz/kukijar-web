@@ -3,6 +3,7 @@
 Backend snapshot: 71672053d65ef165d30a4964208630b5cd5998cb. No Go source belongs in this repository.
 The React implementation assumes these additions. Fixtures will exercise them until the owner updates the Go API.
 
+- Return optional plain-text `preview` on DraftItem in GET /api/v1/drafts for the desktop cards. Until then the list displays the title without fetching each draft.
 - Return an optional `image_urls` map from picture ID to same-origin media path on Draft and author Thread responses. The upload response includes a URL, but an image ID alone cannot restore the preview after reopening.
 - Explore can show the network count today. Return optional `network_name` for the first visible follower. Weekly activity currently supplies booleans, so only active and inactive colors are possible until the API supplies weekly counts or intensity levels.
 - The feed artboards use abbreviated filter labels (for example “Inference Eng.”). Optional `short_title` on followed tracks would supply that copy. The frontend falls back to the full title.

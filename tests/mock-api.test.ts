@@ -66,10 +66,17 @@ describe("local demo state", () => {
   });
   it("persists a save toggle in the saved list", async () => {
     const { call } = demo();
+    const initial = (await call("GET", "/api/v1/me/saved")).body!.items;
+    expect(initial).toMatchObject([{ id: "measure" }]);
     await call("PUT", "/api/v1/posts/post-1/save");
-    expect((await call("GET", "/api/v1/me/saved")).body!.items).toHaveLength(1);
+    expect((await call("GET", "/api/v1/me/saved")).body!.items).toMatchObject([
+      { id: "post-1", saved_at: expect.any(String) },
+      { id: "measure" },
+    ]);
     await call("DELETE", "/api/v1/posts/post-1/save");
-    expect((await call("GET", "/api/v1/me/saved")).body!.items).toHaveLength(0);
+    expect((await call("GET", "/api/v1/me/saved")).body!.items).toEqual(
+      initial,
+    );
   });
   it("updates only the author’s post and preserves its step", async () => {
     const { call } = demo();

@@ -344,7 +344,13 @@ createServer(async (req, res) => {
         return;
       }
       const revision = (draft?.revision || 0) + 1;
-      drafts.set(id, { ...body, id, revision, status: "editing" });
+      drafts.set(id, {
+        ...body,
+        id,
+        revision,
+        status: "editing",
+        updated_at: new Date().toISOString(),
+      });
       json({ revision });
       return;
     }
@@ -373,9 +379,13 @@ createServer(async (req, res) => {
             .map((draft) => ({
               id: draft.id,
               title: draft.content.title,
+              preview: draft.content.chunks[0]?.blocks
+                ?.find((block) => block.type === "text")
+                ?.md?.replaceAll("**", "")
+                .slice(0, 240),
               track: track.title,
               chunks: draft.content.chunks.length,
-              updated_at: new Date().toISOString(),
+              updated_at: draft.updated_at || new Date().toISOString(),
             }))
         : [],
     });
