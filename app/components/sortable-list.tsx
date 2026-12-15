@@ -1,0 +1,125 @@
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+  closestCenter,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  useSortable,
+  verticalListSortingStrategy,
+  sortableKeyboardCoordinates,
+  arrayMove,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
+import { GripVertical, ArrowUp, ArrowDown } from "lucide-react";
+import type { ReactNode } from "react";
+import { Button, Card, Row } from "./ui";
+export function SortableList<T extends { id: string }>({
+  items,
+  onChange,
+  children,
+}: {
+  items: T[];
+  onChange: (items: T[]) => void;
+  children: (item: T, index: number) => ReactNode;
+}) {
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 8 } }),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    }),
+  );
+  return (
+    <DndContext
+      sensors={sensors}
+      collisionDetection={closestCenter}
+      onDragEnd={({ active, over }) => {
+        if (over && active.id !== over.id)
+          onChange(
+            arrayMove(
+              items,
+              items.findIndex((i) => i.id === active.id),
+              items.findIndex((i) => i.id === over.id),
+            ),
+          );
+      }}
+    >
+      <SortableContext items={items} strategy={verticalListSortingStrategy}>
+        {items.map((item, i) => (
+          <SortableItem
+            key={item.id}
+            id={item.id}
+            index={i}
+            last={i === items.length - 1}
+            move={(offset) => onChange(arrayMove(items, i, i + offset))}
+          >
+            {children(item, i)}
+          </SortableItem>
+        ))}
+      </SortableContext>
+    </DndContext>
+  );
+}
+function SortableItem({
+  id,
+  index,
+  last,
+  move,
+  children,
+}: {
+  id: string;
+  index: number;
+  last: boolean;
+  move: (offset: number) => void;
+  children: ReactNode;
+}) {
+  const s = useSortable({ id });
+  return (
+    <div
+      ref={s.setNodeRef}
+      style={{
+        transform: CSS.Transform.toString(s.transform),
+        transition: s.transition,
+      }}
+    >
+      <Card>
+        <Row className="mb-3">
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            aria-label={"Move item " + (index + 1)}
+            {...s.attributes}
+            {...s.listeners}
+          >
+            <GripVertical />
+          </Button>
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            disabled={index === 0}
+            onClick={() => move(-1)}
+            aria-label="Move up"
+          >
+            <ArrowUp size={18} />
+          </Button>
+          <Button
+            type="button"
+            size="icon"
+            variant="ghost"
+            disabled={last}
+            onClick={() => move(1)}
+            aria-label="Move down"
+          >
+            <ArrowDown size={18} />
+          </Button>
+        </Row>
+        {children}
+      </Card>
+    </div>
+  );
+}
