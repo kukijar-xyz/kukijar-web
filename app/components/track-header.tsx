@@ -42,6 +42,7 @@ export function TrackHeader({
   if (!track || !owner) {
     return null;
   }
+
   const profile = "/@" + owner.handle;
   const base = profile + "/" + track.slug;
   const rss = (
@@ -50,6 +51,25 @@ export function TrackHeader({
     </a>
   );
   const follow = <FollowButton id={track.id!} following={detail.following} />;
+
+  const renderTrackControls = () => {
+    if (club) {
+      return (
+        <span className="club-managed">
+          <LockKeyhole size={13} />
+          <span>Set by the club</span>
+        </span>
+      );
+    }
+
+    return (
+      <Link to={"/tracks/" + track.id + "/edit"}>
+        <SquarePen size={15} />
+        Edit<span> track</span>
+      </Link>
+    );
+  };
+
   return (
     <>
       <div className="track-mobile-head">
@@ -101,17 +121,7 @@ export function TrackHeader({
               <Pencil size={14} />
               Post a kuki
             </Link>
-            {club ? (
-              <span className="club-managed">
-                <LockKeyhole size={13} />
-                <span>Set by the club</span>
-              </span>
-            ) : (
-              <Link to={"/tracks/" + track.id + "/edit"}>
-                <SquarePen size={15} />
-                Edit<span> track</span>
-              </Link>
-            )}
+            {renderTrackControls()}
             {!roadmap && detail.followers != null && (
               <Followers
                 id={track.id!}
@@ -136,6 +146,7 @@ export function TrackHeader({
     </>
   );
 }
+
 function TrackStatus({
   track,
   editable,
@@ -153,9 +164,10 @@ function TrackStatus({
     onSuccess: () => revalidator.revalidate(),
   });
   const status = save.isPending ? save.variables : track.status;
-  return (
-    <div className="track-status" data-status={status}>
-      {editable ? (
+
+  function renderStatus() {
+    if (editable) {
+      return (
         <>
           <select
             aria-label="Track status"
@@ -171,15 +183,22 @@ function TrackStatus({
           </select>
           <ChevronDown size={13} />
         </>
-      ) : (
-        status
-      )}
+      );
+    }
+
+    return status;
+  }
+
+  return (
+    <div className="track-status" data-status={status}>
+      {renderStatus()}
       <Status error={save.isError}>
         {save.error?.message || (save.isPending ? "Updating…" : null)}
       </Status>
     </div>
   );
 }
+
 function Followers({
   id,
   title,
@@ -215,6 +234,79 @@ function Followers({
           .toLowerCase()
           .includes(query.trim().toLowerCase()),
     ) ?? [];
+
+  function renderFollowers() {
+    if (isPending) {
+      return <Status>Loading followers…</Status>;
+    }
+
+    if (error) {
+      return (
+        <div role="alert">
+          {error.message} <button onClick={() => void refetch()}>Retry</button>
+        </div>
+      );
+    }
+
+    return (
+      <>
+        <div className="follower-filters">
+          {Object.entries({
+            All: total,
+            "All your tracks": all,
+            "Only this track": total - all,
+          }).map(([name, n]) => (
+            <button
+              key={name}
+              aria-pressed={name === filter}
+              onClick={() => setFilter(name)}
+            >
+              {name} <span>{n}</span>
+            </button>
+          ))}
+        </div>
+        <div className="follower-list">
+          {people.slice(0, limit).map((p) => (
+            <Link
+              key={p.handle}
+              to={"/@" + p.handle}
+              onClick={() => setOpen(false)}
+            >
+              <Avatar person={p} tint />
+              <div>
+                <strong>{p.name}</strong> <span>@{p.handle}</span>
+                <small>
+                  <span>Follows </span>
+                  {p.all_tracks ? "All your tracks" : "Only this track"}
+                  {p.followed_at && (
+                    <>
+                      {" "}
+                      · <span>since </span>
+                      {new Date(p.followed_at).toLocaleDateString("en-US", {
+                        month: "short",
+                        day: "numeric",
+                      })}
+                    </>
+                  )}
+                </small>
+              </div>
+            </Link>
+          ))}
+          {!people.length && <p role="status">No followers found.</p>}
+        </div>
+        <footer>
+          <span>
+            Newest first. “All your tracks” means they follow everything you
+            post. Tap a name to see their profile.
+          </span>
+          {people.length > limit && (
+            <button onClick={() => setLimit(limit + 10)}>Show more</button>
+          )}
+        </footer>
+      </>
+    );
+  }
+
   return (
     <Dialog.Root open={open} onOpenChange={setOpen}>
       <Dialog.Trigger className="track-followers">
@@ -250,72 +342,7 @@ function Followers({
               onChange={(e) => setQuery(e.target.value)}
             />
           </label>
-          {isPending ? (
-            <Status>Loading followers…</Status>
-          ) : error ? (
-            <div role="alert">
-              {error.message}{" "}
-              <button onClick={() => void refetch()}>Retry</button>
-            </div>
-          ) : (
-            <>
-              <div className="follower-filters">
-                {Object.entries({
-                  All: total,
-                  "All your tracks": all,
-                  "Only this track": total - all,
-                }).map(([name, n]) => (
-                  <button
-                    key={name}
-                    aria-pressed={name === filter}
-                    onClick={() => setFilter(name)}
-                  >
-                    {name} <span>{n}</span>
-                  </button>
-                ))}
-              </div>
-              <div className="follower-list">
-                {people.slice(0, limit).map((p) => (
-                  <Link
-                    key={p.handle}
-                    to={"/@" + p.handle}
-                    onClick={() => setOpen(false)}
-                  >
-                    <Avatar person={p} tint />
-                    <div>
-                      <strong>{p.name}</strong> <span>@{p.handle}</span>
-                      <small>
-                        <span>Follows </span>
-                        {p.all_tracks ? "All your tracks" : "Only this track"}
-                        {p.followed_at && (
-                          <>
-                            {" "}
-                            · <span>since </span>
-                            {new Date(p.followed_at).toLocaleDateString(
-                              "en-US",
-                              { month: "short", day: "numeric" },
-                            )}
-                          </>
-                        )}
-                      </small>
-                    </div>
-                  </Link>
-                ))}
-                {!people.length && <p role="status">No followers found.</p>}
-              </div>
-              <footer>
-                <span>
-                  Newest first. “All your tracks” means they follow everything
-                  you post. Tap a name to see their profile.
-                </span>
-                {people.length > limit && (
-                  <button onClick={() => setLimit(limit + 10)}>
-                    Show more
-                  </button>
-                )}
-              </footer>
-            </>
-          )}
+          {renderFollowers()}
           <Navigation mobile />
         </Dialog.Content>
       </Dialog.Portal>

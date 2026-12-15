@@ -28,6 +28,28 @@ export function ProfileHeader({
 }) {
   const { viewer } = useAppContext();
   const standing = tab && viewer?.standing;
+
+  function renderProfileAction() {
+    if (tab) {
+      return (
+        <Link to="/settings/profile">
+          <Pencil size={12} />
+          Edit profile
+        </Link>
+      );
+    }
+
+    return children;
+  }
+
+  function renderEmptyMessage() {
+    if (tab === "Drafts") {
+      return "Only you can see your drafts";
+    }
+
+    return "Only you can see what you save";
+  }
+
   return (
     <>
       <header className="profile-head">
@@ -36,16 +58,7 @@ export function ProfileHeader({
           <h1>{profile.name}</h1>
           <span>@{profile.handle}</span>
         </div>
-        <div className="profile-action">
-          {tab ? (
-            <Link to="/settings/profile">
-              <Pencil size={12} />
-              Edit profile
-            </Link>
-          ) : (
-            children
-          )}
-        </div>
+        <div className="profile-action">{renderProfileAction()}</div>
         {profile.bio && <p>{profile.bio}</p>}
         <div className="profile-details">
           {profile.invited_by && (
@@ -70,53 +83,7 @@ export function ProfileHeader({
           )}
         </div>
       </header>
-      {standing && (
-        <section className="profile-standing" aria-label="Your standing">
-          <strong>
-            <Lock size={12} />
-            <span>Your standing</span>
-            <span>Only you</span>
-          </strong>
-          {standing.probation ? (
-            <Probation progress={standing.probation} />
-          ) : (
-            <span className="member">
-              <CheckCircle2 size={14} />
-              Full member
-            </span>
-          )}
-          <span>
-            <span className="trust-icon" aria-hidden="true">
-              {standing.trust === "Steady"
-                ? "🌤️"
-                : standing.trust === "Trusted"
-                  ? "☀️"
-                  : "🌧️"}
-            </span>
-            {standing.trust}
-          </span>
-          <span>
-            <Pencil size={12} />
-            {standing.posts_left}/{standing.posts_limit}{" "}
-            <span className="standing-period">today</span>
-          </span>
-          {standing.probation ? (
-            <span>
-              <Lock size={12} />
-              Invites
-            </span>
-          ) : (
-            <Link to="/invites">
-              <UserPlus size={13} />
-              {standing.invites_left} invites
-              <ChevronRight size={12} />
-            </Link>
-          )}
-          <Link to="/rules" aria-label="How standing works">
-            <CircleHelp size={15} />
-          </Link>
-        </section>
-      )}
+      {standing && <ProfileStanding standing={standing} />}
       {tab && (
         <nav className="profile-tabs" aria-label="Profile">
           <Link
@@ -141,23 +108,27 @@ export function ProfileHeader({
             </Link>
           )}
           {tab !== "Tracks" && (
-            <span className="profile-private">
-              {tab === "Drafts"
-                ? "Only you can see your drafts"
-                : "Only you can see what you save"}
-            </span>
+            <span className="profile-private">{renderEmptyMessage()}</span>
           )}
         </nav>
       )}
     </>
   );
 }
+
 function Probation({
   progress,
 }: {
   progress: NonNullable<Schema<"Standing">["probation"]>;
 }) {
   const { people = 0, posts = 0, folded, days_left: days = 0 } = progress;
+  let timeLabel = "A week since your first kuki";
+  if (days === 1) {
+    timeLabel = "1 more day";
+  } else if (days) {
+    timeLabel = days + " more days";
+  }
+
   const goals = [
     {
       met: people >= 3,
@@ -174,11 +145,10 @@ function Probation({
     { met: !folded, label: folded ? "A kuki is folded" : "Nothing folded" },
     {
       met: !days,
-      label: days
-        ? days + " more " + (days === 1 ? "day" : "days")
-        : "A week since your first kuki",
+      label: timeLabel,
     },
   ];
+
   return (
     <Popover.Root>
       <Popover.Trigger className="probation">
@@ -199,20 +169,98 @@ function Probation({
           <strong>On probation</strong>
           <p>Your kukis reach only your followers for now.</p>
           <ul>
-            {goals.map((goal) => (
-              <li key={goal.label}>
-                {goal.met ? (
-                  <Check size={13} aria-label="Complete" />
-                ) : (
-                  <Circle size={11} aria-label="Pending" />
-                )}
-                {goal.label}
-              </li>
-            ))}
+            {goals.map((goal) => {
+              function renderGoalIcon() {
+                if (goal.met) {
+                  return <Check size={13} aria-label="Complete" />;
+                }
+
+                return <Circle size={11} aria-label="Pending" />;
+              }
+
+              return (
+                <li key={goal.label}>
+                  {renderGoalIcon()}
+                  {goal.label}
+                </li>
+              );
+            })}
           </ul>
           <footer>An invite from a full member ends it now.</footer>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>
+  );
+}
+
+function ProfileStanding({ standing }: { standing: Schema<"Standing"> }) {
+  function renderStanding() {
+    if (standing.probation) {
+      return <Probation progress={standing.probation} />;
+    }
+
+    return (
+      <span className="member">
+        <CheckCircle2 size={14} />
+        Full member
+      </span>
+    );
+  }
+
+  function renderTrustIcon() {
+    if (standing.trust === "Steady") {
+      return "🌤️";
+    }
+
+    if (standing.trust === "Trusted") {
+      return "☀️";
+    }
+
+    return "🌧️";
+  }
+
+  function renderInvites() {
+    if (standing.probation) {
+      return (
+        <span>
+          <Lock size={12} />
+          Invites
+        </span>
+      );
+    }
+
+    return (
+      <Link to="/invites">
+        <UserPlus size={13} />
+        {standing.invites_left} invites
+        <ChevronRight size={12} />
+      </Link>
+    );
+  }
+
+  return (
+    <section className="profile-standing" aria-label="Your standing">
+      <strong>
+        <Lock size={12} />
+        <span>Your standing</span>
+        <span>Only you</span>
+      </strong>
+      {renderStanding()}
+      <span>
+        <span className="trust-icon" aria-hidden="true">
+          {renderTrustIcon()}
+        </span>
+        {standing.trust}
+      </span>
+      <span>
+        <Pencil size={12} />
+        {standing.posts_left}/{standing.posts_limit}{" "}
+        <span className="standing-period">today</span>
+      </span>
+      {renderInvites()}
+      <Link to="/rules" aria-label="How standing works">
+        <CircleHelp size={15} />
+      </Link>
+    </section>
   );
 }

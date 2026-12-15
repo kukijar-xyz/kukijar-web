@@ -30,6 +30,7 @@ import {
 
 export function JarMark({ size = 32 }: { size?: number }) {
   const mask = useId();
+
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
       <defs>
@@ -67,6 +68,7 @@ export function Brand() {
     </Link>
   );
 }
+
 export function Navigation({ mobile = false }: { mobile?: boolean }) {
   const { viewer: me } = useAppContext();
   const { pathname } = useLocation();
@@ -98,57 +100,81 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         ["/drafts", "/saved", "/settings/profile", "/invites"].includes(
           pathname,
         )));
-  const item = (n: (typeof nav)[number]) => (
-    <Link
-      key={n.to}
-      to={n.to}
-      prefetch={n.to === "/notifications" ? "none" : "intent"}
-      viewTransition
-      aria-label={
+  const item = (n: (typeof nav)[number]) => {
+    function renderNavLabel() {
+      if (
         n.label === "Notifications" &&
         me?.unread &&
         pathname !== "/notifications"
-          ? "Notifications, new since your last visit"
-          : n.label === "Reads"
-            ? "Reads (book clubs)"
-            : n.label
+      ) {
+        return "Notifications, new since your last visit";
       }
-      aria-current={active(n.to) ? "page" : undefined}
-      className={cn(
-        "sidebar-link",
-        "text-content",
-        active(n.to) ? "font-bold" : "font-medium",
-        mobile ? "mobile-tab" : "",
-      )}
-    >
-      {n.icon ? (
-        <n.icon
-          size={26}
-          strokeWidth={active(n.to) && n.label === "Explore" ? 2.8 : 1.9}
-          fill={active(n.to) && n.label !== "Explore" ? "currentColor" : "none"}
-          aria-hidden="true"
-        />
-      ) : (
+
+      if (n.label === "Reads") {
+        return "Reads (book clubs)";
+      }
+
+      return n.label;
+    }
+
+    function renderNavIcon() {
+      if (n.icon) {
+        return (
+          <n.icon
+            size={26}
+            strokeWidth={active(n.to) && n.label === "Explore" ? 2.8 : 1.9}
+            fill={
+              active(n.to) && n.label !== "Explore" ? "currentColor" : "none"
+            }
+            aria-hidden="true"
+          />
+        );
+      }
+
+      return (
         <span className={active(n.to) ? "nav-avatar active" : "nav-avatar"}>
           <Avatar person={me!} size="small" tint />
         </span>
-      )}
-      {n.label === "Notifications" &&
-        me?.unread &&
-        pathname !== "/notifications" && (
-          <span className="unread-dot" aria-hidden="true" />
+      );
+    }
+
+    return (
+      <Link
+        key={n.to}
+        to={n.to}
+        prefetch={n.to === "/notifications" ? "none" : "intent"}
+        viewTransition
+        aria-label={renderNavLabel()}
+        aria-current={active(n.to) ? "page" : undefined}
+        className={cn(
+          "sidebar-link",
+          "text-content",
+          active(n.to) ? "font-bold" : "font-medium",
+          mobile ? "mobile-tab" : "",
         )}
-      {!mobile && <span className="hidden wide:inline">{n.label}</span>}
-    </Link>
-  );
-  return mobile && me ? (
-    <nav
-      aria-label="Mobile navigation"
-      className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
-    >
-      {[nav[0], nav[1], nav[3], nav[2], nav[5]].map(item)}
-    </nav>
-  ) : (
+      >
+        {renderNavIcon()}
+        {n.label === "Notifications" &&
+          me?.unread &&
+          pathname !== "/notifications" && (
+            <span className="unread-dot" aria-hidden="true" />
+          )}
+        {!mobile && <span className="hidden wide:inline">{n.label}</span>}
+      </Link>
+    );
+  };
+  if (mobile && me) {
+    return (
+      <nav
+        aria-label="Mobile navigation"
+        className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
+      >
+        {[nav[0], nav[1], nav[3], nav[2], nav[5]].map(item)}
+      </nav>
+    );
+  }
+
+  return (
     <nav aria-label="Main">
       {(me ? nav : nav.filter((n) => n.to === "/explore")).map(item)}
     </nav>
@@ -162,6 +188,7 @@ type Props = {
   aside?: ReactNode;
   children: ReactNode;
 };
+
 export function Shell({
   me,
   following = [],
@@ -182,6 +209,150 @@ export function Shell({
     "/reads",
     "/@" + me?.handle,
   ];
+
+  function renderMobileBrand() {
+    if (policy || roots.includes(pathname)) {
+      return <Brand />;
+    }
+
+    return (
+      <TextLink to="/">
+        <ArrowLeft aria-label="Back to feed" />
+      </TextLink>
+    );
+  }
+
+  function renderMobileActions() {
+    if (me && policy) {
+      return (
+        <>
+          <LinkButton to="/search" variant="ghost" aria-label="Search">
+            <Search size={20} />
+          </LinkButton>
+          <LinkButton to="/">Done</LinkButton>
+        </>
+      );
+    }
+
+    if (!me) {
+      return (
+        <>
+          <LinkButton to="/explore" variant="ghost" aria-label="Explore">
+            <Search size={20} />
+          </LinkButton>
+          <LinkButton to="/login" variant="primary">
+            Sign in
+          </LinkButton>
+        </>
+      );
+    }
+
+    return (
+      <LinkButton
+        to="/following"
+        variant="ghost"
+        aria-label="Manage what you follow"
+      >
+        <SlidersHorizontal size={20} />
+      </LinkButton>
+    );
+  }
+
+  function renderRailContent() {
+    if (planning) {
+      return (
+        <Card className="plan-tips">
+          <h2>How roadmaps work</h2>
+          <ul>
+            <li>
+              Made a plan with AI or in a doc? Paste each part into its step, as
+              it is.
+            </li>
+            <li>Check a step on the Roadmap tab when it’s done.</li>
+            <li>Pick a step when you post a kuki. It shows under that step.</li>
+            <li>
+              A step checked without a kuki shows faint. Show the real work.
+            </li>
+            <li>
+              Drag a step by its handle to reorder. With a keyboard, press
+              Space, use the arrow keys, then press Space again.
+            </li>
+            <li>Deleting a step never deletes its kukis.</li>
+          </ul>
+        </Card>
+      );
+    }
+
+    if (writing) {
+      return <WritingTips />;
+    }
+
+    function renderTrackList() {
+      if (me) {
+        return (
+          <Stack className="rail-following">
+            <Heading level={2} className="rail-label">
+              Tracks you follow
+            </Heading>
+            {following.map((t) => (
+              <Link
+                key={t.id}
+                to={`/@${t.owner?.handle}/${t.slug}`}
+                className="rail-track"
+              >
+                <Avatar person={t.owner} size="tile" tint />
+                <span>
+                  <strong className="rail-track-title">{t.title}</strong>
+                  <span className="rail-track-detail">
+                    {t.owner?.name} · {t.status}
+                  </span>
+                </span>
+              </Link>
+            ))}
+            <TextLink to="/following" className="rail-track rail-manage">
+              <span className="rail-manage-icon">
+                <SlidersHorizontal size={16} />
+              </span>
+              Manage what you follow
+            </TextLink>
+          </Stack>
+        );
+      }
+
+      return (
+        <Stack className="rail-signed-out">
+          <Card className="rail-welcome">
+            <Heading level={2}>New to kukijar?</Heading>
+            <Text>
+              Reading is free. Sign in to follow just the tracks you want, react
+              and post. New members start on probation, so the feed stays real.
+            </Text>
+            <LinkButton to="/login" variant="primary">
+              Sign in
+            </LinkButton>
+          </Card>
+          <nav aria-labelledby="rail-topics" className="rail-topics">
+            <Heading level={2} id="rail-topics" className="rail-label">
+              Topics
+            </Heading>
+            {topics.map((topic) => (
+              <TextLink
+                key={topic.slug}
+                to={"/t/" + topic.slug}
+                className="rail-topic"
+              >
+                <strong>{topic.name}</strong>
+                <span>{topic.learners} learning</span>
+              </TextLink>
+            ))}
+          </nav>
+        </Stack>
+      );
+    }
+
+    return aside || renderTrackList();
+  }
+
   return (
     <>
       <div
@@ -189,40 +360,8 @@ export function Shell({
         className="mobile-header border-b border-line bg-subtle desktop:hidden"
       >
         <Row className="justify-between">
-          {policy || roots.includes(pathname) ? (
-            <Brand />
-          ) : (
-            <TextLink to="/">
-              <ArrowLeft aria-label="Back to feed" />
-            </TextLink>
-          )}
-          <Row>
-            {me && policy ? (
-              <>
-                <LinkButton to="/search" variant="ghost" aria-label="Search">
-                  <Search size={20} />
-                </LinkButton>
-                <LinkButton to="/">Done</LinkButton>
-              </>
-            ) : !me ? (
-              <>
-                <LinkButton to="/explore" variant="ghost" aria-label="Explore">
-                  <Search size={20} />
-                </LinkButton>
-                <LinkButton to="/login" variant="primary">
-                  Sign in
-                </LinkButton>
-              </>
-            ) : (
-              <LinkButton
-                to="/following"
-                variant="ghost"
-                aria-label="Manage what you follow"
-              >
-                <SlidersHorizontal size={20} />
-              </LinkButton>
-            )}
-          </Row>
+          {renderMobileBrand()}
+          <Row>{renderMobileActions()}</Row>
         </Row>
       </div>
       <div className="app-shell mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
@@ -267,90 +406,7 @@ export function Shell({
           <div className={aside ? "hidden full:block" : ""}>
             <RailSearch />
           </div>
-          {planning ? (
-            <Card className="plan-tips">
-              <h2>How roadmaps work</h2>
-              <ul>
-                <li>
-                  Made a plan with AI or in a doc? Paste each part into its
-                  step, as it is.
-                </li>
-                <li>Check a step on the Roadmap tab when it’s done.</li>
-                <li>
-                  Pick a step when you post a kuki. It shows under that step.
-                </li>
-                <li>
-                  A step checked without a kuki shows faint. Show the real work.
-                </li>
-                <li>
-                  Drag a step by its handle to reorder. With a keyboard, press
-                  Space, use the arrow keys, then press Space again.
-                </li>
-                <li>Deleting a step never deletes its kukis.</li>
-              </ul>
-            </Card>
-          ) : writing ? (
-            <WritingTips />
-          ) : (
-            aside ||
-            (me ? (
-              <Stack className="rail-following">
-                <Heading level={2} className="rail-label">
-                  Tracks you follow
-                </Heading>
-                {following.map((t) => (
-                  <Link
-                    key={t.id}
-                    to={`/@${t.owner?.handle}/${t.slug}`}
-                    className="rail-track"
-                  >
-                    <Avatar person={t.owner} size="tile" tint />
-                    <span>
-                      <strong className="rail-track-title">{t.title}</strong>
-                      <span className="rail-track-detail">
-                        {t.owner?.name} · {t.status}
-                      </span>
-                    </span>
-                  </Link>
-                ))}
-                <TextLink to="/following" className="rail-track rail-manage">
-                  <span className="rail-manage-icon">
-                    <SlidersHorizontal size={16} />
-                  </span>
-                  Manage what you follow
-                </TextLink>
-              </Stack>
-            ) : (
-              <Stack className="rail-signed-out">
-                <Card className="rail-welcome">
-                  <Heading level={2}>New to kukijar?</Heading>
-                  <Text>
-                    Reading is free. Sign in to follow just the tracks you want,
-                    react and post. New members start on probation, so the feed
-                    stays real.
-                  </Text>
-                  <LinkButton to="/login" variant="primary">
-                    Sign in
-                  </LinkButton>
-                </Card>
-                <nav aria-labelledby="rail-topics" className="rail-topics">
-                  <Heading level={2} id="rail-topics" className="rail-label">
-                    Topics
-                  </Heading>
-                  {topics.map((topic) => (
-                    <TextLink
-                      key={topic.slug}
-                      to={"/t/" + topic.slug}
-                      className="rail-topic"
-                    >
-                      <strong>{topic.name}</strong>
-                      <span>{topic.learners} learning</span>
-                    </TextLink>
-                  ))}
-                </nav>
-              </Stack>
-            ))
-          )}
+          {renderRailContent()}
           <Row className={cn("rail-links", aside && "hidden full:flex")}>
             <TextLink to="/rules">House rules</TextLink>
             <span>·</span>
@@ -379,6 +435,7 @@ export function Shell({
     </>
   );
 }
+
 function CookieNotice() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -394,6 +451,7 @@ function CookieNotice() {
   if (!open) {
     return null;
   }
+
   return (
     <section
       role="region"
@@ -428,6 +486,7 @@ export function RailSearch() {
   const id = useId();
   const { search, pathname } = useLocation();
   const query = new URLSearchParams(search).get("q") || "";
+
   return (
     <Form action="/search" role="search" className="rail-search">
       <Search size={18} aria-hidden="true" />
