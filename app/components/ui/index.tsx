@@ -398,7 +398,7 @@ export function Confirm({
 }: {
   cancel?: string;
   title: string;
-  description: string;
+  description: ReactNode;
   trigger: ReactNode;
   children: ReactNode;
 }) {
@@ -411,7 +411,7 @@ export function Confirm({
           <A.Portal forceMount>
             <A.Overlay forceMount asChild>
               <m.div
-                className={overlay}
+                className="fixed inset-0 z-40 bg-(--bg-overlay)"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
@@ -419,21 +419,19 @@ export function Confirm({
             </A.Overlay>
             <A.Content forceMount asChild>
               <m.div
-                className={dialog}
+                className="confirm-panel"
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.98 }}
               >
-                <A.Title className="text-xl font-bold">{title}</A.Title>
-                <A.Description className="my-4 text-body">
-                  {description}
-                </A.Description>
-                <Row className="justify-end">
+                <A.Title>{title}</A.Title>
+                <A.Description>{description}</A.Description>
+                <div className="confirm-actions">
                   <A.Cancel asChild>
                     <Button>{cancel}</Button>
                   </A.Cancel>
                   {children}
-                </Row>
+                </div>
               </m.div>
             </A.Content>
           </A.Portal>

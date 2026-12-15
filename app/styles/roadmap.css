@@ -490,18 +490,19 @@
     left: 8px;
     bottom: -26px;
   }
-  body:has(.plan-editor) [role="alertdialog"] {
-    inset: auto 0 0;
-    translate: none;
+  body:has(.plan-editor) .confirm-panel {
+    padding-bottom: 32px;
     border-radius: 22px 22px 0 0;
-    padding: 28px 16px 32px;
   }
-  body:has(.plan-editor) [role="alertdialog"] > div {
-    flex-direction: column-reverse;
-    align-items: stretch;
+  body:has(.plan-editor) .confirm-panel h2 {
+    font-size: 18px;
   }
-  body:has(.plan-editor) [role="alertdialog"] button {
-    width: 100%;
-    height: 48px;
+  body:has(.plan-editor) .confirm-panel p {
+    font-size: 15px;
+  }
+  body:has(.plan-editor) .confirm-actions > button:first-child {
+    color: var(--text);
+    background: var(--bg-soft);
+    border-color: transparent;
   }
 }

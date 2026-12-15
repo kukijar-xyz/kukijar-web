@@ -109,3 +109,25 @@ test("mobile host decisions share a row and retain full touch targets", async ({
   });
   expect(approve?.width).toBeGreaterThan(150);
 });
+
+test("ending a read uses a mobile sheet and returns focus on cancel", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/reads/thinking-in-systems?host=requests");
+  const trigger = page.getByRole("button", { name: "End the read…" });
+  await trigger.click();
+  const dialog = page.getByRole("alertdialog");
+  await expect(dialog).toHaveCSS("bottom", "0px");
+  await expect(
+    dialog.getByRole("button", { name: "End the read", exact: true }),
+  ).toHaveCSS("height", "48px");
+  await dialog.getByRole("button", { name: "Keep reading" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});

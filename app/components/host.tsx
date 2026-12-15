@@ -97,7 +97,15 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
           <Confirm
             title="End the read now?"
             cancel="Keep reading"
-            description={`Every chapter opens today, so members can post to any chapter. Requests close${count ? ", including the " + count + " waiting now" : ""}. Every track, kuki and chapter page stays. Nobody can restart or delete the read.`}
+            description={
+              <>
+                {`Every chapter opens today, so members can post to any chapter. Requests close${count ? ", including the " + count + " waiting now" : ""}. `}
+                <span>
+                  Every track, kuki and chapter page stays. Nobody can restart
+                  or delete the read.
+                </span>
+              </>
+            }
             trigger={<Button>End the read…</Button>}
           >
             <ApiButton
@@ -228,7 +236,17 @@ function Members({ read }: { read: Read }) {
             {!p.host && (
               <Confirm
                 title={"Remove " + p.name + " from this read?"}
-                description={`Their track “${p.track?.title}” stays theirs and becomes a normal track with its own roadmap. Their kukis stay on it but leave the chapter pages. ${p.name} gets a notification. One place opens up.`}
+                description={
+                  <>
+                    Their track “{p.track?.title}” stays theirs and becomes a
+                    normal track with its own roadmap. Their kukis stay on it
+                    but leave the chapter pages.{" "}
+                    <small>
+                      {p.name?.split(" ")[0]} gets a notification. One place
+                      opens up.
+                    </small>
+                  </>
+                }
                 trigger={<Button>Remove</Button>}
               >
                 <ApiButton
