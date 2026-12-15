@@ -29,6 +29,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       },
     ],
   };
+  const roadmaps = new Map([[track.id, roadmap]]);
   const initialContent = {
     v: 1,
     title: "What makes a map continuous?",
@@ -570,11 +571,25 @@ export function createDemo({ person, author, track, post, drafts }) {
       json(item, 201);
       return true;
     }
+    const check = path.match(
+      /^\/api\/v1\/tracks\/([^/]+)\/roadmap\/steps\/([^/]+)\/check$/,
+    );
+    if (check) {
+      const step = roadmaps.get(check[1])?.steps.find((s) => s.id === check[2]);
+      if (!step) {
+        json({ error: { message: "Step not found." } }, 404);
+        return true;
+      }
+      step.checked_at = method === "PUT" ? new Date().toISOString() : null;
+      json({});
+      return true;
+    }
     const trackMatch = path.match(
       /^\/api\/v1\/tracks\/([^/]+)(?:\/(roadmap|steps|status|followers))?$/,
     );
     if (trackMatch) {
       const item = tracks.find((t) => t.id === trackMatch[1]);
+      const plan = roadmaps.get(trackMatch[1]);
       if (item && !trackMatch[2] && method === "PUT") {
         Object.assign(item, body);
         json(item);
@@ -586,14 +601,37 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
       if (trackMatch[2] === "steps") {
-        json({ club: false, selected: "step-1", steps: roadmap.steps });
+        json({ club: false, selected: "", steps: plan?.steps || [] });
         return true;
       }
       if (trackMatch[2] === "roadmap") {
         if (method === "PUT") {
-          Object.assign(roadmap, body, { version: roadmap.version + 1 });
+          const steps = body.steps.map((step, i) => {
+            const original = plan?.steps.find((s) => s.id === step.id);
+            return {
+              ...original,
+              ...step,
+              id: step.id || ulid(),
+              position: i + 1,
+              body_html:
+                original?.body_md === step.body_md
+                  ? original.body_html
+                  : "<p>" + escape(step.body_md) + "</p>",
+            };
+          });
+          roadmaps.set(trackMatch[1], {
+            version: (plan?.version ?? 0) + 1,
+            steps,
+          });
+        } else if (method === "DELETE") {
+          roadmaps.delete(trackMatch[1]);
+          for (const p of posts.values()) {
+            if (p.track.id === trackMatch[1]) {
+              p.step_id = "";
+            }
+          }
         }
-        json(roadmap);
+        json(roadmaps.get(trackMatch[1]) ?? {});
         return true;
       }
       if (trackMatch[2] === "followers") {
@@ -617,7 +655,22 @@ export function createDemo({ person, author, track, post, drafts }) {
       }
     }
     if (/^\/api\/v1\/users\/[^/]+\/tracks\/[^/]+\/roadmap$/.test(path)) {
-      json(roadmap);
+      const item = tracks.find((t) => t.slug === path.split("/").at(-2));
+      const plan = roadmaps.get(item?.id);
+      if (!plan) {
+        json({ error: { message: "No roadmap yet." } }, 404);
+        return true;
+      }
+      json({
+        ...plan,
+        steps: plan.steps.map((step) => ({
+          ...step,
+          kukis: [...posts.values()].filter(
+            (p) =>
+              !p.deleted && p.track.id === item.id && p.step_id === step.id,
+          ),
+        })),
+      });
       return true;
     }
     if (/^\/api\/v1\/users\/ada\/tracks\/[^/]+$/.test(path)) {

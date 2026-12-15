@@ -216,6 +216,20 @@ createServer(async (req, res) => {
     });
     return;
   }
+  if (path === "/api/v1/users/tom/tracks/learning-topology/roadmap") {
+    json({
+      version: 1,
+      steps: [
+        {
+          id: "proof",
+          title: "Write a proof",
+          body_html: "<p>Start with a circle.</p>",
+          kukis: [post],
+        },
+      ],
+    });
+    return;
+  }
   if (path === "/api/v1/posts/blocks") {
     json({
       ...post,

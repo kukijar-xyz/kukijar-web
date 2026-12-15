@@ -109,3 +109,32 @@ for (const width of [390, 1280]) {
     expect(requests).toBe(1);
   });
 }
+test("A reader can expand a step and open its kuki without owner actions", async ({
+  page,
+}) => {
+  await page.goto("/@tom/learning-topology/roadmap");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "0");
+  await expect(page.getByText("Start with a circle.")).toBeVisible();
+  await page.locator("summary").click();
+  await expect(page.getByText("Start with a circle.")).toBeHidden();
+  await page.locator("summary").click();
+  await expect(page.getByRole("button", { name: /Check step/ })).toHaveCount(0);
+  await page
+    .getByRole("link", { name: /A different way to see a circle/ })
+    .click();
+  await expect(page).toHaveURL(/\/p\/post-1/);
+});
+
+test("starting a kuki from a track opens its draft through client navigation", async ({
+  page,
+}) => {
+  await page.goto("/@ada/learning-topology");
+  await page
+    .locator(".track-tools")
+    .getByRole("link", { name: "Post a kuki" })
+    .click();
+  await expect(page).toHaveURL(/\/write\?track=track-1&draft=/);
+  await expect(
+    page.getByRole("combobox", { name: "Track", exact: true }),
+  ).toHaveValue("track-1");
+});

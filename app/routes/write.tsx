@@ -39,7 +39,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     const id = url.searchParams.get("draft");
     if (!id) {
       url.searchParams.set("draft", ulid());
-      throw redirect(url.pathname + url.search);
+      throw redirect("/write" + url.search);
     }
     const profile = await result(
       api(request).GET("/api/v1/users/{handle}", {
@@ -66,7 +66,10 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       images: draft?.image_urls,
       revision: draft?.revision || 0,
       initial: {
-        content: draft?.content || emptyContent(),
+        content: draft?.content || {
+          ...emptyContent(),
+          step_id: url.searchParams.get("step") || "",
+        },
         track_id: draft?.track_id || url.searchParams.get("track") || null,
       },
     };

@@ -1,0 +1,244 @@
+.roadmap-empty {
+  border: 1px dashed var(--border-dashed);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 36px 28px;
+  text-align: center;
+  background: var(--bg-card);
+}
+.roadmap-empty > svg {
+  box-sizing: content-box;
+  padding: 10px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  background: var(--bg-soft);
+}
+.roadmap-empty h2,
+.roadmap-panel h2 {
+  font: 700 18px var(--sans);
+}
+.roadmap-empty p {
+  max-width: 450px;
+  font: 400 15px/1.55 var(--sans);
+  color: var(--text-secondary);
+}
+.roadmap-empty small,
+.roadmap-panel header span,
+.step-details small {
+  color: var(--text-muted);
+  font: 400 13px var(--sans);
+}
+.roadmap-panel {
+  padding-bottom: 12px;
+}
+.roadmap-panel header,
+.roadmap-panel header div,
+.roadmap-panel header a,
+.roadmap-panel summary,
+.step-check,
+.step-check > span,
+.step-details .step-write {
+  display: flex;
+  align-items: center;
+}
+.roadmap-panel header {
+  justify-content: space-between;
+}
+.roadmap-panel header div {
+  gap: 12px;
+}
+.roadmap-panel header a,
+.step-details .step-write {
+  font: 500 14px var(--sans);
+  gap: 6px;
+  min-height: 30px;
+}
+.roadmap-panel header a span {
+  font: inherit;
+  color: inherit;
+  margin-left: -3px;
+}
+.roadmap-panel progress {
+  width: 100%;
+  height: 6px;
+  display: block;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  appearance: none;
+  background: var(--bg-soft);
+  margin: 12px 0 10px;
+  accent-color: var(--ink);
+}
+.roadmap-panel progress::-webkit-progress-bar {
+  background: var(--bg-soft);
+}
+.roadmap-panel progress::-webkit-progress-value {
+  background: var(--ink);
+  border-radius: 6px;
+  transition: width 0.2s;
+}
+.roadmap-panel li:has(> .step-check) {
+  position: relative;
+  padding-left: 38px;
+}
+.roadmap-panel li:has(> .step-check):not(:last-child):before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 40px;
+  bottom: -11px;
+  border-left: 2px dashed var(--border-dashed);
+}
+.roadmap-panel li[data-checked="true"]:not(:last-child):before {
+  border-left: 2px solid var(--ink);
+}
+.step-check {
+  position: absolute;
+  top: 15px;
+  left: 3px;
+}
+.step-check button,
+.step-check > span {
+  position: relative;
+  justify-content: center;
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  border: 1px solid var(--border-heavy);
+  border-radius: 5px;
+}
+.step-check button:after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.step-check [role="alert"],
+.step-check [role="status"] {
+  position: absolute;
+  z-index: 1;
+  background: var(--bg-card);
+  padding: 8px;
+  width: 200px;
+  top: 24px;
+}
+[data-checked="true"] .step-check :is(button, span) {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: var(--ink);
+}
+[data-quiet="true"] .step-check :is(button, span) {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed var(--text-faint);
+}
+.roadmap-panel summary {
+  list-style: none;
+  cursor: pointer;
+  gap: 10px;
+  min-height: 50px;
+  padding: 8px 0;
+  font: 600 15px/1.35 var(--sans);
+}
+.roadmap-panel summary::-webkit-details-marker {
+  display: none;
+}
+.roadmap-panel summary div {
+  flex: 1;
+}
+[data-quiet="true"] summary div {
+  color: var(--text-muted);
+}
+.roadmap-panel summary small {
+  display: block;
+  margin-top: 3px;
+  font: 400 12px var(--sans);
+}
+.roadmap-panel summary span {
+  flex: none;
+  background: var(--rx-sweet);
+  border: 1px solid var(--rx-sweet-ring);
+  border-radius: 24px;
+  color: var(--rx-sweet-text);
+  padding: 4px 9px;
+  font: 600 12px var(--sans);
+}
+.roadmap-panel summary svg {
+  flex: none;
+  color: var(--text-faint);
+}
+.roadmap-panel details[open] summary svg {
+  transform: rotate(90deg);
+}
+.step-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 0 12px;
+  font: 400 14px/1.5 var(--sans);
+}
+.step-details .prose {
+  font: 400 15px/1.55 var(--sans);
+}
+.step-details h3 {
+  font: 600 12px var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+.step-details a:not(.step-write) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 760px) {
+  .roadmap-empty {
+    padding: 28px 20px;
+    gap: 10px;
+  }
+  .roadmap-empty p {
+    font-size: 14px;
+  }
+  .roadmap-empty a {
+    width: 100%;
+  }
+  .roadmap-empty h2 {
+    font-size: 16px;
+  }
+  .roadmap-panel header div {
+    display: block;
+  }
+  .roadmap-panel header a span,
+  .roadmap-empty p span {
+    display: none;
+  }
+  .roadmap-panel li:has(> .step-check) {
+    padding-left: 38px;
+  }
+  .roadmap-panel summary {
+    min-height: 58px;
+    gap: 8px;
+    padding: 9px 0;
+  }
+  .roadmap-panel summary span {
+    padding: 4px 8px;
+  }
+  .step-check {
+    top: 18px;
+    left: 1px;
+  }
+  .step-check button,
+  .step-check > span {
+    width: 22px;
+    height: 22px;
+  }
+  .roadmap-panel li:has(> .step-check):not(:last-child):before {
+    top: 44px;
+    bottom: -14px;
+    left: 11px;
+  }
+}
