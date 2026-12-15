@@ -104,7 +104,6 @@ export function TrackHeader({
             {club ? (
               <span className="club-managed">
                 <LockKeyhole size={13} />
-                <span>Name, description and roadmap set by the book club</span>
                 <span>Set by the club</span>
               </span>
             ) : (

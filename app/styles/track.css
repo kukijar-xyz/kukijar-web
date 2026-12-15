@@ -187,12 +187,6 @@
   color: var(--text-secondary);
   gap: 8px;
 }
-.club-managed span:last-child {
-  display: none;
-}
-.track-header:has(.track-club) .track-followers {
-  margin-left: 0;
-}
 .post-chapter {
   width: fit-content;
   border-radius: 6px;
@@ -202,15 +196,12 @@
   color: var(--text-body);
 }
 @media (max-width: 760px) {
+  .club-managed {
+    font-size: 13px;
+  }
   .track-club {
     width: 100%;
     padding: 8px;
-  }
-  .club-managed span:first-of-type {
-    display: none;
-  }
-  .club-managed span:last-child {
-    display: inline;
   }
 }
 .followers-overlay {
