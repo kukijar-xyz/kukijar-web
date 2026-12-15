@@ -29,9 +29,16 @@ export function FoldedPost({ post }: { post: ThreadData }) {
           </small>
         </div>
         <p>
-          It stays in your track and on your profile. In feeds it shows
-          collapsed, and it’s left out of Explore and topic pages. Nothing is
-          deleted.
+          It stays in your track
+          <span className="desktop-detail">
+            {" "}
+            and on your profile. In feeds it shows collapsed, and it’s left out
+            of Explore and topic pages
+          </span>
+          <span className="mobile-detail">
+            , collapsed in feeds and left out of Explore
+          </span>
+          . Nothing is deleted.
         </p>
         {!!post.slop_reasons?.length && (
           <>
@@ -51,7 +58,7 @@ export function FoldedPost({ post }: { post: ThreadData }) {
         <p>
           Edit it to show your own work
           <span className="desktop-detail">
-            , such as code you wrote, a mistake you made, or a source you read
+            : code you wrote, a mistake you made, a source you read
           </span>
           . After an edit it opens in your followers’ feeds again, and new
           reactions decide whether it stays open.

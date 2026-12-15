@@ -258,12 +258,12 @@
   }
 }
 .reader-step {
-  font: 400 14px/1.45 var(--sans);
+  font: 500 13px/1.45 var(--sans);
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
 .reader-step strong {
-  color: var(--text);
+  font-weight: 500;
   text-decoration: underline;
 }
 .reader .post-actions-row .show-reactors {
@@ -446,7 +446,7 @@
   letter-spacing: -0.02em;
 }
 .reader-about p {
-  color: var(--text-body);
+  color: var(--text-secondary);
 }
 .reader-about > div,
 .reader-about footer,
@@ -492,13 +492,22 @@
   border-radius: 10px;
   color: var(--rx-dope-ring);
 }
-.share-preview h3,
+.share-preview h3 {
+  font: 600 13px var(--sans);
+  color: var(--text-muted);
+}
 .share-preview > p {
   font-size: 13px;
   color: var(--text-secondary);
 }
 
 @media (min-width: 761px) {
+  .reader-chunks pre {
+    font-size: 13.5px;
+  }
+  .reader .post-actions-row .share-post {
+    font-weight: 600;
+  }
   .reader-author time span:last-child {
     display: none;
   }

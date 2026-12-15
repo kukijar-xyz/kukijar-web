@@ -90,7 +90,9 @@ export default function Reasons() {
       })}
       <footer>
         A kuki folds once enough trusted readers mark it as slop.{" "}
-        <Link to="/rules#folding">How folding works →</Link>
+        <Link to="/rules#folding">
+          How folding works<span> →</span>
+        </Link>
       </footer>
     </div>
   );

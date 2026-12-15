@@ -515,7 +515,7 @@
 }
 .feed-note {
   margin: 6px 4px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font: 400 13px/1.45 var(--sans);
 }
 @media (max-width: 760px) {

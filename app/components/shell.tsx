@@ -99,7 +99,11 @@ export function Shell({
     (to === "/reads" && pathname.startsWith("/reads/")) ||
     (to === "/explore" && pathname.startsWith("/t/")) ||
     (to === "/@" + me?.handle &&
-      ["/drafts", "/saved", "/tracks/new"].includes(pathname));
+      (pathname.startsWith(to + "/") ||
+        pathname.startsWith("/tracks/") ||
+        ["/drafts", "/saved", "/settings/profile", "/invites"].includes(
+          pathname,
+        )));
   const policy = pathname === "/privacy" || pathname === "/rules";
   const roots = [
     "/",
@@ -126,7 +130,8 @@ export function Shell({
       aria-current={active(n.to) ? "page" : undefined}
       className={cn(
         "sidebar-link",
-        active(n.to) ? "font-bold text-ink" : "font-medium text-content",
+        "text-content",
+        active(n.to) ? "font-bold" : "font-medium",
         mobile ? "mobile-tab" : "",
       )}
     >

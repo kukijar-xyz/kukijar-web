@@ -78,6 +78,13 @@
 }
 .profile-standing > strong,
 .profile-standing > a:last-child {
+  color: var(--text-muted);
+}
+.profile-standing .trust-icon {
+  font-size: 15px;
+}
+.profile-standing .standing-period {
+  font-weight: 500;
   color: var(--text-secondary);
 }
 .profile-standing > strong {

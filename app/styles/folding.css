@@ -22,16 +22,17 @@
 }
 .reason-page header a {
   width: 100%;
-  font-size: 14px;
+  font: 500 14px var(--sans);
+  color: var(--text-body);
 }
 .reason-page h1 {
   font: 700 28px var(--sans);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
 }
 .reason-page header small,
 .fold-heading small {
   margin-left: auto;
-  font: 400 13px var(--sans);
+  font: 500 12px var(--sans);
   color: var(--text-secondary);
   white-space: nowrap;
 }
@@ -52,7 +53,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 99px;
-  font: 600 14px var(--sans);
+  font: 600 13px var(--sans);
 }
 .reason-page button span {
   opacity: 0.75;
@@ -128,7 +129,7 @@
   border: 1px solid var(--border-soft);
   padding: 12px 14px;
   border-radius: 12px;
-  font: italic 16px/1.4 var(--serif);
+  font: italic 16px/1.5 var(--serif);
   color: var(--text);
 }
 .reason-page blockquote small,
@@ -136,12 +137,12 @@
   display: block;
   margin-top: 4px;
   font: 400 12px var(--sans);
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 .reason-page footer,
 .fold-info > small {
-  font-size: 13px;
-  color: var(--text-secondary);
+  font: 13px var(--sans);
+  color: var(--text-muted);
 }
 .reason-page footer a,
 .fold-info small a {
@@ -156,7 +157,7 @@
   gap: 12px;
   font: 400 14px/1.4 var(--sans);
   text-align: left;
-  color: var(--text-body);
+  color: var(--text-secondary);
 }
 .fold-summary > span:first-child,
 .fold-heading > span {
@@ -170,6 +171,8 @@
   color: var(--text-muted);
 }
 .fold-summary > span:last-child {
+  font: 500 13px var(--sans);
+  color: var(--text-body);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -197,12 +200,11 @@
   gap: 10px;
 }
 .fold-heading h1 {
-  font: 700 22px var(--sans);
-  letter-spacing: -0.02em;
+  font: 650 18px var(--sans);
 }
 .fold-info h2 {
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--text-muted);
   font: 600 12px var(--sans);
 }
@@ -218,6 +220,23 @@
 }
 .fold-page article section + section {
   margin-top: 10px;
+}
+.fold-info p {
+  line-height: 1.6;
+  color: var(--text-body);
+}
+.fold-info .mobile-detail {
+  display: none;
+}
+.fold-info footer button {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+.fold-page article b {
+  font-weight: 500;
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
 }
 @media (max-width: 760px) {
   body:has(.reason-page, .fold-page) .mobile-header {
@@ -235,18 +254,20 @@
   .fold-page > a {
     min-height: 57px;
     margin-inline: -12px;
-    background: var(--bg-subtle);
+    background: var(--bg-card);
     border-bottom: 1px solid var(--border);
     padding: 0 18px;
   }
-  .reason-page header a {
-    width: auto;
+  .reason-page header a,
+  .fold-page > a svg {
+    width: 26px;
   }
   .reason-page h1,
   .fold-page > a,
   .fold-heading h1 {
-    font: 700 16px var(--sans);
+    font: 650 16px var(--sans);
   }
+  .reason-page footer a span,
   .reason-page header a span,
   .reason-page header + p,
   .reason-page article > div span,
@@ -283,6 +304,8 @@
   .reason-page blockquote,
   .fold-info blockquote {
     padding: 10px 12px;
+    font-size: 15px;
+    border-radius: 10px;
   }
   .fold-summary {
     padding: 9px 12px;
@@ -302,8 +325,53 @@
   .fold-info footer > * {
     min-height: 48px;
   }
-  .fold-heading small {
+  .fold-heading small,
+  .reason-page header small {
+    font-weight: 400;
+  }
+  .fold-page article b {
+    font-size: 11px;
+  }
+  .fold-info h2 {
+    font-size: 11px;
+  }
+  .fold-info > small,
+  .reason-page footer {
     font-size: 12px;
+  }
+  .fold-info footer {
+    gap: 14px;
+  }
+  .fold-info footer :is(button, a) {
+    font-size: 15px;
+    border-radius: 12px;
+  }
+  .fold-info .mobile-detail {
+    display: inline;
+  }
+  .fold-info p,
+  .reason-page header + p + p {
+    line-height: 1.55;
+    color: var(--text-body);
+  }
+  .reason-page article {
+    padding: 14px 16px;
+  }
+  .reason-page article > div,
+  .reason-page article strong {
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .fold-page article section {
+    font-size: 15px;
+  }
+  .fold-page article .avatar-post {
+    width: 30px;
+    height: 30px;
+  }
+  .fold-page article > div:first-child {
+    font-size: 13px;
+    gap: 8px;
   }
 }
 .fold-info footer button {

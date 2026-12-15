@@ -86,16 +86,19 @@ export function ProfileHeader({
             </span>
           )}
           <span>
-            {standing.trust === "Steady"
-              ? "🌤️"
-              : standing.trust === "Trusted"
-                ? "☀️"
-                : "🌧️"}{" "}
+            <span className="trust-icon" aria-hidden="true">
+              {standing.trust === "Steady"
+                ? "🌤️"
+                : standing.trust === "Trusted"
+                  ? "☀️"
+                  : "🌧️"}
+            </span>
             {standing.trust}
           </span>
           <span>
             <Pencil size={12} />
-            {standing.posts_left}/{standing.posts_limit} today
+            {standing.posts_left}/{standing.posts_limit}{" "}
+            <span className="standing-period">today</span>
           </span>
           {standing.probation ? (
             <span>
