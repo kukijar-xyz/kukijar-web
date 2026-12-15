@@ -41,7 +41,7 @@ test("plain reading works without JavaScript", async ({ browser }) => {
   ).toBeVisible();
   await context.close();
 });
-test("mutations stay server-side and reject foreign origins", async ({
+test("buttons call their exact API while credentials stay server-side", async ({
   page,
   request,
 }) => {
@@ -70,11 +70,89 @@ test("mutations stay server-side and reject foreign origins", async ({
       ),
     )
     .toBe(true);
-  expect(direct).toEqual([]);
+  expect(direct).toEqual(["http://127.0.0.1:5178/api/v1/posts/post-1/save"]);
   expect(await page.content()).not.toContain("fixture-session");
-  const rejected = await request.post("/p/post-1/social", {
+  const rejected = await request.put("/api/v1/posts/post-1/save", {
     headers: { Origin: "https://evil.test", Cookie: "kk_at=fixture-session" },
-    form: { intent: "save" },
   });
   expect(rejected.status()).toBe(403);
+});
+
+test("failed saves show an error, prevent double submits, and can be retried", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  let calls = 0;
+  let release: () => void = () => {};
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/api/v1/posts/post-1/save", async (route) => {
+    calls++;
+    await waiting;
+    await route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      body: JSON.stringify({
+        error: { message: "Saving is temporarily unavailable." },
+      }),
+    });
+  });
+  await page.goto("/");
+  const button = page.getByRole("button", { name: "Save kuki" });
+  await button.click();
+  await expect(button).toBeDisabled();
+  await expect(button).toHaveText("Saving…");
+  expect(calls).toBe(1);
+  release();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Saving is temporarily unavailable.",
+  );
+  await expect(button).toBeEnabled();
+  await button.click();
+  await expect.poll(() => calls).toBe(2);
+});
+
+test("profile validation keeps entered values and focuses the invalid field", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  await page.route("**/api/v1/me", (route) =>
+    route.fulfill({
+      status: 422,
+      contentType: "application/json",
+      body: JSON.stringify({
+        error: {
+          message: "That name is not available.",
+          field: "display_name",
+        },
+      }),
+    }),
+  );
+  await page.goto("/settings/profile");
+  await page.getByLabel("Name", { exact: true }).fill("My edited name");
+  await page.getByRole("button", { name: "Save changes" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "That name is not available.",
+  );
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue(
+    "My edited name",
+  );
+  await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
 });

@@ -1,15 +1,14 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  redirect,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, appOrigin } from "../api/http.server";
-import { mutation, page, value } from "../api/forms.server";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, appOrigin, result } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
+import { FollowButton } from "../components/follow-button";
+import { Pagination, PostCard } from "../components/posts";
 import {
   Avatar,
   Button,
+  Dialog,
   Heading,
   LinkButton,
   Row,
@@ -18,9 +17,7 @@ import {
   Tabs,
   Text,
   TextLink,
-  Dialog,
 } from "../components/ui";
-import { Pagination, PostCard } from "../components/posts";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
@@ -50,25 +47,6 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       followers,
       url: appOrigin(request) + new URL(request.url).pathname,
     };
-  });
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const detail = await result(
-      api(request).GET("/api/v1/users/{handle}/tracks/{slug}", {
-        params: {
-          path: { handle: params.handle!.slice(1), slug: params.slug! },
-        },
-      }),
-    );
-    await result(
-      api(request).PUT("/api/v1/tracks/{id}/status", {
-        params: { path: { id: detail.track!.id! } },
-        body: {
-          status: value(f, "status") as "active" | "paused" | "completed",
-        },
-      }),
-    );
-    return redirect(new URL(request.url).pathname, 303);
   });
 export const meta = ({
   loaderData: data,
@@ -122,7 +100,17 @@ export default function Track() {
               ))}
             </Stack>
           </Dialog>
-          <Form method="post">
+          <ApiForm
+            submit={(form) =>
+              client.PUT("/api/v1/tracks/{id}/status", {
+                params: { path: { id: d.track!.id! } },
+                body: {
+                  status: String(form.get("status")) as
+                    "active" | "paused" | "completed",
+                },
+              })
+            }
+          >
             <Row>
               <Select
                 aria-label="Track status"
@@ -135,15 +123,10 @@ export default function Track() {
               </Select>
               <Button type="submit">Save status</Button>
             </Row>
-          </Form>
+          </ApiForm>
         </Row>
       ) : (
-        <Form action={"/tracks/" + d.track?.id + "/follow"} method="post">
-          <input type="hidden" name="next" value={base} />
-          <Button name="intent" value={d.following ? "unfollow" : "follow"}>
-            {d.following ? "Following" : "Follow track"}
-          </Button>
-        </Form>
+        <FollowButton id={d.track!.id!} following={d.following} />
       )}
       <Tabs
         value="kukis"

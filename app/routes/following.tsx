@@ -1,16 +1,8 @@
-import { Form } from "../components/form";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
 import { page } from "../api/forms.server";
-import {
-  Button,
-  Card,
-  Heading,
-  Stack,
-  Text,
-  TextLink,
-  Row,
-} from "../components/ui";
+import { api, requireViewer, result } from "../api/http.server";
+import { FollowButton } from "../components/follow-button";
+import { Card, Heading, Row, Stack, Text, TextLink } from "../components/ui";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -25,12 +17,7 @@ export default function Following() {
         <Card key={t.id}>
           <Row className="justify-between">
             <TextLink to={`/@${t.owner?.handle}/${t.slug}`}>{t.title}</TextLink>
-            <Form method="post" action={"/tracks/" + t.id + "/follow"}>
-              <input type="hidden" name="next" value="/following" />
-              <Button name="intent" value="unfollow">
-                Unfollow
-              </Button>
-            </Form>
+            <FollowButton id={t.id!} following />
           </Row>
           <Text muted>
             {t.owner?.name} · {t.status}

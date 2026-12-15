@@ -1,22 +1,22 @@
-import { Form } from "../components/form";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { api, result, appOrigin } from "../api/http.server";
 import { page } from "../api/forms.server";
+import { api, appOrigin, result } from "../api/http.server";
 import type { ThreadData } from "../api/types";
+import { FollowButton } from "../components/follow-button";
+import { PostContent } from "../components/post-content";
+import { ReactBar, date } from "../components/posts";
 import {
   Avatar,
+  Button,
   Card,
+  Dialog,
   Heading,
   LinkButton,
   Row,
   Stack,
   Text,
   TextLink,
-  Dialog,
-  Button,
 } from "../components/ui";
-import { ReactBar, date } from "../components/posts";
-import { PostContent } from "../components/post-content";
 import { metadata } from "../meta";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => ({
@@ -100,12 +100,7 @@ export default function Post() {
       </Row>
       <Card>
         <Heading level={2}>{p.track?.title}</Heading>
-        <Form action={"/tracks/" + p.track?.id + "/follow"} method="post">
-          <input type="hidden" name="next" value={"/p/" + p.id} />
-          <Button name="intent" value={p.following ? "unfollow" : "follow"}>
-            {p.following ? "Following" : "Follow track"}
-          </Button>
-        </Form>
+        <FollowButton id={p.track!.id!} following={p.following} />
       </Card>
     </Stack>
   );

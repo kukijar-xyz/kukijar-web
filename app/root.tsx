@@ -1,3 +1,5 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Links,
   Meta,
@@ -5,10 +7,9 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
-  useRouteError,
   useMatches,
+  useRouteError,
 } from "react-router";
-import { useEffect, type ReactNode } from "react";
 import type { Me } from "./api/types";
 import "./styles/app.css";
 
@@ -57,7 +58,12 @@ export function Layout({ children }: { children: ReactNode }) {
   );
 }
 export default function App() {
-  return <Outlet />;
+  const [queryClient] = useState(() => new QueryClient());
+  return (
+    <QueryClientProvider client={queryClient}>
+      <Outlet />
+    </QueryClientProvider>
+  );
 }
 export function ErrorBoundary() {
   const error = useRouteError();

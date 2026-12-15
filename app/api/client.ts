@@ -1,0 +1,36 @@
+import createClient from "openapi-fetch";
+import type { paths } from "./schema";
+
+export class RequestError extends Error {
+  constructor(
+    public status: number,
+    message: string,
+    public field?: string,
+  ) {
+    super(message);
+  }
+}
+
+// Same-origin requests: the server adds the HttpOnly session token.
+export const client = createClient<paths>({
+  credentials: "same-origin",
+  bodySerializer: (body: unknown) =>
+    body instanceof FormData ? body : JSON.stringify(body),
+});
+client.use({
+  async onResponse({ response }) {
+    if (response.ok) return response;
+    const body = await response
+      .clone()
+      .json()
+      .catch(() => null);
+    throw new RequestError(
+      response.status,
+      body?.error?.message ||
+        (response.status === 401
+          ? "Your session expired. Sign in again, then retry."
+          : "The request failed. Please try again."),
+      body?.error?.field,
+    );
+  },
+});

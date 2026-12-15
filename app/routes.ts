@@ -5,12 +5,13 @@ import {
   type RouteConfig,
 } from "@react-router/dev/routes";
 export default [
+  route("api/v1/*", "routes/api.ts"),
   route("__ui", "routes/gallery.tsx"),
   route("login", "routes/login.tsx"),
   route("invite/:code", "routes/invite.tsx"),
+  route("checks/:kind", "routes/checks.ts"),
   route("onboarding", "routes/onboarding.tsx"),
   route("logout", "routes/logout.ts"),
-  route("checks/:kind", "routes/checks.ts"),
   layout("routes/app.tsx", [
     index("routes/home.tsx"),
     route("notifications", "routes/notifications.tsx"),
@@ -39,8 +40,6 @@ export default [
     route("tracks/:id/roadmap/edit", "routes/roadmap-edit.tsx"),
     route("tracks/:id/roadmap/delete", "routes/roadmap-delete.tsx"),
   ]),
-  route("p/:id/social", "routes/social.ts"),
-  route("tracks/:id/follow", "routes/follow.ts"),
   ...[
     "auth/*",
     "media/*",

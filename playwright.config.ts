@@ -15,11 +15,13 @@ export default defineConfig({
       reuseExistingServer: false,
     },
     {
-      command: "npm run dev -- --port 5178",
+      command: "npm run build && npm run start",
       url: "http://127.0.0.1:5178/explore",
       reuseExistingServer: false,
       env: {
-        NODE_ENV: "development",
+        NODE_ENV: "production",
+        PORT: "5178",
+        HOST: "127.0.0.1",
         APP_URL: "http://127.0.0.1:5178",
         GO_API_URL: "http://127.0.0.1:9198",
       },

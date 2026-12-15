@@ -1,7 +1,12 @@
-import { useFetcher, useLocation } from "react-router";
 import { Bookmark, Share2, Smile } from "lucide-react";
 import { useState } from "react";
+import { useLocation } from "react-router";
+import { client } from "../api/client";
 import type { PostCardData, Schema } from "../api/types";
+import { useViewer } from "../routes/app";
+import { ApiButton, ApiForm } from "./api-form";
+import { FollowButton } from "./follow-button";
+import { PostContent } from "./post-content";
 import {
   Avatar,
   Button,
@@ -18,8 +23,6 @@ import {
   Textarea,
   TextLink,
 } from "./ui";
-import { PostContent } from "./post-content";
-import { useViewer } from "../routes/app";
 export function postPath(post: { id?: string; share_url?: string }) {
   try {
     const path = new URL(post.share_url || "", "https://kukijar.invalid")
@@ -95,8 +98,6 @@ export function ReactBar({
   post: Pick<PostCardData, "id" | "saved" | "own" | "reactions" | "share_url">;
 }) {
   const me = useViewer();
-  const f = useFetcher<{ error?: string }>();
-  const { pathname, search } = useLocation();
   const [notice, setNotice] = useState("");
   const kinds = [
     ["sweet", "🍪 Sweet"],
@@ -106,7 +107,7 @@ export function ReactBar({
     ["learned", "🧠 Learned this"],
     ["slop", "🗑️ Slop"],
   ];
-  const saved = f.formData ? f.formData.get("intent") === "save" : post.saved;
+  const saved = post.saved;
   return (
     <Stack className="gap-2">
       <Row className="justify-between">
@@ -123,13 +124,25 @@ export function ReactBar({
                   </Button>
                 }
               >
-                <f.Form method="post" action={"/p/" + post.id + "/social"}>
+                <ApiForm
+                  submit={(form) =>
+                    client.PUT("/api/v1/posts/{id}/reaction", {
+                      params: { path: { id: post.id! } },
+                      body: {
+                        kind: String(form.get("kind")) as
+                          | "sweet"
+                          | "insight"
+                          | "dope"
+                          | "curious"
+                          | "learned"
+                          | "slop",
+                        reason: String(form.get("reason") || ""),
+                      },
+                    })
+                  }
+                  success="Reaction saved"
+                >
                   <Stack>
-                    <input
-                      type="hidden"
-                      name="next"
-                      value={pathname + search}
-                    />
                     <Select
                       name="kind"
                       aria-label="Reaction"
@@ -146,16 +159,24 @@ export function ReactBar({
                       aria-label="Reason for slop"
                       placeholder="If marking as slop, explain why. Only the author and moderators see this."
                     />
-                    <Button name="intent" value="react" variant="primary">
+                    <Button type="submit" variant="primary">
                       Save reaction
                     </Button>
-                    {post.reactions?.mine && (
-                      <Button name="intent" value="unreact">
-                        Remove reaction
-                      </Button>
-                    )}
                   </Stack>
-                </f.Form>
+                </ApiForm>
+                {post.reactions?.mine && (
+                  <ApiButton
+                    action={() =>
+                      client.DELETE("/api/v1/posts/{id}/reaction", {
+                        params: { path: { id: post.id! } },
+                      })
+                    }
+                    pending="Removing…"
+                    success="Reaction removed"
+                  >
+                    Remove reaction
+                  </ApiButton>
+                )}
               </Dialog>
             ) : (
               <LinkButton to="/login" variant="ghost">
@@ -163,18 +184,37 @@ export function ReactBar({
               </LinkButton>
             ))}
           {me ? (
-            <f.Form method="post" action={"/p/" + post.id + "/social"}>
-              <input type="hidden" name="next" value={pathname + search} />
-              <Button
-                name="intent"
-                value={saved ? "unsave" : "save"}
+            saved ? (
+              <ApiButton
                 variant="ghost"
-                aria-label={saved ? "Unsave kuki" : "Save kuki"}
+                aria-label="Unsave kuki"
+                action={() =>
+                  client.DELETE("/api/v1/posts/{id}/save", {
+                    params: { path: { id: post.id! } },
+                  })
+                }
+                pending="Unsaving…"
+                success="Removed from saved"
               >
-                <Bookmark size={18} fill={saved ? "currentColor" : "none"} />
-                {saved ? "Saved" : "Save"}
-              </Button>
-            </f.Form>
+                <Bookmark size={18} fill="currentColor" />
+                Saved
+              </ApiButton>
+            ) : (
+              <ApiButton
+                variant="ghost"
+                aria-label="Save kuki"
+                action={() =>
+                  client.PUT("/api/v1/posts/{id}/save", {
+                    params: { path: { id: post.id! } },
+                  })
+                }
+                pending="Saving…"
+                success="Kuki saved"
+              >
+                <Bookmark size={18} />
+                Save
+              </ApiButton>
+            )
           ) : (
             <LinkButton to="/login" variant="ghost">
               Save
@@ -204,14 +244,11 @@ export function ReactBar({
           {post.reactions?.summary}
         </Text>
       </Row>
-      <Status error={!!f.data?.error}>{f.data?.error || notice}</Status>
+      <Status>{notice}</Status>
     </Stack>
   );
 }
 export function TrackCard({ track }: { track: Schema<"ExploreTrack"> }) {
-  const me = useViewer(),
-    f = useFetcher<{ error?: string }>();
-  const { pathname, search } = useLocation();
   return (
     <Card>
       <Stack>
@@ -233,29 +270,13 @@ export function TrackCard({ track }: { track: Schema<"ExploreTrack"> }) {
               </TextLink>
             </Text>
           </Stack>
-          {me ? (
-            <f.Form method="post" action={"/tracks/" + track.id + "/follow"}>
-              <input type="hidden" name="next" value={pathname + search} />
-              <Button
-                name="intent"
-                value={track.following ? "unfollow" : "follow"}
-                size="small"
-              >
-                {track.following ? "Following" : "Follow track"}
-              </Button>
-            </f.Form>
-          ) : (
-            <LinkButton to="/login" size="small">
-              Follow track
-            </LinkButton>
-          )}
+          <FollowButton id={track.id!} following={track.following} />
         </Row>
         {track.latest_html && <PostContent html={track.latest_html} />}
         <Row>
           {track.topic && <Chip>{track.topic.name}</Chip>}
           <Activity weeks={track.activity?.weeks} />
         </Row>
-        <Status error>{f.data?.error}</Status>
       </Stack>
     </Card>
   );

@@ -1,12 +1,14 @@
 # Kukijar frontend
+
 Apply the engineering, data-safety and Git rules in [docs/backend-AGENTS.md](docs/backend-AGENTS.md).
 This is a long-lived companion to the Go repository. Backend rules stay in Go services.
 Use ponytail full: the smallest complete, maintainable change; no speculative abstractions.
 
 ## Frontend-specific rules
+
 - React Router framework SSR, TypeScript, Tailwind v4, Radix primitives and TipTap.
 - The app lives at this repository root, not in a nested web directory.
-- Call the Go API only from server loaders/actions. Never serialize session tokens.
+- SSR reads use loaders. Interactive requests use TanStack Query and the same-origin API proxy; keep the HTTP method and URL at the call site. Never serialize session tokens.
 - Validate Origin on every mutation. Preserve backend authorization and validation errors.
 - Pages compose UI components from app/components/ui. Use tokens, not raw colors or arbitrary route-level utilities.
 - Keep existing URLs, saved content and copy unless docs/decisions.md explicitly records an approved correction.

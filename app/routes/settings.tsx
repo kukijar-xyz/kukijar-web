@@ -1,13 +1,10 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  useActionData,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { mutation, value, page } from "../api/forms.server";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
 import type { Me } from "../api/types";
+import { ApiButton, ApiForm } from "../components/api-form";
+import { Form } from "../components/form";
 import {
   Avatar,
   Button,
@@ -18,56 +15,32 @@ import {
   Row,
   Select,
   Stack,
-  Status,
-  Textarea,
   Text,
+  Textarea,
 } from "../components/ui";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
     me: (await requireViewer(request)) as Me,
     colors: await result(api(request).GET("/api/v1/colors")),
   }));
-export const action = ({ request }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const client = api(request),
-      intent = value(f, "intent");
-    if (intent === "photo") {
-      const photo = f.get("photo");
-      if (!(photo instanceof File) || photo.size === 0)
-        return { error: "Choose a photo first." };
-      const form = new FormData();
-      form.set("photo", photo);
-      await result(client.PUT("/api/v1/me/avatar", { body: form as never }));
-    } else if (intent === "remove-photo")
-      await result(client.DELETE("/api/v1/me/avatar"));
-    else {
-      const body =
-        intent === "theme"
-          ? { theme: value(f, "theme") }
-          : {
-              display_name: value(f, "display_name"),
-              bio: value(f, "bio"),
-              color: value(f, "color"),
-            };
-      await result(
-        client.PATCH("/api/v1/me", {
-          body: body as { display_name?: string; bio?: string; color?: string },
-        }),
-      );
-    }
-    return { saved: true };
-  });
 export default function Settings() {
-  const { me, colors } = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const { me, colors } = useLoaderData<typeof loader>();
   return (
     <Stack>
       <Heading>Edit profile</Heading>
-      <Status error={!!(a && "error" in a)}>
-        {a && "error" in a ? a.error : a ? "Saved" : null}
-      </Status>
+
       <Card>
-        <Form method="post">
+        <ApiForm
+          submit={(form) =>
+            client.PATCH("/api/v1/me", {
+              body: {
+                display_name: String(form.get("display_name") || ""),
+                bio: String(form.get("bio") || ""),
+                color: String(form.get("color") || ""),
+              },
+            })
+          }
+        >
           <Stack>
             <Avatar person={me} size="profile" />
             <Field id="name" label="Name">
@@ -94,14 +67,23 @@ export default function Settings() {
                 ))}
               </Select>
             </Field>
-            <Button name="intent" value="profile" variant="primary">
+            <Button type="submit" variant="primary">
               Save changes
             </Button>
           </Stack>
-        </Form>
+        </ApiForm>
       </Card>
       <Card>
-        <Form method="post" encType="multipart/form-data">
+        <ApiForm
+          submit={(form) => {
+            const photo = form.get("photo");
+            if (!(photo instanceof File) || !photo.size)
+              throw new Error("Choose a photo first.");
+            return client.PUT("/api/v1/me/avatar", { body: form as never });
+          }}
+          pending="Uploading photo…"
+          success="Photo updated"
+        >
           <Stack>
             <Field id="photo" label="Photo">
               <Input
@@ -112,18 +94,29 @@ export default function Settings() {
               />
             </Field>
             <Row>
-              <Button name="intent" value="photo">
-                Upload photo
-              </Button>
-              <Button name="intent" value="remove-photo">
-                Remove photo
-              </Button>
+              <Button type="submit">Upload photo</Button>
             </Row>
           </Stack>
-        </Form>
+        </ApiForm>
+        <ApiButton
+          action={() => client.DELETE("/api/v1/me/avatar")}
+          pending="Removing photo…"
+          success="Photo removed"
+        >
+          Remove photo
+        </ApiButton>
       </Card>
       <Card>
-        <Form method="post">
+        <ApiForm
+          submit={(form) =>
+            client.PATCH("/api/v1/me", {
+              body: { theme: String(form.get("theme")) } as {
+                display_name?: string;
+              },
+            })
+          }
+          success="Appearance saved"
+        >
           <Stack>
             <Heading level={2}>Appearance</Heading>
             <Field id="theme" label="Color mode">
@@ -140,11 +133,9 @@ export default function Settings() {
             <Text muted>
               A fixed choice applies on every device where you’re signed in.
             </Text>
-            <Button name="intent" value="theme">
-              Save appearance
-            </Button>
+            <Button type="submit">Save appearance</Button>
           </Stack>
-        </Form>
+        </ApiForm>
       </Card>
       <Form method="post" action="/logout">
         <Button type="submit">Sign out</Button>
