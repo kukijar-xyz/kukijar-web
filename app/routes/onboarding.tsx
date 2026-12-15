@@ -1,5 +1,5 @@
+import { Form } from "../components/form";
 import {
-  Form,
   redirect,
   useActionData,
   useLoaderData,

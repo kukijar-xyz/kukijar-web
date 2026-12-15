@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import "katex/dist/katex.min.css";
+
 export function PostContent({ html }: { html?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -10,6 +10,7 @@ export function PostContent({ html }: { html?: string }) {
     if (root.querySelector(".math"))
       void import("katex").then(({ default: katex }) => {
         if (cancelled) return;
+        void import("katex/dist/katex.min.css");
         root.querySelectorAll<HTMLElement>(".math").forEach((el) => {
           const text = el.textContent || "";
           const tex = text

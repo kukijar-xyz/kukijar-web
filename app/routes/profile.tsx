@@ -1,5 +1,5 @@
+import { Form } from "../components/form";
 import {
-  Form,
   useLoaderData,
   useActionData,
   redirect,
@@ -54,7 +54,11 @@ export const action = ({ request, params }: ActionFunctionArgs) =>
     );
     return redirect("/" + params.handle, 303);
   });
-export const meta = ({ data }: { data?: Awaited<ReturnType<typeof loader>> }) =>
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
   metadata(
     (data?.profile.name || "Profile") + " · kukijar",
     data?.profile.bio,

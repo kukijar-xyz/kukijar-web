@@ -1,4 +1,5 @@
-import { Form, useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { Form } from "../components/form";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { api, result, requireViewer } from "../api/http.server";
 import { page } from "../api/forms.server";
 import {

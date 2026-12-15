@@ -1,0 +1,68 @@
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
+import {
+  Form as RouterForm,
+  useNavigation,
+  useFormAction,
+  useActionData,
+} from "react-router";
+export const PendingContext = createContext(false);
+export function usePendingForm() {
+  return useContext(PendingContext);
+}
+export function Form({
+  children,
+  ...props
+}: ComponentProps<typeof RouterForm>) {
+  const navigation = useNavigation(),
+    action = useFormAction(props.action);
+  const busy =
+    navigation.state !== "idle" &&
+    navigation.formAction === new URL(action, "http://local").pathname;
+  const ref = useRef<HTMLFormElement>(null);
+  const data = useActionData() as
+    { error?: string; saved?: boolean; field?: string } | undefined;
+  useEffect(() => {
+    if (data?.error) {
+      const field = data.field
+        ? ref.current?.elements.namedItem(data.field)
+        : null;
+      if (field instanceof HTMLElement) field.focus();
+    }
+  }, [data]);
+  return (
+    <PendingContext.Provider value={busy}>
+      <RouterForm {...props} ref={ref} aria-busy={busy}>
+        {children}
+        {busy && (
+          <p role="status" className="mt-3 text-sm text-muted">
+            Saving…
+          </p>
+        )}
+      </RouterForm>
+    </PendingContext.Provider>
+  );
+}
+export function FormFeedback({
+  error,
+  success,
+}: {
+  error?: string;
+  success?: ReactNode;
+}) {
+  return error ? (
+    <p role="alert" className="text-sm text-danger">
+      {error}
+    </p>
+  ) : success ? (
+    <p role="status" className="text-sm text-success">
+      {success}
+    </p>
+  ) : null;
+}

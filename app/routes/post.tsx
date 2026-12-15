@@ -1,4 +1,5 @@
-import { Form, useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { Form } from "../components/form";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { api, result, appOrigin } from "../api/http.server";
 import { page } from "../api/forms.server";
 import type { ThreadData } from "../api/types";
@@ -26,7 +27,11 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     )) as ThreadData,
     url: appOrigin(request) + new URL(request.url).pathname,
   }));
-export const meta = ({ data }: { data?: Awaited<ReturnType<typeof loader>> }) =>
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
   metadata(
     (data?.post.title || "Kuki") + " · kukijar",
     "A kuki by " + (data?.post.author?.name || ""),

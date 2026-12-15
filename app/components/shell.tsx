@@ -1,5 +1,6 @@
+import { Form } from "./form";
 import { useEffect, useState, type ReactNode } from "react";
-import { Form, Link, useLocation, useNavigation } from "react-router";
+import { Link, useLocation, useNavigation } from "react-router";
 import {
   Home,
   Search,
@@ -129,7 +130,10 @@ export function Shell({
   );
   return (
     <>
-      <div className="border-b border-line bg-subtle p-3 desktop:hidden">
+      <div
+        role="banner"
+        className="border-b border-line bg-subtle p-3 desktop:hidden"
+      >
         <Row className="justify-between">
           {roots.includes(pathname) ? (
             <Brand />
@@ -312,7 +316,11 @@ function CookieNotice() {
   }, []);
   if (!open) return null;
   return (
-    <div className="fixed right-4 bottom-25 left-4 z-30 mx-auto max-w-lg rounded-card border border-line bg-card p-4 shadow-lg desktop:bottom-4">
+    <div
+      role="region"
+      aria-label="Cookies"
+      className="fixed right-4 bottom-25 left-4 z-30 mx-auto max-w-lg rounded-card border border-line bg-card p-4 shadow-lg desktop:bottom-4"
+    >
       <Row className="justify-between">
         <Text muted>
           We use cookies to keep you signed in.{" "}

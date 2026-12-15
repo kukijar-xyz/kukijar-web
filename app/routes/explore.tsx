@@ -22,7 +22,11 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       sort,
     };
   });
-export const meta = ({ data }: { data?: Awaited<ReturnType<typeof loader>> }) =>
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
   metadata(
     (data?.explore.topic?.name || "Explore") + " · kukijar",
     "Find tracks to follow.",

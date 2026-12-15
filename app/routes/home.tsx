@@ -46,7 +46,11 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       url: appOrigin(request) + "/",
     };
   });
-export const meta = ({ data }: { data?: Awaited<ReturnType<typeof loader>> }) =>
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
   metadata(
     "kukijar · Learn and build in public.",
     "Short notes from people doing the work. Follow the tracks you care about, not everything they post.",

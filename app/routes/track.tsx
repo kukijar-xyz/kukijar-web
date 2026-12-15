@@ -1,5 +1,5 @@
+import { Form } from "../components/form";
 import {
-  Form,
   useLoaderData,
   redirect,
   type LoaderFunctionArgs,
@@ -70,7 +70,11 @@ export const action = ({ request, params }: ActionFunctionArgs) =>
     );
     return redirect(new URL(request.url).pathname, 303);
   });
-export const meta = ({ data }: { data?: Awaited<ReturnType<typeof loader>> }) =>
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
   metadata(
     (data?.detail.track?.title || "Track") + " · kukijar",
     data?.detail.track?.description,
