@@ -1,4 +1,5 @@
 import { ApiError } from "./http.server";
+
 export async function page<T>(run: () => Promise<T>) {
   try {
     return await run();
@@ -6,6 +7,7 @@ export async function page<T>(run: () => Promise<T>) {
     if (error instanceof ApiError) {
       throw new Response(error.message, { status: error.status });
     }
+
     throw error;
   }
 }

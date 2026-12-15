@@ -9,6 +9,7 @@ import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiButton } from "../components/api-form";
 import { Card, Heading, LinkButton, Row, Stack, Text } from "../components/ui";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
@@ -20,12 +21,51 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     if (!p.own) {
       throw new Response("Not allowed", { status: 403 });
     }
+
     return p;
   });
+
 export default function DeletePost() {
   const p = useLoaderData<typeof loader>();
   const [deleted, setDeleted] = useState(false);
   const navigate = useNavigate();
+
+  function renderAction() {
+    if (deleted) {
+      return (
+        <ApiButton
+          action={() =>
+            client.POST("/api/v1/posts/{id}/restore", {
+              params: { path: { id: p.id! } },
+            })
+          }
+          refresh={false}
+          onSuccess={() => navigate("/p/" + p.id)}
+          pending="Restoring…"
+          variant="primary"
+        >
+          Undo
+        </ApiButton>
+      );
+    }
+
+    return (
+      <ApiButton
+        action={() =>
+          client.DELETE("/api/v1/posts/{id}", {
+            params: { path: { id: p.id! } },
+          })
+        }
+        refresh={false}
+        onSuccess={() => setDeleted(true)}
+        pending="Deleting…"
+        variant="danger"
+      >
+        Delete kuki
+      </ApiButton>
+    );
+  }
+
   return (
     <Card>
       <Stack>
@@ -36,35 +76,7 @@ export default function DeletePost() {
             : "It disappears from your track, your followers’ feeds, Explore, RSS and everyone’s saved lists. Its reactions go with it."}
         </Text>
         <Row>
-          {deleted ? (
-            <ApiButton
-              action={() =>
-                client.POST("/api/v1/posts/{id}/restore", {
-                  params: { path: { id: p.id! } },
-                })
-              }
-              refresh={false}
-              onSuccess={() => navigate("/p/" + p.id)}
-              pending="Restoring…"
-              variant="primary"
-            >
-              Undo
-            </ApiButton>
-          ) : (
-            <ApiButton
-              action={() =>
-                client.DELETE("/api/v1/posts/{id}", {
-                  params: { path: { id: p.id! } },
-                })
-              }
-              refresh={false}
-              onSuccess={() => setDeleted(true)}
-              pending="Deleting…"
-              variant="danger"
-            >
-              Delete kuki
-            </ApiButton>
-          )}
+          {renderAction()}
           <LinkButton
             to={
               deleted ? `/@${p.author?.handle}/${p.track?.slug}` : "/p/" + p.id

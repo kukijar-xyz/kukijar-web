@@ -23,14 +23,17 @@ export function Layout({ children }: { children: ReactNode }) {
     matches.find((m) => m.id === "routes/app")?.loaderData as
       { me?: Me } | undefined
   )?.me;
+
   return (
     <AppProvider viewer={me || null}>
       <Document>{children}</Document>
     </AppProvider>
   );
 }
+
 function Document({ children }: { children: ReactNode }) {
   const { theme: pick } = useAppContext();
+
   return (
     <html
       lang="en"
@@ -57,8 +60,10 @@ function Document({ children }: { children: ReactNode }) {
     </html>
   );
 }
+
 export default function App() {
   const [queryClient] = useState(() => new QueryClient());
+
   return (
     <QueryClientProvider client={queryClient}>
       <MotionConfig
@@ -72,9 +77,11 @@ export default function App() {
     </QueryClientProvider>
   );
 }
+
 export function ErrorBoundary() {
   const error = useRouteError();
   const missing = isRouteErrorResponse(error) && error.status === 404;
+
   return (
     <main id="main" className="mx-auto max-w-center p-8">
       <h1 className="text-2xl font-bold">

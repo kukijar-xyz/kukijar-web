@@ -4,11 +4,13 @@ import { api, appOrigin, result } from "../api/http.server";
 import { TrackHeader } from "../components/track-header";
 import { Pagination, PostCard } from "../components/posts";
 import { metadata } from "../meta";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
     }
+
     const detail = await result(
       api(request).GET("/api/v1/users/{handle}/tracks/{slug}", {
         params: {
@@ -20,11 +22,13 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         },
       }),
     );
+
     return {
       detail,
       url: appOrigin(request) + new URL(request.url).pathname,
     };
   });
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -37,8 +41,10 @@ export const meta = ({
     false,
     data?.url + "/rss.xml",
   );
+
 export default function Track() {
   const { detail } = useLoaderData<typeof loader>();
+
   return (
     <div className="track-page">
       <TrackHeader detail={detail} />

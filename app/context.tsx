@@ -8,12 +8,14 @@ import {
 import type { Me } from "./api/types";
 
 export type Theme = "light" | "dark" | "system";
+
 type AppState = {
   viewer: Me | null;
   theme: Theme;
   resolvedTheme: "light" | "dark";
   setTheme: (theme: Theme) => void;
 };
+
 const AppContext = createContext<AppState | null>(null);
 
 export function AppProvider({
@@ -32,6 +34,7 @@ export function AppProvider({
     const update = () => setSystemTheme(media.matches ? "dark" : "light");
     update();
     media.addEventListener("change", update);
+
     return () => media.removeEventListener("change", update);
   }, []);
   const resolvedTheme = theme === "system" ? systemTheme || "light" : theme;
@@ -40,9 +43,11 @@ export function AppProvider({
     if (theme === "system" && systemTheme === null) {
       return;
     }
+
     document.documentElement.dataset.pick = theme;
     document.documentElement.dataset.theme = resolvedTheme;
   }, [theme, resolvedTheme, systemTheme]);
+
   return (
     <AppContext.Provider value={{ viewer, theme, resolvedTheme, setTheme }}>
       {children}
@@ -55,5 +60,6 @@ export function useAppContext() {
   if (!context) {
     throw new Error("AppProvider is missing");
   }
+
   return context;
 }

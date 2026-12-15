@@ -3,17 +3,20 @@ import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { TrackCard } from "../components/track-card";
 import { Heading, Stack, Text, TextLink } from "../components/ui";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
+
     return result(api(request).GET("/api/v1/me/following"));
   });
+
 export default function Following() {
   const { tracks } = useLoaderData<typeof loader>();
-  return (
-    <Stack>
-      <Heading>Tracks you follow</Heading>
-      {tracks?.length ? (
+
+  function renderTracks() {
+    if (tracks?.length) {
+      return (
         <div className="explore-list">
           {tracks.map((track) => (
             <TrackCard
@@ -23,12 +26,21 @@ export default function Following() {
             />
           ))}
         </div>
-      ) : (
-        <Text>
-          You aren’t following any tracks yet.{" "}
-          <TextLink to="/explore">Explore</TextLink>
-        </Text>
-      )}
+      );
+    }
+
+    return (
+      <Text>
+        You aren’t following any tracks yet.{" "}
+        <TextLink to="/explore">Explore</TextLink>
+      </Text>
+    );
+  }
+
+  return (
+    <Stack>
+      <Heading>Tracks you follow</Heading>
+      {renderTracks()}
     </Stack>
   );
 }

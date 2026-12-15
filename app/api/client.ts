@@ -14,14 +14,21 @@ export class RequestError extends Error {
 // Same-origin requests: the server adds the HttpOnly session token.
 export const client = createClient<ApiPaths>({
   credentials: "same-origin",
-  bodySerializer: (body: unknown) =>
-    body instanceof FormData ? body : JSON.stringify(body),
+  bodySerializer: (body: unknown) => {
+    if (body instanceof FormData) {
+      return body;
+    }
+
+    return JSON.stringify(body);
+  },
 });
+
 client.use({
   async onResponse({ response }) {
     if (response.ok) {
       return response;
     }
+
     const body = await response
       .clone()
       .json()

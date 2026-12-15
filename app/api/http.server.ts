@@ -28,6 +28,7 @@ export function apiOrigin() {
       "GO_API_URL must be an HTTP origin without credentials or a path.",
     );
   }
+
   return url.origin;
 }
 
@@ -48,6 +49,7 @@ export function timezone(request: Request) {
   const value = cookie(request, "tz") || "UTC";
   try {
     new Intl.DateTimeFormat("en", { timeZone: value });
+
     return value;
   } catch {
     return "UTC";
@@ -56,6 +58,7 @@ export function timezone(request: Request) {
 
 export function api(request: Request) {
   const token = cookie(request, "kk_at");
+
   return createClient<paths>({
     baseUrl: apiOrigin(),
     headers: {
@@ -72,6 +75,7 @@ export function api(request: Request) {
         if (request.signal.aborted) {
           throw error;
         }
+
         throw new Response("We couldn't reach kukijar. Please try again.", {
           status: 502,
         });
@@ -95,6 +99,7 @@ export async function result<T>(
       body?.error?.field,
     );
   }
+
   return data as T;
 }
 
@@ -121,6 +126,7 @@ export function safeNext(
   ) {
     return fallback;
   }
+
   return value;
 }
 
@@ -128,12 +134,14 @@ export async function viewer(request: Request) {
   if (!cookie(request, "kk_at")) {
     return null;
   }
+
   try {
     return await result(api(request).GET("/api/v1/me"));
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       return null;
     }
+
     if (error instanceof ApiError && error.code === "onboarding_required") {
       const path = new URL(request.url).pathname;
       if (
@@ -143,6 +151,7 @@ export async function viewer(request: Request) {
       ) {
         return null;
       }
+
       throw redirect(
         "/onboarding?next=" +
           encodeURIComponent(
@@ -150,6 +159,7 @@ export async function viewer(request: Request) {
           ),
       );
     }
+
     throw error;
   }
 }
@@ -164,5 +174,6 @@ export async function requireViewer(request: Request) {
         ),
     );
   }
+
   return me;
 }

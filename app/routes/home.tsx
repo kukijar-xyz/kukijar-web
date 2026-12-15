@@ -29,27 +29,32 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await viewer(request);
     const q = new URL(request.url).searchParams;
-    const feed: Feed = me
-      ? await result(
-          api(request).GET("/api/v1/feed", {
-            params: {
-              query: {
-                track: q.get("track") || undefined,
-                cursor: q.get("cursor") || undefined,
-              },
+
+    let feed: Feed;
+    if (me) {
+      feed = await result(
+        api(request).GET("/api/v1/feed", {
+          params: {
+            query: {
+              track: q.get("track") || undefined,
+              cursor: q.get("cursor") || undefined,
             },
-          }),
-        )
-      : await result(
-          api(request).GET("/api/v1/feed/public", {
-            params: {
-              query: {
-                topic: q.get("topic") || undefined,
-                cursor: q.get("cursor") || undefined,
-              },
+          },
+        }),
+      );
+    } else {
+      feed = await result(
+        api(request).GET("/api/v1/feed/public", {
+          params: {
+            query: {
+              topic: q.get("topic") || undefined,
+              cursor: q.get("cursor") || undefined,
             },
-          }),
-        );
+          },
+        }),
+      );
+    }
+
     return {
       feed,
       me,
@@ -57,6 +62,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       url: appOrigin(request) + "/",
     };
   });
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -67,12 +73,14 @@ export const meta = ({
     "Short notes from people doing the work. Follow the tracks you care about, not everything they post.",
     data?.url,
   );
+
 export default function Home() {
   const { feed, me, track } = useLoaderData<typeof loader>();
   const { following, prompts } = feed;
-  return (
-    <Stack className={me ? "followed-feed" : undefined}>
-      {me ? (
+
+  function renderFeedHeader() {
+    if (me) {
+      return (
         <>
           <div className="feed-filters">
             <nav aria-label="Tracks you follow">
@@ -97,7 +105,9 @@ export default function Home() {
             if (!track?.id || !owner?.name) {
               return null;
             }
+
             const params = { path: { track: track.id } };
+
             return (
               <section className="feed-prompt" key={track.id}>
                 <span>New track</span>
@@ -139,30 +149,38 @@ export default function Home() {
             );
           })}
         </>
-      ) : (
-        <Card className="feed-welcome">
-          <Stack>
-            <Heading>Learn and build in public.</Heading>
-            <Text>
-              Short notes from people doing the work. Follow the tracks you care
-              about, not everything they post.
-            </Text>
-            <Row>
-              <LinkButton to="/login" variant="primary">
-                Sign in to follow
-              </LinkButton>
-              <LinkButton to="/rules">How it works</LinkButton>
-            </Row>
-            <Text muted>
-              Free to read. Anyone can post: start a track, or{" "}
-              <TextLink to="/reads">join a book club</TextLink>.{" "}
-              <TextLink to="/rules" className="welcome-mobile-rules">
-                How it works
-              </TextLink>
-            </Text>
-          </Stack>
-        </Card>
-      )}
+      );
+    }
+
+    return (
+      <Card className="feed-welcome">
+        <Stack>
+          <Heading>Learn and build in public.</Heading>
+          <Text>
+            Short notes from people doing the work. Follow the tracks you care
+            about, not everything they post.
+          </Text>
+          <Row>
+            <LinkButton to="/login" variant="primary">
+              Sign in to follow
+            </LinkButton>
+            <LinkButton to="/rules">How it works</LinkButton>
+          </Row>
+          <Text muted>
+            Free to read. Anyone can post: start a track, or{" "}
+            <TextLink to="/reads">join a book club</TextLink>.{" "}
+            <TextLink to="/rules" className="welcome-mobile-rules">
+              How it works
+            </TextLink>
+          </Text>
+        </Stack>
+      </Card>
+    );
+  }
+
+  return (
+    <Stack className={me ? "followed-feed" : undefined}>
+      {renderFeedHeader()}
       {(feed.items || []).map((post) => (
         <PostCard key={post.id} post={post} />
       ))}

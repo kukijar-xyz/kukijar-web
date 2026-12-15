@@ -14,8 +14,10 @@ const foldingRule = policies.rules.find((rule) => rule.title === "Folding")!
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
+
     return result(api(request).GET("/api/v1/me/slop-reasons"));
   });
+
 export default function Reasons() {
   const { posts = [] } = useLoaderData<typeof loader>();
   const me = useViewer();
@@ -29,6 +31,7 @@ export default function Reasons() {
   const visible = posts.filter(
     (p) => filter === null || Boolean(p.folded) === filter,
   );
+
   return (
     <div className="reason-page">
       <header>
@@ -66,6 +69,7 @@ export default function Reasons() {
       {visible.map((post) => {
         const count = post.reasons?.length ?? 0;
         const age = relativeDate(post.posted_at);
+
         return (
           <article key={post.post_id}>
             <div>

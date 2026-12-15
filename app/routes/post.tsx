@@ -25,6 +25,7 @@ import {
   Stack,
 } from "../components/ui";
 import { metadata } from "../meta";
+
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
     const post = (await result(
@@ -37,8 +38,10 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
     )
       .trim()
       .slice(0, 260);
+
     return { post, excerpt, url: appOrigin(request) + url.pathname };
   });
+
 export const meta = ({
   loaderData: data,
 }: {
@@ -49,6 +52,7 @@ export const meta = ({
     "A kuki by " + (data?.post.author?.name || ""),
     data?.url,
   );
+
 export default function Post() {
   const { post: p } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
@@ -56,9 +60,103 @@ export default function Post() {
   if (p.own && p.folded) {
     return <FoldedPost post={p} />;
   }
+
   const track = "/@" + p.author?.handle + "/" + p.track?.slug;
   const age = relativeDate(p.created_at);
   const followParams = { path: { id: p.track?.id || "" } };
+
+  function renderPostActions() {
+    if (p.own) {
+      return (
+        <Menu
+          align="end"
+          className="kuki-menu"
+          trigger={
+            <Button variant="ghost" aria-label="More kuki options">
+              <Ellipsis size={22} />
+            </Button>
+          }
+        >
+          <MenuItem onSelect={() => void navigate("/p/" + p.id + "/edit")}>
+            <Pencil size={16} /> Edit kuki
+          </MenuItem>
+          <MenuItem onSelect={() => void navigate("/p/" + p.id + "/delete")}>
+            <Trash2 size={16} /> Delete kuki
+          </MenuItem>
+          <MenuItem>Cancel</MenuItem>
+        </Menu>
+      );
+    }
+
+    function renderReaderActions() {
+      if (!me) {
+        return (
+          <LinkButton to={"/login?next=" + encodeURIComponent("/p/" + p.id)}>
+            Follow
+          </LinkButton>
+        );
+      }
+
+      if (p.following) {
+        return (
+          <ApiButton
+            aria-label="Unfollow track"
+            aria-pressed
+            variant="secondary"
+            pending="Unfollowing…"
+            action={() =>
+              client.DELETE("/api/v1/tracks/{id}/follow", {
+                params: followParams,
+              })
+            }
+          >
+            <Check size={14} /> Following
+          </ApiButton>
+        );
+      }
+
+      return (
+        <ApiButton
+          variant="primary"
+          pending="Following…"
+          action={() =>
+            client.PUT("/api/v1/tracks/{id}/follow", {
+              params: followParams,
+            })
+          }
+        >
+          Follow
+        </ApiButton>
+      );
+    }
+
+    return (
+      p.track?.id && (
+        <div className="reader-follow">{renderReaderActions()}</div>
+      )
+    );
+  }
+
+  function renderNextPost() {
+    if (p.next) {
+      return (
+        <Link to={"/p/" + p.next.id}>
+          <span>Next in track →</span>
+          {p.next.excerpt}
+        </Link>
+      );
+    }
+
+    return (
+      <div className="no-next">
+        <span>Next in track →</span>
+        {p.following || p.own
+          ? "Nothing yet"
+          : "Nothing yet · follow to get it"}
+      </div>
+    );
+  }
+
   return (
     <Stack className="reader">
       <Link to="/" className="reader-back">
@@ -72,67 +170,7 @@ export default function Post() {
             </Link>
             <Link to={track}>{p.track?.title}</Link>
             {p.number != null && <span>kuki {p.number} on this track</span>}
-            {p.own ? (
-              <Menu
-                align="end"
-                className="kuki-menu"
-                trigger={
-                  <Button variant="ghost" aria-label="More kuki options">
-                    <Ellipsis size={22} />
-                  </Button>
-                }
-              >
-                <MenuItem
-                  onSelect={() => void navigate("/p/" + p.id + "/edit")}
-                >
-                  <Pencil size={16} /> Edit kuki
-                </MenuItem>
-                <MenuItem
-                  onSelect={() => void navigate("/p/" + p.id + "/delete")}
-                >
-                  <Trash2 size={16} /> Delete kuki
-                </MenuItem>
-                <MenuItem>Cancel</MenuItem>
-              </Menu>
-            ) : (
-              p.track?.id && (
-                <div className="reader-follow">
-                  {!me ? (
-                    <LinkButton
-                      to={"/login?next=" + encodeURIComponent("/p/" + p.id)}
-                    >
-                      Follow
-                    </LinkButton>
-                  ) : p.following ? (
-                    <ApiButton
-                      aria-label="Unfollow track"
-                      aria-pressed
-                      variant="secondary"
-                      pending="Unfollowing…"
-                      action={() =>
-                        client.DELETE("/api/v1/tracks/{id}/follow", {
-                          params: followParams,
-                        })
-                      }
-                    >
-                      <Check size={14} /> Following
-                    </ApiButton>
-                  ) : (
-                    <ApiButton
-                      variant="primary"
-                      pending="Following…"
-                      action={() =>
-                        client.PUT("/api/v1/tracks/{id}/follow", {
-                          params: followParams,
-                        })
-                      }
-                    >
-                      Follow
-                    </ApiButton>
-                  )}
-                </div>
-              )
-            )}
+            {renderPostActions()}
           </div>
           {p.step_title && (
             <Link
@@ -182,19 +220,7 @@ export default function Post() {
               {p.prev.excerpt}
             </Link>
           )}
-          {p.next ? (
-            <Link to={"/p/" + p.next.id}>
-              <span>Next in track →</span>
-              {p.next.excerpt}
-            </Link>
-          ) : (
-            <div className="no-next">
-              <span>Next in track →</span>
-              {p.following || p.own
-                ? "Nothing yet"
-                : "Nothing yet · follow to get it"}
-            </div>
-          )}
+          {renderNextPost()}
         </nav>
       )}
     </Stack>

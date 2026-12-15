@@ -6,6 +6,7 @@ export function metadata(
   rss?: string,
 ) {
   const ogTitle = title.replace(/ · kukijar$/, "");
+
   return [
     { title },
     { name: "description", content: description },

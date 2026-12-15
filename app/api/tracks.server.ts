@@ -1,4 +1,5 @@
 import { api, requireViewer, result } from "./http.server";
+
 export async function ownedTrack(request: Request, id: string) {
   const me = await requireViewer(request);
   const profile = await result(
@@ -10,5 +11,6 @@ export async function ownedTrack(request: Request, id: string) {
   if (!track) {
     throw new Response("Not found", { status: 404 });
   }
+
   return { me, track };
 }

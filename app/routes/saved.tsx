@@ -11,6 +11,7 @@ import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { relativeDate, Pagination } from "../components/posts";
 import { Avatar, Text } from "../components/ui";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await requireViewer(request);
@@ -31,6 +32,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         }),
       ),
     ]);
+
     return {
       profile,
       next: saved.next,
@@ -40,9 +42,11 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       })),
     };
   });
+
 export default function Saved() {
   const { profile, items, next } = useLoaderData<typeof loader>();
   const [removed, setRemoved] = useState<string>();
+
   return (
     <div className="profile-page">
       <ProfileHeader profile={profile} tab="Saved" />

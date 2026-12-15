@@ -5,19 +5,23 @@ import { safeNext, viewer } from "../api/http.server";
 import { Brand } from "../components/shell";
 import { Status, TextLink } from "../components/ui";
 import { metadata } from "../meta";
+
 export async function loader({ request }: LoaderFunctionArgs) {
   const u = new URL(request.url);
   if (await viewer(request)) {
     throw redirect(safeNext(u.searchParams.get("next")));
   }
+
   return {
     next: safeNext(u.searchParams.get("next")),
     cancelled: u.searchParams.get("cancelled") === "1",
     signedout: u.searchParams.get("signedout") === "1",
   };
 }
+
 export const meta = () =>
   metadata("Sign in · kukijar", "Learn and build in public.", undefined, true);
+
 export default function Login() {
   const { next, cancelled, signedout } = useLoaderData<typeof loader>();
   useEffect(() => {
@@ -29,6 +33,7 @@ export default function Login() {
       }
     }
   }, [signedout]);
+
   return (
     <main id="main" className="sign-in">
       <Brand />

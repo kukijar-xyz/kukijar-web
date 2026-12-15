@@ -22,6 +22,7 @@ import {
   Stack,
   Textarea,
 } from "../components/ui";
+
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await requireViewer(request);
@@ -30,18 +31,25 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         params: { path: { handle: me.handle! } },
       }),
     );
-    const track = params.id
-      ? profile.tracks?.find((t) => t.id === params.id)
-      : null;
+
+    let track;
+    if (params.id) {
+      track = profile.tracks?.find((t) => t.id === params.id);
+    } else {
+      track = null;
+    }
+
     if (params.id && !track) {
       throw new Response("Not found", { status: 404 });
     }
+
     return {
       me,
       track,
       topics: await result(api(request).GET("/api/v1/topics")),
     };
   });
+
 function linkFromTitle(title: string) {
   return title
     .toLowerCase()
@@ -65,7 +73,9 @@ export default function TrackForm() {
     if (track) {
       return;
     }
+
     const timer = setTimeout(() => setChecked(slug), 300);
+
     return () => clearTimeout(timer);
   }, [slug, track]);
   const valid = /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug);
@@ -83,25 +93,32 @@ export default function TrackForm() {
   });
   const unavailable = check.data?.available === false;
   const checking = !track && valid && (slug !== checked || check.isFetching);
+
   function linkHelp() {
     if (track) {
       return "The link stays the same when you rename, so shared links and RSS keep working.";
     }
+
     if (!slug) {
       return "Leave empty to use the track name.";
     }
+
     if (!valid) {
       return "Use lowercase letters, numbers and single dashes.";
     }
+
     if (checking) {
       return "Checking…";
     }
+
     if (check.error) {
       return check.error.message;
     }
+
     if (unavailable) {
       return check.data?.message || "This link is already taken.";
     }
+
     if (check.data?.available) {
       return (
         <>
@@ -114,6 +131,7 @@ export default function TrackForm() {
         </>
       );
     }
+
     return null;
   }
   const profile = "/@" + me.handle;
@@ -122,21 +140,32 @@ export default function TrackForm() {
     title: title.trim(),
     description: description.trim(),
   };
-  const submit = track
-    ? (form: FormData) =>
-        client.PUT("/api/v1/tracks/{id}", {
-          params: { path: { id: track.id! } },
-          body: { ...fields, topics: form.getAll("topics").map(String) },
-        })
-    : (form: FormData) =>
-        client.POST("/api/v1/tracks", {
-          body: { ...fields, slug, topics: form.getAll("topics").map(String) },
-        });
+
+  function submit(form: FormData) {
+    const topics = form.getAll("topics").map(String);
+    if (track) {
+      return client.PUT("/api/v1/tracks/{id}", {
+        params: { path: { id: track.id! } },
+        body: { ...fields, topics },
+      });
+    }
+
+    return client.POST("/api/v1/tracks", { body: { ...fields, slug, topics } });
+  }
+
   const disabled =
     !fields.title ||
     (!track && (checking || unavailable || (!valid && !!slug)));
   const status = track?.status || "active";
+  let availabilityClass = "";
+  if (unavailable) {
+    availabilityClass = "track-unavailable";
+  } else if (check.data?.available) {
+    availabilityClass = "track-available";
+  }
+
   const heading = track ? "Edit track" : "New track";
+
   return (
     <div className="track-editor">
       <ApiForm
@@ -192,16 +221,7 @@ export default function TrackForm() {
             id="slug"
             label="Link"
             help={
-              <span
-                aria-live="polite"
-                className={
-                  unavailable
-                    ? "track-unavailable"
-                    : check.data?.available
-                      ? "track-available"
-                      : ""
-                }
-              >
+              <span aria-live="polite" className={availabilityClass}>
                 {linkHelp()}
               </span>
             }

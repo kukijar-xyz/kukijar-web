@@ -27,6 +27,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         params: { query: { q, type: type || undefined } },
       }),
     );
+
     return {
       q,
       type,
@@ -52,7 +53,9 @@ function Match({ text = "", query }: { text?: string; query: string }) {
   if (!query || start < 0) {
     return text;
   }
+
   const end = start + query.length;
+
   return (
     <>
       {text.slice(0, start)}
@@ -76,6 +79,7 @@ export default function Search() {
     "?" + new URLSearchParams(value ? { q, type: value } : { q });
   const empty =
     !tracks.length && !topics.length && !kukis.length && !people.length;
+
   function sectionTitle(kind: "people" | "tracks" | "kukis") {
     return (
       <div className="result-title">
@@ -84,6 +88,7 @@ export default function Search() {
       </div>
     );
   }
+
   return (
     <section className="search-page">
       <h1>{q ? `Results for “${q}”` : "Search"}</h1>

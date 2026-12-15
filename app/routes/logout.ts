@@ -1,5 +1,6 @@
 import { redirect, type ActionFunctionArgs } from "react-router";
 import { checkOrigin } from "../api/http.server";
+
 export function action({ request }: ActionFunctionArgs) {
   checkOrigin(request);
   const headers = new Headers();
@@ -11,5 +12,6 @@ export function action({ request }: ActionFunctionArgs) {
         (new URL(request.url).protocol === "https:" ? "; Secure" : ""),
     );
   }
+
   return redirect("/login?signedout=1", { status: 303, headers });
 }

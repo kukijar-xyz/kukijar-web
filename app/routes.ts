@@ -4,6 +4,7 @@ import {
   route,
   type RouteConfig,
 } from "@react-router/dev/routes";
+
 export default [
   route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),

@@ -6,9 +6,11 @@ export async function proxy(request: Request) {
   if (/^\/(?:api|internal)(?:\/|$)/.test(url.pathname)) {
     return new Response("Not found", { status: 404 });
   }
+
   if (!["GET", "HEAD", "OPTIONS"].includes(request.method)) {
     checkOrigin(request);
   }
+
   const target = new URL(apiOrigin());
   target.pathname = url.pathname;
   target.search = url.search;
@@ -29,6 +31,7 @@ export async function proxy(request: Request) {
   if (token && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
     headers.set("authorization", "Bearer " + token);
   }
+
   headers.set("accept-encoding", "identity");
   let upstream: Response;
   try {
@@ -44,6 +47,7 @@ export async function proxy(request: Request) {
     if (request.signal.aborted) {
       throw error;
     }
+
     return new Response("We couldn't reach kukijar. Please try again.", {
       status: 502,
     });
@@ -66,5 +70,6 @@ export async function proxy(request: Request) {
   for (const value of upstream.headers.getSetCookie()) {
     out.append("set-cookie", value);
   }
+
   return new Response(upstream.body, { status: upstream.status, headers: out });
 }

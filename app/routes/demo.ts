@@ -9,7 +9,9 @@ export function loader({ request }: LoaderFunctionArgs) {
   ) {
     throw new Response("Not found", { status: 404 });
   }
+
   const guest = url.searchParams.get("as") === "guest";
+
   return redirect("/", {
     headers: {
       "Set-Cookie": guest
