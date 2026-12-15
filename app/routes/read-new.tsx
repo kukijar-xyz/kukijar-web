@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useState } from "react";
+import { Check, X } from "lucide-react";
+import { useState, useEffect } from "react";
 import {
+  Link,
   useLoaderData,
   useNavigate,
   type LoaderFunctionArgs,
@@ -9,157 +11,296 @@ import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
+import { BookCover } from "../components/book-cover";
 import {
-  Button,
-  Card,
-  Field,
-  Heading,
-  Input,
-  Select,
-  Stack,
-  Text,
-  Textarea,
-} from "../components/ui";
+  ChapterFields,
+  dayOfRead,
+  type ChapterInput,
+} from "../components/chapter-fields";
+import { Topics } from "../components/topics";
+import { Button, Field, Input, LinkButton } from "../components/ui";
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
-    return result(api(request).GET("/api/v1/me/hosting"));
+    const [host, topics] = await Promise.all([
+      result(api(request).GET("/api/v1/me/hosting")),
+      result(api(request).GET("/api/v1/topics")),
+    ]);
+    return { host, topics: topics.topics };
   });
+
 export default function NewRead() {
-  const host = useLoaderData<typeof loader>();
-  const [isbn, setIsbn] = useState("");
-  const lookup = useQuery({
-    queryKey: ["book", isbn],
-    enabled: Boolean(isbn),
-    retry: false,
-    queryFn: async ({ signal }) => {
-      const { data } = await client.GET("/api/v1/books/{isbn}", {
-        params: { path: { isbn } },
-        signal,
-      });
-      return data!;
-    },
-  });
+  const { host, topics } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
-  const [book, setBook] = useState({ title: "", authors: "", chapters: "" });
-  useEffect(() => {
-    if (lookup.data) {
-      setBook((current) => ({
-        title: current.title || lookup.data!.title || "",
-        authors: current.authors || lookup.data!.authors || "",
-        chapters: current.chapters || lookup.data!.chapters?.join("\n") || "",
-      }));
+  const [isbn, setIsbn] = useState("");
+  const [title, setTitle] = useState("");
+  const [authors, setAuthors] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [cover, setCover] = useState("");
+  const [question, setQuestion] = useState(
+    "What do you want to get out of this book?",
+  );
+  const [chapters, setChapters] = useState<ChapterInput[]>([
+    { id: "first", title: "" },
+  ]);
+  const [start, setStart] = useState("");
+  const [pace, setPace] = useState(7);
+  const number = isbn.replace(/[ -]/g, "");
+  const lookup = useQuery({
+    queryKey: ["book", number],
+    enabled: false,
+    retry: false,
+    queryFn: async ({ signal }) =>
+      (
+        await client.GET("/api/v1/books/{isbn}", {
+          params: { path: { isbn: number } },
+          signal,
+        })
+      ).data,
+  });
+  async function findBook() {
+    const { data, error } = await lookup.refetch();
+    if (!data || error) {
+      return;
     }
-  }, [lookup.data]);
+    setTitle((current) => current || data.title || "");
+    setAuthors((current) => current || data.authors || "");
+    if (data.chapters?.length) {
+      const found = data.chapters
+        .slice(0, 40)
+        .map((title, index) => ({ id: String(index), title }));
+      setChapters((current) =>
+        current.some((c) => c.title.trim()) ? current : found,
+      );
+    }
+  }
+  useEffect(
+    () => () => {
+      if (cover) {
+        URL.revokeObjectURL(cover);
+      }
+    },
+    [cover],
+  );
+  const image = cover || lookup.data?.cover_url;
+  const count = chapters.length;
   return (
-    <Stack>
-      <Heading>Start a read</Heading>
-      {host.may_host ? (
-        <Card>
-          <ApiForm
-            submit={(form) => {
-              const titles = String(form.get("chapter_lines") || "")
-                .split("\n")
-                .map((title) => title.trim())
-                .filter(Boolean);
-              form.delete("chapter_lines");
-              for (const title of titles) {
-                form.append("chapters", title);
-              }
-              return client.POST("/api/v1/reads", { body: form as never });
-            }}
-            refresh={false}
-            onSuccess={({ data }) => navigate("/reads/" + data!.slug)}
-            pending="Creating read…"
-          >
-            <Stack>
-              <Field
-                id="isbn"
-                label="ISBN (optional)"
-                help={
-                  lookup.error?.message ||
-                  (lookup.isFetching ? "Looking up book…" : undefined)
-                }
-              >
-                <Input
-                  id="isbn"
-                  name="isbn"
-                  onBlur={(event) => setIsbn(event.target.value)}
-                />
-              </Field>
-              <Field id="title" label="Book title">
-                <Input
-                  id="title"
-                  name="title"
-                  value={book.title}
-                  onChange={(e) => setBook({ ...book, title: e.target.value })}
-                  required
-                  maxLength={200}
-                />
-              </Field>
-              <Field id="authors" label="Author">
-                <Input
-                  id="authors"
-                  name="authors"
-                  value={book.authors}
-                  onChange={(e) =>
-                    setBook({ ...book, authors: e.target.value })
-                  }
-                  maxLength={200}
-                />
-              </Field>
-              <Field
-                id="chapters"
-                label="Chapters"
-                help="One chapter title per line, up to 40."
-              >
-                <Textarea
-                  id="chapters"
-                  name="chapter_lines"
-                  value={book.chapters}
-                  onChange={(e) =>
-                    setBook({ ...book, chapters: e.target.value })
-                  }
-                  required
-                />
-              </Field>
-              <Field id="start" label="Start date">
-                <Input id="start" name="starts_on" type="date" required />
-              </Field>
-              <Field id="pace" label="Pace">
-                <Select id="pace" name="pace_days">
-                  <option value="7">A chapter every week</option>
-                  <option value="14">A chapter every two weeks</option>
-                </Select>
-              </Field>
-              <Field id="track" label="Your track name">
-                <Input id="track" name="track_name" maxLength={80} required />
-              </Field>
-              <Field
-                id="question"
-                label="What will you ask people who want to join?"
-              >
-                <Textarea
-                  id="question"
-                  name="question"
-                  maxLength={200}
-                  required
-                />
-              </Field>
-              <Field id="cover" label="Book cover (optional)">
-                <Input id="cover" name="cover" type="file" accept="image/*" />
-              </Field>
-              <Button variant="primary">Start read</Button>
-            </Stack>
-          </ApiForm>
-        </Card>
-      ) : (
-        <Text>
+    <ApiForm
+      className="new-read"
+      refresh={false}
+      pending="Starting read…"
+      submit={(form) => {
+        if (!cover) {
+          form.delete("cover");
+        }
+        return client.POST("/api/v1/reads", { body: form as never });
+      }}
+      onSuccess={({ data }) => navigate("/reads/" + data!.slug)}
+    >
+      <header>
+        <Link to="/reads" aria-label="Cancel">
+          <X size={20} />
+        </Link>
+        <h1>Start a read</h1>
+        {host.may_host && (
+          <Button variant="primary" type="submit">
+            Start
+          </Button>
+        )}
+      </header>
+      <p>
+        <span>Pick a book and a pace. </span>People ask to join and you approve
+        them. Each member gets a track with the chapters as its roadmap and
+        posts kukis chapter by chapter.
+      </p>
+      {!host.may_host ? (
+        <p>
           {host.reason === "busy"
             ? "You already host a read."
             : "Hosting opens to full members with Steady or Trusted standing."}
-        </Text>
+        </p>
+      ) : (
+        <>
+          <p className="can-host">
+            <Check size={15} />
+            You can host. Up to {host.cap} members, you included.
+          </p>
+          <section>
+            <div>
+              <label htmlFor="isbn">ISBN</label>
+              <div className="isbn">
+                <Input
+                  id="isbn"
+                  name="isbn"
+                  value={isbn}
+                  readOnly={lookup.isFetching}
+                  onChange={(e) => setIsbn(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") {
+                      e.preventDefault();
+                      if (number) {
+                        void findBook();
+                      }
+                    }
+                  }}
+                />
+                <Button
+                  type="button"
+                  disabled={!number || lookup.isFetching}
+                  onClick={findBook}
+                >
+                  {lookup.isFetching ? "Looking up…" : "Look up"}
+                </Button>
+              </div>
+              {lookup.error ? (
+                <p role="alert">{lookup.error.message}</p>
+              ) : (
+                lookup.data && (
+                  <p role="status">
+                    Found on Open Library. Check the details and fill in any
+                    missing fields.
+                  </p>
+                )
+              )}
+            </div>
+            <div className="book-upload">
+              <BookCover book={{ title, cover_url: image }} />
+              <div>
+                <strong>Cover</strong>
+                {!image && (
+                  <p>
+                    No cover found, so we draw one from the title. You can
+                    upload the real one.
+                  </p>
+                )}
+                <label htmlFor="cover">
+                  {cover ? "Change cover" : "Upload a cover"}
+                </label>
+                <input
+                  id="cover"
+                  type="file"
+                  className="sr-only"
+                  name="cover"
+                  accept="image/jpeg,image/png,image/webp,image/gif"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.setCustomValidity(
+                      file && file.size > 5 * 1024 * 1024
+                        ? "Choose a cover up to 5 MB."
+                        : "",
+                    );
+                    e.target.reportValidity();
+                    setCover(file ? URL.createObjectURL(file) : "");
+                  }}
+                />
+              </div>
+            </div>
+            <Field id="title" label="Title">
+              <Input
+                id="title"
+                name="title"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                maxLength={200}
+              />
+            </Field>
+            <Field id="authors" label="Authors">
+              <Input
+                id="authors"
+                name="authors"
+                value={authors}
+                onChange={(e) => setAuthors(e.target.value)}
+                maxLength={200}
+              />
+            </Field>
+            <div>
+              <h2>Chapters</h2>
+              <ChapterFields chapters={chapters} setChapters={setChapters} />
+              <p>
+                Titles only, in the book’s order. Each member’s track gets these
+                chapters as its roadmap steps. You can rename a chapter later,
+                and add or move one before it opens.
+              </p>
+            </div>
+            <div className="book-pace">
+              <Field id="start" label="Starts">
+                <Input
+                  id="start"
+                  type="date"
+                  name="starts_on"
+                  required
+                  value={start}
+                  onChange={(e) => setStart(e.target.value)}
+                />
+              </Field>
+              <fieldset>
+                <legend>Pace</legend>
+                {[7, 14].map((days) => (
+                  <label key={days}>
+                    <input
+                      className="sr-only"
+                      type="radio"
+                      name="pace_days"
+                      value={days}
+                      checked={pace === days}
+                      onChange={() => setPace(days)}
+                    />
+                    {days === 7 ? "Every week" : "Every 2 weeks"}
+                  </label>
+                ))}
+              </fieldset>
+              {start && (
+                <p>
+                  One chapter every {pace === 7 ? "week" : "2 weeks"}. Chapter 1
+                  opens {dayOfRead(start, 0)}
+                  {count > 1 &&
+                    " and chapter " +
+                      count +
+                      " opens " +
+                      dayOfRead(start, (count - 1) * pace)}
+                  . The read ends {dayOfRead(start, count * pace - 1)}.
+                </p>
+              )}
+            </div>
+            <div>
+              <Field id="question" label="Question for people who ask to join">
+                <Input
+                  id="question"
+                  name="question"
+                  value={question}
+                  onChange={(e) => setQuestion(e.target.value)}
+                  required
+                  maxLength={200}
+                />
+              </Field>
+              <p>
+                <span>{question.length} / 200</span>Only you see the answers.
+              </p>
+            </div>
+            <Topics
+              selected={selected}
+              setSelected={setSelected}
+              topics={topics}
+              help="Club kukis show in these topics, in feeds and in search."
+            />
+            <Field
+              id="track"
+              label="Your track name"
+              help="You read too. Your kukis go on this track, like every member’s."
+            >
+              <Input id="track" name="track_name" required maxLength={80} />
+            </Field>
+            <footer className="chapter-buttons">
+              <LinkButton to="/reads">Cancel</LinkButton>
+              <Button variant="primary" type="submit">
+                Start the read
+              </Button>
+            </footer>
+          </section>
+        </>
       )}
-    </Stack>
+    </ApiForm>
   );
 }

@@ -1,0 +1,177 @@
+.new-read > fieldset,
+.new-read section {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  font: 400 15px/1.5 var(--sans);
+}
+.new-read h1 {
+  font: 700 28px var(--sans);
+  letter-spacing: -0.025em;
+}
+.new-read header a,
+.new-read header button {
+  display: none;
+}
+.new-read header + p {
+  margin-top: -10px;
+  color: var(--text-body);
+}
+.new-read .can-host {
+  display: flex;
+  gap: 8px;
+  color: var(--success-text);
+  font-size: 13px;
+}
+.can-host svg {
+  flex: none;
+  margin-top: 2px;
+}
+.new-read section {
+  background: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 20px 24px 16px;
+  gap: 18px;
+}
+.new-read :is(label, legend, strong, h2) {
+  font: 600 14px/1.4 var(--sans);
+}
+.new-read section p {
+  font: 400 13px/1.45 var(--sans);
+  color: var(--text-secondary);
+  margin-top: 6px;
+}
+.new-read section p span {
+  float: right;
+}
+.new-read [role="alert"] {
+  color: var(--danger);
+}
+.isbn,
+.book-upload {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.isbn input {
+  min-width: 0;
+}
+.isbn button {
+  min-height: 44px;
+  flex: none;
+  border-color: var(--ink);
+  padding-inline: 16px;
+}
+.book-upload {
+  gap: 14px;
+  margin: 0;
+}
+.book-upload .read-cover {
+  width: 72px;
+  height: 96px;
+  flex: none;
+}
+.book-upload label {
+  cursor: pointer;
+  display: inline-block;
+  margin-top: 8px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.new-read h2,
+.book-pace legend {
+  margin-bottom: 6px;
+}
+.book-pace {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.book-pace fieldset {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.book-pace fieldset label {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  border-radius: 10px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  cursor: pointer;
+}
+.book-pace label:has(:checked) {
+  background: var(--bg-subtle);
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.book-pace p {
+  grid-column: 1/-1;
+}
+@media (max-width: 760px) {
+  body:has(.new-read) .mobile-header,
+  .new-read .chapter-buttons,
+  .new-read header + p span {
+    display: none;
+  }
+  .app-shell > main:has(.new-read) {
+    padding-top: 0;
+  }
+  .new-read header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 65px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border);
+    margin: 0 -12px 8px;
+    position: sticky;
+    top: 0;
+    background: var(--bg-page);
+    z-index: 2;
+  }
+  .new-read header a,
+  .new-read header button {
+    display: flex;
+  }
+  .new-read header button {
+    margin-left: auto;
+    min-height: 36px;
+  }
+  .new-read h1 {
+    font-size: 16px;
+  }
+  .new-read section {
+    background: none;
+    border: none;
+    padding: 0;
+    gap: 16px;
+  }
+  .new-read > fieldset {
+    padding: 0 4px;
+    font-size: 14px;
+  }
+  .new-read header {
+    margin-inline: -16px;
+  }
+  .new-read
+    section
+    input:not(.chapter-field input, .track-topics input, .sr-only) {
+    min-height: 48px;
+  }
+  .new-read .track-topics > div {
+    background: var(--bg-card);
+  }
+  .book-upload .read-cover {
+    width: 64px;
+    height: 88px;
+  }
+  .book-pace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

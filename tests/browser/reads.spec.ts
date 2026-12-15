@@ -1,0 +1,82 @@
+import { expect, test } from "@playwright/test";
+for (const width of [390, 1280]) {
+  test(
+    "Start a read preserves edits and submits ordered chapters at " +
+      width +
+      "px",
+    async ({ page }) => {
+      const url = "http://127.0.0.1:5178";
+      await page.context().addCookies([
+        { name: "kk_at", value: "fixture-session", url },
+        { name: "kk_notice", value: "1", url },
+      ]);
+      await page.setViewportSize({ width, height: 844 });
+      await page.route("**/api/v1/books/9781603580557", (route) =>
+        route.fulfill({
+          json: {
+            title: "Thinking in Systems",
+            authors: "Donella Meadows",
+            chapters: ["The Basics", "Leverage Points"],
+          },
+        }),
+      );
+      await page.goto("/reads/new");
+      await page.getByLabel("Title", { exact: true }).fill("My edition");
+      await page.getByLabel("ISBN").fill("978-1603580557");
+      await page.getByRole("button", { name: "Look up" }).click();
+      await expect(page.getByLabel("Chapter 2", { exact: true })).toHaveValue(
+        "Leverage Points",
+      );
+      await expect(page.getByLabel("Title", { exact: true })).toHaveValue(
+        "My edition",
+      );
+      await page.getByLabel("Starts", { exact: true }).fill("2030-01-11");
+      await page.getByText("Every 2 weeks", { exact: true }).click();
+      await expect(page.getByText(/chapter 2 opens Jan 25/)).toBeVisible();
+      await page.getByLabel("Your track name").fill("Reading together");
+      await page.getByLabel("Add a topic").fill("Systems");
+      await page.route("**/api/v1/reads", (route) =>
+        route.fulfill({
+          status: 422,
+          json: {
+            error: {
+              field: "track_name",
+              message: "Choose a different track name.",
+            },
+          },
+        }),
+      );
+      const request = page.waitForRequest(
+        (r) => r.url().endsWith("/api/v1/reads") && r.method() === "POST",
+      );
+      await page
+        .getByRole("button", {
+          name: width === 390 ? "Start" : "Start the read",
+          exact: true,
+        })
+        .click();
+      const submitted = await request;
+      const form = await new Request(submitted.url(), {
+        method: "POST",
+        headers: { "content-type": submitted.headers()["content-type"] },
+        body: submitted.postData(),
+      }).formData();
+      expect(form.getAll("chapters")).toEqual([
+        "The Basics",
+        "Leverage Points",
+      ]);
+      expect(form.getAll("topics")).toEqual(["Systems"]);
+      expect(form.get("pace_days")).toBe("14");
+      await expect(
+        page.getByText("Choose a different track name."),
+      ).toBeVisible();
+      await expect(page.getByLabel("Your track name")).toBeFocused();
+      await expect(page.getByLabel("Chapter 1", { exact: true })).toHaveValue(
+        "The Basics",
+      );
+      expect(
+        await page.evaluate(() => document.documentElement.scrollWidth),
+      ).toBe(width);
+    },
+  );
+}
