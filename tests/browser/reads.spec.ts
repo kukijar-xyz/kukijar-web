@@ -80,3 +80,32 @@ for (const width of [390, 1280]) {
     },
   );
 }
+
+test("mobile host decisions share a row and retain full touch targets", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/reads/thinking-in-systems?host=requests");
+  const request = page.locator(".host-list article").first();
+  await expect(
+    request.getByRole("heading", { name: "Their answer" }),
+  ).toBeVisible();
+  const approve = await request
+    .getByRole("button", { name: "Approve" })
+    .boundingBox();
+  const decline = await request
+    .getByRole("button", { name: "Decline" })
+    .boundingBox();
+  expect(approve?.height).toBe(48);
+  expect(decline).toMatchObject({
+    width: approve?.width,
+    height: 48,
+    y: approve?.y,
+  });
+  expect(approve?.width).toBeGreaterThan(150);
+});

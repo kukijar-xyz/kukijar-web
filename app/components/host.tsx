@@ -142,7 +142,7 @@ function Requests({ read }: { read: Read }) {
         return (
           <article key={q.user_id}>
             <header>
-              <Avatar person={q} tint />
+              <Avatar person={q} />
               <Link to={"/@" + q.handle}>
                 {q.name}
                 <small>
@@ -151,7 +151,10 @@ function Requests({ read }: { read: Read }) {
               </Link>
               {q.again && <b>Asked again</b>}
             </header>
-            <h4>{read.question}</h4>
+            <h4>
+              <span>{read.question}</span>
+              <span>Their answer</span>
+            </h4>
             <p>{q.answer}</p>
             <small>Track name: {q.track_name}</small>
             {q.again && (
@@ -208,7 +211,7 @@ function Members({ read }: { read: Read }) {
       <section>
         {read.people?.map((p) => (
           <header key={p.user_id}>
-            <Avatar person={p} tint />
+            <Avatar person={p} />
             <Link to={"/@" + p.handle}>
               {p.name}
               {p.host && (

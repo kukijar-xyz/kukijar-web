@@ -45,9 +45,13 @@ const demo = process.env.KUKIJAR_MOCK === "1";
 let theme = "system";
 const seen = [];
 const drafts = new Map();
-const handleDemo = demo
-  ? createDemo({ person, author, track, post, drafts })
-  : null;
+const handleDemo = createDemo({
+  person,
+  author,
+  track,
+  post,
+  drafts: demo ? drafts : new Map(),
+});
 createServer(async (req, res) => {
   const u = new URL(req.url, "http://127.0.0.1:9198");
   const path = u.pathname;
@@ -103,7 +107,8 @@ createServer(async (req, res) => {
     body: raw,
   });
   if (
-    handleDemo &&
+    (demo ||
+      (signed && req.method === "GET" && path.startsWith("/api/v1/reads/"))) &&
     (await handleDemo({ req, res, path, url: u, raw, bytes, json, signed }))
   ) {
     return;

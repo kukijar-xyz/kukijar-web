@@ -21,7 +21,7 @@ img.read-cover {
   align-items: center;
   gap: 6px;
   font: 400 14px var(--sans);
-  color: var(--text-body);
+  color: var(--text-secondary);
   min-height: 32px;
 }
 .club-page > .club-back {
@@ -60,7 +60,7 @@ img.read-cover {
   font: 600 12px var(--sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 .club-host {
   display: inline-flex;
@@ -80,6 +80,7 @@ img.read-cover {
 }
 .club-info h1,
 .chapter-page h1 {
+  color: var(--ink);
   margin: 8px 0;
   font: 700 28px/1.14 var(--sans);
   letter-spacing: -0.025em;
@@ -133,7 +134,7 @@ img.read-cover {
 .club-chapters > a > span,
 .club-chapters p,
 .chapter-page > small {
-  color: var(--text-secondary);
+  color: var(--text-muted);
   font: 400 13px var(--sans);
 }
 .club-chapters > a {
@@ -201,6 +202,13 @@ img.read-cover {
   color: var(--text-body);
   font: 400 13px/28px var(--sans);
 }
+.chapter-page header > div {
+  color: var(--text-muted);
+}
+.chapter-page .roadmap-empty h2 {
+  color: var(--ink);
+  font-size: 17px;
+}
 .chapter-page nav {
   position: absolute;
   top: 22px;
@@ -235,10 +243,18 @@ img.read-cover {
     padding: 0 20px;
     margin: 0 -12px;
     border-bottom: 1px solid var(--border);
-    font: 700 16px var(--sans);
+    font: 600 16px var(--sans);
+    background: var(--bg-subtle);
     color: var(--text);
   }
-  .club-back svg {
+  .club-info h1 + p,
+  .chapter-page header p {
+    font-size: 14px;
+  }
+  .club-chapters small {
+    font-size: 12px;
+  }
+  .club-back > svg {
     flex: none;
     width: 22px;
     height: 22px;
