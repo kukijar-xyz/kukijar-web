@@ -356,6 +356,41 @@ test("system theme follows the device while an explicit preference stays fixed",
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });
 
+test("reaction tray supports keyboard selection, cancellation and direct requests", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      httpOnly: true,
+      url: "http://127.0.0.1:5178",
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "React", exact: true });
+  const tray = page.getByRole("menu", { name: "React" });
+  await trigger.focus();
+  await page.keyboard.press("Enter");
+  await expect(tray).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
+  await trigger.click();
+  await page.getByRole("menuitem", { name: "Slop" }).click();
+  await expect(
+    page.getByRole("button", { name: "Send", exact: true }),
+  ).toBeDisabled();
+  await page.getByRole("button", { name: "Cancel reaction" }).click();
+  await trigger.click();
+  const put = page.waitForRequest(
+    (r) =>
+      r.method() === "PUT" && r.url().endsWith("/api/v1/posts/post-1/reaction"),
+  );
+  await page.getByRole("menuitem", { name: "Insightful" }).click();
+  expect((await put).postDataJSON()).toEqual({ kind: "insight", reason: "" });
+  await expect(tray).not.toBeVisible();
+});
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test(`animated dialogs retain keyboard focus and close cleanly (${reducedMotion})`, async ({
     page,
@@ -370,9 +405,13 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       },
       { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
     ]);
-    await page.goto("/");
-    const trigger = page.getByRole("button", { name: "React", exact: true });
-    const dialog = page.getByRole("dialog", { name: "React to this kuki" });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/notifications");
+    const trigger = page.getByRole("button", {
+      name: "Notification settings",
+      exact: true,
+    });
+    const dialog = page.getByRole("dialog", { name: "Notification settings" });
     for (let attempt = 0; attempt < 2; attempt++) {
       await trigger.click();
       await expect(dialog).toBeVisible();

@@ -268,3 +268,108 @@
     line-height: normal;
   }
 }
+.reaction-tray {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 8px 10px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px rgb(var(--shade) / 0.16);
+  z-index: 50;
+  max-width: calc(100vw - 16px);
+}
+.reaction-tray [role="menuitem"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  width: 64px;
+  min-width: 0;
+  cursor: pointer;
+  border-radius: 14px;
+  padding: 6px 0 4px;
+  font: 26px/1.2 var(--sans);
+}
+.reaction-tray [role="menuitem"][data-highlighted] {
+  background: var(--bg-soft);
+  outline: 2px solid var(--ink);
+  outline-offset: -2px;
+}
+.reaction-tray small {
+  font: 600 11px var(--sans);
+  color: var(--text-secondary);
+}
+.reaction-tray [data-kind="slop"] {
+  margin-left: 6px;
+  border-left: 1px solid var(--border);
+}
+[data-kind="sweet"] {
+  --reaction: var(--rx-sweet);
+  --ring: var(--rx-sweet-ring);
+}
+[data-kind="insight"] {
+  --reaction: var(--rx-insight);
+  --ring: var(--rx-insight-ring);
+}
+[data-kind="dope"] {
+  --reaction: var(--rx-dope);
+  --ring: var(--rx-dope-ring);
+}
+[data-kind="learned"] {
+  --reaction: var(--rx-learned);
+  --ring: var(--rx-learned-ring);
+}
+[data-kind="curious"] {
+  --reaction: var(--rx-curious);
+  --ring: var(--rx-curious-ring);
+}
+.reaction-tray [data-selected="true"],
+.post-actions-row .reaction-toggle[data-kind]:not([aria-busy="true"]) {
+  background: var(--reaction, var(--bg-soft));
+}
+.post-actions-row .reaction-toggle[data-kind]:not([aria-busy="true"]) {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--ring, var(--border-strong));
+  border-radius: 50%;
+  padding: 0;
+  font-size: 20px;
+}
+.reaction-reason {
+  order: 10;
+  flex-basis: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.reaction-reason label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.reaction-reason input {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .reaction-tray [role="menuitem"] {
+    width: 46px;
+    min-height: 44px;
+  }
+  .reaction-tray small {
+    display: none;
+  }
+  .post-actions-row button[aria-label="Save kuki"]:not([aria-busy="true"]),
+  .post-actions-row button[aria-label="Unsave kuki"]:not([aria-busy="true"]),
+  .post-actions-row button[aria-label="Share"] {
+    width: 44px;
+    height: 44px;
+    font-size: 0;
+    gap: 0;
+  }
+}

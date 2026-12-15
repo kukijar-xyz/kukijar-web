@@ -1,10 +1,11 @@
+import { ReactionPicker } from "./reaction-picker";
 import { Bookmark, Share, Smile } from "lucide-react";
 import { useState } from "react";
 import { useLocation } from "react-router";
 import { client } from "../api/client";
 import type { PostCardData, Schema } from "../api/types";
 import { useViewer } from "../routes/app";
-import { ApiButton, ApiForm } from "./api-form";
+import { ApiButton } from "./api-form";
 import { FollowButton } from "./follow-button";
 import { PostContent } from "./post-content";
 import {
@@ -12,15 +13,12 @@ import {
   Button,
   Card,
   Chip,
-  Dialog,
   Heading,
   LinkButton,
   Row,
-  Select,
   Stack,
   Status,
   Text,
-  Textarea,
   TextLink,
 } from "./ui";
 export function postPath(post: { id?: string; share_url?: string }) {
@@ -125,84 +123,13 @@ export function ReactBar({
 }) {
   const me = useViewer();
   const [notice, setNotice] = useState("");
-  const kinds = [
-    ["sweet", "🍪 Sweet"],
-    ["insight", "💡 Insightful"],
-    ["dope", "🔥 Dope"],
-    ["curious", "👀 Interesting"],
-    ["learned", "🧠 Learned this"],
-    ["slop", "🗑️ Slop"],
-  ];
   const saved = post.saved;
   return (
     <div className="post-actions">
       <div className="post-actions-row">
         {!post.own &&
           (me ? (
-            <Dialog
-              sheet
-              title="React to this kuki"
-              trigger={
-                <Button variant="ghost">
-                  <Smile size={16} />
-                  {post.reactions?.mine || "React"}
-                </Button>
-              }
-            >
-              <ApiForm
-                submit={(form) =>
-                  client.PUT("/api/v1/posts/{id}/reaction", {
-                    params: { path: { id: post.id! } },
-                    body: {
-                      kind: String(form.get("kind")) as
-                        | "sweet"
-                        | "insight"
-                        | "dope"
-                        | "curious"
-                        | "learned"
-                        | "slop",
-                      reason: String(form.get("reason") || ""),
-                    },
-                  })
-                }
-                success="Reaction saved"
-              >
-                <Stack>
-                  <Select
-                    name="kind"
-                    aria-label="Reaction"
-                    defaultValue={post.reactions?.mine || "sweet"}
-                  >
-                    {kinds.map(([id, label]) => (
-                      <option key={id} value={id}>
-                        {label}
-                      </option>
-                    ))}
-                  </Select>
-                  <Textarea
-                    name="reason"
-                    aria-label="Reason for slop"
-                    placeholder="If marking as slop, explain why. Only the author and moderators see this."
-                  />
-                  <Button type="submit" variant="primary">
-                    Save reaction
-                  </Button>
-                </Stack>
-              </ApiForm>
-              {post.reactions?.mine && (
-                <ApiButton
-                  action={() =>
-                    client.DELETE("/api/v1/posts/{id}/reaction", {
-                      params: { path: { id: post.id! } },
-                    })
-                  }
-                  pending="Removing…"
-                  success="Reaction removed"
-                >
-                  Remove reaction
-                </ApiButton>
-              )}
-            </Dialog>
+            <ReactionPicker id={post.id!} mine={post.reactions?.mine} />
           ) : (
             <LinkButton to="/login" variant="ghost">
               <Smile size={16} />
@@ -258,6 +185,7 @@ export function ReactBar({
         )}
         <Button
           variant="ghost"
+          aria-label="Share"
           onClick={async () => {
             try {
               const url = new URL(postPath(post), location.origin).href;
