@@ -234,35 +234,158 @@ export function createDemo({ person, author, track, post, drafts }) {
       html: "<p><strong>Mistake I made:</strong> I first raised <code>gpu_memory_utilization</code> to 0.98. It crashed the moment a second process touched the GPU.</p>",
     },
   );
-  const read = {
-    slug: "thinking-in-systems",
-    title: "Thinking in Systems",
-    authors: "Donella H. Meadows",
-    starts_on: "2026-12-01",
-    ends_on: "2027-02-01",
-    pace_days: 7,
-    cap: 8,
-    members: 3,
-    current: 1,
-    chapters: 1,
-    state: "host",
-    host: person,
-    track,
-    question: "What would you like to understand?",
-    chapter_list: [
-      {
-        id: "chapter-1",
-        n: 1,
-        title: "The Basics",
-        opens_on: "2026-12-01",
-        open: true,
-        kukis: 1,
-        readers: 3,
-      },
-    ],
-    people: [{ ...person, user_id: person.id, track, host: true }],
-    requests: [],
+  const offsetDate = (start, days) =>
+    new Date(Date.parse(start) + days * 86400000).toISOString().slice(0, 10);
+  const reads = [];
+  function schedule(book, chapters) {
+    book.chapters = chapters.length;
+    book.ends_on = offsetDate(
+      book.starts_on,
+      book.pace_days * chapters.length - 1,
+    );
+    book.chapter_list = chapters.map(({ title, id }, index) => ({
+      id: id || ulid(),
+      n: index + 1,
+      title,
+      opens_on: offsetDate(book.starts_on, index * book.pace_days),
+      open: book.ended || index < book.current,
+    }));
+    if (book.track) {
+      roadmaps.set(book.track.id, {
+        version: 1,
+        club: true,
+        steps: book.chapter_list.map((c) => ({
+          id: c.id,
+          title: c.title,
+          position: c.n,
+          open: c.open,
+          kukis: [],
+        })),
+      });
+    }
+  }
+  function hostRead(details, chapters, trackName, topics = []) {
+    const clubTrack = {
+      id: ulid(),
+      slug: details.slug,
+      title: trackName,
+      status: "active",
+      topics,
+    };
+    tracks.push(clubTrack);
+    const book = {
+      ...details,
+      host: person,
+      track: clubTrack,
+      state: "host",
+      members: 1,
+      cap: 8,
+      people: [{ ...person, user_id: person.id, track: clubTrack, host: true }],
+      requests: [],
+    };
+    schedule(book, chapters);
+    reads.push(book);
+    return book;
+  }
+  const read = hostRead(
+    {
+      slug: "thinking-in-systems",
+      title: "Thinking in Systems",
+      authors: "Donella H. Meadows",
+      starts_on: "2026-12-01",
+      pace_days: 7,
+      current: 3,
+      question: "What would you like to understand?",
+    },
+    [
+      "The Basics",
+      "A Brief Visit to the Systems Zoo",
+      "Why Systems Work So Well",
+      "Why Systems Surprise Us",
+      "System Traps and Opportunities",
+      "Leverage Points",
+      "Living in a World of Systems",
+    ].map((title) => ({ title })),
+    "Reading Thinking in Systems",
+  );
+  read.requests = [
+    {
+      ...author,
+      user_id: "tom",
+      at: "2026-12-14",
+      answer: "I want to understand feedback loops in our team.",
+      track_name: "Systems at work",
+    },
+    {
+      ...orkan,
+      user_id: "orkan",
+      at: "2026-12-15",
+      again: true,
+      answer: "I’ve caught up on the first three chapters.",
+      track_name: "Systems notes",
+    },
+  ];
+  const publicBook = {
+    slug: "designing-data-intensive-applications",
+    title: "Designing Data-Intensive Applications",
+    authors: "2nd edition · Martin Kleppmann and Chris Riccomini",
+    host: author,
+    starts_on: "2026-01-11",
+    pace_days: 14,
+    current: 6,
+    members: 15,
+    cap: 30,
+    state: "none",
+    question: "What do you want to get out of this book?",
   };
+  schedule(
+    publicBook,
+    [
+      "Trade-Offs in Data Systems Architecture",
+      "Defining Nonfunctional Requirements",
+      "Data Models and Query Languages",
+      "Storage and Retrieval",
+      "Encoding and Evolution",
+      "Replication",
+      "Sharding",
+      "Transactions",
+      "The Trouble with Distributed Systems",
+      "Consistency and Consensus",
+      "Batch Processing",
+      "Stream Processing",
+      "A Philosophy of Streaming",
+      "The Future of Data Systems",
+    ].map((title) => ({ title })),
+  );
+  reads.push(publicBook);
+  posts.set("replication-note", {
+    ...post,
+    id: "replication-note",
+    author,
+    track: { id: "replication", title: "Reading DDIA", slug: "reading-ddia" },
+    step_id: publicBook.chapter_list[5].id,
+    title: "",
+    html: "<p>Read-your-writes finally clicked. Route the write, then route your own read to the leader.</p>",
+  });
+  function summary(book, signed) {
+    return {
+      slug: book.slug,
+      title: book.title,
+      authors: book.authors,
+      host: book.host,
+      starts_on: book.starts_on,
+      ends_on: book.ends_on,
+      current: book.current,
+      chapters: book.chapters,
+      pace_days: book.pace_days,
+      cap: book.cap,
+      members: book.members,
+      cover_url: book.cover_url,
+      ended: book.ended,
+      state: signed ? book.state : book.ended ? "closed" : "none",
+    };
+  }
+
   const invites = [
     {
       code: "sample",
@@ -617,7 +740,11 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
       if (trackMatch[2] === "steps") {
-        json({ club: false, selected: "", steps: plan?.steps || [] });
+        json({
+          club: plan?.club ?? false,
+          selected: "",
+          steps: plan?.steps.filter((step) => step.open !== false) || [],
+        });
         return true;
       }
       if (trackMatch[2] === "roadmap") {
@@ -694,6 +821,9 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (item) {
         json({
           track: item,
+          club: reads
+            .map(({ slug, title, track }) => ({ slug, title, id: track?.id }))
+            .find((club) => club.id === item.id),
           owner: person,
           is_owner: signed,
           followers: signed ? 2 : null,
@@ -705,36 +835,185 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
     }
-    if (path === "/api/v1/reads") {
-      if (method === "GET") {
-        json({ soon: [], underway: [read] });
+    if (path.startsWith("/api/v1/books/")) {
+      const isbn = path.split("/").pop().replace(/[ -]/g, "");
+      if (isbn === "9781603580557") {
+        json({
+          isbn,
+          title: read.title,
+          authors: read.authors,
+          chapters: read.chapter_list.map((c) => c.title),
+        });
       } else {
         json(
           {
             error: {
-              code: "invalid",
               message:
-                "Creating a read is not mocked yet; open the sample read instead.",
+                "Book not found. Try 9781603580557 in the demo or enter the details below.",
             },
           },
-          422,
+          404,
         );
       }
       return true;
     }
-    if (path === "/api/v1/reads/thinking-in-systems") {
-      json(read);
+    if (path === "/api/v1/reads") {
+      if (method === "GET") {
+        const list = reads
+          .filter((r) => !r.ended)
+          .map((r) => summary(r, signed));
+        json({
+          soon: list.filter((r) => !r.current),
+          underway: list.filter((r) => r.current),
+        });
+        return true;
+      }
+      const form = await new Request("http://127.0.0.1/reads", {
+        method: "POST",
+        headers: { "content-type": req.headers["content-type"] },
+        body: bytes,
+      }).formData();
+      const chapters = form
+        .getAll("chapters")
+        .map((title) => ({ title: title.trim() }))
+        .filter((c) => c.title);
+      if (!chapters.length) {
+        json({ error: { message: "Add a chapter." } }, 422);
+        return true;
+      }
+      const cover = form.get("cover");
+      let cover_url = null;
+      if (cover?.size) {
+        const id = ulid();
+        images.set(id, {
+          type: cover.type,
+          bytes: Buffer.from(await cover.arrayBuffer()),
+        });
+        cover_url = "/media/demo/" + id;
+      }
+      const starts_on = form.get("starts_on");
+      json(
+        hostRead(
+          {
+            slug: ulid().toLowerCase(),
+            title: form.get("title"),
+            authors: form.get("authors"),
+            question: form.get("question"),
+            cover_url,
+            starts_on,
+            current: Date.parse(starts_on) <= Date.now() ? 1 : 0,
+            pace_days: Number(form.get("pace_days")),
+          },
+          chapters,
+          form.get("track_name"),
+          form.getAll("topics"),
+        ),
+        201,
+      );
       return true;
     }
-    if (path === "/api/v1/reads/thinking-in-systems/chapters/1") {
-      json({
-        read,
-        chapter: read.chapter_list[0],
-        items: [...posts.values()].filter(
-          (p) => p.track.id === track.id && !p.deleted,
-        ),
-        step_id: "step-1",
+    if (path.startsWith("/api/v1/reads/")) {
+      const [slug, section, id, decision] = path
+        .slice("/api/v1/reads/".length)
+        .split("/");
+      const book = reads.find((r) => r.slug === slug);
+      if (!book) {
+        json({ error: { message: "Read not found." } }, 404);
+        return true;
+      }
+      const host = signed && book.state === "host";
+      if (method !== "GET") {
+        if (
+          section === "requests" &&
+          !id &&
+          book.state === "none" &&
+          !book.ended
+        ) {
+          book.state = "pending";
+        } else if (!host) {
+          json({ error: { message: "Only the host can do that." } }, 403);
+          return true;
+        } else if (section === "end") {
+          book.ended = true;
+          book.requests = [];
+          schedule(book, book.chapter_list);
+        } else if (section === "chapters") {
+          if (
+            book.chapter_list.some(
+              (c, i) => c.open && body.chapters[i]?.id !== c.id,
+            )
+          ) {
+            json({ error: { message: "Open chapters cannot move." } }, 422);
+            return true;
+          }
+          schedule(book, body.chapters);
+        } else if (section === "requests" && id) {
+          const request = book.requests.find((q) => q.user_id === id);
+          if (
+            !request ||
+            (decision === "approve" && book.members >= book.cap)
+          ) {
+            json(
+              { error: { message: "Request unavailable or read full." } },
+              422,
+            );
+            return true;
+          }
+          if (decision === "approve") {
+            const { name, handle, color, user_id, track_name } = request;
+            book.people.push({
+              name,
+              handle,
+              color,
+              user_id,
+              joined_at: new Date().toISOString(),
+              track: { title: track_name },
+            });
+            book.members++;
+          }
+          book.requests = book.requests.filter((q) => q !== request);
+        } else if (section === "members" && id) {
+          book.people = book.people.filter((p) => p.host || p.user_id !== id);
+          book.members = book.people.length;
+        }
+      }
+      const itemsFor = (c) =>
+        [...posts.values()].filter((p) => !p.deleted && p.step_id === c.id);
+      const chapter_list = book.chapter_list.map((c) => {
+        const items = itemsFor(c);
+        return {
+          ...c,
+          kukis: items.length,
+          readers: new Set(items.map((p) => p.author?.handle)).size,
+        };
       });
+      const info = {
+        ...summary(book, signed),
+        question: book.question,
+        chapter_list,
+        track: host ? book.track : null,
+      };
+      if (section === "chapters" && id) {
+        const chapter = chapter_list[Number(id) - 1];
+        if (!chapter) {
+          json({ error: { message: "Chapter not found." } }, 404);
+          return true;
+        }
+        json({
+          read: info,
+          chapter,
+          prev_chapter: chapter_list[chapter.n - 2],
+          next_chapter: chapter_list[chapter.n],
+          items: itemsFor(chapter),
+          step_id: host && chapter.open ? chapter.id : "",
+        });
+      } else {
+        json(
+          host
+            ? { ...info, requests: book.requests, people: book.people }
+            : info,
+        );
+      }
       return true;
     }
     if (path === "/api/v1/me/slop-reasons") {

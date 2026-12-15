@@ -89,6 +89,7 @@ export function Shell({
   ];
   const active = (to: string) =>
     pathname === to ||
+    (to === "/reads" && pathname.startsWith("/reads/")) ||
     (to === "/explore" && pathname.startsWith("/t/")) ||
     (to === "/@" + me?.handle &&
       ["/drafts", "/saved", "/tracks/new"].includes(pathname));

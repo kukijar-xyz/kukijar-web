@@ -13,6 +13,8 @@ The React implementation assumes these additions. Fixtures will exercise them un
 - Accept `theme` on PATCH /api/v1/me and include it in the response.
 - GET /api/v1/posts/{id} should describe a deleted post with its owner/track context, or provide a documented tombstone endpoint; the current API returns 404, preventing the old deleted-link view.
 
+- Return optional `club` with `slug` and `title` on GET /api/v1/users/{handle}/tracks/{slug} for the link back to the read and club-managed controls.
+
 Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
 
 Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.
