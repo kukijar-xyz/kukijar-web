@@ -3,6 +3,7 @@ import { createDemo } from "./demo.mjs";
 import { setTimeout } from "node:timers/promises";
 import { URL } from "node:url";
 import { createServer } from "node:http";
+
 const person = {
   id: "user-ada",
   handle: "ada",
@@ -10,12 +11,14 @@ const person = {
   color: "violet",
   photo_url: null,
 };
+
 const author = {
   handle: "tom",
   name: "Tomás Ruiz",
   color: "teal",
   photo_url: null,
 };
+
 const track = {
   id: "track-1",
   slug: "learning-topology",
@@ -24,6 +27,7 @@ const track = {
   topics: ["Mathematics"],
   status: "active",
 };
+
 const post = {
   id: "post-1",
   title: "A different way to see a circle",
@@ -41,10 +45,15 @@ const post = {
   },
   share_url: "http://127.0.0.1:5178/p/post-1",
 };
+
 const demo = process.env.KUKIJAR_MOCK === "1";
+
 let theme = "system";
+
 const seen = [];
+
 const drafts = new Map();
+
 const handleDemo = createDemo({
   person,
   author,
@@ -52,6 +61,7 @@ const handleDemo = createDemo({
   post,
   drafts: demo ? drafts : new Map(),
 });
+
 createServer(async (req, res) => {
   const u = new URL(req.url, "http://127.0.0.1:9198");
   const path = u.pathname;
@@ -72,12 +82,16 @@ createServer(async (req, res) => {
   };
   if (path === "/healthz") {
     res.end("ok");
+
     return;
   }
+
   if (path === "/__requests") {
     json(seen);
+
     return;
   }
+
   if (demo) {
     const delay = Math.min(
       10000,
@@ -86,6 +100,7 @@ createServer(async (req, res) => {
     if (delay) {
       await setTimeout(delay);
     }
+
     if (process.env.MOCK_FAIL_WRITES === "1" && req.method !== "GET") {
       json(
         {
@@ -96,9 +111,11 @@ createServer(async (req, res) => {
         },
         503,
       );
+
       return;
     }
   }
+
   seen.push({
     path,
     method: req.method,
@@ -113,11 +130,14 @@ createServer(async (req, res) => {
   ) {
     return;
   }
+
   if (path === "/api/v1/me") {
     if (!signed) {
       json({ error: { code: "unauthorized", message: "Sign in first." } }, 401);
+
       return;
     }
+
     if (req.method === "PATCH") {
       const body = JSON.parse(raw || "{}");
       theme = body.theme || theme;
@@ -125,6 +145,7 @@ createServer(async (req, res) => {
         Object.assign(person, body);
       }
     }
+
     json({
       ...person,
       bio: person.bio || "Learning in public.",
@@ -150,22 +171,30 @@ createServer(async (req, res) => {
         new_tracks: true,
       },
     });
+
     return;
   }
+
   if (path === "/api/v1/topics") {
     json({
       topics: [{ slug: "mathematics", name: "Mathematics", learners: 14 }],
     });
+
     return;
   }
+
   if (path === "/api/v1/colors") {
     json({ colors: ["violet", "teal", "orange", "blue", "pink", "green"] });
+
     return;
   }
+
   if (path === "/api/v1/me/following") {
     json({ tracks: [{ ...track, owner: author }] });
+
     return;
   }
+
   if (
     ["/api/v1/feed", "/api/v1/feed/public", "/api/v1/me/saved"].includes(path)
   ) {
@@ -182,8 +211,10 @@ createServer(async (req, res) => {
             ]
           : [],
     });
+
     return;
   }
+
   if (path === "/api/v1/explore") {
     json({
       sort: u.searchParams.get("sort") || "consistent",
@@ -201,8 +232,10 @@ createServer(async (req, res) => {
         },
       ],
     });
+
     return;
   }
+
   if (path === "/api/v1/users/ada" || path === "/api/v1/users/tom") {
     const p = path.endsWith("ada") ? person : author;
     json({
@@ -212,8 +245,10 @@ createServer(async (req, res) => {
       tracks: [{ ...track, latest_html: post.html }],
       follow: { all: false, tracks: [] },
     });
+
     return;
   }
+
   if (path.match(/^\/api\/v1\/users\/[^/]+\/tracks\/[^/]+$/)) {
     json({
       track,
@@ -223,8 +258,10 @@ createServer(async (req, res) => {
       followers: signed && path.includes("/ada/") ? 2 : null,
       items: [post],
     });
+
     return;
   }
+
   if (path === "/api/v1/users/tom/tracks/learning-topology/roadmap") {
     json({
       version: 1,
@@ -237,8 +274,10 @@ createServer(async (req, res) => {
         },
       ],
     });
+
     return;
   }
+
   if (path === "/api/v1/posts/blocks") {
     json({
       ...post,
@@ -258,8 +297,10 @@ createServer(async (req, res) => {
         },
       ],
     });
+
     return;
   }
+
   if (path === "/api/v1/posts/post-1") {
     json({
       ...post,
@@ -293,8 +334,10 @@ createServer(async (req, res) => {
       prev: null,
       next: null,
     });
+
     return;
   }
+
   if (path === "/api/v1/notifications") {
     json({
       items: [
@@ -315,8 +358,10 @@ createServer(async (req, res) => {
       ],
       settings: { reactions: true, follows: true, new_tracks: true },
     });
+
     return;
   }
+
   if (path === "/api/v1/invites/example") {
     json({
       code: "example",
@@ -324,12 +369,16 @@ createServer(async (req, res) => {
       note: "Come read together.",
       state: "valid",
     });
+
     return;
   }
+
   if (path === "/api/v1/invites") {
     json({ left: 2, probation: false, invites: [] });
+
     return;
   }
+
   const draftMatch = path.match(/^\/api\/v1\/drafts\/([^/]+)(\/post)?$/);
   if (draftMatch && signed) {
     const id = draftMatch[1];
@@ -341,8 +390,10 @@ createServer(async (req, res) => {
           { error: { code: "conflict", message: "Draft changed elsewhere." } },
           409,
         );
+
         return;
       }
+
       const revision = (draft?.revision || 0) + 1;
       drafts.set(id, {
         ...body,
@@ -352,25 +403,33 @@ createServer(async (req, res) => {
         updated_at: new Date().toISOString(),
       });
       json({ revision });
+
       return;
     }
+
     if (req.method === "POST" && draftMatch[2]) {
       if (!draft || body.revision !== draft.revision) {
         json(
           { error: { code: "conflict", message: "Save before posting." } },
           409,
         );
+
         return;
       }
+
       drafts.set(id, { ...draft, status: "posted", post_id: "post-1" });
       json({ id: "post-1" }, 201);
+
       return;
     }
+
     if (draft) {
       json(draft);
+
       return;
     }
   }
+
   if (path === "/api/v1/drafts") {
     json({
       drafts: demo
@@ -389,16 +448,22 @@ createServer(async (req, res) => {
             }))
         : [],
     });
+
     return;
   }
+
   if (path === "/api/v1/reads") {
     json({ soon: [], underway: [] });
+
     return;
   }
+
   if (path === "/api/v1/me/hosting") {
     json({ may_host: true, cap: 8 });
+
     return;
   }
+
   if (path === "/api/v1/search") {
     const filter = u.searchParams.get("type");
     const match = u.searchParams.get("q") === "topology";
@@ -419,21 +484,29 @@ createServer(async (req, res) => {
           : [],
       suggest: [{ name: "topology", slug: "topology" }],
     });
+
     return;
   }
+
   if (path === "/api/v1/auth/refresh") {
     json({ token: "fixture-session", onboarded: true });
+
     return;
   }
+
   if (path.includes("/steps")) {
     json({ club: false, selected: "", steps: [] });
+
     return;
   }
+
   if (req.method !== "GET") {
     if (!signed) {
       json({ error: { code: "unauthorized", message: "Sign in first." } }, 401);
+
       return;
     }
+
     if (demo) {
       json(
         {
@@ -444,10 +517,14 @@ createServer(async (req, res) => {
         },
         501,
       );
+
       return;
     }
+
     json({ revision: 1, saved_at: "2026-12-15T12:00:00Z" });
+
     return;
   }
+
   json({ error: { code: "not_found", message: "Not found." } }, 404);
 }).listen(Number(process.env.MOCK_API_PORT || 9198), "127.0.0.1");

@@ -6,10 +6,12 @@ import {
   timezone,
   apiOrigin,
 } from "../app/api/http.server";
+
 afterEach(() => {
   delete process.env.APP_URL;
   delete process.env.GO_API_URL;
 });
+
 describe("request boundaries", () => {
   it("rejects missing, null and foreign origins", () => {
     process.env.APP_URL = "https://kukijar.test";

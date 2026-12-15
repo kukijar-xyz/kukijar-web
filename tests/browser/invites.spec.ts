@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+
 test("invitation keeps the return path for both OAuth providers", async ({
   page,
 }) => {

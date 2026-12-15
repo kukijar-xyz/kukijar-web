@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { renderReference } from "./design-reference";
 import AxeBuilder from "@axe-core/playwright";
+
 for (const width of [390, 1280]) {
   for (const theme of ["light", "dark"] as const) {
     test(`public feed ${width}px ${theme}`, async ({ page }) => {
@@ -28,6 +29,7 @@ for (const width of [390, 1280]) {
     });
   }
 }
+
 test("plain reading works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -43,6 +45,7 @@ test("plain reading works without JavaScript", async ({ browser }) => {
   ).toBeVisible();
   await context.close();
 });
+
 test("buttons call their exact API while credentials stay server-side", async ({
   page,
   request,
@@ -396,6 +399,7 @@ test("reaction tray supports keyboard selection, cancellation and direct request
   expect((await put).postDataJSON()).toEqual({ kind: "insight", reason: "" });
   await expect(tray).not.toBeVisible();
 });
+
 for (const reducedMotion of ["no-preference", "reduce"] as const) {
   test(`animated dialogs retain keyboard focus and close cleanly (${reducedMotion})`, async ({
     page,
@@ -423,6 +427,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       if (reducedMotion === "reduce") {
         await expect(dialog).toHaveCSS("transform", "none");
       }
+
       await expect(
         dialog.getByRole("switch", { name: "Reactions to my kukis" }),
       ).toBeFocused();

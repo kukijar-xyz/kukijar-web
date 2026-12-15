@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+
 for (const width of [390, 1280]) {
   test(`profile keeps its header, private tabs and track actions at ${width}px`, async ({
     page,
@@ -43,6 +44,7 @@ for (const width of [390, 1280]) {
           await expect(card).toHaveCSS("height", "180px");
         }
       }
+
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
       ).toBeLessThanOrEqual(width);

@@ -49,8 +49,10 @@ test("editing a published kuki preserves its chunks and never creates a draft", 
         status: 422,
         json: { error: { code: "invalid", message: "Please try again." } },
       });
+
       return;
     }
+
     await route.fulfill({ json: { id: "post-1" } });
   });
   const save = page.getByRole("button", { name: "Save changes" });

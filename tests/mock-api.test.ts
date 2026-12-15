@@ -8,6 +8,7 @@ function demo() {
   const track = { id: "track-1", title: "Topology" };
   const post = { id: "post-1", track, reactions: {}, html: "<p>Example</p>" };
   const handler = createDemo({ person, author: person, track, post, drafts });
+
   return {
     drafts,
     call: async (method: string, path: string, body = {}) => {
@@ -23,10 +24,12 @@ function demo() {
           response = { body, status };
         },
       });
+
       return { handled, ...response };
     },
   };
 }
+
 describe("local demo state", () => {
   it("publishes the saved draft and serves the created post", async () => {
     const { drafts, call } = demo();

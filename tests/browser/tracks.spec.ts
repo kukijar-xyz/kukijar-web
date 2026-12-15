@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+
 test.beforeEach(async ({ page }) => {
   const url = "http://127.0.0.1:5178";
   await page.context().addCookies([
@@ -90,6 +91,7 @@ for (const width of [390, 1280]) {
     let requests = 0;
     await page.route("**/api/v1/tracks/track-1/followers", (route) => {
       requests++;
+
       return route.fulfill({
         json: {
           total: 2,
@@ -122,6 +124,7 @@ for (const width of [390, 1280]) {
     expect(requests).toBe(1);
   });
 }
+
 test("A reader can expand a step and open its kuki without owner actions", async ({
   page,
 }) => {

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+
 for (const width of [390, 1280]) {
   test(
     "onboarding previews the profile and checks handles at " + width + "px",

@@ -1,4 +1,5 @@
 import { defineConfig } from "@playwright/test";
+
 export default defineConfig({
   snapshotPathTemplate: "{testDir}/../.visual-output/{arg}{ext}",
   testDir: "tests/browser",

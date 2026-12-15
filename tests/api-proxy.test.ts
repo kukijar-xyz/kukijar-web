@@ -1,7 +1,10 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { loader } from "../app/routes/api";
+
 afterEach(() => vi.unstubAllGlobals());
+
 const args = (request: Request) => ({ request, params: {}, context: {} });
+
 it("forwards the exact API method, path and body with server-only credentials", async () => {
   const upstream = vi.fn().mockResolvedValue(Response.json({ saved: true }));
   vi.stubGlobal("fetch", upstream);
@@ -26,6 +29,7 @@ it("forwards the exact API method, path and body with server-only credentials", 
   expect(await response.text()).toBe('{"saved":true}');
   expect(response.headers.get("cache-control")).toBe("private, no-store");
 });
+
 it("rejects foreign-origin writes and never proxies token endpoints", async () => {
   const upstream = vi.fn();
   vi.stubGlobal("fetch", upstream);
@@ -45,6 +49,7 @@ it("rejects foreign-origin writes and never proxies token endpoints", async () =
   ).toBe(404);
   expect(upstream).not.toHaveBeenCalled();
 });
+
 it("preserves validation errors and reports connection failures", async () => {
   const upstream = vi
     .fn()

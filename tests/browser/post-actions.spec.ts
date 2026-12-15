@@ -89,6 +89,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
         await expect(emoji).not.toHaveCSS("transform", "none");
         await expect(emoji).toHaveCSS("transform", "none");
       }
+
       release();
       await expect(page.getByRole("alert")).toContainText(
         "Try a different reaction.",
@@ -140,6 +141,7 @@ for (const width of [390, 1280]) {
     } else {
       await expect(label).toHaveCSS("white-space", "nowrap");
     }
+
     await expect(menu).toHaveCSS("width", width === 390 ? "319px" : "427px");
   });
 }

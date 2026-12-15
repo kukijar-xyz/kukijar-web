@@ -9,6 +9,7 @@ async function selectText(editor: Locator, text: string) {
       if (start < 0) {
         continue;
       }
+
       const range = document.createRange();
       range.setStart(node, start);
       range.setEnd(node, start + text.length);
@@ -17,6 +18,7 @@ async function selectText(editor: Locator, text: string) {
       selection.removeAllRanges();
       selection.addRange(range);
       document.dispatchEvent(new Event("selectionchange"));
+
       return;
     }
     throw new Error(`Text not found: ${text}`);

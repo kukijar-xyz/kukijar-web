@@ -46,14 +46,16 @@ test("autosaves, reopens and publishes the latest revision", async ({
 });
 
 test("failed saves retain text and can be retried", async ({ page }) => {
-  await page.route("**/api/v1/drafts/*", (route) =>
-    route.request().method() === "PUT"
-      ? route.fulfill({
-          status: 422,
-          json: { error: { message: "Please check your content." } },
-        })
-      : route.continue(),
-  );
+  await page.route("**/api/v1/drafts/*", (route) => {
+    if (route.request().method() === "PUT") {
+      return route.fulfill({
+        status: 422,
+        json: { error: { message: "Please check your content." } },
+      });
+    }
+
+    return route.continue();
+  });
   await page
     .getByRole("textbox", { name: "Chunk text" })
     .fill("Keep this important note.");
@@ -85,16 +87,20 @@ test("a conflict creates a copy without overwriting the original", async ({
   await page.route("**/api/v1/drafts/*", async (route) => {
     if (route.request().method() !== "PUT") {
       await route.continue();
+
       return;
     }
+
     ids.push(new URL(route.request().url()).pathname.split("/").pop()!);
     if (ids.length === 1) {
       await route.fulfill({
         status: 409,
         json: { error: { message: "Conflict" } },
       });
+
       return;
     }
+
     await route.continue();
   });
   await page
@@ -150,8 +156,10 @@ test("a deleted draft is not resurrected by retry or further typing", async ({
   await page.route("**/api/v1/drafts/*", async (route) => {
     if (route.request().method() !== "PUT") {
       await route.continue();
+
       return;
     }
+
     attempts++;
     await route.fulfill({
       status: 410,
@@ -176,14 +184,16 @@ test("a deleted draft is not resurrected by retry or further typing", async ({
 test("leaving offers keep/discard and failed saving stays in the editor", async ({
   page,
 }) => {
-  await page.route("**/api/v1/drafts/*", (route) =>
-    route.request().method() === "PUT"
-      ? route.fulfill({
-          status: 503,
-          json: { error: { message: "Service unavailable" } },
-        })
-      : route.continue(),
-  );
+  await page.route("**/api/v1/drafts/*", (route) => {
+    if (route.request().method() === "PUT") {
+      return route.fulfill({
+        status: 503,
+        json: { error: { message: "Service unavailable" } },
+      });
+    }
+
+    return route.continue();
+  });
   await page
     .getByRole("textbox", { name: "Chunk text" })
     .fill("Do not lose this.");
@@ -203,14 +213,16 @@ test("leaving offers keep/discard and failed saving stays in the editor", async 
 test("reload recovers the unsaved device copy into the actual editor", async ({
   page,
 }) => {
-  await page.route("**/api/v1/drafts/*", (route) =>
-    route.request().method() === "PUT"
-      ? route.fulfill({
-          status: 503,
-          json: { error: { message: "Offline save" } },
-        })
-      : route.continue(),
-  );
+  await page.route("**/api/v1/drafts/*", (route) => {
+    if (route.request().method() === "PUT") {
+      return route.fulfill({
+        status: 503,
+        json: { error: { message: "Offline save" } },
+      });
+    }
+
+    return route.continue();
+  });
   await page
     .getByRole("textbox", { name: "Title", exact: true })
     .fill("Recover me");

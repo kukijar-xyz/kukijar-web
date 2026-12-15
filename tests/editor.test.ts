@@ -11,6 +11,7 @@ import {
 } from "../app/editor/converter";
 import { checkContent } from "../app/editor/content";
 import type { Block } from "../app/editor/content";
+
 const blocks: Block[] = [
   {
     id: "t1",
@@ -30,6 +31,7 @@ const blocks: Block[] = [
   { id: "a4", type: "formula", tex: "\\sum_{i=0}^n i" },
   { id: "a5", type: "diagram", text: "flowchart LR\n A --> B" },
 ];
+
 describe("stored content", () => {
   it("round trips every block through the actual ProseMirror schema", () => {
     const schema = getSchema([textKit, InlineFormula, TextBlock, Attachment]);

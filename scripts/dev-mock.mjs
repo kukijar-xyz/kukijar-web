@@ -8,18 +8,23 @@ const env = {
   GO_API_URL: "http://127.0.0.1:9198",
   APP_URL: "http://127.0.0.1:5173",
 };
+
 const children = [];
+
 let stopping = false;
+
 function stop(code = 0) {
   if (stopping) {
     return;
   }
+
   stopping = true;
   for (const child of children) {
     child.kill("SIGTERM");
   }
   process.exitCode = code;
 }
+
 function start(file, args = []) {
   const child = spawn(process.execPath, [file, ...args], {
     env,
@@ -35,17 +40,24 @@ function start(file, args = []) {
       stop(code || 1);
     }
   });
+
   return child;
 }
+
 process.on("SIGINT", () => stop());
+
 process.on("SIGTERM", () => stop());
+
 const mock = start("mocks/api.mjs");
+
 let ready = false;
+
 for (let attempt = 0; attempt < 50 && !stopping; attempt++) {
   await setTimeout(100);
   if (mock.exitCode !== null) {
     break;
   }
+
   try {
     const response = await fetch(env.GO_API_URL + "/healthz", {
       signal: AbortSignal.timeout(500),
@@ -58,6 +70,7 @@ for (let attempt = 0; attempt < 50 && !stopping; attempt++) {
     break;
   }
 }
+
 if (!ready || stopping) {
   console.error(
     "Couldn't start the mock API on port 9198. Check whether that port is already in use.",

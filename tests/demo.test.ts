@@ -4,7 +4,9 @@ import type { LoaderFunctionArgs } from "react-router";
 
 const request = (url = "http://127.0.0.1:5173/__demo") =>
   ({ request: new Request(url) }) as LoaderFunctionArgs;
+
 afterEach(() => vi.unstubAllEnvs());
+
 describe("local demo entry", () => {
   it("creates only the fake HttpOnly session in explicitly enabled development", () => {
     vi.stubEnv("NODE_ENV", "development");

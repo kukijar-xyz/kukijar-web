@@ -375,6 +375,7 @@ export function createDemo({ person, author, track, post, drafts }) {
   const offsetDate = (start, days) =>
     new Date(Date.parse(start) + days * 86400000).toISOString().slice(0, 10);
   const reads = [];
+
   function schedule(book, chapters) {
     book.chapters = chapters.length;
     book.ends_on = offsetDate(
@@ -402,6 +403,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       });
     }
   }
+
   function hostRead(details, chapters, trackName, topics = []) {
     const clubTrack = {
       id: ulid(),
@@ -423,6 +425,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     };
     schedule(book, chapters);
     reads.push(book);
+
     return book;
   }
   const read = hostRead(
@@ -556,7 +559,15 @@ export function createDemo({ person, author, track, post, drafts }) {
     title: "",
     html: "<p>Read-your-writes finally clicked. Route the write, then route your own read to the leader.</p>",
   });
+
   function summary(book, signed) {
+    let state = "none";
+    if (signed) {
+      state = book.state;
+    } else if (book.ended) {
+      state = "closed";
+    }
+
     return {
       slug: book.slug,
       title: book.title,
@@ -571,7 +582,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       members: book.members,
       cover_url: book.cover_url,
       ended: book.ended,
-      state: signed ? book.state : book.ended ? "closed" : "none",
+      state,
     };
   }
 
@@ -622,17 +633,22 @@ export function createDemo({ person, author, track, post, drafts }) {
           if (block.type === "picture" && images.has(block.image_id)) {
             return `<img src="/media/demo/${block.image_id}" alt="${escape(block.alt)}">`;
           }
+
           if (block.type === "formula") {
             return `<div class="math display">${escape(block.tex)}</div>`;
           }
+
           if (block.type === "diagram" || block.type === "code") {
             const lang = block.type === "diagram" ? "mermaid" : block.lang;
+
             return `<div class="code" data-lang="${escape(lang)}"><pre><code>${escape(block.text)}</code></pre></div>`;
           }
+
           return `<p>${escape(block.md || block.text || "")}</p>`;
         })
         .join(""),
     }));
+
   function profileTrack(t) {
     const items = [...posts.values()]
       .filter((p) => !p.deleted && p.track.id === t.id)
@@ -642,6 +658,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         Math.floor((Date.now() - Date.parse(p.created_at)) / 604800000),
       )
       .filter((week) => week >= 0 && week < 12);
+
     return {
       ...t,
       club: t.club || !!roadmaps.get(t.id)?.club,
@@ -657,25 +674,34 @@ export function createDemo({ person, author, track, post, drafts }) {
     follows: true,
     new_tracks: true,
   };
+
   return async ({ req, res, path, url, raw, bytes, json, signed }) => {
     const method = req.method;
-    const body =
-      raw && req.headers["content-type"]?.includes("application/json")
-        ? JSON.parse(raw)
-        : {};
+
+    let body;
+    if (raw && req.headers["content-type"]?.includes("application/json")) {
+      body = JSON.parse(raw);
+    } else {
+      body = {};
+    }
+
     if (path.startsWith("/media/demo/")) {
       const image = images.get(path.split("/").pop());
       if (!image) {
         json({ error: { message: "Picture not found" } }, 404);
+
         return true;
       }
+
       res.writeHead(200, {
         "content-type": image.type,
         "cache-control": "no-store",
       });
       res.end(image.bytes);
+
       return true;
     }
+
     if (path === "/api/v1/images" && method === "POST" && signed) {
       const form = await new Request("http://127.0.0.1/upload", {
         method: "POST",
@@ -685,28 +711,36 @@ export function createDemo({ person, author, track, post, drafts }) {
       const file = form.get("image");
       if (!file || typeof file === "string") {
         json({ error: { message: "Choose a picture." } }, 422);
+
         return true;
       }
+
       const id = ulid();
       images.set(id, {
         type: file.type,
         bytes: Buffer.from(await file.arrayBuffer()),
       });
       json({ id, url: `/media/demo/${id}` }, 201);
+
       return true;
     }
+
     if (method !== "GET" && !signed) {
       return false;
     }
+
     const following = otherTracks.filter((t) => followed.has(t.id));
     if (path === "/api/v1/follow-prompts/cuda" && method === "POST") {
       showPrompt = false;
       if (body.add) {
         followed.add(cuda.id);
       }
+
       json({});
+
       return true;
     }
+
     const follow = otherTracks.find(
       (t) => path === "/api/v1/tracks/" + t.id + "/follow",
     );
@@ -715,12 +749,16 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (method === "PUT") {
         followed.add(follow.id);
       }
+
       if (method === "DELETE") {
         followed.delete(follow.id);
       }
+
       json({});
+
       return true;
     }
+
     for (const topic of otherTracks) {
       const profile = "/api/v1/users/" + topic.owner.handle;
       const owned = otherTracks.filter(
@@ -732,6 +770,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         } else {
           followAll.delete(topic.owner.handle);
         }
+
         for (const t of owned) {
           if (body.all || body.tracks?.includes(t.id)) {
             followed.add(t.id);
@@ -740,8 +779,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           }
         }
         json({});
+
         return true;
       }
+
       if (path === profile) {
         json({
           ...topic.owner,
@@ -756,8 +797,10 @@ export function createDemo({ person, author, track, post, drafts }) {
               }
             : undefined,
         });
+
         return true;
       }
+
       if (path === profile + "/tracks/" + topic.slug) {
         json({
           track: topic,
@@ -768,13 +811,16 @@ export function createDemo({ person, author, track, post, drafts }) {
             (p) => p.track.id === topic.id && !p.deleted,
           ),
         });
+
         return true;
       }
     }
     if (path === "/api/v1/me/following") {
       json({ tracks: following });
+
       return true;
     }
+
     if (path === "/api/v1/users/ada") {
       json({
         ...person,
@@ -785,8 +831,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         tracks: tracks.map(profileTrack),
         follow: { all: false, tracks: [] },
       });
+
       return true;
     }
+
     if (
       ["/api/v1/feed", "/api/v1/feed/public", "/api/v1/me/saved"].includes(path)
     ) {
@@ -796,21 +844,28 @@ export function createDemo({ person, author, track, post, drafts }) {
           if (p.deleted) {
             return false;
           }
+
           if (path === "/api/v1/me/saved") {
             return p.saved;
           }
+
           if (path === "/api/v1/feed/public") {
             return true;
           }
-          return filter
-            ? p.track.id === filter
-            : p.own || followed.has(p.track.id);
+
+          if (filter) {
+            return p.track.id === filter;
+          }
+
+          return p.own || followed.has(p.track.id);
         })
-        .sort((a, b) =>
-          path === "/api/v1/me/saved"
-            ? Date.parse(b.saved_at) - Date.parse(a.saved_at)
-            : Date.parse(b.created_at) - Date.parse(a.created_at),
-        );
+        .sort((a, b) => {
+          if (path === "/api/v1/me/saved") {
+            return Date.parse(b.saved_at) - Date.parse(a.saved_at);
+          }
+
+          return Date.parse(b.created_at) - Date.parse(a.created_at);
+        });
       json({
         items,
         following,
@@ -819,13 +874,17 @@ export function createDemo({ person, author, track, post, drafts }) {
             ? [{ track: cuda, owner: orkan }]
             : [],
       });
+
       return true;
     }
+
     if (path === "/api/v1/posts/folded/review" && method === "POST") {
       res.writeHead(204);
       res.end();
+
       return true;
     }
+
     const postMatch = path.match(
       /^\/api\/v1\/posts\/([^/]+)(?:\/(save|reaction|restore))?$/,
     );
@@ -837,8 +896,10 @@ export function createDemo({ person, author, track, post, drafts }) {
             { error: { message: "Only the author can edit this kuki." } },
             403,
           );
+
           return true;
         }
+
         const chunks = renderChunks(body.content);
         Object.assign(item, {
           chunks,
@@ -850,21 +911,27 @@ export function createDemo({ person, author, track, post, drafts }) {
           updated_at: new Date().toISOString(),
         });
         json({ id: item.id });
+
         return true;
       }
+
       if (postMatch[2] === "save") {
         item.saved = method === "PUT";
         item.saved_at = item.saved ? ago(0) : undefined;
       }
+
       if (postMatch[2] === "reaction") {
         item.reactions.mine = method === "DELETE" ? null : body.kind;
       }
+
       if (postMatch[2] === "restore") {
         item.deleted = false;
       }
+
       if (method === "DELETE" && !postMatch[2]) {
         item.deleted = true;
       }
+
       json({
         ...item,
         own: signed && item.own,
@@ -883,8 +950,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           signed && item.own && item.folded ? reasons.get(item.id) : undefined,
         following: followed.has(item.track.id),
       });
+
       return true;
     }
+
     const draftMatch = path.match(
       /^\/api\/v1\/drafts\/([^/]+)(?:\/(post|discard|restore))?$/,
     );
@@ -896,34 +965,46 @@ export function createDemo({ person, author, track, post, drafts }) {
           { error: { code: "gone", message: "This draft was discarded." } },
           410,
         );
+
         return true;
       }
+
       if (method === "DELETE" && draft) {
         draft.status = "trashed";
         json({});
+
         return true;
       }
+
       if (draftMatch[2] === "restore" && draft) {
         draft.status = "editing";
         json({});
+
         return true;
       }
+
       if (draftMatch[2] === "discard") {
         drafts.set(id, { ...draft, status: "discarded" });
         json({});
+
         return true;
       }
+
       if (method === "GET" && draft?.status === "trashed") {
         json(
           { error: { code: "not_found", message: "Draft is in the trash." } },
           404,
         );
+
         return true;
       }
+
       if (signed && method === "GET" && draft?.status === "editing") {
         json({ ...draft, image_urls: imageUrls(draft.content.chunks) });
+
         return true;
       }
+
       if (
         draftMatch[2] === "post" &&
         draft &&
@@ -950,9 +1031,11 @@ export function createDemo({ person, author, track, post, drafts }) {
         posts.set(postId, item);
         Object.assign(draft, { status: "posted", post_id: postId });
         json({ id: postId }, 201);
+
         return true;
       }
     }
+
     if (path === "/api/v1/tracks" && method === "POST") {
       let slug = body.slug || "track";
       if (!body.slug) {
@@ -961,6 +1044,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           slug = "track-" + suffix++;
         }
       }
+
       if (tracks.some((t) => t.slug === slug)) {
         json(
           {
@@ -972,13 +1056,17 @@ export function createDemo({ person, author, track, post, drafts }) {
           },
           422,
         );
+
         return true;
       }
+
       const item = { ...body, slug, id: ulid(), status: "active" };
       tracks.push(item);
       json(item, 201);
+
       return true;
     }
+
     const check = path.match(
       /^\/api\/v1\/tracks\/([^/]+)\/roadmap\/steps\/([^/]+)\/check$/,
     );
@@ -986,12 +1074,16 @@ export function createDemo({ person, author, track, post, drafts }) {
       const step = roadmaps.get(check[1])?.steps.find((s) => s.id === check[2]);
       if (!step) {
         json({ error: { message: "Step not found." } }, 404);
+
         return true;
       }
+
       step.checked_at = method === "PUT" ? new Date().toISOString() : null;
       json({});
+
       return true;
     }
+
     const trackMatch = path.match(
       /^\/api\/v1\/tracks\/([^/]+)(?:\/(roadmap|steps|status|followers))?$/,
     );
@@ -1001,13 +1093,17 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (item && !trackMatch[2] && method === "PUT") {
         Object.assign(item, body);
         json(item);
+
         return true;
       }
+
       if (trackMatch[2] === "status" && item) {
         item.status = body.status;
         json(item);
+
         return true;
       }
+
       if (trackMatch[2] === "steps") {
         const steps = plan?.steps.filter((step) => step.open !== false) ?? [];
         json({
@@ -1017,12 +1113,15 @@ export function createDemo({ person, author, track, post, drafts }) {
               ?.id ?? "",
           steps,
         });
+
         return true;
       }
+
       if (trackMatch[2] === "roadmap") {
         if (method === "PUT") {
           const steps = body.steps.map((step, i) => {
             const original = plan?.steps.find((s) => s.id === step.id);
+
             return {
               ...original,
               ...step,
@@ -1046,9 +1145,12 @@ export function createDemo({ person, author, track, post, drafts }) {
             }
           }
         }
+
         json(roadmaps.get(trackMatch[1]) ?? {});
+
         return true;
       }
+
       if (trackMatch[2] === "followers") {
         json({
           total: 2,
@@ -1066,25 +1168,33 @@ export function createDemo({ person, author, track, post, drafts }) {
             },
           ],
         });
+
         return true;
       }
     }
+
     const roadmapPath = path.match(
       /^\/api\/v1\/users\/([^/]+)\/tracks\/([^/]+)\/roadmap$/,
     );
     if (roadmapPath) {
       const [, handle, slug] = roadmapPath;
-      const item =
-        handle === person.handle
-          ? tracks.find((t) => t.slug === slug)
-          : otherTracks.find(
-              (t) => t.owner.handle === handle && t.slug === slug,
-            );
+
+      let item;
+      if (handle === person.handle) {
+        item = tracks.find((t) => t.slug === slug);
+      } else {
+        item = otherTracks.find(
+          (t) => t.owner.handle === handle && t.slug === slug,
+        );
+      }
+
       const plan = roadmaps.get(item?.id);
       if (!plan) {
         json({ error: { message: "No roadmap yet." } }, 404);
+
         return true;
       }
+
       json({
         ...plan,
         steps: plan.steps.map((step) => ({
@@ -1095,8 +1205,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           ),
         })),
       });
+
       return true;
     }
+
     if (/^\/api\/v1\/users\/ada\/tracks\/[^/]+$/.test(path)) {
       const item = tracks.find((t) => t.slug === path.split("/").pop());
       if (item) {
@@ -1119,9 +1231,11 @@ export function createDemo({ person, author, track, post, drafts }) {
               chapter: book?.chapter_list.find((c) => c.id === p.step_id),
             })),
         });
+
         return true;
       }
     }
+
     if (path.startsWith("/api/v1/books/")) {
       const isbn = path.split("/").pop().replace(/[ -]/g, "");
       if (isbn === "9781603580557") {
@@ -1142,8 +1256,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           404,
         );
       }
+
       return true;
     }
+
     if (path === "/api/v1/reads") {
       if (method === "GET") {
         const list = reads
@@ -1153,8 +1269,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           soon: list.filter((r) => !r.current),
           underway: list.filter((r) => r.current),
         });
+
         return true;
       }
+
       const form = await new Request("http://127.0.0.1/reads", {
         method: "POST",
         headers: { "content-type": req.headers["content-type"] },
@@ -1166,8 +1284,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         .filter((c) => c.title);
       if (!chapters.length) {
         json({ error: { message: "Add a chapter." } }, 422);
+
         return true;
       }
+
       const cover = form.get("cover");
       let cover_url = null;
       if (cover?.size) {
@@ -1178,6 +1298,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         });
         cover_url = "/media/demo/" + id;
       }
+
       const starts_on = form.get("starts_on");
       json(
         hostRead(
@@ -1197,8 +1318,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         ),
         201,
       );
+
       return true;
     }
+
     if (path.startsWith("/api/v1/reads/")) {
       const [slug, section, id, decision] = path
         .slice("/api/v1/reads/".length)
@@ -1206,8 +1329,10 @@ export function createDemo({ person, author, track, post, drafts }) {
       const book = reads.find((r) => r.slug === slug);
       if (!book) {
         json({ error: { message: "Read not found." } }, 404);
+
         return true;
       }
+
       const host = signed && book.state === "host";
       if (method !== "GET") {
         if (
@@ -1219,6 +1344,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           book.state = "pending";
         } else if (!host) {
           json({ error: { message: "Only the host can do that." } }, 403);
+
           return true;
         } else if (section === "end") {
           book.ended = true;
@@ -1231,8 +1357,10 @@ export function createDemo({ person, author, track, post, drafts }) {
             )
           ) {
             json({ error: { message: "Open chapters cannot move." } }, 422);
+
             return true;
           }
+
           schedule(book, body.chapters);
         } else if (section === "requests" && id) {
           const request = book.requests.find((q) => q.user_id === id);
@@ -1244,8 +1372,10 @@ export function createDemo({ person, author, track, post, drafts }) {
               { error: { message: "Request unavailable or read full." } },
               422,
             );
+
             return true;
           }
+
           if (decision === "approve") {
             const { name, handle, color, user_id, track_name } = request;
             book.people.push({
@@ -1258,16 +1388,19 @@ export function createDemo({ person, author, track, post, drafts }) {
             });
             book.members++;
           }
+
           book.requests = book.requests.filter((q) => q !== request);
         } else if (section === "members" && id) {
           book.people = book.people.filter((p) => p.host || p.user_id !== id);
           book.members = book.people.length;
         }
       }
+
       const itemsFor = (c) =>
         [...posts.values()].filter((p) => !p.deleted && p.step_id === c.id);
       const chapter_list = book.chapter_list.map((c) => {
         const items = itemsFor(c);
+
         return {
           ...c,
           kukis: items.length,
@@ -1284,8 +1417,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         const chapter = chapter_list[Number(id) - 1];
         if (!chapter) {
           json({ error: { message: "Chapter not found." } }, 404);
+
           return true;
         }
+
         json({
           read: info,
           chapter,
@@ -1301,32 +1436,40 @@ export function createDemo({ person, author, track, post, drafts }) {
             : info,
         );
       }
+
       return true;
     }
+
     if (path === "/api/v1/me/slop-reasons") {
       if (!signed) {
         json({ error: { message: "Sign in first." } }, 401);
+
         return true;
       }
+
       json({
         posts: [...reasons].flatMap(([id, feedback]) => {
           const item = posts.get(id);
-          return item && !item.deleted
-            ? [
-                {
-                  post_id: id,
-                  track_title: item.track.title,
-                  posted_at: item.created_at,
-                  folded: item.folded,
-                  post_html: item.html,
-                  reasons: feedback,
-                },
-              ]
-            : [];
+          if (item && !item.deleted) {
+            return [
+              {
+                post_id: id,
+                track_title: item.track.title,
+                posted_at: item.created_at,
+                folded: item.folded,
+                post_html: item.html,
+                reasons: feedback,
+              },
+            ];
+          }
+
+          return [];
         }),
       });
+
       return true;
     }
+
     if (
       path === "/api/v1/notifications/settings" &&
       method === "PUT" &&
@@ -1334,8 +1477,10 @@ export function createDemo({ person, author, track, post, drafts }) {
     ) {
       notificationSettings = body;
       json(notificationSettings);
+
       return true;
     }
+
     if (path === "/api/v1/notifications" && method === "GET") {
       json({
         items: [
@@ -1409,26 +1554,39 @@ export function createDemo({ person, author, track, post, drafts }) {
         ],
         settings: notificationSettings,
       });
+
       return true;
     }
+
     if (path === "/api/v1/explore") {
       const sort = url.searchParams.get("sort") || "consistent";
       const slug = url.searchParams.get("topic");
-      const topic = slug
-        ? { slug, name: slug === "inference-engineering" ? topicName : slug }
-        : null;
+
+      let topic;
+      if (slug) {
+        topic = {
+          slug,
+          name: slug === "inference-engineering" ? topicName : slug,
+        };
+      } else {
+        topic = null;
+      }
+
       const items = discovery.filter(
         (t) => !topic || t.topics.includes(topic.name),
       );
       if (sort === "new") {
         items.reverse();
       }
+
       if (sort === "network") {
         items.sort((a, b) => (b.network ?? 0) - (a.network ?? 0));
       }
+
       if (sort === "saved") {
         items.sort((a, b) => b.saves_total - a.saves_total);
       }
+
       json({
         sort,
         topic,
@@ -1438,8 +1596,10 @@ export function createDemo({ person, author, track, post, drafts }) {
           network: signed ? t.network : 0,
         })),
       });
+
       return true;
     }
+
     if (path === "/api/v1/search") {
       const q = (url.searchParams.get("q") || "").trim().toLowerCase();
       const type = url.searchParams.get("type");
@@ -1479,14 +1639,18 @@ export function createDemo({ person, author, track, post, drafts }) {
         suggest: topics,
       };
       json(type ? { [type]: results[type] ?? [], suggest: topics } : results);
+
       return true;
     }
+
     if (path.startsWith("/api/v1/slugs/")) {
       json({
         available: !tracks.some((t) => t.slug === path.split("/").pop()),
       });
+
       return true;
     }
+
     if (path.startsWith("/api/v1/handles/")) {
       const handle = path.split("/").pop();
       json(
@@ -1497,8 +1661,10 @@ export function createDemo({ person, author, track, post, drafts }) {
             }
           : { available: true },
       );
+
       return true;
     }
+
     const origin = process.env.APP_URL || "http://127.0.0.1:5173";
     const link = (item) => ({ ...item, url: origin + "/invite/" + item.code });
     if (path === "/api/v1/invites") {
@@ -1506,8 +1672,10 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (method === "POST") {
         if (!left) {
           json({ error: { message: "No invites left." } }, 403);
+
           return true;
         }
+
         const item = {
           ...body,
           code: ulid(),
@@ -1520,23 +1688,29 @@ export function createDemo({ person, author, track, post, drafts }) {
       } else {
         json({ left, probation: false, invites: invites.map(link) });
       }
+
       return true;
     }
+
     const invite = path.match(/^\/api\/v1\/invites\/([^/]+)(\/accept)?$/);
     if (invite) {
       const item = invites.find((i) => i.code === invite[1]);
       if (!item) {
         json({ error: { message: "Invite not found." } }, 404);
+
         return true;
       }
+
       if (method === "DELETE") {
         item.state = "cancelled";
       }
+
       if (method === "POST" && invite[2]) {
         item.state = "used";
         item.joined = person;
         item.used_at = new Date().toISOString();
       }
+
       const { code, state, note, expires_at } = item;
       json({
         code,
@@ -1545,8 +1719,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         expires_at,
         inviter: code === "sample" ? author : person,
       });
+
       return true;
     }
+
     return false;
   };
 }

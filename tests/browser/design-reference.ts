@@ -24,6 +24,7 @@ export async function renderReference(
         (element as HTMLElement).style.position = "fixed";
       });
     }
+
     await source.evaluate(() => document.fonts.ready);
     const path = testInfo.snapshotPath(`${name}.png`);
     await mkdir(dirname(path), { recursive: true });
