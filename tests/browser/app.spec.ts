@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-for (const width of [390, 1280])
+for (const width of [390, 1280]) {
   for (const theme of ["light", "dark"] as const) {
     test(`public feed ${width}px ${theme}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 960 });
@@ -26,6 +26,7 @@ for (const width of [390, 1280])
       });
     });
   }
+}
 test("plain reading works without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
@@ -56,7 +57,9 @@ test("buttons call their exact API while credentials stay server-side", async ({
   ]);
   const direct: string[] = [];
   page.on("request", (r) => {
-    if (r.url().includes("/api/v1/")) direct.push(r.url());
+    if (r.url().includes("/api/v1/")) {
+      direct.push(r.url());
+    }
   });
   await page.goto("/");
   await page.getByRole("button", { name: "Save kuki" }).click();
@@ -156,3 +159,33 @@ test("profile validation keeps entered values and focuses the invalid field", as
   );
   await expect(page.getByLabel("Name", { exact: true })).toBeFocused();
 });
+
+for (const [size, width, height] of [
+  ["desktop", 1280, 1000],
+  ["mobile", 390, 844],
+] as const) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`cookie notice matches supplied ${size} ${theme} artboard`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/");
+      const notice = page.getByRole("region", { name: "We use cookies" });
+      await expect(notice).toBeVisible();
+      await expect(notice).toHaveScreenshot(`cookie-${size}-${theme}.png`, {
+        maxDiffPixels: 0,
+        stylePath: "tests/visual/isolate-cookie.css",
+      });
+      const bounds = await notice.boundingBox();
+      expect(bounds?.x).toBe(size === "mobile" ? 12 : 24);
+      expect(Math.round(height - bounds!.y - bounds!.height)).toBe(
+        size === "mobile" ? 12 : 24,
+      );
+      await notice.getByRole("button", { name: "OK, got it" }).click();
+      await expect(notice).not.toBeVisible();
+      await page.reload();
+      await expect(notice).not.toBeVisible();
+    });
+  }
+}

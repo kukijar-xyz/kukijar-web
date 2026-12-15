@@ -1,17 +1,17 @@
-import { Form } from "./form";
-import { useEffect, useState, type ReactNode } from "react";
-import { Link, useLocation, useNavigation } from "react-router";
 import {
-  Home,
-  Search,
+  ArrowLeft,
   Bell,
   BookOpen,
   Bookmark,
+  Home,
   PenLine,
+  Search,
   SlidersHorizontal,
-  ArrowLeft,
 } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation, useNavigation } from "react-router";
 import type { Me, Schema } from "../api/types";
+import { Form } from "./form";
 import {
   Avatar,
   Button,
@@ -314,28 +314,35 @@ function CookieNotice() {
       "; Path=/; Max-Age=31536000; SameSite=Lax" +
       (location.protocol === "https:" ? "; Secure" : "");
   }, []);
-  if (!open) return null;
+  if (!open) {
+    return null;
+  }
   return (
-    <div
+    <section
       role="region"
-      aria-label="Cookies"
-      className="fixed right-4 bottom-25 left-4 z-30 mx-auto max-w-lg rounded-card border border-line bg-card p-4 shadow-lg desktop:bottom-4"
+      aria-labelledby="cookie-heading"
+      className="cookie-notice"
     >
-      <Row className="justify-between">
-        <Text muted>
-          We use cookies to keep you signed in.{" "}
-          <TextLink to="/privacy">Privacy</TextLink>
-        </Text>
-        <Button
-          onClick={() => {
-            document.cookie =
-              "kk_notice=1; Path=/; Max-Age=31536000; SameSite=Lax";
-            setOpen(false);
-          }}
-        >
-          Got it
-        </Button>
-      </Row>
-    </div>
+      <h2 id="cookie-heading">We use cookies</h2>
+      <p>
+        We use essential cookies for basic site functions and for analytics. By
+        using kukijar, you agree to this.
+      </p>
+      <Button
+        variant="primary"
+        className="cookie-notice-button"
+        onClick={() => {
+          document.cookie =
+            "kk_notice=1; Path=/; Max-Age=31536000; SameSite=Lax" +
+            (location.protocol === "https:" ? "; Secure" : "");
+          setOpen(false);
+        }}
+      >
+        OK, got it
+      </Button>
+      <TextLink to="/privacy" className="cookie-notice-privacy">
+        Privacy policy
+      </TextLink>
+    </section>
   );
 }
