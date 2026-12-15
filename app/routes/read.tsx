@@ -190,14 +190,13 @@ export default function Read() {
                 {c.title}
                 {c.n === r.current && <b>This week</b>}
               </div>
-              {c.open ? (
+              {c.open && c.kukis != null && c.kukis > 0 && (
                 <strong>
-                  🍪 {c.kukis ?? 0}
+                  🍪 {c.kukis}
                   <span> {c.kukis === 1 ? "kuki" : "kukis"}</span>
                 </strong>
-              ) : (
-                <small>Opens {date(c.opens_on)}</small>
               )}
+              {!c.open && <small>Opens {date(c.opens_on)}</small>}
             </Link>
           ))}
         {chapters.length > Math.max(8, r.current ?? 0) && !all && (

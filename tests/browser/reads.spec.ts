@@ -1,4 +1,20 @@
 import { expect, test } from "@playwright/test";
+
+test("only chapters with kukis show a count badge", async ({ page }) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.goto("/reads/thinking-in-systems");
+
+  const chapter = (name: string) => page.getByRole("link", { name });
+  await expect(chapter("The Basics")).toBeVisible();
+  await expect(chapter("The Basics").locator("strong")).toHaveCount(0);
+  await expect(chapter("Why Systems Work So Well")).toContainText("🍪 1 kuki");
+  await expect(chapter("Why Systems Surprise Us")).toContainText("Opens");
+});
+
 for (const width of [390, 1280]) {
   test(
     "Start a read preserves edits and submits ordered chapters at " +
