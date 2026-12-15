@@ -35,6 +35,7 @@ export default [
     route("tracks/new", "routes/track-form.tsx", { id: "track-new" }),
     route("tracks/:id/edit", "routes/track-form.tsx", { id: "track-edit" }),
     route("p/:id", "routes/post.tsx"),
+    route("p/:id/edit", "routes/post-edit.tsx"),
     route("p/:id/delete", "routes/post-delete.tsx"),
     route(":handle", "routes/profile.tsx"),
     route(":handle/:slug", "routes/track.tsx"),

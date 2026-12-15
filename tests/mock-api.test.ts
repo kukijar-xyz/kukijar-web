@@ -71,6 +71,26 @@ describe("local demo state", () => {
     await call("DELETE", "/api/v1/posts/post-1/save");
     expect((await call("GET", "/api/v1/me/saved")).body!.items).toHaveLength(0);
   });
+  it("updates only the author’s post and preserves its step", async () => {
+    const { call } = demo();
+    const content = {
+      title: "Edited",
+      v: 1,
+      step_id: "step-1",
+      chunks: [{ id: "original", blocks: [{ type: "text", md: "One < two" }] }],
+    };
+    expect(
+      (await call("PUT", "/api/v1/posts/inference", { content })).status,
+    ).toBe(403);
+    expect(
+      (await call("PUT", "/api/v1/posts/post-1", { content })).body,
+    ).toEqual({ id: "post-1" });
+    expect((await call("GET", "/api/v1/posts/post-1")).body).toMatchObject({
+      title: "Edited",
+      step_id: "step-1",
+      chunks: [{ html: "<p>One &lt; two</p>", content: content.chunks[0] }],
+    });
+  });
   it("retains a tombstone for discarded drafts", async () => {
     const { drafts, call } = demo();
     const id = [...drafts.keys()][0];

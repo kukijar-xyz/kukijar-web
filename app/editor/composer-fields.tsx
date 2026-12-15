@@ -1,0 +1,156 @@
+import { ArrowDown, ArrowUp, Cookie, Trash2 } from "lucide-react";
+import { useRef, useState, type Dispatch, type SetStateAction } from "react";
+import { Button } from "../components/ui";
+import { ImageContext } from "./attachment-view";
+import { ChunkEditor } from "./chunk-editor";
+import type { Chunk } from "./content";
+import type { DraftSnapshot } from "./use-draft";
+
+export function ComposerFields({
+  snapshot,
+  setSnapshot,
+  busy,
+  setUploading,
+}: {
+  snapshot: DraftSnapshot;
+  setSnapshot: Dispatch<SetStateAction<DraftSnapshot>>;
+  busy: boolean;
+  setUploading: (pending: boolean) => void;
+}) {
+  const content = snapshot.content;
+  const editorArea = useRef<HTMLDivElement>(null);
+  const [images, setImages] = useState<Record<string, string>>({});
+  const [activeChunk, setActiveChunk] = useState(content.chunks[0]?.id);
+  const updateChunks = (chunks: Chunk[]) =>
+    setSnapshot({ ...snapshot, content: { ...content, chunks } });
+  function move(index: number, direction: number) {
+    const chunks = [...content.chunks];
+    [chunks[index], chunks[index + direction]] = [
+      chunks[index + direction],
+      chunks[index],
+    ];
+    updateChunks(chunks);
+  }
+
+  return (
+    <>
+      <div className="composer-title-wrap">
+        <textarea
+          aria-label="Title"
+          placeholder="Title"
+          rows={1}
+          className="composer-title"
+          value={content.title || ""}
+          onChange={(event) => {
+            const title = Array.from(
+              event.target.value.replace(/[\r\n]+/g, " "),
+            )
+              .slice(0, 100)
+              .join("");
+            setSnapshot({ ...snapshot, content: { ...content, title } });
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.nativeEvent.isComposing) {
+              event.preventDefault();
+              editorArea.current
+                ?.querySelector<HTMLElement>('[contenteditable="true"]')
+                ?.focus();
+            }
+          }}
+        />
+        {Array.from(content.title || "").length >= 80 && (
+          <span role="status">
+            {100 - Array.from(content.title || "").length} left
+          </span>
+        )}
+      </div>
+      <div
+        ref={editorArea}
+        className={
+          content.chunks.length > 1
+            ? "composer-chunks composer-multiple"
+            : "composer-chunks"
+        }
+      >
+        <ImageContext.Provider value={images}>
+          {content.chunks.map((chunk, index) => (
+            <section
+              key={chunk.id}
+              aria-label={`Chunk ${index + 1}`}
+              className="composer-chunk"
+              data-empty={!chunk.blocks.length}
+              onFocusCapture={() => setActiveChunk(chunk.id)}
+            >
+              <ChunkEditor
+                chunk={chunk}
+                active={activeChunk === chunk.id}
+                disabled={busy}
+                onUploading={setUploading}
+                onChange={(blocks) =>
+                  setSnapshot((current) => ({
+                    ...current,
+                    content: {
+                      ...current.content,
+                      chunks: current.content.chunks.map((item) =>
+                        item.id === chunk.id ? { ...item, blocks } : item,
+                      ),
+                    },
+                  }))
+                }
+                onImage={(id, url) =>
+                  setImages((current) => ({ ...current, [id]: url }))
+                }
+              />
+              {content.chunks.length > 1 && (
+                <div className="composer-chunk-controls">
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    aria-label={`Move chunk ${index + 1} up`}
+                    disabled={index === 0}
+                    onClick={() => move(index, -1)}
+                  >
+                    <ArrowUp size={16} />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    aria-label={`Move chunk ${index + 1} down`}
+                    disabled={index === content.chunks.length - 1}
+                    onClick={() => move(index, 1)}
+                  >
+                    <ArrowDown size={16} />
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    aria-label={`Remove chunk ${index + 1}`}
+                    onClick={() =>
+                      updateChunks(
+                        content.chunks.filter((item) => item.id !== chunk.id),
+                      )
+                    }
+                  >
+                    <Trash2 size={16} />
+                  </Button>
+                </div>
+              )}
+            </section>
+          ))}
+        </ImageContext.Provider>
+        <Button
+          type="button"
+          variant="ghost"
+          disabled={content.chunks.length >= 10}
+          onClick={() => {
+            const chunk = { id: crypto.randomUUID(), blocks: [] };
+            updateChunks([...content.chunks, chunk]);
+            setActiveChunk(chunk.id);
+          }}
+        >
+          <Cookie size={20} /> Add another chunk
+        </Button>
+      </div>
+    </>
+  );
+}

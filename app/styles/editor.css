@@ -190,6 +190,7 @@
   padding: 20px 20px 0;
 }
 .composer-title {
+  field-sizing: content;
   display: block;
   width: 100%;
   border: 0;

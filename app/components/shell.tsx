@@ -10,7 +10,7 @@ import {
   SlidersHorizontal,
 } from "lucide-react";
 import { useEffect, useId, useState, type ReactNode } from "react";
-import { Link, useLocation, useNavigation } from "react-router";
+import { Link, useLocation, useMatch, useNavigation } from "react-router";
 import type { Me, Schema } from "../api/types";
 import { Form } from "./form";
 import {
@@ -75,7 +75,8 @@ export function Shell({
 }: Props) {
   const { pathname, search } = useLocation();
   const navigation = useNavigation();
-  const writing = pathname === "/write";
+  const editing = useMatch("/p/:id/edit");
+  const writing = pathname === "/write" || !!editing;
   const nav = [
     { to: "/", label: "Feed", icon: Home },
     { to: "/explore", label: "Explore", icon: Search },

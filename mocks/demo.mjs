@@ -203,6 +203,17 @@ export function createDemo({ person, author, track, post, drafts }) {
           "'": "&#39;",
         })[c],
     );
+  const renderChunks = (content) =>
+    content.chunks.map((chunk, index) => ({
+      position: index + 1,
+      content: chunk,
+      html: chunk.blocks
+        .map(
+          (block) =>
+            `<p>${escape(block.md || block.text || block.tex || "Picture")}</p>`,
+        )
+        .join(""),
+    }));
   return async ({ req, res, path, url, raw, bytes, json, signed }) => {
     const method = req.method;
     const body =
@@ -339,6 +350,26 @@ export function createDemo({ person, author, track, post, drafts }) {
     );
     if (postMatch && posts.has(postMatch[1])) {
       const item = posts.get(postMatch[1]);
+      if (method === "PUT" && !postMatch[2]) {
+        if (!item.own) {
+          json(
+            { error: { message: "Only the author can edit this kuki." } },
+            403,
+          );
+          return true;
+        }
+        const chunks = renderChunks(body.content);
+        Object.assign(item, {
+          chunks,
+          html: chunks[0]?.html,
+          title: body.content.title,
+          step_id: body.content.step_id,
+          folded: false,
+          updated_at: new Date().toISOString(),
+        });
+        json({ id: item.id });
+        return true;
+      }
       if (postMatch[2] === "save") {
         item.saved = method === "PUT";
       }
@@ -395,16 +426,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         body.revision === draft.revision
       ) {
         const postId = ulid();
-        const chunks = draft.content.chunks.map((chunk, index) => ({
-          position: index + 1,
-          content: chunk,
-          html: chunk.blocks
-            .map(
-              (block) =>
-                `<p>${escape(block.md || block.text || block.tex || "Picture")}</p>`,
-            )
-            .join(""),
-        }));
+        const chunks = renderChunks(draft.content);
         const item = {
           ...post,
           id: postId,
@@ -413,6 +435,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           author: person,
           own: true,
           title: draft.content.title,
+          step_id: draft.content.step_id,
           track: tracks.find((t) => t.id === draft.track_id) || track,
           chunks,
           html: chunks[0]?.html || "",
