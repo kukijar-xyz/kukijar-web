@@ -1,3 +1,4 @@
+import { WritingTips } from "./writing-tips";
 import {
   ArrowLeft,
   Bell,
@@ -74,6 +75,7 @@ export function Shell({
 }: Props) {
   const { pathname, search } = useLocation();
   const navigation = useNavigation();
+  const writing = pathname === "/write";
   const nav = [
     { to: "/", label: "Feed", icon: Home },
     { to: "/explore", label: "Explore", icon: Search },
@@ -230,7 +232,10 @@ export function Shell({
               />
             </Form>
           </div>
-          {aside ||
+          {writing ? (
+            <WritingTips />
+          ) : (
+            aside ||
             (me ? (
               <Stack className="rail-following">
                 <Heading level={2} className="rail-label">
@@ -287,7 +292,8 @@ export function Shell({
                   ))}
                 </nav>
               </Stack>
-            ))}
+            ))
+          )}
           <Row className={cn("rail-links", aside && "hidden full:flex")}>
             <TextLink to="/rules">House rules</TextLink>
             <span>·</span>
@@ -295,7 +301,7 @@ export function Shell({
           </Row>
         </aside>
       </div>
-      {me && (
+      {me && !writing && (
         <>
           <nav
             aria-label="Mobile navigation"

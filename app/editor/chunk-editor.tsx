@@ -133,7 +133,7 @@ export function ChunkEditor({
     onUploading(picture.isPending);
   }, [picture.isPending, onUploading]);
   return (
-    <Stack className="gap-1">
+    <Stack className="chunk-content">
       <EditorContent editor={editor} />
       {editor && active && (
         <EditorToolbar editor={editor}>

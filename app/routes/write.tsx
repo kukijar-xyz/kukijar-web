@@ -1,5 +1,14 @@
+import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, Cookie, Trash2 } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Cookie,
+  Trash2,
+  Layers,
+  ChevronDown,
+  Route,
+} from "lucide-react";
 import { useRef, useState } from "react";
 import {
   redirect,
@@ -174,6 +183,15 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
     ];
     updateChunks(chunks);
   }
+  const saveStatus = draft.save.isPending
+    ? "Saving…"
+    : draft.save.isError
+      ? "Not saved"
+      : draft.dirty
+        ? "Unsaved changes"
+        : draft.save.isSuccess || data.revision
+          ? "Draft saved"
+          : "";
   return (
     <Stack className="composer">
       <Heading>Post a kuki</Heading>
@@ -184,55 +202,56 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       >
         <fieldset disabled={busy || !draft.ready}>
           <div className="composer-track">
-            <Select
-              aria-label="Track"
-              value={snapshot.track_id || ""}
-              onChange={(event) =>
-                setSnapshot({
-                  ...snapshot,
-                  track_id: event.target.value || null,
-                  content: { ...content, step_id: "" },
-                })
-              }
-            >
-              <option value="">Choose a track</option>
-              {data.tracks.map((track) => (
-                <option key={track.id} value={track.id}>
-                  {track.title}
-                </option>
-              ))}
-            </Select>
-            {!!steps.data?.steps?.length && (
+            <span className="composer-track-label">Track</span>
+            <label className="composer-picker">
+              <Layers size={14} />{" "}
               <Select
-                aria-label="Roadmap step (optional)"
-                value={content.step_id || ""}
+                aria-label="Track"
+                value={snapshot.track_id || ""}
                 onChange={(event) =>
                   setSnapshot({
                     ...snapshot,
-                    content: { ...content, step_id: event.target.value },
+                    track_id: event.target.value || null,
+                    content: { ...content, step_id: "" },
                   })
                 }
               >
-                <option value="">
-                  {steps.data.club ? "Choose a chapter" : "No step"}
-                </option>
-                {steps.data.steps.map((step) => (
-                  <option key={step.id} value={step.id}>
-                    {step.title}
+                <option value="">Choose a track</option>
+                {data.tracks.map((track) => (
+                  <option key={track.id} value={track.id}>
+                    {track.title}
                   </option>
                 ))}
               </Select>
+              <ChevronDown size={14} />
+            </label>
+            {!!steps.data?.steps?.length && (
+              <label className="composer-picker">
+                <Route size={14} />
+                <Select
+                  aria-label="Roadmap step (optional)"
+                  value={content.step_id || ""}
+                  onChange={(event) =>
+                    setSnapshot({
+                      ...snapshot,
+                      content: { ...content, step_id: event.target.value },
+                    })
+                  }
+                >
+                  <option value="">
+                    {steps.data.club ? "Choose a chapter" : "No step"}
+                  </option>
+                  {steps.data.steps.map((step) => (
+                    <option key={step.id} value={step.id}>
+                      {step.title}
+                    </option>
+                  ))}
+                </Select>
+                <ChevronDown size={14} />
+              </label>
             )}
-            <span role="status">
-              {draft.save.isPending
-                ? "Saving…"
-                : draft.save.isError
-                  ? "Not saved"
-                  : draft.dirty
-                    ? "Unsaved changes"
-                    : draft.save.isSuccess || data.revision
-                      ? "Draft saved"
-                      : ""}
+            <span className="composer-save" role="status">
+              {saveStatus}
             </span>
           </div>
           {steps.isFetching && <Status>Loading steps…</Status>}
@@ -291,6 +310,8 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                   key={chunk.id}
                   aria-label={`Chunk ${index + 1}`}
                   className="composer-chunk"
+                  data-empty={!chunk.blocks.length}
+
                   onFocusCapture={() => setActiveChunk(chunk.id)}
                 >
                   <ChunkEditor
@@ -371,9 +392,14 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
             {data.me.standing?.posts_left} of {data.me.standing?.posts_limit}{" "}
             kukis left today
           </span>
-          <Button onClick={() => void navigate("/drafts")} disabled={busy}>
+          <Button
+            variant="ghost"
+            onClick={() => void navigate("/drafts")}
+            disabled={busy}
+          >
             Close
           </Button>
+
           <Button
             variant="primary"
             disabled={
@@ -389,6 +415,11 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           </Button>
         </div>
       </section>
+      <span className="mobile-limit desktop:hidden">
+        {data.me.standing?.posts_left} of {data.me.standing?.posts_limit} kukis
+        left today
+      </span>
+      <WritingTips />
       <Status>{draft.notice}</Status>
       <Status error>
         {draft.storageError ||

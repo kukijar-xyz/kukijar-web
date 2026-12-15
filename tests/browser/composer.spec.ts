@@ -232,3 +232,51 @@ test("reload recovers the unsaved device copy into the actual editor", async ({
     }),
   ).toBeVisible();
 });
+
+for (const width of [390, 1280]) {
+  test(`blank composer uses the supplied ${width}px artboard geometry`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: width === 390 ? 844 : 1020 });
+    await page.evaluate(() => document.fonts.ready);
+    const mobile = width === 390;
+    const title = page.getByRole("textbox", { name: "Title", exact: true });
+    const body = page.getByRole("textbox", { name: "Chunk text" });
+    await expect(body).toBeVisible();
+    expect(await title.boundingBox()).toEqual(
+      mobile
+        ? { x: 16, y: 135, width: 358, height: 30 }
+        : { x: 331, y: 162, width: 558, height: 35 },
+    );
+    expect(await body.boundingBox()).toEqual(
+      mobile
+        ? { x: 16, y: 181, width: 358, height: 130 }
+        : { x: 331, y: 209, width: 558, height: 130 },
+    );
+    await expect(body).toHaveCSS("padding-top", "0px");
+    expect(
+      await page
+        .getByRole("button", { name: "Add another chunk" })
+        .boundingBox(),
+    ).toEqual(
+      mobile
+        ? { x: 16, y: 331, width: 358, height: 48 }
+        : { x: 331, y: 409, width: 558, height: 48 },
+    );
+    await expect(
+      page.getByRole("heading", { name: "What makes a good kuki" }),
+    ).toBeVisible();
+    if (mobile) {
+      await expect(
+        page.getByRole("navigation", { name: "Mobile navigation" }),
+      ).toHaveCount(0);
+      await page.evaluate(() =>
+        window.scrollTo(0, document.documentElement.scrollHeight),
+      );
+      await expect(page.getByRole("toolbar")).toBeInViewport();
+      await expect(
+        page.getByRole("button", { name: "Post", exact: true }),
+      ).toBeInViewport();
+    }
+  });
+}

@@ -221,8 +221,9 @@
   min-width: 0;
 }
 .composer .tiptap {
-  min-height: 90px;
-  font: 400 16px/1.55 var(--sans);
+  padding: 0;
+  min-height: 130px;
+  font: 400 18px/1.55 var(--sans);
   color: var(--text);
   overflow-wrap: anywhere;
 }
@@ -253,8 +254,9 @@
   padding: 0;
 }
 .composer-chunks > button {
+  color: var(--text-body);
   height: 48px;
-  border: 1px dashed var(--border-dashed);
+  border: 1px dashed var(--border-heavy);
   border-radius: 14px;
   font-size: 14px;
 }
@@ -271,35 +273,6 @@
   font-size: 13px;
   color: var(--text-muted);
 }
-@media (max-width: 760px) {
-  .composer-title {
-    font-size: 24px;
-  }
-  .composer-title-wrap {
-    padding: 16px 16px 0;
-  }
-  .composer-chunks {
-    padding: 8px 16px 16px;
-  }
-  .composer-track {
-    padding: 12px 16px;
-  }
-  .composer-chunk-controls button {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-  }
-  .composer .editor-toolbar {
-    position: sticky;
-    bottom: 72px;
-    z-index: 2;
-    background: var(--bg-card);
-  }
-}
-.composer .tiptap {
-  min-height: 130px;
-  font-size: 18px;
-}
 .composer-multiple .tiptap {
   min-height: 26px;
   font-size: 16px;
@@ -310,4 +283,243 @@
 }
 .composer-multiple .composer-chunk:focus-within {
   border-color: var(--text-faint);
+}
+.composer > h1 {
+  font: 700 30px/1.2 var(--sans);
+  letter-spacing: -0.02em;
+}
+.composer-picker {
+  position: relative;
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+}
+.composer-picker svg {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+.composer-picker svg:first-child {
+  left: 12px;
+}
+.composer-picker svg:last-child {
+  right: 10px;
+}
+.composer-picker select {
+  appearance: none;
+  width: 240px;
+  max-width: 100%;
+  padding: 0 32px 0 34px;
+  text-overflow: ellipsis;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  color: var(--text);
+  font: 600 14px var(--sans);
+  cursor: pointer;
+}
+.composer-picker + .composer-picker select {
+  font-weight: 500;
+}
+.composer-chunk[data-empty="true"] .tiptap::before {
+  content: var(--placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+  color: var(--text-muted);
+}
+.composer-chunk:first-child {
+  --placeholder: "What did you learn or build today?";
+}
+.composer-chunk:not(:first-child) {
+  --placeholder: "The detail, the source, or the mistake";
+}
+.composer .chunk-content {
+  gap: 10px;
+}
+.composer-footer {
+  line-height: normal;
+}
+.composer-footer button:first-of-type {
+  color: var(--text-body);
+}
+.composer-footer button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font: 600 15px var(--sans);
+}
+.composer-footer button:last-child {
+  padding: 0 22px;
+}
+.composer-footer button:last-child:disabled {
+  background: var(--border);
+  color: var(--text-secondary);
+  opacity: 1;
+}
+.composer-track-label,
+.composer > .writing-tips,
+.writing-tips a {
+  display: none;
+}
+.writing-tips {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.writing-tips h2 {
+  font: 600 15px var(--sans);
+}
+.writing-tips ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  font: 400 14px/1.5 var(--sans);
+  color: var(--text-body);
+}
+.writing-tips strong {
+  font-weight: 600;
+  color: var(--text);
+}
+@media (max-width: 1199px) {
+  .composer > .writing-tips {
+    display: flex;
+  }
+  .writing-tips a {
+    display: inline;
+    font: 500 14px var(--sans);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+}
+@media (max-width: 760px) {
+  body:has(.composer) {
+    background: var(--bg-card);
+  }
+  body:has(.composer) .mobile-header,
+  .composer > h1 {
+    display: none;
+  }
+  body:has(.composer) .app-shell > main {
+    padding-top: 0;
+  }
+  .composer {
+    gap: 12px;
+  }
+  .composer-card {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+    margin: 0 -12px;
+    padding-top: 65px;
+  }
+  .composer-footer {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 10;
+    padding: 10px 12px;
+    background: var(--bg-card);
+    border-top: 0;
+    border-bottom: 1px solid var(--border-soft);
+    justify-content: space-between;
+  }
+  .composer-footer button:first-of-type {
+    font-weight: 500;
+    color: var(--text);
+    padding: 0 8px;
+  }
+  .composer .composer-save {
+    position: fixed;
+    top: 0;
+    left: 80px;
+    right: 100px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    z-index: 11;
+    pointer-events: none;
+    line-height: normal;
+  }
+  .composer-footer > span:first-child {
+    display: none;
+  }
+  .composer-track {
+    padding: 10px 16px;
+    border: 0;
+  }
+  .composer-picker select {
+    width: 256px;
+    height: 44px;
+    max-width: 100%;
+  }
+  .composer-picker + .composer-picker,
+  .composer-picker + .composer-picker select {
+    width: 100%;
+  }
+  .composer-title-wrap {
+    padding: 6px 16px 0;
+  }
+  .composer-title {
+    font-size: 24px;
+  }
+  .composer-chunks {
+    padding: 12px 16px 0;
+  }
+  .composer-chunk {
+    padding-bottom: 8px;
+  }
+  .composer-chunk-controls button {
+    width: 44px;
+    height: 44px;
+  }
+  .composer .editor-controls {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 9;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+    padding: 8px 12px max(30px, env(safe-area-inset-bottom));
+  }
+  .composer .editor-toolbar {
+    margin: 0;
+    height: 56px;
+    gap: 6px;
+  }
+  .composer > .writing-tips {
+    margin: 0 4px;
+  }
+  .composer .mobile-limit {
+    text-align: center;
+    color: var(--text-muted);
+    font: 400 13px var(--sans);
+  }
+}
+
+[data-theme="dark"] .composer-title::placeholder {
+  color: var(--title-placeholder);
+}
+[data-theme="dark"] .composer-picker svg:first-child {
+  display: none;
+}
+[data-theme="dark"] .composer-picker select {
+  padding-left: 12px;
+}
+@media (min-width: 761px) {
+  [data-theme="dark"] .composer-track-label {
+    display: inline;
+    font: 500 13px var(--sans);
+    color: var(--text-muted);
+  }
+  [data-theme="dark"] .composer-picker select {
+    width: auto;
+    max-width: 320px;
+  }
 }
