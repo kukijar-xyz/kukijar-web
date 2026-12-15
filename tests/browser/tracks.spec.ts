@@ -18,6 +18,14 @@ test("new track checks its link and submits up to three topics", async ({
   );
   await page.goto("/tracks/new");
   const title = page.getByLabel("What are you learning or building?");
+  await expect(page.locator(".track-state-help")).toHaveCSS(
+    "text-transform",
+    "none",
+  );
+  await expect(page.locator(".track-topics > div")).toHaveCSS(
+    "width",
+    await title.evaluate((input) => getComputedStyle(input).width),
+  );
   await title.fill("Taken");
   const submit = page.getByRole("button", { name: "Create", exact: true });
   await expect(page.getByText("This link is already taken.")).toBeVisible();

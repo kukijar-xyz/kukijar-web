@@ -185,10 +185,10 @@
   font: 400 15px/1.55 var(--sans);
 }
 .step-details h3 {
-  font: 600 12px var(--sans);
+  font: 700 12px var(--sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-body);
   margin-top: 12px;
 }
 .step-details a:not(.step-write) {
@@ -280,13 +280,14 @@
   display: none;
 }
 .plan-editor h1 {
+  color: var(--ink);
   font: 700 26px var(--sans);
   letter-spacing: -0.02em;
 }
 .plan-help {
   font: 400 14px/1.5 var(--sans);
   margin: 8px 0 18px;
-  color: var(--text-secondary);
+  color: var(--text-muted);
 }
 .plan-steps {
   background: var(--bg-card);
@@ -384,6 +385,9 @@
   border-top: 1px solid var(--border);
   font: 500 14px var(--sans);
 }
+.plan-editor button[type="submit"] {
+  font-size: 13px;
+}
 .plan-editor footer small {
   margin-right: auto;
 }
@@ -425,6 +429,10 @@
     min-height: 65px;
     margin: 0 -12px;
   }
+  .plan-editor header > a {
+    width: 34px;
+    justify-content: center;
+  }
   .plan-editor header > div {
     flex: 1;
     min-width: 0;
@@ -439,6 +447,7 @@
     white-space: nowrap;
   }
   .plan-editor h1 {
+    color: var(--text);
     font-size: 16px;
   }
   .plan-editor header button[type="submit"] {

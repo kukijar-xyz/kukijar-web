@@ -45,6 +45,7 @@
   font: 600 15px var(--sans);
 }
 .track-fields :is(label, legend) span {
+  font-size: inherit;
   font-weight: 400;
   color: var(--text-muted);
 }
@@ -147,12 +148,12 @@
 .track-topics p {
   margin-top: 8px;
 }
-.track-fields .track-state {
+.track-fields .track-state-help {
   display: flex;
   gap: 8px;
   color: var(--text-secondary);
 }
-.track-state::before {
+.track-state-help::before {
   content: "";
   width: 8px;
   height: 8px;
@@ -161,7 +162,7 @@
   flex: none;
   margin-top: 5px;
 }
-.track-state strong {
+.track-state-help strong {
   text-transform: capitalize;
   color: var(--text-body);
   font-weight: 600;
@@ -177,7 +178,8 @@
 }
 .track-editor footer a {
   padding: 0 16px;
-  font: 500 15px var(--sans);
+  color: var(--text-body);
+  font: 600 15px var(--sans);
 }
 .track-editor footer button {
   height: 44px;

@@ -257,7 +257,7 @@ export default function TrackForm() {
             setSelected={setSelected}
             topics={topics.topics}
           />
-          <p className="track-state">
+          <p className="track-state-help">
             <span>
               {track ? "Status: " : "Starts as "}
               <strong>{status}</strong>.{" "}

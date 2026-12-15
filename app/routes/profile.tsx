@@ -1,4 +1,4 @@
-import { BookOpen, Rss } from "lucide-react";
+import { BookOpen, ChevronLeft, Rss } from "lucide-react";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -40,6 +40,11 @@ export default function Profile() {
   const me = useViewer();
   return (
     <div className="profile-page">
+      {!p.is_me && (
+        <Link className="profile-back" to="/" aria-label="Back to feed">
+          <ChevronLeft size={22} />
+        </Link>
+      )}
       <ProfileHeader profile={p} tab={p.is_me ? "Tracks" : undefined}>
         {!p.is_me &&
           (me ? (

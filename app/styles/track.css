@@ -24,7 +24,7 @@
 .track-tools a,
 .track-followers,
 .track-header nav,
-.track-topics,
+.track-header .track-topics,
 .followers-panel header,
 .followers-panel label,
 .follower-list a,
@@ -87,17 +87,17 @@
 .track-name p {
   margin-top: 8px;
   font: 400 15px/1.5 var(--sans);
-  color: var(--text-body);
+  color: var(--text-secondary);
 }
 .track-name > div + * {
   flex: none;
 }
-.track-topics {
+.track-header .track-topics {
   gap: 6px;
   flex-wrap: wrap;
   margin-top: 10px;
 }
-.track-topics span {
+.track-header .track-topics span {
   background: var(--bg-soft);
   padding: 6px 10px;
   border-radius: 6px;
@@ -395,13 +395,13 @@
     font-size: 24px;
   }
   .track-name p {
-    font-size: 14px;
     margin-top: 6px;
   }
-  .track-topics span {
+  .track-header .track-topics span {
     padding: 7px 10px;
   }
   .track-tools {
+    color: var(--text-body);
     gap: 4px 16px;
     margin: 10px 0 8px;
   }

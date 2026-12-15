@@ -286,6 +286,35 @@ export function createDemo({ person, author, track, post, drafts }) {
       html: "<p><strong>Mistake I made:</strong> I first raised <code>gpu_memory_utilization</code> to 0.98. It crashed the moment a second process touched the GPU.</p>",
     },
   );
+  const inferenceSteps = [
+    "Tokens in, probabilities out",
+    "Attention and Q/K/V, the code way",
+    "Modern architectures and the cost of a model",
+    "Prefill, decode and the KV cache",
+    "The GPU mental model",
+    "Continuous batching, PagedAttention and vLLM",
+    "Read a whole engine: nano-vLLM",
+    "Quantization",
+    "Attention kernels and prefix caching",
+    "Speculative decoding and Mixture-of-Experts",
+    "Running inference in production",
+    "Capstone: optimise a deployment against an SLO",
+  ].map((title, i) => ({
+    id: "inference-" + (i + 1),
+    position: i + 1,
+    title,
+    checked_at: i < 5 ? ago(24 * (6 - i)) : null,
+    body_html:
+      i === 5
+        ? "<ul><li>Static vs continuous batching</li><li>PagedAttention: the KV cache in fixed-size blocks, like memory pages</li><li>Build: run vllm serve with an 8B model and load-test it from 1 to 128 concurrent requests</li></ul>"
+        : "",
+  }));
+  roadmaps.set(inference.id, {
+    version: 1,
+    club: false,
+    steps: inferenceSteps,
+  });
+  thread.step_id = inferenceSteps[5].id;
   const offsetDate = (start, days) =>
     new Date(Date.parse(start) + days * 86400000).toISOString().slice(0, 10);
   const reads = [];
@@ -961,8 +990,17 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
     }
-    if (/^\/api\/v1\/users\/[^/]+\/tracks\/[^/]+\/roadmap$/.test(path)) {
-      const item = tracks.find((t) => t.slug === path.split("/").at(-2));
+    const roadmapPath = path.match(
+      /^\/api\/v1\/users\/([^/]+)\/tracks\/([^/]+)\/roadmap$/,
+    );
+    if (roadmapPath) {
+      const [, handle, slug] = roadmapPath;
+      const item =
+        handle === person.handle
+          ? tracks.find((t) => t.slug === slug)
+          : otherTracks.find(
+              (t) => t.owner.handle === handle && t.slug === slug,
+            );
       const plan = roadmaps.get(item?.id);
       if (!plan) {
         json({ error: { message: "No roadmap yet." } }, 404);
