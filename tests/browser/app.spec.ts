@@ -473,3 +473,25 @@ for (const [size, width] of [
     });
   }
 }
+
+test("API code blocks copy plain text and keep invalid diagrams readable", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.goto("/p/blocks");
+  const code = page.locator('.code[data-lang="python"]');
+  await expect(code.locator(".code-toolbar")).toContainText("python");
+  await code.getByRole("button", { name: "Copy code" }).click();
+  await expect(code).toContainText("Copied");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "value = 42",
+  );
+  const diagrams = page.locator('.code[data-lang="mermaid"]');
+  await expect(diagrams.first().getByRole("img")).toBeVisible();
+  await expect(diagrams.first().locator("pre")).toBeHidden();
+  await expect(diagrams.last().locator("pre")).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(code.locator(".code-toolbar")).toBeHidden();
+  await expect(code.locator("pre")).toBeVisible();
+});

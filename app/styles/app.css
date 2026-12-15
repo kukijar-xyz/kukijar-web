@@ -275,17 +275,17 @@
   }
   .prose pre {
     overflow: auto;
-    padding: 16px;
+    padding: 12px 14px 14px;
     border-radius: var(--r-code);
     background: var(--code-bg);
     color: var(--code-text);
-    font: 13px/1.6 var(--mono);
+    font: 13px/1.65 var(--mono);
   }
   .prose :not(pre) > code {
     background: var(--bg-soft);
-    border-radius: 4px;
-    padding: 2px 4px;
-    font-family: var(--mono);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font: 13.5px var(--mono);
   }
   .prose img {
     max-width: 100%;
@@ -296,12 +296,60 @@
     max-width: 100%;
     height: auto;
   }
-  .code-copy {
-    padding: 4px 8px;
-    margin-top: 4px;
-    color: var(--text-muted);
-    font-size: 12px;
-    min-height: 44px;
+  .prose .code:not(:first-child),
+  .prose > .code-toolbar:not(:first-child) {
+    margin-top: 12px;
+  }
+  .prose .code-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 14px;
+    background: var(--code-bg);
+    color: var(--code-head);
+    border-radius: var(--r-code) var(--r-code) 0 0;
+    border-bottom: 1px solid var(--code-border);
+    font: 500 12px var(--sans);
+  }
+  .prose .code-toolbar button {
+    padding: 8px 14px;
+  }
+  .prose .code-toolbar + pre {
+    border-radius: 0 0 var(--r-code) var(--r-code);
+  }
+  .prose .code-toolbar:has(+ pre[hidden]) {
+    display: none;
+  }
+  .chroma :is(.nf, .nc, .nb, .kt, .k, .kd) {
+    color: var(--code-fn);
+  }
+  .chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sh, .si, .sr, .ss) {
+    color: var(--code-str);
+  }
+  .chroma :is(.m, .mi, .mf, .mh, .mo, .mb) {
+    color: var(--code-num);
+  }
+  .chroma :is(.c, .c1, .cm) {
+    color: var(--code-head);
+  }
+  @media (max-width: 760px) {
+    .prose .code:not(:first-child),
+    .prose > .code-toolbar:not(:first-child) {
+      margin-top: 10px;
+    }
+    .prose .code-toolbar {
+      display: none;
+    }
+    .prose pre,
+    .prose .code-toolbar + pre {
+      border-radius: var(--r-code);
+      padding: 12px;
+      font: 12px/1.6 var(--mono);
+    }
+    .prose :not(pre) > code {
+      padding: 1px 5px;
+      font-size: 12.5px;
+    }
   }
   .ProseMirror {
     min-height: 120px;

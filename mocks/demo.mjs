@@ -108,7 +108,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       inference,
       "Paged attention fixed my KV cache OOMs",
       2,
-      '<p>KV cache was eating most of my GPU memory at batch 32. Switching to <strong>paged attention</strong> in vLLM and lowering <code>max_num_seqs</code> fixed the OOMs.</p><pre><code class="language-python">llm = LLM(\n    max_num_seqs=64,\n    gpu_memory_utilization=0.90,\n)</code></pre>',
+      '<p>KV cache was eating most of my GPU memory at batch 32. Switching to <strong>paged attention</strong> in vLLM and lowering <code>max_num_seqs</code> fixed the OOMs.</p><div class="code" data-lang="python"><pre class="chroma" tabindex="0"><code>llm = <span class="nc">LLM</span>(\n    max_num_seqs=<span class="mi">64</span>,\n    gpu_memory_utilization=<span class="mf">0.90</span>,\n)</code></pre></div>',
     ],
     [
       measure,

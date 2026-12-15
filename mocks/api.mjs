@@ -216,6 +216,27 @@ createServer(async (req, res) => {
     });
     return;
   }
+  if (path === "/api/v1/posts/blocks") {
+    json({
+      ...post,
+      id: "blocks",
+      chunks: [
+        {
+          position: 1,
+          html: '<div class="code" data-lang="python"><pre tabindex="0" class="chroma"><code>value = <span class="mi">42</span></code></pre></div>',
+        },
+        {
+          position: 2,
+          html: '<div class="code" data-lang="mermaid"><pre class="chroma"><code>graph LR; A--&gt;B;</code></pre></div>',
+        },
+        {
+          position: 3,
+          html: '<div class="code" data-lang="mermaid"><pre class="chroma"><code>invalid diagram</code></pre></div>',
+        },
+      ],
+    });
+    return;
+  }
   if (path === "/api/v1/posts/post-1") {
     json({
       ...post,

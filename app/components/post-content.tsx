@@ -32,26 +32,34 @@ export function PostContent({ html }: { html?: string }) {
       });
     }
     root.querySelectorAll("pre").forEach((pre) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.textContent = "Copy code";
-      b.className = "code-copy";
-      const copy = () =>
-        void navigator.clipboard
-          .writeText(
-            pre.querySelector("code")?.textContent || pre.textContent || "",
-          )
-          .then(
-            () => {
-              b.textContent = "Copied";
-            },
-            () => {
-              b.textContent = "Select code to copy";
-            },
+      const code = pre.querySelector("code");
+      const toolbar = document.createElement("div");
+      toolbar.className = "code-toolbar";
+      const language = document.createElement("span");
+      language.textContent =
+        pre.closest<HTMLElement>(".code")?.dataset.lang ||
+        Array.from(code?.classList || [])
+          .find((name) => name.startsWith("language-"))
+          ?.slice(9) ||
+        "";
+      const copy = document.createElement("button");
+      copy.type = "button";
+      copy.textContent = "copy";
+      copy.setAttribute("aria-label", "Copy code");
+      copy.setAttribute("aria-live", "polite");
+      copy.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(
+            code?.textContent || pre.textContent || "",
           );
-      b.addEventListener("click", copy);
-      pre.after(b);
-      cleanups.push(() => b.remove());
+          copy.textContent = "Copied";
+        } catch {
+          copy.textContent = "Select code to copy";
+        }
+      };
+      toolbar.append(language, copy);
+      pre.before(toolbar);
+      cleanups.push(() => toolbar.remove());
     });
     return () => {
       cancelled = true;
@@ -65,16 +73,18 @@ export function PostContent({ html }: { html?: string }) {
     }
     let cancelled = false;
     const cleanups: (() => void)[] = [];
-    if (root.querySelector("code.language-mermaid")) {
+    const diagrams = root.querySelectorAll<HTMLElement>(
+      '.code[data-lang="mermaid"] pre code, code.language-mermaid',
+    );
+    if (diagrams.length) {
       void import("mermaid").then(async ({ default: mermaid }) => {
         mermaid.initialize({
           startOnLoad: false,
           securityLevel: "strict",
+          suppressErrorRendering: true,
           theme: resolvedTheme === "dark" ? "dark" : "neutral",
         });
-        for (const code of root.querySelectorAll<HTMLElement>(
-          "code.language-mermaid",
-        )) {
+        for (const code of diagrams) {
           const pre = code.closest("pre");
           if (!pre || cancelled) {
             continue;
@@ -92,7 +102,11 @@ export function PostContent({ html }: { html?: string }) {
             drawing.setAttribute("role", "img");
             drawing.setAttribute("aria-label", "Diagram: " + code.textContent);
             pre.after(drawing);
-            cleanups.push(() => drawing.remove());
+            pre.hidden = true;
+            cleanups.push(() => {
+              pre.hidden = false;
+              drawing.remove();
+            });
           } catch {
             /* Source remains readable if a diagram is invalid. */
           }

@@ -77,6 +77,9 @@
   line-height: 1.6;
   color: var(--text);
 }
+.post-body .prose strong {
+  font-weight: 650;
+}
 .post-body .prose p {
   margin: 0;
 }
@@ -230,13 +233,14 @@
     font-size: 17px;
   }
   .post-body .prose {
+    line-height: 1.55;
     font-size: 15px;
   }
   .post-actions {
     padding: 8px 10px;
   }
   .post-actions-row {
-    gap: 2px;
+    gap: 4px;
   }
   .post-actions-row button,
   .post-actions-row a {
@@ -246,13 +250,7 @@
     font-size: 12px;
   }
   .reaction-summary {
-    gap: 4px;
-    font-size: 12px;
-  }
-  .reaction-top > span {
-    width: 28px;
-    height: 28px;
-    font-size: 16px;
+    margin-left: 1px;
   }
 }
 .feed-welcome p a {
