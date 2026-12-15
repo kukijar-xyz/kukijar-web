@@ -1,13 +1,11 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  useActionData,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { page, mutation, value } from "../api/forms.server";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
 import type { Schema } from "../api/types";
+import { ApiButton, ApiForm } from "../components/api-form";
+import { PostContent } from "../components/post-content";
+import { Pagination, date } from "../components/posts";
 import {
   Avatar,
   Button,
@@ -16,12 +14,9 @@ import {
   Heading,
   Row,
   Stack,
-  Status,
   Text,
   TextLink,
 } from "../components/ui";
-import { PostContent } from "../components/post-content";
-import { Pagination, date } from "../components/posts";
 import { metadata } from "../meta";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
@@ -36,27 +31,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         },
       }),
     );
-  });
-export const action = ({ request }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    if (value(f, "intent") === "prompt")
-      await result(
-        api(request).POST("/api/v1/follow-prompts/{track}", {
-          params: { path: { track: value(f, "track") } },
-          body: { add: value(f, "add") === "yes" },
-        }),
-      );
-    else
-      await result(
-        api(request).PUT("/api/v1/notifications/settings", {
-          body: {
-            reactions: f.has("reactions"),
-            follows: f.has("follows"),
-            new_tracks: f.has("new_tracks"),
-          },
-        }),
-      );
-    return { saved: true };
   });
 export const meta = () =>
   metadata(
@@ -105,8 +79,7 @@ function sentence(n: Schema<"Notification">) {
   }
 }
 export default function Notifications() {
-  const n = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const n = useLoaderData<typeof loader>();
   return (
     <Stack>
       <Heading>Notifications</Heading>
@@ -151,18 +124,33 @@ export default function Notifications() {
                   )}
                   <Text muted>{date(x.at)}</Text>
                   {x.kind === "new_track" && x.prompt === "open" && (
-                    <Form method="post">
-                      <input type="hidden" name="intent" value="prompt" />
-                      <input type="hidden" name="track" value={x.track?.id} />
-                      <Row>
-                        <Button name="add" value="yes" variant="primary">
-                          Add to my feed
-                        </Button>
-                        <Button name="add" value="no">
-                          Not now
-                        </Button>
-                      </Row>
-                    </Form>
+                    <Row>
+                      <ApiButton
+                        action={() =>
+                          client.POST("/api/v1/follow-prompts/{track}", {
+                            params: { path: { track: x.track!.id! } },
+                            body: { add: true },
+                          })
+                        }
+                        variant="primary"
+                        pending="Adding…"
+                        success="Added to your feed"
+                      >
+                        Add to my feed
+                      </ApiButton>
+                      <ApiButton
+                        action={() =>
+                          client.POST("/api/v1/follow-prompts/{track}", {
+                            params: { path: { track: x.track!.id! } },
+                            body: { add: false },
+                          })
+                        }
+                        pending="Dismissing…"
+                        success="Dismissed"
+                      >
+                        Not now
+                      </ApiButton>
+                    </Row>
                   )}
                 </Stack>
               </Card>
@@ -171,7 +159,17 @@ export default function Notifications() {
       ))}
       <Pagination next={n.next} />
       <Card>
-        <Form method="post">
+        <ApiForm
+          submit={(form) =>
+            client.PUT("/api/v1/notifications/settings", {
+              body: {
+                reactions: form.has("reactions"),
+                follows: form.has("follows"),
+                new_tracks: form.has("new_tracks"),
+              },
+            })
+          }
+        >
           <Stack>
             <Heading level={2}>Notify me about</Heading>
             <Checkbox
@@ -191,11 +189,8 @@ export default function Notifications() {
             />
             <Text muted>Invites, access and moderation — Always on</Text>
             <Button type="submit">Save settings</Button>
-            <Status error={!!(a && "error" in a)}>
-              {a && "error" in a ? a.error : a ? "Saved" : null}
-            </Status>
           </Stack>
-        </Form>
+        </ApiForm>
       </Card>
       <Text muted>Notifications older than 90 days are cleared.</Text>
     </Stack>

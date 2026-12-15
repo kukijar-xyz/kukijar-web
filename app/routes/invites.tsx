@@ -1,12 +1,10 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  useActionData,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, requireViewer } from "../api/http.server";
-import { page, mutation, value } from "../api/forms.server";
+import { useState } from "react";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, requireViewer, result } from "../api/http.server";
+import { ApiButton, ApiForm } from "../components/api-form";
+import { date } from "../components/posts";
 import {
   Button,
   Card,
@@ -15,49 +13,28 @@ import {
   Input,
   Row,
   Stack,
-  Status,
-  Textarea,
   Text,
+  Textarea,
   TextLink,
 } from "../components/ui";
-import { date } from "../components/posts";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
     return result(api(request).GET("/api/v1/invites"));
   });
-export const action = ({ request }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    if (value(f, "intent") === "cancel") {
-      await result(
-        api(request).DELETE("/api/v1/invites/{code}", {
-          params: { path: { code: value(f, "code") } },
-        }),
-      );
-      return { cancelled: true };
-    }
-    return {
-      invite: await result(
-        api(request).POST("/api/v1/invites", {
-          body: { for_name: value(f, "for_name"), note: value(f, "note") },
-        }),
-      ),
-    };
-  });
 export default function Invites() {
-  const d = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const d = useLoaderData<typeof loader>();
+  const [invite, setInvite] = useState<{ url?: string; code?: string }>();
   return (
     <Stack>
       <Heading>Invite someone</Heading>
       <Text>You have {d.left} invites to give.</Text>
-      <Status error>{a && "error" in a ? a.error : null}</Status>
-      {a && "invite" in a && (
+      {invite && (
         <Card>
           <Stack>
             <Heading level={2}>Link ready</Heading>
-            <Input aria-label="Invite link" readOnly value={a.invite?.url} />
-            <TextLink to={"/invite/" + a.invite?.code}>
+            <Input aria-label="Invite link" readOnly value={invite?.url} />
+            <TextLink to={"/invite/" + invite?.code}>
               Preview what they’ll see
             </TextLink>
           </Stack>
@@ -65,7 +42,19 @@ export default function Invites() {
       )}
       {!d.probation && !!d.left ? (
         <Card>
-          <Form method="post">
+          <ApiForm
+            submit={(form) =>
+              client.POST("/api/v1/invites", {
+                body: {
+                  for_name: String(form.get("for_name") || ""),
+                  note: String(form.get("note") || ""),
+                },
+              })
+            }
+            onSuccess={({ data }) => setInvite(data)}
+            pending="Creating link…"
+            success="Invite link ready"
+          >
             <Stack>
               <Field
                 id="for"
@@ -82,7 +71,7 @@ export default function Invites() {
                 Uses 1 of your invites. Works once, for 14 days.
               </Text>
             </Stack>
-          </Form>
+          </ApiForm>
         </Card>
       ) : (
         <Text>
@@ -109,12 +98,17 @@ export default function Invites() {
             {i.state === "valid" && (
               <>
                 <Input aria-label="Invite link" readOnly value={i.url} />
-                <Form method="post">
-                  <input type="hidden" name="code" value={i.code} />
-                  <Button name="intent" value="cancel">
-                    Cancel invite
-                  </Button>
-                </Form>
+                <ApiButton
+                  action={() =>
+                    client.DELETE("/api/v1/invites/{code}", {
+                      params: { path: { code: i.code! } },
+                    })
+                  }
+                  pending="Cancelling…"
+                  success="Invite cancelled"
+                >
+                  Cancel invite
+                </ApiButton>
               </>
             )}
             {i.joined && (

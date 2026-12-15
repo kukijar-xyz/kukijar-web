@@ -1,13 +1,8 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  useActionData,
-  redirect,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, appOrigin } from "../api/http.server";
-import { page, mutation, value } from "../api/forms.server";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, appOrigin, result } from "../api/http.server";
+import { ApiButton, ApiForm } from "../components/api-form";
 import {
   Avatar,
   Button,
@@ -19,7 +14,6 @@ import {
   LinkButton,
   Row,
   Stack,
-  Status,
   Text,
   Textarea,
   TextLink,
@@ -44,67 +38,8 @@ export const meta = ({
     "Read together, one chapter at a time.",
     data?.url,
   );
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    const client = api(request),
-      slug = params.slug!,
-      user = value(f, "user"),
-      intent = value(f, "intent");
-    switch (intent) {
-      case "join":
-        await result(
-          client.POST("/api/v1/reads/{slug}/requests", {
-            params: { path: { slug } },
-            body: {
-              answer: value(f, "answer"),
-              track_name: value(f, "track_name"),
-            },
-          }),
-        );
-        break;
-      case "approve":
-        await result(
-          client.POST("/api/v1/reads/{slug}/requests/{user}/approve", {
-            params: { path: { slug, user } },
-          }),
-        );
-        break;
-      case "decline":
-        await result(
-          client.POST("/api/v1/reads/{slug}/requests/{user}/decline", {
-            params: { path: { slug, user } },
-          }),
-        );
-        break;
-      case "remove":
-        await result(
-          client.DELETE("/api/v1/reads/{slug}/members/{user}", {
-            params: { path: { slug, user } },
-          }),
-        );
-        break;
-      case "leave":
-        await result(
-          client.POST("/api/v1/reads/{slug}/leave", {
-            params: { path: { slug } },
-          }),
-        );
-        break;
-      case "end":
-        await result(
-          client.POST("/api/v1/reads/{slug}/end", {
-            params: { path: { slug } },
-          }),
-        );
-        break;
-      default:
-        throw new Response("Unknown action", { status: 400 });
-    }
-    return redirect("/reads/" + slug, 303);
-  });
 export default function Read() {
-  const { read: r } = useLoaderData<typeof loader>(),
-    a = useActionData<typeof action>();
+  const { read: r } = useLoaderData<typeof loader>();
   return (
     <Stack>
       <Heading>{r.title}</Heading>
@@ -118,10 +53,20 @@ export default function Read() {
       <Text muted>
         Starts {r.starts_on} · A chapter every {r.pace_days} days
       </Text>
-      <Status error>{a && "error" in a ? a.error : null}</Status>
       {r.state === "none" && (
         <Card>
-          <Form method="post">
+          <ApiForm
+            submit={(form) =>
+              client.POST("/api/v1/reads/{slug}/requests", {
+                params: { path: { slug: r.slug! } },
+                body: {
+                  answer: String(form.get("answer") || ""),
+                  track_name: String(form.get("track_name") || ""),
+                },
+              })
+            }
+            success="Request sent"
+          >
             <Stack>
               <Heading level={2}>Join this read</Heading>
               <Field
@@ -133,11 +78,11 @@ export default function Read() {
               <Field id="track" label="Your track name">
                 <Input id="track" name="track_name" maxLength={80} required />
               </Field>
-              <Button name="intent" value="join" variant="primary">
+              <Button type="submit" variant="primary">
                 Ask to join
               </Button>
             </Stack>
-          </Form>
+          </ApiForm>
         </Card>
       )}
       {r.state === "pending" && <Text>Your request is with the host.</Text>}
@@ -163,17 +108,36 @@ export default function Read() {
                 <TextLink to={"/@" + q.handle}>{q.name}</TextLink>
                 <Text>{q.answer}</Text>
                 {q.again && <Text muted>A second decline is final.</Text>}
-                <Form method="post">
-                  <input type="hidden" name="user" value={q.user_id} />
-                  <Row>
-                    <Button name="intent" value="approve">
-                      Approve
-                    </Button>
-                    <Button name="intent" value="decline">
-                      Decline
-                    </Button>
-                  </Row>
-                </Form>
+                <Row>
+                  <ApiButton
+                    action={() =>
+                      client.POST(
+                        "/api/v1/reads/{slug}/requests/{user}/approve",
+                        {
+                          params: { path: { slug: r.slug!, user: q.user_id! } },
+                        },
+                      )
+                    }
+                    pending="Approving…"
+                    success="Approved"
+                  >
+                    Approve
+                  </ApiButton>
+                  <ApiButton
+                    action={() =>
+                      client.POST(
+                        "/api/v1/reads/{slug}/requests/{user}/decline",
+                        {
+                          params: { path: { slug: r.slug!, user: q.user_id! } },
+                        },
+                      )
+                    }
+                    pending="Declining…"
+                    success="Declined"
+                  >
+                    Decline
+                  </ApiButton>
+                </Row>
               </Stack>
             </Card>
           ))}
@@ -188,12 +152,17 @@ export default function Read() {
                     description="Their kukis stay on their track. They lose access to this read."
                     trigger={<Button>Remove</Button>}
                   >
-                    <Form method="post">
-                      <input type="hidden" name="user" value={p.user_id} />
-                      <Button name="intent" value="remove" variant="danger">
-                        Remove member
-                      </Button>
-                    </Form>
+                    <ApiButton
+                      action={() =>
+                        client.DELETE("/api/v1/reads/{slug}/members/{user}", {
+                          params: { path: { slug: r.slug!, user: p.user_id! } },
+                        })
+                      }
+                      pending="Saving…"
+                      success="Saved"
+                    >
+                      Remove member
+                    </ApiButton>
                   </Confirm>
                 )}
               </Row>
@@ -205,21 +174,33 @@ export default function Read() {
               description="No more chapters will open. Existing kukis stay readable."
               trigger={<Button>End read</Button>}
             >
-              <Form method="post">
-                <Button name="intent" value="end" variant="danger">
-                  End read
-                </Button>
-              </Form>
+              <ApiButton
+                action={() =>
+                  client.POST("/api/v1/reads/{slug}/end", {
+                    params: { path: { slug: r.slug! } },
+                  })
+                }
+                pending="Saving…"
+                success="Saved"
+              >
+                End read
+              </ApiButton>
             </Confirm>
           )}
         </>
       )}
       {r.state === "member" && (
-        <Form method="post">
-          <Button name="intent" value="leave">
-            Leave read
-          </Button>
-        </Form>
+        <ApiButton
+          action={() =>
+            client.POST("/api/v1/reads/{slug}/leave", {
+              params: { path: { slug: r.slug! } },
+            })
+          }
+          pending="Saving…"
+          success="Saved"
+        >
+          Leave read
+        </ApiButton>
       )}
     </Stack>
   );

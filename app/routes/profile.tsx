@@ -1,13 +1,10 @@
-import { Form } from "../components/form";
-import {
-  useLoaderData,
-  useActionData,
-  redirect,
-  type LoaderFunctionArgs,
-  type ActionFunctionArgs,
-} from "react-router";
-import { api, result, appOrigin } from "../api/http.server";
-import { mutation, page, value } from "../api/forms.server";
+import { useLoaderData, type LoaderFunctionArgs } from "react-router";
+import { client } from "../api/client";
+import { page } from "../api/forms.server";
+import { api, appOrigin, result } from "../api/http.server";
+import { ApiForm } from "../components/api-form";
+import { PostContent } from "../components/post-content";
+import { Activity } from "../components/posts";
 import {
   Avatar,
   Button,
@@ -19,15 +16,12 @@ import {
   LinkButton,
   Row,
   Stack,
-  Status,
   Tabs,
   Text,
   TextLink,
 } from "../components/ui";
-import { Activity } from "../components/posts";
-import { PostContent } from "../components/post-content";
-import { useViewer } from "./app";
 import { metadata } from "../meta";
+import { useViewer } from "./app";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     if (!params.handle?.startsWith("@"))
@@ -40,19 +34,6 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       ),
       url: appOrigin(request) + "/" + params.handle,
     };
-  });
-export const action = ({ request, params }: ActionFunctionArgs) =>
-  mutation(request, async (f) => {
-    await result(
-      api(request).PUT("/api/v1/users/{handle}/follows", {
-        params: { path: { handle: params.handle!.slice(1) } },
-        body: {
-          all: value(f, "all") === "on",
-          tracks: f.getAll("tracks").map(String),
-        },
-      }),
-    );
-    return redirect("/" + params.handle, 303);
   });
 export const meta = ({
   loaderData: data,
@@ -67,7 +48,6 @@ export const meta = ({
 export default function Profile() {
   const { profile: p } = useLoaderData<typeof loader>();
   const me = useViewer();
-  const a = useActionData<typeof action>();
   return (
     <Stack>
       <Row className="justify-between">
@@ -82,7 +62,17 @@ export default function Profile() {
             title={"Follow " + p.name}
             trigger={<Button>Follow</Button>}
           >
-            <Form method="post">
+            <ApiForm
+              submit={(form) =>
+                client.PUT("/api/v1/users/{handle}/follows", {
+                  params: { path: { handle: p.handle! } },
+                  body: {
+                    all: form.has("all"),
+                    tracks: form.getAll("tracks").map(String),
+                  },
+                })
+              }
+            >
               <Stack>
                 <Checkbox
                   name="all"
@@ -102,7 +92,7 @@ export default function Profile() {
                   Save
                 </Button>
               </Stack>
-            </Form>
+            </ApiForm>
           </Dialog>
         ) : (
           <LinkButton to="/login">Follow</LinkButton>
@@ -121,7 +111,6 @@ export default function Profile() {
           </TextLink>
         </Text>
       )}
-      <Status error>{a && "error" in a ? a.error : null}</Status>
       {p.is_me && me?.standing && (
         <Card>
           <Row>
