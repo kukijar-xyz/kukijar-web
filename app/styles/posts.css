@@ -373,3 +373,129 @@
     gap: 0;
   }
 }
+.app-shell > main:has(.followed-feed) {
+  padding-top: 4px;
+}
+.feed-filters,
+.feed-filters nav,
+.feed-filters a {
+  display: flex;
+  align-items: center;
+}
+.feed-filters {
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.feed-filters nav {
+  flex: 1;
+  min-width: 0;
+  gap: 22px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 0 4px;
+}
+.feed-filters nav a {
+  white-space: nowrap;
+  height: 52px;
+  padding: 0 4px;
+  border-bottom: 3px solid transparent;
+  color: var(--text-secondary);
+  font: 600 15px var(--sans);
+}
+.feed-filters nav [aria-current] {
+  color: var(--ink);
+  border-color: currentColor;
+  font-weight: 700;
+}
+.feed-filters > a {
+  width: 44px;
+  height: 44px;
+  justify-content: center;
+  color: var(--text-body);
+}
+.feed-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--bg-card);
+  padding: 16px;
+  font: 14px/1.5 var(--sans);
+}
+.feed-prompt strong {
+  font-weight: 600;
+}
+.feed-prompt > span {
+  font: 600 12px var(--sans);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.feed-prompt button {
+  min-height: 34px;
+  border-radius: 9px;
+  font: 600 13px var(--sans);
+  padding: 0 14px;
+}
+.feed-prompt > div {
+  gap: 8px;
+}
+.feed-prompt > div > div + div button {
+  padding: 0 12px;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  body:has(.followed-feed) .mobile-header {
+    border-bottom: 0;
+    padding: 8px 6px 4px 16px;
+  }
+  .mobile-header a[aria-label="kukijar home"] {
+    gap: 7px;
+  }
+  .mobile-header a[aria-label="kukijar home"] svg {
+    width: 26px;
+    height: 26px;
+  }
+  body:has(.followed-feed) .mobile-header a[href="/following"] {
+    width: 44px;
+    padding: 0;
+  }
+  .app-shell > main:has(.followed-feed) {
+    padding-top: 0;
+  }
+  .followed-feed {
+    gap: 12px;
+  }
+  .feed-filters {
+    margin: 0 -12px;
+    background: var(--bg-subtle);
+  }
+  .feed-filters nav {
+    gap: 24px;
+    padding: 0 16px;
+  }
+  .feed-filters nav a {
+    height: 46px;
+    padding: 0 2px;
+  }
+  .feed-filters > a,
+  .feed-prompt > span,
+  .feed-prompt p span,
+  .feed-prompt > div > div + div {
+    display: none;
+  }
+  .feed-prompt {
+    padding: 12px 14px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    line-height: 1.4;
+    font-size: 13px;
+  }
+  .feed-prompt button {
+    min-height: 32px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+}

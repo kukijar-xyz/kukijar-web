@@ -54,6 +54,41 @@ export function createDemo({ person, author, track, post, drafts }) {
   for (const [id, draft] of drafts) {
     draft.id = id;
   }
+  const orkan = { handle: "orkan", name: "Orkan", color: "violet" };
+  const inference = {
+    id: "inference",
+    slug: "inference",
+    short_title: "Inference Eng.",
+    title: "Learning Inference Engineering",
+    owner: orkan,
+    status: "active",
+  };
+  const measure = {
+    id: "measure",
+    slug: "measure-theory",
+    short_title: "Measure theory",
+    title: "Learning measure theory",
+    owner: author,
+    status: "active",
+  };
+  const cuda = {
+    id: "cuda",
+    slug: "cuda",
+    title: "Profiling CUDA kernels",
+    owner: orkan,
+    status: "active",
+  };
+  const records = {
+    id: "records",
+    slug: "ottoman-records",
+    short_title: "Ottoman records",
+    title: "Reading Ottoman court records",
+    owner: { handle: "amira", name: "Amira Haddad", color: "orange" },
+    status: "active",
+  };
+  const otherTracks = [inference, measure, records, cuda];
+  const followed = new Set([inference.id, measure.id, records.id]);
+  let showPrompt = true;
   const posts = new Map([
     [
       post.id,
@@ -68,6 +103,44 @@ export function createDemo({ person, author, track, post, drafts }) {
       },
     ],
   ]);
+  for (const [topic, title, hours, html] of [
+    [
+      inference,
+      "Paged attention fixed my KV cache OOMs",
+      2,
+      '<p>KV cache was eating most of my GPU memory at batch 32. Switching to <strong>paged attention</strong> in vLLM and lowering <code>max_num_seqs</code> fixed the OOMs.</p><pre><code class="language-python">llm = LLM(\n    max_num_seqs=64,\n    gpu_memory_utilization=0.90,\n)</code></pre>',
+    ],
+    [
+      measure,
+      "",
+      5,
+      "<p>Finally see why we need <strong>measure theory</strong>: Riemann can’t integrate the indicator of the rationals on [0, 1], Lebesgue can, and it’s simply 0.</p>",
+    ],
+  ]) {
+    posts.set(topic.id, {
+      ...post,
+      id: topic.id,
+      title,
+      author: topic.owner,
+      track: topic,
+      html,
+      chunks: [{ position: 1, html }],
+      share_url: "/p/" + topic.id,
+      created_at: new Date(Date.now() - hours * 3600000).toISOString(),
+      reactions:
+        topic === inference
+          ? {
+              mine: "sweet",
+              summary: "Mostly sweet",
+              top: [
+                { id: "sweet", emoji: "🍪" },
+                { id: "insight", emoji: "💡" },
+                { id: "dope", emoji: "🔥" },
+              ],
+            }
+          : { ...post.reactions },
+    });
+  }
   const read = {
     slug: "thinking-in-systems",
     title: "Thinking in Systems",
@@ -99,7 +172,7 @@ export function createDemo({ person, author, track, post, drafts }) {
   };
   const invites = [];
   const images = new Map();
-  let following = true;
+
   const escape = (text = "") =>
     text.replace(
       /[&<>"']/g,
@@ -153,13 +226,54 @@ export function createDemo({ person, author, track, post, drafts }) {
     if (method !== "GET" && !signed) {
       return false;
     }
-    if (path === "/api/v1/me/following") {
-      json({ tracks: following ? [{ ...track, owner: author }] : [] });
+    const following = otherTracks.filter((t) => followed.has(t.id));
+    if (path === "/api/v1/follow-prompts/cuda" && method === "POST") {
+      showPrompt = false;
+      if (body.add) {
+        followed.add(cuda.id);
+      }
+      json({});
       return true;
     }
-    if (path === "/api/v1/tracks/track-1/follow") {
-      following = method === "PUT";
+    const follow = otherTracks.find(
+      (t) => path === "/api/v1/tracks/" + t.id + "/follow",
+    );
+    if (follow) {
+      if (method === "PUT") {
+        followed.add(follow.id);
+      }
+      if (method === "DELETE") {
+        followed.delete(follow.id);
+      }
       json({});
+      return true;
+    }
+    for (const topic of otherTracks) {
+      const profile = "/api/v1/users/" + topic.owner.handle;
+      if (path === profile) {
+        json({
+          ...topic.owner,
+          is_me: false,
+          tracks: otherTracks.filter((t) => t.owner === topic.owner),
+          follow: { all: false, tracks: [...followed] },
+        });
+        return true;
+      }
+      if (path === profile + "/tracks/" + topic.slug) {
+        json({
+          track: topic,
+          owner: topic.owner,
+          is_owner: false,
+          following: followed.has(topic.id),
+          items: [...posts.values()].filter(
+            (p) => p.track.id === topic.id && !p.deleted,
+          ),
+        });
+        return true;
+      }
+    }
+    if (path === "/api/v1/me/following") {
+      json({ tracks: following });
       return true;
     }
     if (path === "/api/v1/users/ada") {
@@ -175,12 +289,30 @@ export function createDemo({ person, author, track, post, drafts }) {
     if (
       ["/api/v1/feed", "/api/v1/feed/public", "/api/v1/me/saved"].includes(path)
     ) {
+      const filter = url.searchParams.get("track");
+      const items = [...posts.values()]
+        .filter((p) => {
+          if (p.deleted) {
+            return false;
+          }
+          if (path === "/api/v1/me/saved") {
+            return p.saved;
+          }
+          if (path === "/api/v1/feed/public") {
+            return true;
+          }
+          return filter
+            ? p.track.id === filter
+            : p.own || followed.has(p.track.id);
+        })
+        .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
       json({
-        items: [...posts.values()].filter(
-          (p) => !p.deleted && (path !== "/api/v1/me/saved" || p.saved),
-        ),
-        following: [{ ...track, owner: author }],
-        prompts: [],
+        items,
+        following,
+        prompts:
+          showPrompt && !filter && path === "/api/v1/feed"
+            ? [{ track: cuda, owner: orkan }]
+            : [],
       });
       return true;
     }
@@ -258,6 +390,8 @@ export function createDemo({ person, author, track, post, drafts }) {
         const item = {
           ...post,
           id: postId,
+          share_url: "/p/" + postId,
+          reactions: { top: [], mine: null },
           author: person,
           own: true,
           title: draft.content.title,
@@ -354,7 +488,9 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({
         read,
         chapter: read.chapter_list[0],
-        items: [...posts.values()],
+        items: [...posts.values()].filter(
+          (p) => p.track.id === track.id && !p.deleted,
+        ),
         step_id: "step-1",
       });
       return true;

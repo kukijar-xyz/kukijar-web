@@ -1,8 +1,11 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { useLoaderData } from "react-router";
+import { SlidersHorizontal } from "lucide-react";
+import { Link, useLoaderData } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result, viewer } from "../api/http.server";
-import type { Schema } from "../api/types";
+import type { Schema, PostCardData } from "../api/types";
+import { client } from "../api/client";
+import { ApiButton } from "../components/api-form";
 import { Pagination, PostCard } from "../components/posts";
 import {
   Card,
@@ -10,16 +13,23 @@ import {
   LinkButton,
   Row,
   Stack,
-  Tabs,
   Text,
   TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
+
+type Feed = {
+  items?: PostCardData[];
+  next?: string;
+  following?: (Schema<"FollowedTrack"> & { short_title?: string })[];
+  prompts?: { track?: Schema<"TrackRef">; owner?: Schema<"Person"> }[];
+};
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await viewer(request);
     const q = new URL(request.url).searchParams;
-    const feed = me
+    const feed: Feed = me
       ? await result(
           api(request).GET("/api/v1/feed", {
             params: {
@@ -59,22 +69,76 @@ export const meta = ({
   );
 export default function Home() {
   const { feed, me, track } = useLoaderData<typeof loader>();
-  const following =
-    (feed as { following?: Schema<"FollowedTrack">[] }).following || [];
+  const { following, prompts } = feed;
   return (
-    <Stack>
+    <Stack className={me ? "followed-feed" : undefined}>
       {me ? (
-        <Tabs
-          value={track}
-          items={[
-            { value: "", label: "All followed", to: "/" },
-            ...(following || []).map((t) => ({
-              value: t.id || "",
-              label: t.title || "",
-              to: "/?track=" + t.id,
-            })),
-          ]}
-        />
+        <>
+          <div className="feed-filters">
+            <nav aria-label="Tracks you follow">
+              <Link to="/" aria-current={!track ? "page" : undefined}>
+                All followed
+              </Link>
+              {following?.map((item) => (
+                <Link
+                  key={item.id}
+                  to={"/?track=" + item.id}
+                  aria-current={item.id === track ? "page" : undefined}
+                >
+                  {item.short_title || item.title}
+                </Link>
+              ))}
+            </nav>
+            <Link to="/following" aria-label="Manage what you follow">
+              <SlidersHorizontal size={22} />
+            </Link>
+          </div>
+          {prompts?.map(({ track, owner }) => {
+            if (!track?.id || !owner?.name) {
+              return null;
+            }
+            const params = { path: { track: track.id } };
+            return (
+              <section className="feed-prompt" key={track.id}>
+                <span>New track</span>
+                <p>
+                  <strong>{owner.name}</strong> started{" "}
+                  <strong>{track.title}</strong>
+                  <span>. Add it to your feed?</span>
+                </p>
+                <Row>
+                  <ApiButton
+                    variant="primary"
+                    pending="Adding…"
+                    success="Added to your feed"
+                    action={() =>
+                      client.POST("/api/v1/follow-prompts/{track}", {
+                        params,
+                        body: { add: true },
+                      })
+                    }
+                  >
+                    <span className="hidden desktop:inline">Add track</span>
+                    <span className="desktop:hidden">Add</span>
+                  </ApiButton>
+                  <ApiButton
+                    variant="ghost"
+                    pending="Dismissing…"
+                    success="Dismissed"
+                    action={() =>
+                      client.POST("/api/v1/follow-prompts/{track}", {
+                        params,
+                        body: { add: false },
+                      })
+                    }
+                  >
+                    Not now
+                  </ApiButton>
+                </Row>
+              </section>
+            );
+          })}
+        </>
       ) : (
         <Card className="feed-welcome">
           <Stack>

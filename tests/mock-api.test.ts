@@ -37,7 +37,32 @@ describe("local demo state", () => {
     expect(posted.status).toBe(201);
     const page = await call("GET", `/api/v1/posts/${posted.body!.id}`);
     expect(page.body!.title).toBe(draft.content.title);
+    expect(page.body!.share_url).toBe("/p/" + posted.body!.id);
     expect(page.body!.chunks).toHaveLength(1);
+  });
+  it.each([true, false])(
+    "resolves a feed suggestion with add=%s",
+    async (add) => {
+      const { call } = demo();
+      expect((await call("GET", "/api/v1/feed")).body!.prompts).toHaveLength(1);
+      await call("POST", "/api/v1/follow-prompts/cuda", { add });
+      const feed = (await call("GET", "/api/v1/feed")).body!;
+      expect(feed.prompts).toEqual([]);
+      expect(feed.following).toEqual(
+        (await call("GET", "/api/v1/me/following")).body!.tracks,
+      );
+      expect(feed.following).toHaveLength(add ? 4 : 3);
+    },
+  );
+  it("keeps demo reactions local to each post", async () => {
+    const { call } = demo();
+    await call("PUT", "/api/v1/posts/measure/reaction", { kind: "insight" });
+    expect(
+      (await call("GET", "/api/v1/posts/measure")).body!.reactions,
+    ).toMatchObject({ mine: "insight" });
+    expect(
+      (await call("GET", "/api/v1/posts/inference")).body!.reactions,
+    ).toMatchObject({ mine: "sweet" });
   });
   it("persists a save toggle in the saved list", async () => {
     const { call } = demo();

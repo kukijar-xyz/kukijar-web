@@ -434,3 +434,42 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await expect(page.locator("body")).not.toHaveCSS("pointer-events", "none");
   });
 }
+
+for (const [size, width] of [
+  ["desktop", 1280],
+  ["mobile", 390],
+] as const) {
+  for (const theme of ["light", "dark"] as const) {
+    test(`new track prompt matches supplied ${size} ${theme} artboard`, async ({
+      page,
+    }, testInfo) => {
+      const url = "http://127.0.0.1:5178";
+      await page.context().addCookies([
+        {
+          name: "kk_at",
+          value: theme === "dark" ? "fixture-dark-session" : "fixture-session",
+          url,
+          httpOnly: true,
+        },
+        { name: "kk_notice", value: "1", url },
+      ]);
+      await page.setViewportSize({ width, height: 844 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.goto("/");
+      const name = `prompt-${size}-${theme}` as const;
+      await renderReference(page, testInfo, name);
+      const prompt = page.locator(".feed-prompt");
+      await expect(prompt).toHaveScreenshot(name + ".png", {
+        maxDiffPixels: 0,
+        threshold: 0,
+      });
+      const request = page.waitForRequest(
+        (r) =>
+          r.method() === "POST" &&
+          r.url().endsWith("/api/v1/follow-prompts/cuda"),
+      );
+      await prompt.getByRole("button", { name: /^Add/ }).click();
+      expect((await request).postDataJSON()).toEqual({ add: true });
+    });
+  }
+}

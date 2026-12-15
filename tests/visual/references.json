@@ -70,5 +70,29 @@
     "font": "16px Inter, system-ui, sans-serif",
     "color": "rgb(236, 233, 226)",
     "background": "#121214"
+  },
+  "prompt-desktop-light": {
+    "html": "<div style=\"width:600px;margin:73px 0 0 310px\"><div data-dc-tpl=\"21\" data-reference=\"\" style=\"padding: 16px; border-radius: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 225, 214); display: flex; flex-direction: column; gap: 10px;\"><span data-dc-tpl=\"22\" style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(107, 102, 92);\">New track</span><p data-dc-tpl=\"23\" style=\"margin: 0px; font-size: 14px; line-height: 1.5; color: rgb(26, 26, 26);\"><strong data-dc-tpl=\"24\" style=\"font-weight: 600;\">Orkan</strong> started <strong data-dc-tpl=\"25\" style=\"font-weight: 600;\">Profiling CUDA kernels</strong>. Add it to your feed?</p><div data-dc-tpl=\"26\" style=\"display: flex; gap: 8px;\"><button data-dc-tpl=\"27\" type=\"button\" style=\"height: 34px; padding: 0px 14px; border: 0px; border-radius: 9px; background: rgb(22, 22, 26); color: rgb(255, 255, 255); font: 600 13px Inter, sans-serif; cursor: pointer;\">Add track</button><button data-dc-tpl=\"28\" type=\"button\" style=\"height: 34px; padding: 0px 12px; border: 0px; border-radius: 9px; background: none; color: rgb(95, 91, 83); font: 500 13px Inter, sans-serif; cursor: pointer;\">Not now</button></div></div></div>",
+    "font": "16px Inter, system-ui, sans-serif",
+    "color": "rgb(26, 26, 26)",
+    "background": "#f6f4ef"
+  },
+  "prompt-mobile-light": {
+    "html": "<div style=\"width:366px;margin:115px 0 0 12px\"><div data-dc-tpl=\"42\" data-reference=\"\" style=\"display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgb(255, 255, 255); border: 1px solid rgb(230, 225, 214);\"><p data-dc-tpl=\"43\" style=\"margin: 0px; flex: 1 1 0%; font-size: 13px; line-height: 1.4;\"><strong data-dc-tpl=\"44\" style=\"font-weight: 600;\">Orkan</strong> started <strong data-dc-tpl=\"45\" style=\"font-weight: 600;\">Profiling CUDA kernels</strong></p><button data-dc-tpl=\"46\" type=\"button\" style=\"height: 32px; padding: 0px 12px; border: 0px; border-radius: 9px; background: rgb(22, 22, 26); color: rgb(255, 255, 255); font: 600 12px Inter, sans-serif; cursor: pointer;\">Add</button></div></div>",
+    "font": "16px Inter, system-ui, sans-serif",
+    "color": "rgb(26, 26, 26)",
+    "background": "#f6f4ef"
+  },
+  "prompt-desktop-dark": {
+    "html": "<div style=\"width:600px;margin:73px 0 0 310px\"><div data-dc-tpl=\"21\" data-reference=\"\" style=\"padding: 16px; border-radius: 14px; background: rgb(28, 28, 32); border: 1px solid rgb(46, 46, 53); display: flex; flex-direction: column; gap: 10px;\"><span data-dc-tpl=\"22\" style=\"font-size: 12px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: rgb(157, 152, 142);\">New track</span><p data-dc-tpl=\"23\" style=\"margin: 0px; font-size: 14px; line-height: 1.5; color: rgb(236, 233, 226);\"><strong data-dc-tpl=\"24\" style=\"font-weight: 600;\">Orkan</strong> started <strong data-dc-tpl=\"25\" style=\"font-weight: 600;\">Profiling CUDA kernels</strong>. Add it to your feed?</p><div data-dc-tpl=\"26\" style=\"display: flex; gap: 8px;\"><button data-dc-tpl=\"27\" type=\"button\" style=\"height: 34px; padding: 0px 14px; border: 0px; border-radius: 9px; background: rgb(242, 239, 232); color: rgb(22, 22, 26); font: 600 13px Inter, sans-serif; cursor: pointer;\">Add track</button><button data-dc-tpl=\"28\" type=\"button\" style=\"height: 34px; padding: 0px 12px; border: 0px; border-radius: 9px; background: none; color: rgb(170, 165, 155); font: 500 13px Inter, sans-serif; cursor: pointer;\">Not now</button></div></div></div>",
+    "font": "16px Inter, system-ui, sans-serif",
+    "color": "rgb(236, 233, 226)",
+    "background": "#121214"
+  },
+  "prompt-mobile-dark": {
+    "html": "<div style=\"width:366px;margin:115px 0 0 12px\"><div data-dc-tpl=\"42\" data-reference=\"\" style=\"display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; background: rgb(28, 28, 32); border: 1px solid rgb(46, 46, 53);\"><p data-dc-tpl=\"43\" style=\"margin: 0px; flex: 1 1 0%; font-size: 13px; line-height: 1.4;\"><strong data-dc-tpl=\"44\" style=\"font-weight: 600;\">Orkan</strong> started <strong data-dc-tpl=\"45\" style=\"font-weight: 600;\">Profiling CUDA kernels</strong></p><button data-dc-tpl=\"46\" type=\"button\" style=\"height: 32px; padding: 0px 12px; border: 0px; border-radius: 9px; background: rgb(242, 239, 232); color: rgb(22, 22, 26); font: 600 12px Inter, sans-serif; cursor: pointer;\">Add</button></div></div>",
+    "font": "16px Inter, system-ui, sans-serif",
+    "color": "rgb(236, 233, 226)",
+    "background": "#121214"
   }
 }

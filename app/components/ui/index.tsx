@@ -247,12 +247,14 @@ export function Avatar({
   size?: "small" | "default" | "profile" | "tile";
   tint?: boolean;
 }) {
-  const initials = (person?.name || person?.handle || "?")
+  const words = (person?.name || person?.handle || "?")
     .trim()
     .split(/\s+/)
-    .slice(0, 2)
-    .map((x) => Array.from(x)[0])
-    .join("");
+    .slice(0, 2);
+  const initials =
+    words.length === 1
+      ? Array.from(words[0]).slice(0, 2).join("")
+      : words.map((x) => Array.from(x)[0]).join("");
   const color = authorColor(person?.color);
   return (
     <span
@@ -280,7 +282,7 @@ export function Avatar({
       {person?.photo_url ? (
         <img src={person.photo_url} alt="" className="size-full object-cover" />
       ) : (
-        initials
+        initials.toUpperCase()
       )}
     </span>
   );

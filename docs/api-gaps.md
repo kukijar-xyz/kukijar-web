@@ -3,6 +3,7 @@
 Backend snapshot: 71672053d65ef165d30a4964208630b5cd5998cb. No Go source belongs in this repository.
 The React implementation assumes these additions. Fixtures will exercise them until the owner updates the Go API.
 
+- The feed artboards use abbreviated filter labels (for example “Inference Eng.”). Optional `short_title` on followed tracks would supply that copy. The frontend falls back to the full title.
 - Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.
 - Return the original `step_id` on Thread so editing cannot silently detach a kuki from its roadmap step. Title and step_id already exist in the saved Content model.
 - Return immutable user `id` and `theme` (`light`, `dark`, `system`) on GET /api/v1/me. id namespaces existing kk-draft:<uid>:<id> browser recovery copies.

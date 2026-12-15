@@ -163,7 +163,15 @@ createServer(async (req, res) => {
     json({
       items: [post],
       following: [{ ...track, owner: author }],
-      prompts: [],
+      prompts:
+        path === "/api/v1/feed"
+          ? [
+              {
+                owner: { name: "Orkan" },
+                track: { id: "cuda", title: "Profiling CUDA kernels" },
+              },
+            ]
+          : [],
     });
     return;
   }
