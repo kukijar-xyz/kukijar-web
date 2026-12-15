@@ -30,3 +30,5 @@ The source light artboards select System; the dark artboards select Dark. Both t
 ## Portable comparisons
 
 `references.json` contains the resolved HTML from those original artboards, with their inherited font and colors. The pinned Inter font is the supplied design font. Tests render this source HTML in the same browser and viewport as the app, then compare with **zero differing pixels**. Generated reference renders live in ignored `tests/.visual-output/`. The committed PNGs are original Mac renders for human inspection; Linux does not compare its font rasterization to Mac rasterization. Never replace source HTML with app output.
+
+Cookie references use fixed viewport positioning during comparison, matching the live notice while retaining the artboard’s coordinates. This keeps Chromium’s text compositing consistent on Linux.
