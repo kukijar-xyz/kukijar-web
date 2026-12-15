@@ -71,3 +71,23 @@ test("probation shows the viewer’s remaining time", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(page.getByText("4 more days")).toBeHidden();
 });
+
+test("trust notifications keep the post and recovery date inside a narrow screen", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/notifications");
+  await expect(page.getByText(/You’re now.*Steady/)).toBeVisible();
+  await expect(page.getByText(/March 11 at the latest/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: /A very long kuki/ }),
+  ).toHaveAttribute("href", "/p/post-1");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    320,
+  );
+});

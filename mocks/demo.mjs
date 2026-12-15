@@ -1147,6 +1147,33 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({
         items: [
           {
+            id: "trusted",
+            kind: "trust_level",
+            new: true,
+            at: ago(0),
+            trust: { level: 3, up: true },
+          },
+          {
+            id: "fold-notice",
+            kind: "trust_level",
+            post_id: "folded",
+            post_html: posts.get("folded").html,
+            at: ago(24),
+            trust: { level: 2, why: "fold", up: false, until: ago(-89 * 24) },
+          },
+          {
+            id: "steady",
+            kind: "trust_level",
+            at: ago(48),
+            trust: { level: 2, up: true, why: "expired" },
+          },
+          {
+            id: "break",
+            kind: "trust_level",
+            at: ago(72),
+            trust: { level: 2, why: "break", up: false },
+          },
+          {
             id: "notice-1",
             kind: "reaction",
             actors: [author],

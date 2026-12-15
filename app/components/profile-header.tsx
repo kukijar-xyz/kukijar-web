@@ -91,11 +91,18 @@ export function ProfileHeader({
             <Pencil size={12} />
             {standing.posts_left}/{standing.posts_limit} today
           </span>
-          <Link to="/invites">
-            <UserPlus size={13} />
-            {standing.invites_left} invites
-            <ChevronRight size={12} />
-          </Link>
+          {standing.probation ? (
+            <span>
+              <Lock size={12} />
+              Invites
+            </span>
+          ) : (
+            <Link to="/invites">
+              <UserPlus size={13} />
+              {standing.invites_left} invites
+              <ChevronRight size={12} />
+            </Link>
+          )}
           <Link to="/rules" aria-label="How standing works">
             <CircleHelp size={15} />
           </Link>

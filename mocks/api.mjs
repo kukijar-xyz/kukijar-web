@@ -292,7 +292,22 @@ createServer(async (req, res) => {
   }
   if (path === "/api/v1/notifications") {
     json({
-      items: [],
+      items: [
+        {
+          id: "trust",
+          kind: "trust_level",
+          at: "2026-12-15T12:00:00Z",
+          post_id: post.id,
+          post_html:
+            "<p>A very long kuki excerpt about how batch size and latency fight each other and what to try next.</p>",
+          trust: {
+            level: 2,
+            why: "fold",
+            until: "2027-03-11T00:00:00Z",
+            up: false,
+          },
+        },
+      ],
       settings: { reactions: true, follows: true, new_tracks: true },
     });
     return;

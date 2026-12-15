@@ -6,7 +6,7 @@ import { api, requireViewer, result } from "../api/http.server";
 import type { Schema } from "../api/types";
 import { ApiButton, ApiForm } from "../components/api-form";
 import { PostContent } from "../components/post-content";
-import { Pagination, date } from "../components/posts";
+import { Pagination, relativeDate, date } from "../components/posts";
 import {
   Avatar,
   Button,
@@ -59,12 +59,6 @@ function sentence(n: Schema<"Notification">) {
       return "Readers folded your kuki";
     case "probation_ended":
       return "Your probation is over. Your kukis now show on Explore and topic pages, and you have invites to give.";
-    case "trust_level":
-      return (
-        "Your standing is now " +
-        (["", "Rebuilding", "Steady", "Trusted"][n.trust?.level || 0] ||
-          "updated")
-      );
     case "posting_open":
       return "You can post on kukijar";
     case "club_request":
@@ -154,6 +148,9 @@ export default function Notifications() {
             </h2>
             <ul>
               {items.map((x) => {
+                if (x.kind === "trust_level" && x.trust) {
+                  return <TrustNotice key={x.id} item={x} />;
+                }
                 const path = x.read
                   ? "/reads/" + x.read.slug + (x.chapter ? "/" + x.chapter : "")
                   : x.post_id
@@ -245,8 +242,68 @@ export default function Notifications() {
       })}
       {!n.items?.length && <Text muted>No notifications yet.</Text>}
       <Pagination next={n.next} />
+      {n.items?.some((item) => item.kind === "trust_level") && (
+        <p>Only you see your trust level.</p>
+      )}
       <p>Notifications older than 90 days are cleared.</p>
       <aside>{settings}</aside>
     </div>
+  );
+}
+function TrustNotice({ item }: { item: Schema<"Notification"> }) {
+  const { level, why, up, until } = item.trust!;
+  const tier = ["", "Rebuilding", "Steady", "Trusted"][level ?? 0];
+  const icon = ["", "🌧️", "🌤️", "☀️"][level ?? 0];
+  const regained = why === "unfold" || why === "expired";
+  const description = {
+    fold:
+      level === 1
+        ? "Another kuki was folded, so your reactions count for less for now."
+        : "Readers folded one of your kukis, and that lowered your trust.",
+    unfold:
+      "Readers unfolded your kuki after your edit, so its trust came back. Your reactions count as before.",
+    expired: "The fold no longer affects your trust.",
+    break:
+      "You haven’t posted a kuki in over 60 days, so your trust drifted back. It stops as soon as you post.",
+    gain: "Months of weekly kukis that members reacted to and saved got you here. Your reactions now count for more.",
+  };
+  return (
+    <li className="trust-notice" data-new={!!item.new}>
+      <div className="notice-actors" aria-hidden="true">
+        {icon}
+        <b data-up={up}>{up ? "↑" : "↓"}</b>
+      </div>
+      <div className="notice-copy">
+        <div>
+          <strong>
+            {regained ? "You’re back to" : "You’re now"} {icon} {tier}
+          </strong>
+          <time dateTime={item.at}>{relativeDate(item.at)}</time>
+        </div>
+        <p>{description[why ?? "gain"]}</p>
+        {item.post_id && item.post_html && (
+          <TextLink className="notice-excerpt" to={"/p/" + item.post_id}>
+            <PostContent html={item.post_html} />
+          </TextLink>
+        )}
+        {why === "fold" && (
+          <small>
+            {level === 1
+              ? "Each fold’s trust comes back when the kuki unfolds, or after 90 days. Editing it is the fastest way back."
+              : "The trust comes back when it unfolds, or " +
+                (until
+                  ? "on " +
+                    new Date(until).toLocaleDateString("en", {
+                      month: "long",
+                      day: "numeric",
+                      timeZone: "UTC",
+                    }) +
+                    " at the latest."
+                  : "after 90 days.")}
+          </small>
+        )}
+        {why === "break" && <TextLink to="/write">Post a kuki</TextLink>}
+      </div>
+    </li>
   );
 }
