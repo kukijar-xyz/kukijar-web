@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Cookie, X } from "lucide-react";
+import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Button } from "../components/ui";
 import { ImageContext } from "./attachment-view";
@@ -161,7 +161,8 @@ export function ComposerFields({
             setActiveChunk(chunk.id);
           }}
         >
-          <Cookie size={20} /> Add another chunk
+          <img src="/static/img/kuki.svg" width="24" height="24" alt="" />
+          Add another chunk
         </Button>
       </div>
     </>
