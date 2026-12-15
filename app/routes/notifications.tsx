@@ -1,6 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
 import { Fragment, useId, useState } from "react";
-import { useViewer } from "./app";
 import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
@@ -197,7 +196,6 @@ function Preference({
 
 export default function Notifications() {
   const n = useLoaderData<typeof loader>();
-  const me = useViewer();
   const [open, setOpen] = useState(false);
   const [saved, setSaved] = useState(n.settings);
   const save = useMutation({
@@ -430,7 +428,6 @@ export default function Notifications() {
             New kukis from tracks you follow are in your{" "}
             <TextLink to="/">feed</TextLink>, not here.
           </p>
-          {me && <TextLink to={"/@" + me.handle}>See your standing →</TextLink>}
         </footer>
       </aside>
     </div>
