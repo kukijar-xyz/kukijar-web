@@ -880,13 +880,6 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
 
-    if (path === "/api/v1/posts/folded/review" && method === "POST") {
-      res.writeHead(204);
-      res.end();
-
-      return true;
-    }
-
     const postMatch = path.match(
       /^\/api\/v1\/posts\/([^/]+)(?:\/(save|reaction|restore))?$/,
     );

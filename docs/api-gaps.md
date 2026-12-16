@@ -15,7 +15,6 @@ The React implementation assumes these additions. Fixtures will exercise them un
 - GET /api/v1/posts/{id} should describe a deleted post with its owner/track context, or provide a documented tombstone endpoint; the current API returns 404, preventing the old deleted-link view.
 - Return optional `club` with `slug`, `title` and optional `cover_url` on GET /api/v1/users/{handle}/tracks/{slug} for the link back to the read and club-managed controls.
 - Before profile creation, expose the OAuth provider and suggested display name to the frontend. GET /api/v1/me currently returns only the onboarding_required error. Keep the session token private.
-- Proposed POST /api/v1/posts/{id}/review for the author’s “Ask a moderator to look” button on a folded kuki. The demo accepts the request. The production API needs to authorize the author, queue the review once, and return 204.
 - Add optional `chapter` with `n` and `title` to club track cards. Include `checked_at` on GET /api/v1/tracks/{id}/steps items for the composer’s checkmarks.
 - Include optional `description` and `cadence` on Thread’s `track` for the desktop track summary.
 

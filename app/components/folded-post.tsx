@@ -1,15 +1,11 @@
 import { ChevronLeft, FoldVertical, LockKeyhole, Pencil } from "lucide-react";
-import { useState } from "react";
 import { Link } from "react-router";
-import { client } from "../api/client";
 import type { ThreadData } from "../api/types";
-import { ApiButton } from "./api-form";
 import { PostContent } from "./post-content";
 import { relativeDate } from "./posts";
 import { Avatar, LinkButton } from "./ui";
 
 export function FoldedPost({ post }: { post: ThreadData }) {
-  const [requested, setRequested] = useState(false);
   const profile = "/@" + post.author?.handle;
 
   return (
@@ -68,24 +64,13 @@ export function FoldedPost({ post }: { post: ThreadData }) {
             reactions decide whether it stays open.
           </p>
         </div>
-        <footer>
-          <LinkButton variant="primary" to={"/p/" + post.id + "/edit"}>
-            <Pencil size={14} /> Edit kuki
-          </LinkButton>
-          <ApiButton
-            disabled={requested}
-            pending="Requesting review…"
-            refresh={false}
-            onSuccess={() => setRequested(true)}
-            action={() =>
-              client.POST("/api/v1/posts/{id}/review", {
-                params: { path: { id: post.id! } },
-              })
-            }
-          >
-            {requested ? "Review requested" : "Ask a moderator to look"}
-          </ApiButton>
-        </footer>
+        <LinkButton
+          variant="primary"
+          className="min-h-12 max-desktop:rounded-xl max-desktop:text-label desktop:min-h-10 desktop:justify-self-start"
+          to={"/p/" + post.id + "/edit"}
+        >
+          <Pencil size={14} /> Edit kuki
+        </LinkButton>
         <small>
           A fold lowers your trust a little.{" "}
           <Link to={profile}>See your standing</Link>
