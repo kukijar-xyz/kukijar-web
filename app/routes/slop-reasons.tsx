@@ -90,7 +90,8 @@ export default function Reasons() {
             <section>
               {post.reasons?.map((r, i) => (
                 <blockquote key={i}>
-                  “{r.text}”<small>A reader · {relativeDate(r.at)}</small>
+                  <q>{r.text}</q>
+                  <small>A reader · {relativeDate(r.at)}</small>
                 </blockquote>
               ))}
             </section>

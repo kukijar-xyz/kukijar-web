@@ -42,28 +42,32 @@ export function FoldedPost({ post }: { post: ThreadData }) {
           . Nothing is deleted.
         </p>
         {!!post.slop_reasons?.length && (
-          <>
+          <div className="contents desktop:grid desktop:gap-2.5">
             <h2>What readers said</h2>
             <div>
               {post.slop_reasons.map((reason, i) => (
                 <blockquote key={i}>
-                  “{reason.text}”
+                  <q>{reason.text}</q>
                   <small>A reader · {relativeDate(reason.at)}</small>
                 </blockquote>
               ))}
             </div>
-            <small>Readers who sent reasons stay anonymous to you.</small>
-          </>
+            <small className="text-xs leading-ui text-muted desktop:text-caption">
+              Readers who sent reasons stay anonymous to you.
+            </small>
+          </div>
         )}
-        <h2 className="desktop-detail">How it opens again</h2>
-        <p>
-          Edit it to show your own work
-          <span className="desktop-detail">
-            : code you wrote, a mistake you made, a source you read
-          </span>
-          . After an edit it opens in your followers’ feeds again, and new
-          reactions decide whether it stays open.
-        </p>
+        <div className="contents desktop:grid desktop:gap-1.5">
+          <h2 className="desktop-detail">How it opens again</h2>
+          <p>
+            Edit it to show your own work
+            <span className="desktop-detail">
+              : code you wrote, a mistake you made, a source you read
+            </span>
+            . After an edit it opens in your followers’ feeds again, and new
+            reactions decide whether it stays open.
+          </p>
+        </div>
         <footer>
           <LinkButton variant="primary" to={"/p/" + post.id + "/edit"}>
             <Pencil size={14} /> Edit kuki

@@ -130,6 +130,8 @@
 }
 .reason-page blockquote,
 .fold-info blockquote {
+  display: flex;
+  flex-direction: column;
   background: var(--bg-subtle);
   border: 1px solid var(--border-soft);
   padding: 12px 14px;
@@ -325,6 +327,7 @@
     padding: 16px;
   }
   .fold-page > a {
+    gap: 12px;
     font: 600 15px var(--sans);
   }
   .reason-page article b {
@@ -351,6 +354,9 @@
     padding: 10px 12px;
     font-size: 15px;
     border-radius: 10px;
+  }
+  .fold-info blockquote {
+    line-height: 1.56;
   }
   .fold-summary {
     padding: 9px 12px;
