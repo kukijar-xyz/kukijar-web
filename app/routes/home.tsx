@@ -22,7 +22,7 @@ import { metadata } from "../meta";
 type Feed = {
   items?: PostCardData[];
   next?: string;
-  following?: (Schema<"FollowedTrack"> & { short_title?: string })[];
+  following?: Schema<"FollowedTrack">[];
   prompts?: { track?: Schema<"TrackRef">; owner?: Schema<"Person"> }[];
 };
 
@@ -91,10 +91,13 @@ export default function Home() {
               {following?.map((item) => (
                 <TabLink
                   key={item.id}
+                  className="shrink-0"
                   to={"/?track=" + item.id}
                   aria-current={item.id === track ? "page" : undefined}
                 >
-                  {item.short_title || item.title}
+                  <span className="max-w-30 truncate" title={item.title}>
+                    {item.title}
+                  </span>
                 </TabLink>
               ))}
             </nav>

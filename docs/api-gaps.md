@@ -7,7 +7,6 @@ The React implementation assumes these additions. Fixtures will exercise them un
 - Return optional plain-text `preview` on DraftItem in GET /api/v1/drafts for the desktop cards. Until then the list displays the title without fetching each draft.
 - Return an optional `image_urls` map from picture ID to same-origin media path on Draft and author Thread responses. The upload response includes a URL, but an image ID alone cannot restore the preview after reopening.
 - Explore can show the network count today. Return optional `network_name` for the first visible follower. Weekly activity currently supplies booleans, so only active and inactive colors are possible until the API supplies weekly counts or intensity levels.
-- The feed artboards use abbreviated filter labels (for example “Inference Eng.”). Optional `short_title` on followed tracks would supply that copy. The frontend falls back to the full title.
 - Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.
 - Return optional `read_minutes` on Thread for the byline. The UI omits the estimate when unavailable.
 - Return `step_title` for the roadmap breadcrumb and the original `step_id` on Thread so editing preserves the link to the step. Title and step_id already exist in the saved Content model.

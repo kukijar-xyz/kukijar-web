@@ -64,7 +64,6 @@ export function createDemo({ person, author, track, post, drafts }) {
   const inference = {
     id: "inference",
     slug: "inference",
-    short_title: "Inference Eng.",
     description:
       "Serving LLMs fast and cheap: batching, KV cache, quantization. Started September.",
     cadence: "weekly",
@@ -80,7 +79,6 @@ export function createDemo({ person, author, track, post, drafts }) {
   const measure = {
     id: "measure",
     slug: "measure-theory",
-    short_title: "Measure theory",
     title: "Learning measure theory",
     owner: author,
     status: "active",
@@ -96,7 +94,6 @@ export function createDemo({ person, author, track, post, drafts }) {
   const records = {
     id: "records",
     slug: "ottoman-records",
-    short_title: "Ottoman records",
     title: "Reading Ottoman court records",
     owner: { handle: "amira", name: "Amira Haddad", color: "orange" },
     status: "active",
