@@ -17,7 +17,7 @@ export default function Following() {
   function renderTracks() {
     if (tracks?.length) {
       return (
-        <div className="explore-list">
+        <div className="explore-list grid grid-cols-1 gap-3 desktop:gap-4">
           {tracks.map((track) => (
             <TrackCard
               key={track.id}

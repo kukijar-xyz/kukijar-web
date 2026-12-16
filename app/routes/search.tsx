@@ -182,7 +182,7 @@ export default function Search() {
                     ))}
                   </div>
                 )}
-                <div className="discovery-activity">
+                <div className="discovery-activity text-xs leading-ui text-secondary">
                   <Activity weeks={track.activity?.weeks} />
                   <small>
                     {track.posts} {track.posts === 1 ? "kuki" : "kukis"} on this

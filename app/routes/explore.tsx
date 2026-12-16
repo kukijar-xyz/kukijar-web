@@ -50,19 +50,26 @@ export default function Explore() {
   }
 
   return (
-    <section className="explore-page">
+    <section className="explore-page leading-ui">
       <div className="discovery-search">
         <RailSearch />
       </div>
       {renderTitle()}
-      <div className="explore-list" data-preview={preview || undefined}>
+      <div
+        className="explore-list grid grid-cols-1 gap-3 desktop:gap-4"
+        data-preview={preview || undefined}
+      >
         {tracks.map((track) => (
           <TrackCard key={track.id} track={track} />
         ))}
         {!tracks.length && <Text>No tracks here yet.</Text>}
       </div>
       {preview && (
-        <Link className="explore-more" to={"?" + all} preventScrollReset>
+        <Link
+          className="mx-auto my-6 hidden text-center text-sm leading-ui font-semibold desktop:block"
+          to={"?" + all}
+          preventScrollReset
+        >
           Show all {tracks.length} tracks
         </Link>
       )}
