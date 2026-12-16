@@ -250,13 +250,32 @@ createServer(async (req, res) => {
   }
 
   if (path.match(/^\/api\/v1\/users\/[^/]+\/tracks\/[^/]+$/)) {
+    const empty = path.endsWith("/operating-systems");
+    let current = track;
+    let items = [post];
+
+    if (empty) {
+      current = {
+        ...track,
+        slug: "operating-systems",
+        title: "Operating Systems",
+        description: "Learning internals of operating systems",
+        topics: [
+          "Operating systems",
+          "File systems and storage internals",
+          "Computer architecture",
+        ],
+      };
+      items = [];
+    }
+
     json({
-      track,
+      track: current,
       owner: path.includes("/ada/") ? person : author,
       is_owner: signed && path.includes("/ada/"),
       following: signed,
       followers: signed && path.includes("/ada/") ? 2 : null,
-      items: [post],
+      items,
     });
 
     return;
