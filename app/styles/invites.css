@@ -1,362 +1,58 @@
-.invite-page {
-  line-height: normal;
-}
-.invite-page header a,
-.invite-page fieldset > div,
-.invite-page article > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.invite-page header a {
-  gap: 2px;
-  color: var(--text-secondary);
-  font-size: 14px;
-}
-.invite-page h1 {
-  font: 700 28px var(--sans);
-  letter-spacing: -0.025em;
-  margin: 18px 0 6px;
-}
 .invite-page > p {
-  font-size: 15px;
-  color: var(--text-body);
-  margin-bottom: 20px;
+  @apply mx-1 my-4 text-sm leading-ui text-body desktop:m-0 desktop:mb-5 desktop:text-label;
 }
-.invite-page form,
-.invite-page section,
-.invite-page aside {
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  background: var(--bg-card);
-}
-.invite-page form {
-  padding: 22px;
-}
-.invite-page fieldset h2 {
-  font: 700 17px var(--sans);
-}
-.invite-page label {
-  display: block;
-  margin: 18px 0;
-  font: 600 14px var(--sans);
-}
-.invite-page label span,
-.invite-page small,
-.invite-page footer {
-  font-weight: 400;
-  color: var(--text-secondary);
-}
-.invite-page input,
-.invite-page textarea {
-  display: block;
-  width: 100%;
-  min-width: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 12px 14px;
-  font: 400 15px/1.5 var(--sans);
-  margin: 6px 0;
-  background: var(--bg-card);
-}
-.invite-page textarea {
-  height: 94px;
+.invite-page :is(input, textarea) {
+  @apply my-1.5 block w-full min-w-0 rounded-input border border-line-strong bg-card px-3.5 py-2.75 text-base leading-normal font-normal desktop:py-3 desktop:text-label;
 }
 .invite-page small {
-  display: block;
-  font-size: 13px;
+  @apply block font-normal text-secondary;
 }
 .invite-page form button {
-  height: 44px;
-  font-size: 15px;
+  @apply text-label;
 }
-.invite-page > h2,
-.invite-page aside h2 {
-  font: 600 13px var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 20px 0 10px;
-}
-.invite-page article {
-  padding: 14px 20px;
-  border-top: 1px solid transparent;
-  font-size: 14px;
-}
-.invite-page article + article {
-  border-top-color: var(--border-soft);
-}
-.invite-page article > div > div {
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-.invite-page article strong {
-  font: 600 15px var(--sans);
+.invite-page form small {
+  @apply text-caption;
 }
 .invite-page article small {
-  margin-top: 2px;
-}
-.invite-page article > div > a,
-.invite-page article button {
-  font: 600 13px var(--sans);
-}
-.invite-page article button + button {
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-.invite-page article button {
-  padding: 6px;
-}
-.invite-page article [aria-haspopup] {
-  display: none;
+  @apply desktop:text-caption;
 }
 .invite-avatar,
 .invite-page .avatar-post {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  font: 600 12px var(--sans);
+  @apply grid size-8.5 place-items-center rounded-full bg-soft text-xs leading-ui font-semibold desktop:size-9;
 }
 .invite-state {
-  color: var(--text-body);
-  text-transform: capitalize;
-  padding: 3px 9px;
   border-radius: 7px;
-  background: var(--bg-soft);
-  font: 600 12px var(--sans);
+  @apply data-[state=used]:bg-success-bg data-[state=used]:text-success data-[state=expired]:bg-card data-[state=expired]:text-muted max-desktop:data-[state=valid]:hidden max-desktop:data-[state=expired]:border max-desktop:data-[state=expired]:border-line;
 }
-.invite-state[data-state="used"] {
-  color: var(--success-text);
-  background: var(--success-bg);
+.invite-page li {
+  @apply max-desktop:mr-1 max-desktop:inline max-desktop:last:hidden desktop:not-first:mt-1.5;
 }
-.invite-state[data-state="expired"] {
-  background: var(--bg-card);
-  color: var(--text-muted);
-}
-@variant desktop {
-  .invite-page article > div {
-    gap: 14px;
-  }
-}
-.invite-page aside {
-  margin: 32px 0 16px;
-  padding: 18px;
-}
-.invite-page aside h2 {
-  margin-top: 0;
-}
-.invite-page ul {
-  padding-left: 18px;
-  list-style: disc;
-  font: 400 14px/1.55 var(--sans);
-  color: var(--text-body);
-}
-.invite-page li + li {
-  margin-top: 6px;
-}
-.invite-page footer {
-  font-size: 13px;
-  line-height: 1.5;
-}
-.invite-page footer a {
-  font-weight: 600;
-  color: var(--text);
-  display: block;
-  margin-top: 10px;
-}
-.sign-in.invitation section {
+.invitation section {
   max-width: 520px;
-  gap: 24px;
 }
 .invitation .avatar-post {
-  align-self: center;
-  width: 64px;
-  height: 64px;
-  font-size: 22px;
+  @apply size-16 self-center text-[22px];
 }
 .invitation h1 {
-  text-align: center;
-  font-size: 25px;
-  line-height: 1.3;
-  margin: -10px 0 0;
-}
-.inviter-tracks {
-  text-align: center;
-  color: var(--text-secondary);
-  font: 400 14px/1.35 var(--sans);
-  margin-top: -10px;
-}
-.inviter-tracks a {
-  font-weight: 600;
-  color: var(--text);
-}
-.invitation blockquote {
-  background: var(--bg-page);
-  border-radius: 14px;
-  padding: 16px 18px;
-  font: italic 18px/1.45 var(--serif);
-  overflow-wrap: anywhere;
-}
-.invitation cite {
-  display: block;
-  font: 400 13px var(--sans);
-  margin-top: 8px;
-  color: var(--text-secondary);
-}
-.invitation h2,
-.invitation summary {
-  color: var(--auth-text);
-  font: 700 15px var(--sans);
+  @apply text-[22px] desktop:text-[25px];
 }
 .invite-benefits > div {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-  font: 400 14px/1.5 var(--sans);
-  color: var(--text-secondary);
+  @apply mt-3 flex gap-3 text-sm leading-normal text-secondary;
 }
 .invite-benefits strong {
-  display: block;
-  font-size: 15px;
-  color: var(--auth-text);
-  font-weight: 600;
+  @apply block text-label font-semibold text-provider;
 }
 .invite-benefits span {
-  display: grid;
-  flex: none;
-  place-items: center;
-  background: var(--bg-soft);
-  border-radius: 10px;
-  width: 32px;
-  height: 32px;
-  color: var(--auth-text);
-  font-size: 16px;
-}
-.invitation details {
-  border-block: 1px solid var(--border);
-  padding: 16px 0;
-  font: 400 14px/1.6 var(--sans);
-}
-.sign-in.invitation > a:last-child {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-.invitation summary {
-  font-weight: 600;
-  cursor: pointer;
-}
-.invitation small {
-  text-align: center;
-  color: var(--text-muted);
-  font-size: 13px;
+  @apply grid size-8 flex-none place-items-center rounded-input bg-soft text-base leading-normal text-provider;
 }
 .invitation section button {
-  width: 100%;
-  min-height: 48px;
+  @apply min-h-12 w-full;
 }
 @variant max-desktop {
-  body:has(.invite-page) .mobile-header,
-  .invite-page header span,
-  .invite-page fieldset h2,
-  .invite-page small span,
-  .invite-state[data-state="valid"],
-  .invite-page article button:not([aria-haspopup]),
-  .invite-page article > div:first-child > a,
-  .invite-page footer,
-  .invite-page li:last-child {
+  body:has(.invite-page) .mobile-header {
     display: none;
   }
   .app-shell > main:has(.invite-page) {
     padding-top: 0;
-  }
-  .invite-page header {
-    display: flex;
-    align-items: center;
-    gap: 18px;
-    background: var(--bg-subtle);
-    margin: 0 -12px;
-    min-height: 65px;
-    border-bottom: 1px solid var(--border);
-    padding: 0 20px;
-  }
-  .invite-page h1 {
-    font-size: 18px;
-    margin: 0;
-  }
-  .invite-page > p {
-    margin: 16px 4px;
-    font-size: 14px;
-  }
-  .invite-page form,
-  .invite-page aside {
-    padding: 16px;
-  }
-  .invite-page label {
-    margin: 0 0 14px;
-  }
-  .invite-page input,
-  .invite-page textarea {
-    font-size: 16px;
-    padding: 11px 14px;
-  }
-  .invite-page textarea {
-    height: 118px;
-  }
-  .invite-page fieldset > div {
-    flex-direction: column;
-  }
-  .invite-page fieldset button {
-    width: 100%;
-    height: 48px;
-  }
-  .invite-page > h2,
-  .invite-page aside h2 {
-    font-size: 12px;
-  }
-  .invite-page > h2 {
-    margin: 22px 4px 14px;
-  }
-  .invite-page article {
-    padding: 12px 14px;
-  }
-  .invite-avatar,
-  .invite-page .avatar-post {
-    width: 34px;
-    height: 34px;
-  }
-  .invite-state {
-    padding-inline: 8px;
-  }
-  .invite-state[data-state="expired"] {
-    border: 1px solid var(--border);
-  }
-  .invite-page article [aria-haspopup] {
-    display: flex;
-  }
-  .invite-page article small {
-    font-size: 12px;
-  }
-  .invite-page aside {
-    margin-top: 14px;
-  }
-  .invite-page ul {
-    padding: 0;
-  }
-  .invite-page li {
-    display: inline;
-    margin-right: 4px;
-  }
-  .sign-in.invitation {
-    padding: 28px 16px;
-    gap: 20px;
-  }
-  .sign-in.invitation section {
-    padding: 22px 18px;
-  }
-  .invitation h1 {
-    font-size: 22px;
   }
 }

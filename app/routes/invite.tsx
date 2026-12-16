@@ -65,7 +65,9 @@ export default function Invite() {
 
         return (
           <>
-            <h2>Accept and create your account</h2>
+            <h2 className="text-label font-bold text-provider">
+              Accept and create your account
+            </h2>
             <Providers next={"/invite/" + invite.code} />
           </>
         );
@@ -74,7 +76,9 @@ export default function Invite() {
       return (
         <>
           <div className="invite-benefits">
-            <h2>What this invite gives you</h2>
+            <h2 className="text-label font-bold text-provider">
+              What this invite gives you
+            </h2>
             <div>
               <span>✍️</span>
               <p>
@@ -102,8 +106,10 @@ export default function Invite() {
               </p>
             </div>
           </div>
-          <details>
-            <summary>The house rules (3)</summary>
+          <details className="border-y border-line py-4 text-sm leading-excerpt">
+            <summary className="cursor-pointer text-label leading-ui font-semibold text-provider">
+              The house rules (3)
+            </summary>
             <ol>
               <li>Every kuki goes in a track.</li>
               <li>Show the real work.</li>
@@ -112,7 +118,7 @@ export default function Invite() {
             <TextLink to="/rules">Read the full house rules</TextLink>
           </details>
           {renderJoinAction()}
-          <small>
+          <small className="text-center text-caption text-muted">
             Single-use invite
             {invite.expires_at &&
               " · expires on " +
@@ -139,20 +145,23 @@ export default function Invite() {
   }
 
   return (
-    <AuthLayout className="invitation">
-      <section className="flex w-full flex-col rounded-sheet border border-line bg-card px-4.5 py-5.5 desktop:rounded-panel desktop:p-8">
+    <AuthLayout className="invitation max-desktop:pb-7">
+      <section className="flex w-full flex-col gap-6 rounded-sheet border border-line bg-card px-4.5 py-5.5 desktop:rounded-panel desktop:p-8">
         <Avatar person={invite.inviter} />
-        <h1 className="font-bold tracking-heading text-provider dark:text-content">
+        <h1 className="-mt-2.5 text-center leading-title font-bold tracking-heading text-provider dark:text-content">
           {invite.inviter?.name} invited you to learn and build in public on
           kukijar
         </h1>
         {!!tracks?.length && (
-          <p className="inviter-tracks">
+          <p className="-mt-2.5 text-center text-sm leading-summary text-secondary">
             {first} is working on{" "}
             {tracks.map((track, i) => (
               <span key={track.id}>
                 {i > 0 && " and "}
-                <TextLink to={`/@${invite.inviter?.handle}/${track.slug}`}>
+                <TextLink
+                  className="font-semibold text-content"
+                  to={`/@${invite.inviter?.handle}/${track.slug}`}
+                >
                   {track.title}
                 </TextLink>
               </span>
@@ -160,13 +169,19 @@ export default function Invite() {
           </p>
         )}
         {invite.note && (
-          <blockquote>
-            “{invite.note}”<cite>Note from {first}</cite>
+          <blockquote className="rounded-tile bg-page px-4.5 py-4 font-serif text-lg leading-copy wrap-anywhere italic">
+            “{invite.note}”
+            <cite className="mt-2 block font-sans text-caption leading-ui text-secondary not-italic">
+              Note from {first}
+            </cite>
           </blockquote>
         )}
         {renderInvitation()}
       </section>
-      <TextLink className="leading-normal underline-offset-2" to="/explore">
+      <TextLink
+        className="text-sm leading-normal text-secondary underline-offset-2"
+        to="/explore"
+      >
         Not now, just let me read
       </TextLink>
     </AuthLayout>

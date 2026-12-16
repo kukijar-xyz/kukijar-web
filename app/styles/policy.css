@@ -1,112 +1,44 @@
-.policy {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-  line-height: 1.45;
-  overflow-wrap: anywhere;
-  color: var(--text-body);
-  font-size: 15px;
-}
 .policy h1 {
-  font: 700 44px/1.15 var(--sans);
-  letter-spacing: -0.035em;
-  color: var(--ink);
-}
-.policy header p {
-  font-size: 14px;
-  color: var(--text-muted);
-  margin-top: 6px;
-}
-.policy aside,
-.policy section {
-  border-radius: 20px;
-  padding: 20px 26px;
-}
-.policy aside {
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 500;
-  font-size: 18px;
-  line-height: 1.5;
-}
-.policy section {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  @apply text-[34px] leading-[1.15] tracking-[-0.035em] desktop:text-[44px];
 }
 .policy h2 {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 19px;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  font-weight: 700;
-  margin-bottom: 10px;
+  @apply mb-2.5 flex items-center gap-3 text-section font-bold tracking-heading text-content;
 }
 .policy strong {
-  font-weight: 650;
-  color: var(--text);
+  @apply font-[650] text-content;
 }
-.rules aside strong {
-  color: var(--on-ink);
+.privacy {
+  @apply desktop:gap-6;
+}
+.privacy header p {
+  @apply mt-1.5 text-sm leading-copy text-muted;
 }
 .privacy section:last-child h2 {
-  font-size: 17px;
-}
-.privacy ul {
-  padding-left: 20px;
-  list-style: disc;
-}
-.privacy li + li {
-  margin-top: 10px;
+  @apply text-subtitle;
 }
 .rules {
-  gap: 14px;
+  @apply desktop:gap-3.5;
 }
 .rules header {
-  display: grid;
-  gap: 10px;
-  text-align: center;
+  @apply grid gap-2.5 text-center;
 }
 .rules header > span {
-  font: 40px/1 var(--sans);
+  font-size: 40px;
 }
 .rules header p {
-  font-size: 18px;
-  color: var(--text-body);
-  margin-top: 0;
-  line-height: 1.5;
+  @apply text-base leading-normal desktop:text-lg desktop:leading-normal;
 }
 .rules aside {
   color: var(--on-ink-muted);
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin: 14px 0;
-  padding: 22px 24px;
-  font: 400 15px/1.45 var(--sans);
 }
-.rules aside div {
-  display: flex;
-  gap: 12px;
-}
-.rules aside span {
-  font: 26px/1 var(--sans);
-}
-.rules section {
-  padding: 18px 22px;
+.rules aside strong {
+  @apply text-on-ink;
 }
 .rules h2 span {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  background: var(--bg-soft);
-  border-radius: 12px;
-  font: 400 22px var(--sans);
+  font-size: 22px;
 }
 .rules section:first-of-type h2 span {
-  background: var(--success-bg);
+  @apply bg-success-bg;
 }
 .rules section:nth-of-type(2) h2 span {
   background: var(--rx-insight);
@@ -117,118 +49,27 @@
 .rules section:nth-of-type(4) h2 span {
   background: var(--tint-teal);
 }
-.rules ul,
-.rules dl {
-  margin-top: 12px;
-  display: grid;
-  gap: 6px;
-  font-size: 14px;
-}
-.rules ul,
-.rules dt {
-  color: var(--text);
-}
-.rules dd,
 .rules #slop ul,
 .rules #folding ul {
-  color: var(--text-secondary);
+  @apply text-secondary;
 }
 .rules section:first-of-type ul {
-  display: flex;
-  flex-wrap: wrap;
+  @apply flex flex-wrap;
 }
-.rules section:first-of-type li,
-.rule-note b {
-  font: 500 13px var(--sans);
-  color: var(--text);
-  padding: 6px 10px;
-  border-radius: 16px;
-  background: var(--bg-soft);
+.rules section:first-of-type li {
+  @apply rounded-card bg-soft px-2.5 py-1.5 text-caption leading-ui font-medium;
 }
 .rules section:nth-of-type(3) ul {
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.rule-note,
-.rules footer {
-  font-size: 14px;
-  color: var(--text-secondary);
-  margin-top: 12px;
-}
-.rule-note b {
-  font: 600 14px/1.4 var(--sans);
-  display: inline-block;
-  background: var(--success-bg);
-  color: var(--success-text);
-  padding-block: 4px;
-  margin-right: 4px;
-}
-.rules dl div,
-.rules dd {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-.rules dt {
-  width: 110px;
-}
-.rules dd:before {
-  content: "";
-  height: 10px;
-  width: 50px;
-  background: var(--text-muted);
-  border-radius: 6px;
+  @apply grid-cols-2 gap-2;
 }
 .rules dl div:nth-child(2) dd:before {
-  width: 100px;
-  background: var(--text-secondary);
+  @apply w-12.5 bg-secondary desktop:w-25;
 }
 .rules dl div:last-child dd:before {
-  width: min(180px, 26vw);
-  background: var(--ink);
+  @apply w-18 bg-ink desktop:w-[min(180px,26vw)];
 }
 @variant max-desktop {
-  .policy {
-    gap: 12px;
-  }
-  .policy header {
-    padding: 16px 6px 4px;
-  }
-  .policy h1 {
-    font-size: 34px;
-  }
-  .policy aside,
-  .policy section {
-    padding: 18px 19px;
-    border-radius: 18px;
-  }
-  .policy aside,
-  .rules header p {
-    font-size: 16px;
-  }
-  .rules aside {
-    font-size: 15px;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin: 0 0 4px;
-    padding-block: 22px;
-  }
-  .rules section {
-    padding: 18px;
-  }
-  .rules dd:before {
-    width: 26px;
-  }
-  .rules dl div:nth-child(2) dd:before {
-    width: 50px;
-  }
-  .rules dl div:last-child dd:before {
-    width: 72px;
-  }
-  .rules dt {
-    width: 100px;
-  }
   body:has(.policy) .mobile-header {
-    padding-block: 8px;
+    @apply py-2;
   }
 }

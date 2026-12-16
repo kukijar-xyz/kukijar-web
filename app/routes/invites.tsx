@@ -36,6 +36,7 @@ export default function Invites() {
     if (!data.probation && !!data.left) {
       return (
         <ApiForm
+          className="rounded-card border border-line bg-card p-4 desktop:p-5.5"
           key={created}
           success=""
           pending="Creating link…"
@@ -49,21 +50,37 @@ export default function Invites() {
           }
           onSuccess={(result) => setCreated(result.data?.code)}
         >
-          <h2>New invite link</h2>
-          <label>
-            Who is it for? <span>(optional)</span>
+          <h2 className="text-subtitle font-bold max-desktop:hidden">
+            New invite link
+          </h2>
+          <label className="mb-3.5 block text-sm leading-ui font-semibold desktop:my-4.5">
+            Who is it for?{" "}
+            <span className="font-normal text-secondary">(optional)</span>
             <input name="for_name" maxLength={80} />
             <small>
-              Only for you<span>, so you remember who each link went to</span>.
+              Only for you
+              <span className="max-desktop:hidden">
+                , so you remember who each link went to
+              </span>
+              .
             </small>
           </label>
-          <label>
-            A note for them <span>(optional)</span>
-            <textarea className="resize-none" name="note" maxLength={280} />
+          <label className="mb-3.5 block text-sm leading-ui font-semibold desktop:my-4.5">
+            A note for them{" "}
+            <span className="font-normal text-secondary">(optional)</span>
+            <textarea
+              className="resize-none h-29.5 desktop:h-23.5"
+              name="note"
+              maxLength={280}
+            />
             <small>Shown on their invitation page. Up to 280 characters.</small>
           </label>
-          <div>
-            <Button type="submit" variant="primary">
+          <div className="flex items-center gap-3 max-desktop:flex-col">
+            <Button
+              className="h-12 max-desktop:w-full desktop:h-11"
+              type="submit"
+              variant="primary"
+            >
               Create invite link
             </Button>
             <small>Uses 1 invite. Works once, for 14 days.</small>
@@ -82,20 +99,28 @@ export default function Invites() {
   }
 
   return (
-    <div className="invite-page">
-      <header>
-        <Link to={profile} aria-label="Your profile">
+    <div className="invite-page leading-ui">
+      <header className="max-desktop:-mx-3 max-desktop:flex max-desktop:min-h-16.25 max-desktop:items-center max-desktop:gap-4.5 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-5">
+        <Link
+          className="flex items-center gap-0.5 text-sm leading-ui text-secondary"
+          to={profile}
+          aria-label="Your profile"
+        >
           <ChevronLeft size={18} />
-          <span>Your profile</span>
+          <span className="max-desktop:hidden">Your profile</span>
         </Link>
-        <h1>Invite someone</h1>
+        <h1 className="text-lg leading-ui font-bold tracking-tight desktop:mt-4.5 desktop:mb-1.5 desktop:text-title">
+          Invite someone
+        </h1>
       </header>
       <p>
         You have {data.left} {data.left === 1 ? "invite" : "invites"} to give.
       </p>
       {renderInviteForm()}
-      <h2>Your invites</h2>
-      <section>
+      <h2 className="mx-1 mt-5.5 mb-3.5 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:mx-0 desktop:mt-5 desktop:mb-2.5 desktop:text-caption">
+        Your invites
+      </h2>
+      <section className="rounded-card border border-line bg-card">
         {data.invites?.map((item) => (
           <InviteRow
             key={item.code}
@@ -105,9 +130,11 @@ export default function Invites() {
         ))}
         {!data.invites?.length && <p>No invites yet.</p>}
       </section>
-      <aside>
-        <h2>Inviting means vouching</h2>
-        <ul>
+      <aside className="mt-3.5 mb-4 rounded-card border border-line bg-card p-4 desktop:mt-8 desktop:p-4.5">
+        <h2 className="mb-2.5 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:text-caption">
+          Inviting means vouching
+        </h2>
+        <ul className="list-disc text-sm leading-intro text-body desktop:pl-4.5">
           <li>Their profile shows “Invited by {me?.name}”.</li>
           <li>
             They skip probation and start as full members, so their kukis reach
@@ -119,10 +146,15 @@ export default function Invites() {
           </li>
         </ul>
       </aside>
-      <footer>
+      <footer className="text-caption leading-normal text-secondary max-desktop:hidden">
         You earn more invites when readers value your cookies: positive
         reactions and saves. You’ll get a notification.
-        <TextLink to={profile}>See your standing →</TextLink>
+        <TextLink
+          className="mt-2.5 block font-semibold text-content"
+          to={profile}
+        >
+          See your standing →
+        </TextLink>
       </footer>
     </div>
   );
@@ -182,27 +214,37 @@ function InviteRow({
   }
 
   return (
-    <article>
-      <div>
+    <article className="border-t border-transparent px-3.5 py-3 text-sm leading-ui not-first:border-line-soft desktop:px-5 desktop:py-3.5">
+      <div className="flex items-center gap-3 desktop:gap-3.5">
         {renderAvatar()}
-        <div>
-          <strong>{renderRecipient()}</strong>
-          <small>
+        <div className="flex-1 wrap-anywhere">
+          <strong className="text-label font-semibold">
+            {renderRecipient()}
+          </strong>
+          <small className="mt-0.5 max-desktop:text-xs max-desktop:leading-ui">
             {i.used_at ? "Joined " + date(i.used_at) : date(i.created_at)}
             {pending && " · expires " + date(i.expires_at)}
             {i.state === "expired" && " · not used, returned"}
           </small>
         </div>
-        <span className="invite-state" data-state={i.state}>
+        <span
+          className="invite-state bg-soft px-2 py-0.75 text-xs leading-ui font-semibold text-body capitalize desktop:px-2.25"
+          data-state={i.state}
+        >
           {renderState()}
         </span>
         {pending && (
           <>
-            <button type="button" onClick={() => copy.mutate()}>
+            <button
+              className="hidden p-1.5 text-caption font-semibold desktop:block"
+              type="button"
+              onClick={() => copy.mutate()}
+            >
               {copyLabel}
             </button>
             <button
               type="button"
+              className="hidden p-1.5 text-caption font-medium text-secondary desktop:block"
               disabled={cancel.isPending}
               onClick={() => cancel.mutate()}
             >
@@ -212,7 +254,7 @@ function InviteRow({
               trigger={
                 <button
                   type="button"
-                  className="size-11 items-center justify-center rounded-full text-secondary"
+                  className="flex size-11 items-center justify-center rounded-full p-1.5 text-secondary desktop:hidden"
                   aria-label="Invite options"
                 >
                   <Ellipsis size={18} />
@@ -227,18 +269,28 @@ function InviteRow({
           </>
         )}
         {i.joined && (
-          <TextLink to={"/@" + i.joined.handle}>View profile</TextLink>
+          <TextLink
+            className="text-caption font-semibold max-desktop:hidden"
+            to={"/@" + i.joined.handle}
+          >
+            View profile
+          </TextLink>
         )}
       </div>
       {pending && (created || copy.isError) && (
-        <div className="invite-ready">
+        <div className="flex items-center gap-3 desktop:gap-3.5">
           <input
             aria-label="Invite link"
             readOnly
             value={i.url}
             onFocus={(e) => e.currentTarget.select()}
           />
-          <TextLink to={"/invite/" + i.code}>Preview</TextLink>
+          <TextLink
+            className="text-caption font-semibold"
+            to={"/invite/" + i.code}
+          >
+            Preview
+          </TextLink>
         </div>
       )}
       {copy.isError && <Status error>Couldn’t copy the invite link</Status>}
