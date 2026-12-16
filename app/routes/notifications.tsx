@@ -58,6 +58,17 @@ export const meta = () =>
     true,
   );
 
+const noticeRow =
+  "relative flex gap-3 not-first:border-t not-first:border-line-soft px-4.5 py-3.5 max-desktop:data-[new=false]:px-3.5 desktop:gap-3.5 desktop:px-5 desktop:py-4";
+const actorsStyle =
+  "notice-actors relative grid size-9 flex-none place-items-center rounded-full has-[svg]:bg-soft has-[svg]:text-secondary desktop:size-10";
+const noticeCopy =
+  "notice-copy flex min-w-0 flex-1 flex-col gap-1.5 text-sm leading-copy wrap-anywhere desktop:gap-2 desktop:text-label desktop:leading-normal";
+const excerptStyle =
+  "truncate rounded-input border border-line-soft bg-subtle px-3 py-2 text-sm leading-copy text-body";
+const footerNote =
+  "text-center text-xs leading-ui text-muted desktop:text-caption";
+
 function sentence(n: Notice) {
   const actors = (
     <>
@@ -79,8 +90,9 @@ function sentence(n: Notice) {
 
       return (
         <>
-          {actors} reacted to <span className="notice-long">your kuki</span>
-          <strong className="notice-short">{n.post_title}</strong>
+          {actors} reacted to{" "}
+          <span className="max-desktop:hidden">your kuki</span>
+          <strong className="desktop:hidden">{n.post_title}</strong>
         </>
       );
     case "follow":
@@ -92,15 +104,16 @@ function sentence(n: Notice) {
     case "new_track":
       return (
         <>
-          {actors} started <span className="notice-long">a new track: </span>
+          {actors} started{" "}
+          <span className="max-desktop:hidden">a new track: </span>
           <strong>{n.track?.title}</strong>
           {n.prompt === "open" && (
             <>
-              <span className="notice-long">
+              <span className="max-desktop:hidden">
                 . You follow only some of their tracks, so it isn’t in your feed
                 yet.
               </span>
-              <span className="notice-short">. Add it to your feed?</span>
+              <span className="desktop:hidden">. Add it to your feed?</span>
             </>
           )}
         </>
@@ -114,7 +127,7 @@ function sentence(n: Notice) {
 
       return (
         <>
-          A reader marked <span className="notice-long">your kuki </span>
+          A reader marked <span className="max-desktop:hidden">your kuki </span>
           {title} as slop
         </>
       );
@@ -125,7 +138,7 @@ function sentence(n: Notice) {
         <>
           <strong>Your probation is over.</strong> Your kukis now show on
           Explore
-          <span className="notice-long">
+          <span className="max-desktop:hidden">
             {" "}
             and topic pages, and you have invites to give
           </span>
@@ -330,7 +343,12 @@ export default function Notifications() {
                 }
 
                 const timestamp = (
-                  <time dateTime={x.at}>{relativeDate(x.at)}</time>
+                  <time
+                    className="text-caption text-muted desktop:absolute desktop:top-4 desktop:right-5 desktop:leading-ui"
+                    dateTime={x.at}
+                  >
+                    {relativeDate(x.at)}
+                  </time>
                 );
 
                 let path;
@@ -375,7 +393,7 @@ export default function Notifications() {
                 function renderDetails() {
                   if (x.kind === "follow" && x.actors?.[0]?.tracks?.length) {
                     return (
-                      <small className="notice-long">
+                      <small className="max-desktop:hidden">
                         {x.actors[0].tracks.join(" · ")}
                       </small>
                     );
@@ -385,11 +403,11 @@ export default function Notifications() {
                 }
 
                 return (
-                  <li key={x.id} data-new={isNew}>
-                    <div className="notice-actors" aria-hidden="true">
+                  <li className={noticeRow} key={x.id} data-new={isNew}>
+                    <div className={actorsStyle} aria-hidden="true">
                       {renderActors()}
                     </div>
-                    <div className="notice-copy">
+                    <div className={noticeCopy + " desktop:pr-11"}>
                       <div>
                         <TextLink to={path}>{sentence(x)}</TextLink>
                         {x.kind !== "reaction" &&
@@ -404,14 +422,18 @@ export default function Notifications() {
                         </small>
                       )}
                       {x.kind === "reaction" && x.excerpt && (
-                        <div className="notice-excerpt">{x.excerpt}</div>
+                        <div className={excerptStyle + " max-desktop:hidden"}>
+                          {x.excerpt}
+                        </div>
                       )}
                       {x.reason && (
                         <>
-                          <blockquote>“{x.reason}”</blockquote>
+                          <blockquote className="font-serif text-label leading-help text-body italic desktop:border-l-3 desktop:border-line-strong desktop:px-3 desktop:py-2 desktop:text-base desktop:leading-help">
+                            “{x.reason}”
+                          </blockquote>
                           <small>
                             Only you and moderators see this.
-                            <span className="notice-long">
+                            <span className="max-desktop:hidden">
                               {" "}
                               The reader who sent it stays anonymous to you.
                             </span>
@@ -419,16 +441,21 @@ export default function Notifications() {
                         </>
                       )}
                       {(x.kind === "reaction" || x.kind === "follow") && (
-                        <div className="notice-meta">
+                        <div className="notice-meta flex items-center text-caption text-muted desktop:gap-2 desktop:text-secondary">
                           {x.reactions?.top?.map((kind) => (
-                            <span key={kind.id}>{kind.emoji}</span>
+                            <span
+                              className="desktop:grid desktop:size-6.5 desktop:place-items-center desktop:rounded-full desktop:bg-card desktop:text-sm desktop:leading-normal desktop:ring-1 desktop:ring-line desktop:not-first:-ml-3.5"
+                              key={kind.id}
+                            >
+                              {kind.emoji}
+                            </span>
                           ))}
                           {x.reactions?.summary}
                           {timestamp}
                         </div>
                       )}
                       {x.kind === "new_track" && x.prompt === "open" && (
-                        <Row className="notice-prompt">
+                        <Row className="gap-2">
                           <ApiButton
                             action={() =>
                               client.POST("/api/v1/follow-prompts/{track}", {
@@ -437,11 +464,14 @@ export default function Notifications() {
                               })
                             }
                             variant="primary"
+                            className="h-11 rounded-input leading-ui desktop:h-9 desktop:rounded-button desktop:px-3.5 desktop:text-caption"
                             pending="Adding…"
                             success="Added to your feed"
                           >
-                            <span className="notice-long">Add to my feed</span>
-                            <span className="notice-short">Add track</span>
+                            <span className="max-desktop:hidden">
+                              Add to my feed
+                            </span>
+                            <span className="desktop:hidden">Add track</span>
                           </ApiButton>
                           <ApiButton
                             action={() =>
@@ -451,6 +481,7 @@ export default function Notifications() {
                               })
                             }
                             variant="ghost"
+                            className="h-11 rounded-input px-3 leading-ui font-medium desktop:h-9 desktop:rounded-button desktop:text-caption"
                             pending="Dismissing…"
                             success="Dismissed"
                           >
@@ -466,15 +497,24 @@ export default function Notifications() {
           </section>
         );
       })}
-      {!n.items?.length && <Text muted>No notifications yet.</Text>}
+      {!n.items?.length && (
+        <Text muted className={footerNote}>
+          No notifications yet.
+        </Text>
+      )}
       <Pagination next={n.next} />
       {n.items?.some((item) => item.kind === "trust_level") && (
-        <p>
+        <p className={footerNote}>
           Only you see your trust level.
-          <span className="notice-long"> It never shows as a number.</span>
+          <span className="max-desktop:hidden">
+            {" "}
+            It never shows as a number.
+          </span>
         </p>
       )}
-      <p>Notifications older than 90 days are cleared.</p>
+      <p className={footerNote}>
+        Notifications older than 90 days are cleared.
+      </p>
       <aside className="max-desktop:hidden" aria-label="Notification settings">
         {settings}
         <footer className="mx-1 mt-4 grid gap-2 text-caption leading-normal text-secondary">
@@ -533,26 +573,48 @@ function TrustNotice({ item }: { item: Notice }) {
   }
 
   return (
-    <li className="trust-notice" data-new={!!item.new}>
-      <div className="notice-actors" aria-hidden="true">
+    <li className={noticeRow} data-new={!!item.new}>
+      <div
+        className={actorsStyle + " bg-soft text-lg leading-ui"}
+        aria-hidden="true"
+      >
         {icon}
-        <b data-up={up}>{up ? "↑" : "↓"}</b>
+        <b
+          className="absolute -right-0.5 -bottom-0.5 grid size-4.5 place-items-center rounded-full border border-line bg-card text-xs leading-ui font-semibold data-up:bg-success-bg data-up:text-success"
+          data-up={up || undefined}
+        >
+          {up ? "↑" : "↓"}
+        </b>
       </div>
-      <div className="notice-copy">
+      <div className={noticeCopy + " desktop:pr-7"}>
         <div>
           <strong>
             {regained ? "You’re back to" : "You’re now"} {icon} {tier}
           </strong>
-          <time dateTime={item.at}>{relativeDate(item.at)}</time>
+          <time
+            className="text-caption text-muted desktop:absolute desktop:right-5 desktop:leading-ui"
+            dateTime={item.at}
+          >
+            {relativeDate(item.at)}
+          </time>
         </div>
-        <p>{description[why ?? "gain"]}</p>
+        <p className="text-sm leading-copy desktop:leading-normal text-body">
+          {description[why ?? "gain"]}
+        </p>
         {item.post_id && (item.post_title || item.excerpt) && (
-          <TextLink className="notice-excerpt" to={"/p/" + item.post_id}>
+          <TextLink className={excerptStyle} to={"/p/" + item.post_id}>
             {item.post_title || item.excerpt}
           </TextLink>
         )}
         {why === "fold" && <small>{renderRecovery()}</small>}
-        {why === "break" && <TextLink to="/write">Post a kuki</TextLink>}
+        {why === "break" && (
+          <TextLink
+            className="self-start rounded-input border border-line px-3.5 py-2 font-semibold text-ink"
+            to="/write"
+          >
+            Post a kuki
+          </TextLink>
+        )}
       </div>
     </li>
   );

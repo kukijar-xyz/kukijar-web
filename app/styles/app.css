@@ -268,6 +268,7 @@
   --grid-template-columns-reads-header: minmax(0, 1fr) auto;
   --grid-template-columns-book: 42px minmax(0, 1fr);
   --grid-template-columns-read: 52px minmax(0, 1fr) auto;
+  --container-onboarding: 460px;
   --container-center: 600px;
   --container-shell: 1240px;
   --breakpoint-*: initial;

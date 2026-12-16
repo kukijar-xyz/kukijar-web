@@ -107,7 +107,11 @@ export default function Onboarding() {
           <ErrorToast key={check.errorUpdatedAt}>
             {check.error.message}
           </ErrorToast>
-          <button type="button" onClick={() => void check.refetch()}>
+          <button
+            className="px-3 py-2 font-semibold text-content underline"
+            type="button"
+            onClick={() => void check.refetch()}
+          >
             Retry
           </button>
         </>
@@ -130,8 +134,9 @@ export default function Onboarding() {
   }
 
   return (
-    <AuthLayout className="onboarding">
+    <AuthLayout className="onboarding px-3">
       <ApiForm
+        className="w-full max-w-onboarding rounded-panel border border-line bg-card px-4.5 py-5.5 desktop:p-8"
         refresh={false}
         pending="Creating profile…"
         submit={() =>
@@ -142,25 +147,36 @@ export default function Onboarding() {
         onSuccess={() => navigate(next, { replace: true })}
       >
         <header>
-          {providerName && <p>Signed in with {providerName}</p>}
-          <h1 className="text-dialog font-bold tracking-heading text-provider desktop:text-display dark:text-content">
+          {providerName && (
+            <p className="text-caption font-semibold text-secondary">
+              Signed in with {providerName}
+            </p>
+          )}
+          <h1 className="mt-1.5 text-dialog font-bold tracking-heading text-provider desktop:text-display dark:text-content">
             Welcome! How should people see you?
           </h1>
         </header>
-        <div className="identity-preview">
+        <div className="identity-preview flex items-center gap-3 rounded-tile bg-page p-3 desktop:gap-3.5 desktop:p-3.5">
           <Avatar
             person={{ name: name.trim(), handle, color }}
             initialsColor="var(--color-white)"
           />
-          <div>
-            <strong>{name.trim() || "Your name"}</strong>
-            <p>@{handle || "handle"}</p>
+          <div className="min-w-0 wrap-anywhere">
+            <strong className="font-semibold text-provider">
+              {name.trim() || "Your name"}
+            </strong>
+            <p className="text-sm leading-copy text-secondary">
+              @{handle || "handle"}
+            </p>
           </div>
-          <small>Preview</small>
+          <small className="ml-auto text-xs leading-ui text-muted">
+            Preview
+          </small>
         </div>
         <Field id="name" label="Name">
           <Input
             id="name"
+            className="flex h-12 items-center rounded-xl px-3.5 py-0"
             name="display_name"
             autoComplete="name"
             value={name}
@@ -171,10 +187,11 @@ export default function Onboarding() {
         </Field>
         <div>
           <label htmlFor="handle">Handle</label>
-          <div className="handle-input">
+          <div className="mt-2 flex h-12 items-center rounded-xl border border-line-strong px-3.5 text-secondary has-aria-invalid:border-danger">
             @
             <input
               id="handle"
+              className="h-full min-w-0 flex-1 text-content"
               name="handle"
               value={handle}
               onChange={(e) =>
@@ -189,19 +206,26 @@ export default function Onboarding() {
               maxLength={20}
             />
           </div>
-          <p id="handle-feedback" role="status">
+          <p
+            className="mt-2 text-caption leading-help text-success empty:mt-0"
+            id="handle-feedback"
+            role="status"
+          >
             {renderHandleFeedback()}
           </p>
         </div>
-        <fieldset className="profile-colors">
-          <legend>
+        <fieldset>
+          <legend className="mb-2.5 text-sm leading-ui font-semibold text-provider">
             Your color <span>· shown on your avatar and share cards</span>
           </legend>
           <ColorSwatches colors={colors} color={color} setColor={setColor} />
-          <div className="shuffle-color">
-            <span>{color} · on your avatar and share cards</span>
+          <div className="text-caption leading-copy text-secondary max-desktop:flex max-desktop:items-center max-desktop:justify-between desktop:text-sm desktop:leading-copy">
+            <span className="first-letter:uppercase desktop:hidden">
+              {color} · on your avatar and share cards
+            </span>
             {colors.length > 1 && (
               <button
+                className="min-h-11 px-1 py-2 text-sm leading-copy font-medium text-action underline desktop:min-h-0 desktop:px-3"
                 type="button"
                 onClick={() => {
                   const others = colors.filter((c) => c !== color);
@@ -214,6 +238,7 @@ export default function Onboarding() {
           </div>
         </fieldset>
         <Button
+          className="min-h-12 rounded-xl text-label leading-5 disabled:bg-line disabled:text-secondary disabled:opacity-100 desktop:min-h-12"
           variant="primary"
           type="submit"
           disabled={
@@ -227,7 +252,7 @@ export default function Onboarding() {
           Continue to your feed
         </Button>
       </ApiForm>
-      <p>
+      <p className="w-full max-w-onboarding text-center text-sm leading-copy text-secondary max-desktop:px-4">
         You can read, follow, react, save and post right away. On probation,
         your kukis reach only your followers at first.
       </p>
