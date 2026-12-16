@@ -261,7 +261,15 @@ export default function Settings() {
               <Field
                 id="name"
                 label="Display name"
-                help="Up to 50 characters. Shown above your kukis."
+                help={
+                  <>
+                    Up to 50 characters.
+                    <span className="settings-desktop-copy">
+                      {" "}
+                      Shown above your kukis.
+                    </span>
+                  </>
+                }
               >
                 <Input
                   id="name"

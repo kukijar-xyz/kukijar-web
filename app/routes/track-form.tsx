@@ -1,6 +1,6 @@
 import { Topics } from "../components/topics";
 import { useQuery } from "@tanstack/react-query";
-import { Check, ChevronLeft } from "lucide-react";
+import { Check, ChevronLeft, LockKeyhole } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   Link,
@@ -243,6 +243,7 @@ export default function TrackForm() {
                 value={slug}
                 onChange={(e) => setCustom(e.target.value)}
               />
+              {track && <LockKeyhole size={14} aria-hidden="true" />}
             </div>
           </Field>
           <Field

@@ -198,7 +198,6 @@
 @media (max-width: 760px) {
   .track-tools:has(.club-managed) {
     column-gap: 8px;
-    font-size: 13px;
   }
   .track-club {
     width: 100%;
@@ -350,14 +349,19 @@
   .track-mobile-head {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 4px;
     min-height: 65px;
     background: var(--bg-subtle);
     margin: 0 -12px;
-    padding: 0 20px;
+    padding: 10px 8px;
     border-bottom: 1px solid var(--border);
   }
+  .track-mobile-head > a:first-child {
+    justify-content: center;
+    width: 44px;
+  }
   .track-mobile-head strong {
+    font-size: 15px;
     flex: 1;
     overflow: hidden;
     text-overflow: ellipsis;

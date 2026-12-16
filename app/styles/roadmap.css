@@ -156,9 +156,10 @@
   flex: 1;
 }
 [data-quiet="true"] summary div {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .roadmap-panel summary small {
+  color: var(--text-muted);
   display: block;
   margin-top: 3px;
   font: 400 12px var(--sans);
@@ -188,6 +189,9 @@
 }
 .step-details .prose {
   font: 400 15px/1.55 var(--sans);
+}
+.step-details .prose ul {
+  list-style: circle;
 }
 .step-details h3 {
   font: 700 12px var(--sans);

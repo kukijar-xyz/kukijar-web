@@ -107,7 +107,12 @@
 .profile-fields input:not([type="radio"]) {
   height: 48px;
 }
+.profile-fields #name,
 .profile-fields textarea {
+  background: field;
+}
+.profile-fields textarea {
+  min-height: 0;
   padding: 12px 14px;
   line-height: 1.5;
 }
@@ -142,6 +147,7 @@
   margin: 0;
 }
 .profile-colors legend {
+  line-height: normal;
   padding: 0;
   margin-bottom: 10px;
   font-size: 15px;
@@ -529,7 +535,7 @@
     border-radius: 0;
     display: flex;
     flex-direction: column;
-    gap: 22px;
+    gap: 20px;
   }
   .profile-photo {
     padding: 0;
@@ -556,7 +562,7 @@
     text-align: center;
   }
   .photo-upload {
-    height: 44px;
+    height: 46px;
     border-radius: 12px;
     font-size: 15px;
   }

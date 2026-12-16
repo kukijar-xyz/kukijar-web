@@ -215,7 +215,7 @@
   font-size: 26px;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--action-text);
 }
 .feed-welcome p {
   font-size: 15px;
@@ -242,7 +242,7 @@
 }
 .feed-welcome > div > div a:nth-child(2) {
   border-color: var(--ink);
-  color: var(--ink);
+  color: var(--action-text);
 }
 .navigation-progress {
   position: fixed;

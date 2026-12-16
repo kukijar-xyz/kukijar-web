@@ -83,7 +83,7 @@
 .profile-standing > a:last-child {
   color: var(--text-muted);
 }
-.profile-standing .trust-icon {
+[data-theme="light"] .profile-standing .trust-icon {
   font-size: 15px;
 }
 .profile-standing .standing-period {
@@ -108,9 +108,8 @@
   background: var(--success-bg);
   color: var(--success-text);
 }
-.profile-standing > .probation {
-  background: var(--warning-bg);
-  color: var(--warning-text);
+.profile-standing > .locked-invites {
+  color: var(--text-muted);
 }
 .profile-standing > a:first-of-type {
   background: var(--bg-card);
@@ -139,7 +138,7 @@
 }
 .profile-tabs .new-track {
   margin: 0 0 8px auto;
-  color: var(--ink);
+  color: var(--action-text);
   background: var(--bg-card);
   height: 38px;
   border-radius: 9px;
@@ -752,7 +751,7 @@
   padding: 0 8px;
   height: 28px;
   background: var(--bg-page);
-  color: var(--text);
+  color: var(--text-body);
 }
 .probation span {
   display: flex;

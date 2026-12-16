@@ -225,7 +225,7 @@ function ProfileStanding({ standing }: { standing: Schema<"Standing"> }) {
   function renderInvites() {
     if (standing.probation) {
       return (
-        <span>
+        <span className="locked-invites">
           <Lock size={12} />
           Invites
         </span>

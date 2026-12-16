@@ -60,6 +60,7 @@
   background: var(--bg-card);
 }
 .invite-page textarea {
+  background: field;
   height: 94px;
 }
 .invite-page small {

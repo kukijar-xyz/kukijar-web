@@ -147,3 +147,27 @@ test("ending a read uses a mobile sheet and returns focus on cancel", async ({
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
 });
+
+test("mobile host keeps the chapter count beside Add chapter", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/reads/thinking-in-systems/chapters/edit");
+
+  const add = page.getByRole("button", { name: "Add chapter" });
+  const count = page.getByText(/chapters · up to 40/);
+  await expect(add).toBeVisible();
+  await expect(count).toBeVisible();
+  const button = await add.boundingBox();
+  const label = await count.boundingBox();
+  expect(label!.x).toBeGreaterThanOrEqual(button!.x + button!.width);
+  expect(label!.y).toBeGreaterThanOrEqual(button!.y);
+  expect(label!.y + label!.height).toBeLessThanOrEqual(
+    button!.y + button!.height,
+  );
+});

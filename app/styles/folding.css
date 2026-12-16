@@ -232,7 +232,7 @@
 }
 .fold-info footer button {
   border-color: var(--ink);
-  color: var(--ink);
+  color: var(--action-text);
 }
 .fold-page article b {
   font-weight: 500;

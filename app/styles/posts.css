@@ -453,6 +453,7 @@
     padding: 8px 6px 4px 16px;
   }
   .mobile-header a[aria-label="kukijar home"] {
+    color: var(--action-text);
     gap: 7px;
   }
   .mobile-header a[aria-label="kukijar home"] svg {

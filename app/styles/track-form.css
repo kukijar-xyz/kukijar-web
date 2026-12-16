@@ -11,7 +11,8 @@
 .track-editor header a {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
+  min-height: 32px;
   font: 500 14px var(--sans);
   color: var(--text-secondary);
 }
@@ -60,6 +61,10 @@
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 0 14px;
+}
+.track-fields #title,
+.track-fields textarea {
+  background: field;
 }
 .track-fields #title {
   height: 48px;

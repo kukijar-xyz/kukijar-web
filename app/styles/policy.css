@@ -124,6 +124,15 @@
   gap: 6px;
   font-size: 14px;
 }
+.rules ul,
+.rules dt {
+  color: var(--text);
+}
+.rules dd,
+.rules #slop ul,
+.rules #folding ul {
+  color: var(--text-secondary);
+}
 .rules section:first-of-type ul {
   display: flex;
   flex-wrap: wrap;

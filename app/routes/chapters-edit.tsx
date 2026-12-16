@@ -46,8 +46,13 @@ export default function ChaptersEdit() {
     <Host read={r}>
       <div className="host-list">
         <p>
-          Rename a chapter any time. The new name shows on every member’s track.
-          Add, move or delete a chapter until it opens.
+          <span className="desktop:hidden">
+            Rename a chapter any time. Add, move or delete one until it opens.
+          </span>
+          <span className="hidden desktop:inline">
+            Rename a chapter any time. The new name shows on every member’s
+            track. Add, move or delete a chapter until it opens.
+          </span>
         </p>
         <ApiForm
           submit={() =>
@@ -75,13 +80,16 @@ export default function ChaptersEdit() {
               Chapter {chapters.length} opens{" "}
               {dayOfRead(r.starts_on, (chapters.length - 1) * r.pace_days)}. The
               read ends{" "}
-              {dayOfRead(r.starts_on, chapters.length * r.pace_days - 1)}. New
-              chapters go at the end, and the dates move with the order.
+              {dayOfRead(r.starts_on, chapters.length * r.pace_days - 1)}.{" "}
+              <span className="hidden desktop:inline">
+                {" "}
+                New chapters go at the end, and the dates move with the order.
+              </span>
             </p>
           )}
           <footer className="chapter-buttons">
             <Button type="button" onClick={() => setChapters(original)}>
-              Discard changes
+              Discard<span className="hidden desktop:inline">changes</span>
             </Button>
             <Button variant="primary">Save chapters</Button>
           </footer>

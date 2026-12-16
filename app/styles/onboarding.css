@@ -72,6 +72,9 @@
   height: 48px;
   padding: 0 14px;
 }
+.onboarding #name {
+  background: field;
+}
 .handle-input {
   margin-top: 6px;
   color: var(--text-secondary);
