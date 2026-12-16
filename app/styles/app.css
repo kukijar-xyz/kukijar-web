@@ -257,11 +257,17 @@
   --radius-panel: 20px;
   --radius-sheet: 18px;
   --radius-tile: 14px;
+  --tracking-book: -0.01em;
+  --tracking-section: 0.04em;
   --tracking-heading: -0.02em;
   --tracking-eyebrow: 0.06em;
+  --leading-title: 1.3;
   --leading-ui: normal;
   --leading-copy: 1.45;
   --leading-help: 1.4;
+  --grid-template-columns-reads-header: minmax(0, 1fr) auto;
+  --grid-template-columns-book: 42px minmax(0, 1fr);
+  --grid-template-columns-read: 52px minmax(0, 1fr) auto;
   --container-center: 600px;
   --container-shell: 1240px;
   --breakpoint-*: initial;

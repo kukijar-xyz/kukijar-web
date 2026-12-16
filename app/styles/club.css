@@ -1,15 +1,3 @@
-.read-cover {
-  object-fit: cover;
-  display: flex;
-  align-items: end;
-  padding: 0 0 10px 12px;
-  color: var(--text-secondary);
-  font: 700 10px var(--sans);
-  overflow: hidden;
-}
-img.read-cover {
-  padding: 0;
-}
 .club-page,
 .chapter-page {
   display: grid;

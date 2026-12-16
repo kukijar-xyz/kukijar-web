@@ -4,6 +4,7 @@ import { cn } from "./cn";
 const sizes = {
   tile: "size-7.5 rounded-lg text-[11px]",
   profile: "size-18 rounded-2xl text-2xl desktop:size-22",
+  host: "size-5 rounded-full text-[9px] leading-3",
   small: "size-7 rounded-full text-xs",
   default: "avatar-post",
 };
@@ -20,7 +21,7 @@ export function Avatar({
     color?: string;
     photo_url?: string | null;
   };
-  size?: "small" | "default" | "profile" | "tile";
+  size?: keyof typeof sizes;
   tint?: boolean;
   initialsColor?: string;
 }) {
