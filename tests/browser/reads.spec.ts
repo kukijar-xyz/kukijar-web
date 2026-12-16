@@ -84,7 +84,9 @@ for (const width of [390, 1280]) {
       expect(form.getAll("topics")).toEqual(["Systems"]);
       expect(form.get("pace_days")).toBe("14");
       await expect(
-        page.getByText("Choose a different track name."),
+        page
+          .locator(".error-toast")
+          .getByText("Choose a different track name."),
       ).toBeVisible();
       await expect(page.getByLabel("Your track name")).toBeFocused();
       await expect(page.getByLabel("Chapter 1", { exact: true })).toHaveValue(

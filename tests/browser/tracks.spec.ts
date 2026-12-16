@@ -29,7 +29,9 @@ test("new track checks its link and submits up to three topics", async ({
   );
   await title.fill("Taken");
   const submit = page.getByRole("button", { name: "Create", exact: true });
-  await expect(page.getByText("This link is already taken.")).toBeVisible();
+  await expect(
+    page.locator(".error-toast").getByText("This link is already taken."),
+  ).toBeVisible();
   await expect(submit).toBeDisabled();
   await title.fill("My track");
   await expect(page.locator("#slug")).toHaveValue("my-track");

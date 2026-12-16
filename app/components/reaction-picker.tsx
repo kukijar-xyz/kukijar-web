@@ -236,7 +236,10 @@ export function ReactionPicker({
           </Button>
         </form>
       )}
-      <Status error={react.isError || remove.isError}>
+      <Status
+        error={react.isError || remove.isError}
+        errorTitle="Couldn’t update your reaction"
+      >
         {react.error?.message ||
           remove.error?.message ||
           (react.isPaused || remove.isPaused

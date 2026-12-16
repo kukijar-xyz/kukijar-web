@@ -1,3 +1,4 @@
+import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
 import { Check, X } from "lucide-react";
 import { useState, useEffect } from "react";
@@ -106,7 +107,14 @@ export default function NewRead() {
 
     function renderLookupResult() {
       if (lookup.error) {
-        return <p role="alert">{lookup.error.message}</p>;
+        return (
+          <ErrorToast
+            key={lookup.errorUpdatedAt}
+            title="Couldn’t look up the book"
+          >
+            {lookup.error.message}
+          </ErrorToast>
+        );
       }
 
       return (

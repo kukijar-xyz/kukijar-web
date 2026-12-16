@@ -1,3 +1,4 @@
+import { ErrorToast } from "../components/ui/error-toast";
 import { useEffect, useRef, useState } from "react";
 
 export function Formula({
@@ -67,9 +68,7 @@ export function Formula({
         hidden={!tex || (!!error && (!inline || !!onValid))}
       />
       {error && (!inline || onValid) && (
-        <span role="alert" className="text-danger">
-          {error}
-        </span>
+        <ErrorToast title="Couldn’t preview the formula">{error}</ErrorToast>
       )}
     </>
   );

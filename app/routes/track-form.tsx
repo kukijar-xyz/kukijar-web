@@ -1,3 +1,4 @@
+import { ErrorToast } from "../components/ui/error-toast";
 import { Topics } from "../components/topics";
 import { useQuery } from "@tanstack/react-query";
 import { Check, ChevronLeft, LockKeyhole } from "lucide-react";
@@ -104,8 +105,16 @@ export default function TrackForm() {
       return "Leave empty to use the track name.";
     }
 
+    if (!valid && checked !== slug) {
+      return null;
+    }
+
     if (!valid) {
-      return "Use lowercase letters, numbers and single dashes.";
+      return (
+        <ErrorToast>
+          Use lowercase letters, numbers and single dashes.
+        </ErrorToast>
+      );
     }
 
     if (checking) {
@@ -113,11 +122,15 @@ export default function TrackForm() {
     }
 
     if (check.error) {
-      return check.error.message;
+      return <ErrorToast>{check.error.message}</ErrorToast>;
     }
 
     if (unavailable) {
-      return check.data?.message || "This link is already taken.";
+      return (
+        <ErrorToast>
+          {check.data?.message || "This link is already taken."}
+        </ErrorToast>
+      );
     }
 
     if (check.data?.available) {
@@ -161,9 +174,7 @@ export default function TrackForm() {
   const recent = track?.recent_posts ?? 0;
 
   let availabilityClass = "";
-  if (unavailable) {
-    availabilityClass = "track-unavailable";
-  } else if (check.data?.available) {
+  if (check.data?.available) {
     availabilityClass = "track-available";
   }
 

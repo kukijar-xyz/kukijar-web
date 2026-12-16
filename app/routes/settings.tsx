@@ -235,7 +235,10 @@ export default function Settings() {
                 </ApiButton>
               )}
             </Row>
-            <Status error={photo.isError}>
+            <Status
+              error={photo.isError}
+              errorTitle="Couldn’t upload your photo"
+            >
               {photo.error?.message || renderPhotoStatus()}
             </Status>
             <Text id="photo-help">{renderPhotoHelp()}</Text>
@@ -376,7 +379,10 @@ export default function Settings() {
               </Row>
             </div>
           </fieldset>
-          <Status error={profile.isError}>
+          <Status
+            error={profile.isError}
+            errorTitle="Couldn’t save your profile"
+          >
             {profile.error?.message || renderSaveStatus()}
           </Status>
         </form>
@@ -428,7 +434,10 @@ export default function Settings() {
         </Text>
         <div className="appearance-status">
           {" "}
-          <Status error={appearance.isError}>
+          <Status
+            error={appearance.isError}
+            errorTitle="Couldn’t save your appearance"
+          >
             {appearance.error?.message || renderAppearanceStatus()}
           </Status>
         </div>

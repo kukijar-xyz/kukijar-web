@@ -155,7 +155,9 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           </Button>
         </div>
       </section>
-      <Status error>{change.error?.message}</Status>
+      <Status error errorTitle="Couldn’t save your changes">
+        {change.error?.message}
+      </Status>
       <Dialog
         title="Discard your changes?"
         description="The published kuki will stay as it is."

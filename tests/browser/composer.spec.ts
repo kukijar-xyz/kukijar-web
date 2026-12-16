@@ -169,11 +169,11 @@ test("a deleted draft is not resurrected by retry or further typing", async ({
   const editor = page.getByRole("textbox", { name: "Chunk text" });
   await editor.fill("Preserve this after deletion.");
   await expect(
-    page.getByText(/Another device deleted this draft/),
+    page.locator(".error-toast").getByText(/Another device deleted this draft/),
   ).toBeVisible();
   await editor.fill("Preserve the newer text too.");
   await expect(
-    page.getByText(/Another device deleted this draft/),
+    page.locator(".error-toast").getByText(/Another device deleted this draft/),
   ).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => Object.values(localStorage).join("")))
@@ -201,9 +201,11 @@ test("leaving offers keep/discard and failed saving stays in the editor", async 
   const dialog = page.getByRole("dialog", { name: "Keep this as a draft?" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Keep draft", exact: true }).click();
-  await expect(
-    dialog.getByText("Service unavailable", { exact: true }),
-  ).toBeVisible();
+  await expect(page.locator(".error-toast")).toContainText(
+    "Service unavailable",
+  );
+  await page.getByRole("button", { name: "Dismiss error" }).click();
+  await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Continue writing" }).click();
   await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
     "Do not lose this.",
@@ -352,10 +354,14 @@ test("formula and diagram previews update, retain the last drawing and can be re
   const drawing = page.locator(".diagram-preview svg");
   await expect(drawing).toBeVisible({ timeout: 10000 });
   await source.fill("flowchart LR\nA --> [");
-  await expect(page.getByText(/last drawing stays/)).toBeVisible();
+  await expect(
+    page.locator(".error-toast").getByText(/last drawing stays/),
+  ).toBeVisible();
   await expect(drawing).toBeVisible();
   await source.fill("flowchart LR\nA --> C");
-  await expect(page.getByText(/last drawing stays/)).toBeHidden();
+  await expect(
+    page.locator(".error-toast").getByText(/last drawing stays/),
+  ).toBeHidden();
   await page.getByRole("button", { name: "Remove diagram" }).click();
   await expect(drawing).toHaveCount(0);
 });
@@ -465,7 +471,7 @@ for (const width of [320, 1280]) {
       await tool.click();
       await expect(input).toBeFocused();
       await input.fill("\\frac{");
-      await expect(page.getByRole("alert")).toContainText("LaTeX");
+      await expect(page.locator(".error-toast")).toContainText("LaTeX");
       await expect(page.getByRole("button", { name: "Insert" })).toBeDisabled();
       await input.fill("x^2");
       await expect(page.locator(".math-preview .katex")).toBeVisible();

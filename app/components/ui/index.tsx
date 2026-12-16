@@ -1,8 +1,4 @@
-export {
-  Tabs as InteractiveTabs,
-  RadioGroup as RadioCards,
-  Toast,
-} from "radix-ui";
+export { Tabs as InteractiveTabs, RadioGroup as RadioCards } from "radix-ui";
 export { Avatar } from "./avatar";
 export { Button } from "./button";
 export { Card } from "./card";
@@ -12,6 +8,7 @@ export { cn } from "./cn";
 export { Confirm } from "./confirm";
 export { contrastInk } from "./colors";
 export { Dialog } from "./dialog";
+export { ErrorToast } from "./error-toast";
 export { Field } from "./field";
 export { Heading } from "./heading";
 export { Input } from "./input";

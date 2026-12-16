@@ -1,3 +1,4 @@
+import { ErrorToast } from "./ui/error-toast";
 import {
   createContext,
   useContext,
@@ -69,11 +70,7 @@ export function FormFeedback({
   success?: ReactNode;
 }) {
   if (error) {
-    return (
-      <p role="alert" className="text-sm text-danger">
-        {error}
-      </p>
-    );
+    return <ErrorToast>{error}</ErrorToast>;
   }
 
   if (success) {

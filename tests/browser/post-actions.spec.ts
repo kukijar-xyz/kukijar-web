@@ -29,6 +29,7 @@ test("canceling native share is silent and leaves the clipboard alone", async ({
     "unchanged",
   );
   expect(await actions.innerText()).toBe(before);
+  await expect(page.locator(".error-toast")).toHaveCount(0);
   await expect(actions.locator("input,[role=status],[role=alert]")).toHaveCount(
     0,
   );
@@ -91,7 +92,7 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
       }
 
       release();
-      await expect(page.getByRole("alert")).toContainText(
+      await expect(page.locator(".error-toast")).toContainText(
         "Try a different reaction.",
       );
       await expect(react).toBeEnabled();
@@ -143,5 +144,37 @@ for (const width of [390, 1280]) {
     }
 
     await expect(menu).toHaveCSS("width", width === 390 ? "319px" : "427px");
+  });
+}
+
+for (const [width, theme, toastWidth, closeSize] of [
+  [390, "dark", 366, 44],
+  [1280, "light", 400, 36],
+] as const) {
+  test(`failed copies show a dismissible error toast at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "share", { value: undefined });
+      Object.defineProperty(navigator, "clipboard", { value: undefined });
+    });
+    await page.goto("/");
+    const share = page.locator(".share-post");
+    const toast = page.locator(".error-viewport .error-toast");
+    await share.click();
+    await expect(toast).toHaveText("Couldn’t copy the link");
+    await expect(toast).toHaveCSS("width", toastWidth + "px");
+    const close = toast.getByRole("button", { name: "Dismiss error" });
+    await expect(close).toHaveCSS("width", closeSize + "px");
+    await close.click();
+    await expect(toast).toHaveCount(0);
+    await expect(page.locator(".post-actions .error-toast")).toHaveCount(0);
+    await share.click();
+    await expect(toast).toBeVisible();
+    if (width === 390) {
+      await expect(toast).toHaveCount(0, { timeout: 8000 });
+    }
   });
 }

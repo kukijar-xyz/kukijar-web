@@ -234,7 +234,7 @@ export function ChunkEditor({
           }
         }}
       />
-      <Status error={picture.isError}>
+      <Status error={picture.isError} errorTitle="Couldn’t upload the picture">
         {picture.error?.message ||
           (picture.isPending ? "Uploading picture…" : null)}
       </Status>

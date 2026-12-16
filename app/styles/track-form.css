@@ -100,9 +100,6 @@
   display: inline;
   margin-right: 4px;
 }
-.track-unavailable {
-  color: var(--danger);
-}
 .track-fields textarea {
   min-height: 98px;
   padding: 12px 14px;

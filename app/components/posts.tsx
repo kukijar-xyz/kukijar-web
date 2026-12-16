@@ -17,7 +17,15 @@ import type { PostCardData } from "../api/types";
 import { useViewer } from "../routes/app";
 import { PostContent } from "./post-content";
 import { ReactionPicker } from "./reaction-picker";
-import { Avatar, Button, LinkButton, Row, Status, TextLink } from "./ui";
+import {
+  Avatar,
+  Button,
+  ErrorToast,
+  LinkButton,
+  Row,
+  Status,
+  TextLink,
+} from "./ui";
 
 export function postPath(post: { id?: string; share_url?: string }) {
   try {
@@ -224,6 +232,7 @@ export function ReactBar({
   const saved = bookmark.isPending ? bookmark.variables : !!post.saved;
   const [copied, setCopied] = useState(false);
   const [manualLink, setManualLink] = useState("");
+  const [shareError, setShareError] = useState("");
   useEffect(() => {
     if (!copied) {
       return;
@@ -237,6 +246,7 @@ export function ReactBar({
   async function share() {
     const url = new URL(postPath(post), location.origin).href;
     setManualLink("");
+    setShareError("");
     if (navigator.share) {
       try {
         await navigator.share({ url });
@@ -247,6 +257,7 @@ export function ReactBar({
           return;
         }
 
+        setShareError("Couldn’t share the link");
         setManualLink(url);
 
         return;
@@ -257,6 +268,7 @@ export function ReactBar({
       await navigator.clipboard.writeText(url);
       setCopied(true);
     } catch {
+      setShareError("Couldn’t copy the link");
       setManualLink(url);
     }
   }
@@ -373,7 +385,17 @@ export function ReactBar({
           onBlur={() => setManualLink("")}
         />
       )}
-      <Status error={bookmark.isError}>
+      {shareError && (
+        <ErrorToast title={shareError} onDismiss={() => setShareError("")} />
+      )}
+      <Status
+        error={bookmark.isError}
+        errorTitle={
+          bookmark.variables
+            ? "Couldn’t save this kuki"
+            : "Couldn’t remove this kuki from Saved"
+        }
+      >
         {bookmark.error?.message ||
           (bookmark.isPaused
             ? "You’re offline. Waiting for a connection…"

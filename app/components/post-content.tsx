@@ -1,8 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
+import { ErrorToast } from "./ui/error-toast";
 import { useAppContext } from "../context";
 
 export function PostContent({ html }: { html?: string }) {
+  const [copyFailure, setCopyFailure] = useState(0);
   const { resolvedTheme } = useAppContext();
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -58,9 +60,10 @@ export function PostContent({ html }: { html?: string }) {
           await navigator.clipboard.writeText(
             code?.textContent || pre.textContent || "",
           );
+          setCopyFailure(0);
           copy.textContent = "Copied";
         } catch {
-          copy.textContent = "Select code to copy";
+          setCopyFailure((count) => count + 1);
         }
       };
       toolbar.append(language, copy);
@@ -131,12 +134,17 @@ export function PostContent({ html }: { html?: string }) {
   }, [html, resolvedTheme]);
   // Only sanitized HTML returned by the Go API is accepted here.
   return (
-    <div
-      ref={ref}
-      className="prose"
-      dangerouslySetInnerHTML={{
-        __html: html?.replaceAll("<img ", '<img loading="lazy" ') || "",
-      }}
-    />
+    <>
+      {copyFailure > 0 && (
+        <ErrorToast key={copyFailure} title="Couldn’t copy the code" />
+      )}
+      <div
+        ref={ref}
+        className="prose"
+        dangerouslySetInnerHTML={{
+          __html: html?.replaceAll("<img ", '<img loading="lazy" ') || "",
+        }}
+      />
+    </>
   );
 }

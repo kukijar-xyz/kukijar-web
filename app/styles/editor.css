@@ -51,11 +51,6 @@
   color: var(--text);
   font: 600 14px var(--sans);
 }
-.editor-link-error {
-  margin-top: 6px;
-  color: var(--danger);
-  font-size: 13px;
-}
 .editor-toolbar .editor-add {
   width: 36px;
   height: 36px;
@@ -649,8 +644,7 @@
   height: 28px;
   font: 600 13px var(--sans);
 }
-.notation-source,
-.diagram-note {
+.notation-source {
   display: flex;
   align-items: flex-start;
   gap: 6px;
@@ -681,13 +675,6 @@
   text-align: left;
   font-size: 20px;
 }
-.diagram-note {
-  font: 400 13px/1.5 var(--sans);
-}
-.diagram-note svg {
-  flex: none;
-  margin-top: 2px;
-}
 .diagram-preview svg {
   width: auto;
   max-width: 100%;
@@ -697,11 +684,7 @@
   opacity: 0.45;
 }
 .composer-chunk[data-active="false"]
-  :is(
-    .editor-picture button,
-    .diagram-note,
-    .notation-source:not(:has(:placeholder-shown))
-  ) {
+  :is(.editor-picture button, .notation-source:not(:has(:placeholder-shown))) {
   display: none;
 }
 @media (max-width: 760px) {

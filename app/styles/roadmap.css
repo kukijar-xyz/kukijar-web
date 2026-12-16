@@ -122,7 +122,6 @@
   position: absolute;
   inset: -10px;
 }
-.step-check [role="alert"],
 .step-check [role="status"] {
   position: absolute;
   z-index: 1;

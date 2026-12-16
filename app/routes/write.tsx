@@ -193,9 +193,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   let saveStatus;
   if (draft.save.isPending) {
     saveStatus = "Saving…";
-  } else if (draft.save.isError) {
-    saveStatus = "Not saved";
-  } else if (draft.dirty) {
+  } else if (draft.dirty || draft.save.isError) {
     saveStatus = "Unsaved changes";
   } else if (draft.save.isSuccess || data.revision) {
     saveStatus = "Draft saved";
@@ -269,12 +267,12 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           </div>
           {steps.isFetching && <Status>Loading steps…</Status>}
           {steps.isError && (
-            <Status error>
-              Couldn't load the roadmap steps.{" "}
+            <>
+              <Status error>Couldn’t load the roadmap steps.</Status>
               <Button type="button" onClick={() => void steps.refetch()}>
                 Retry
               </Button>
-            </Status>
+            </>
           )}
           <ComposerFields
             initialImages={data.images}
@@ -318,7 +316,14 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       </span>
       <WritingTips />
       <Status>{draft.notice}</Status>
-      <Status error>
+      <Status
+        error
+        errorTitle={
+          publish.isError
+            ? "Couldn’t post your kuki"
+            : "Couldn’t save your draft"
+        }
+      >
         {draft.storageError ||
           draft.save.error?.message ||
           publish.error?.message}
@@ -371,7 +376,9 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         >
           Continue writing
         </Button>
-        <Status error>{keep.error?.message || discard.error?.message}</Status>
+        <Status error errorTitle="Couldn’t discard the draft">
+          {discard.error?.message}
+        </Status>
       </Dialog>
     </Stack>
   );

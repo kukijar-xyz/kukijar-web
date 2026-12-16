@@ -20,7 +20,9 @@ for (const width of [390, 1280]) {
       await page.getByLabel("Name", { exact: true }).fill("Amira Haddad");
       const handle = page.getByLabel("Handle", { exact: true });
       await handle.fill("@Amira");
-      await expect(page.getByText("That handle is taken.")).toBeVisible();
+      await expect(
+        page.locator(".error-toast").getByText("That handle is taken."),
+      ).toBeVisible();
       const submit = page.getByRole("button", {
         name: "Continue to your feed",
       });

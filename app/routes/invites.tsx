@@ -237,6 +237,7 @@ function InviteRow({
           <TextLink to={"/invite/" + i.code}>Preview</TextLink>
         </div>
       )}
+      {copy.isError && <Status error>Couldn’t copy the invite link</Status>}
       <Status error={cancel.isError}>
         {cancel.error?.message || (cancel.isPending ? "Cancelling…" : null)}
       </Status>

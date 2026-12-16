@@ -1,8 +1,8 @@
-import { Check, X, Trash2, Info } from "lucide-react";
+import { Check, X, Trash2 } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { createContext, useContext, useEffect, useState } from "react";
-import { Stack, Status } from "../components/ui";
+import { Stack, Status, ErrorToast } from "../components/ui";
 import { useAppContext } from "../context";
 import { Formula } from "./formula";
 import { CodeAttachment } from "./code-attachment";
@@ -35,8 +35,8 @@ export function AttachmentView({
     }
 
     return (
-      <Status>
-        Picture preview unavailable. The saved picture is preserved.
+      <Status error errorTitle="Couldn’t preview the picture">
+        The saved picture is preserved.
       </Status>
     );
   }
@@ -241,11 +241,10 @@ export function Diagram({ text }: { text: string }) {
           dangerouslySetInnerHTML={{ __html: svg }}
         />
         {error && (
-          <div role="status" className="diagram-note">
-            <Info size={15} />
+          <ErrorToast title="Couldn’t preview the diagram">
             {error}
             {svg && " The last drawing stays until it works."}
-          </div>
+          </ErrorToast>
         )}
       </>
     );

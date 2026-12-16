@@ -99,6 +99,7 @@ export function ApiButton<T>({
   action,
   onSuccess,
   pending = "Saving…",
+  errorTitle,
   success,
   refresh = true,
   children,
@@ -107,6 +108,7 @@ export function ApiButton<T>({
   action: () => Promise<T>;
   onSuccess?: (result: T) => void | Promise<void>;
   pending?: string;
+  errorTitle?: string;
   success?: ReactNode;
   refresh?: boolean;
 }) {
@@ -145,7 +147,7 @@ export function ApiButton<T>({
       >
         {mutation.isPending ? pending : children}
       </Button>
-      <Status error={mutation.isError}>
+      <Status error={mutation.isError} errorTitle={errorTitle}>
         {mutation.error?.message || renderStatus()}
       </Status>
     </div>

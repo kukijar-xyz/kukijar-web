@@ -63,7 +63,7 @@ test("a slow invite shows progress on its submit button and prevents a second su
   } finally {
     release();
   }
-  await expect(page.getByRole("alert")).toContainText("Please retry.");
+  await expect(page.locator(".error-toast")).toContainText("Please retry.");
   await expect(submit).toBeEnabled();
 });
 

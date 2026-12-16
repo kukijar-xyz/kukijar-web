@@ -20,6 +20,7 @@
 @import "./roadmap.css";
 @import "./settings.css";
 @import "./editor.css";
+@import "./toast.css";
 
 :is(.reader-about, .profile-tracks article, .explore-track, .track-preview) {
   position: relative;

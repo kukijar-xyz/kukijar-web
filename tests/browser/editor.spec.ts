@@ -113,7 +113,7 @@ test("invalid links preserve text and selection; Escape cancels without submitti
   ]) {
     await address.fill(invalid);
     await address.press("Enter");
-    await expect(page.getByRole("alert")).toHaveText(
+    await expect(page.locator(".error-toast")).toContainText(
       "Enter a valid http or https link.",
     );
     await expect(address).toBeFocused();

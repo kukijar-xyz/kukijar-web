@@ -1,3 +1,4 @@
+import { ErrorToast } from "../components/ui/error-toast";
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
 import { Bold, Italic, Link2, List, Code, Unlink, X } from "lucide-react";
@@ -5,7 +6,6 @@ import { Toolbar } from "radix-ui";
 import {
   useCallback,
   useEffect,
-  useId,
   useRef,
   useState,
   type ReactNode,
@@ -52,7 +52,6 @@ export function EditorToolbar({
   const input = useRef<HTMLInputElement>(null);
   const controls = useRef<HTMLDivElement>(null);
   const selection = useRef({ from: 0, to: 0 });
-  const errorId = useId();
   const active = useEditorState({
     editor,
     selector: ({ editor }) => ({
@@ -105,7 +104,8 @@ export function EditorToolbar({
 
     const dismiss = (event: PointerEvent) => {
       if (
-        event.target instanceof Node &&
+        event.target instanceof Element &&
+        !event.target.closest(".error-toast") &&
         !controls.current?.contains(event.target)
       ) {
         setLinking(false);
@@ -163,7 +163,6 @@ export function EditorToolbar({
             placeholder="Paste a link"
             value={address}
             aria-invalid={!!error}
-            aria-describedby={error ? errorId : undefined}
             autoComplete="off"
             autoCapitalize="off"
             spellCheck={false}
@@ -317,9 +316,12 @@ export function EditorToolbar({
         {renderTools()}
       </Toolbar.Root>
       {error && (
-        <p id={errorId} role="alert" className="editor-link-error">
+        <ErrorToast
+          title="Couldn’t add the link"
+          onDismiss={() => setError("")}
+        >
           {error}
-        </p>
+        </ErrorToast>
       )}
     </div>
   );

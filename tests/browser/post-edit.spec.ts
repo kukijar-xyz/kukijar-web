@@ -57,7 +57,7 @@ test("editing a published kuki preserves its chunks and never creates a draft", 
   });
   const save = page.getByRole("button", { name: "Save changes" });
   await save.click();
-  await expect(page.getByRole("alert")).toContainText("Please try again.");
+  await expect(page.locator(".error-toast")).toContainText("Please try again.");
   await expect(title).toHaveValue("Another way");
   await save.click();
   await expect(page).toHaveURL(/\/p\/post-1$/);

@@ -1,4 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
 import { useState, type ReactNode } from "react";
 import {
@@ -71,7 +72,13 @@ export default function App() {
         transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
       >
         <LazyMotion features={domAnimation} strict>
-          <Outlet />
+          <Toast.Provider duration={6000} label="Error">
+            <Outlet />
+            <Toast.Viewport
+              className="error-viewport"
+              label="Errors ({hotkey})"
+            />
+          </Toast.Provider>
         </LazyMotion>
       </MotionConfig>
     </QueryClientProvider>

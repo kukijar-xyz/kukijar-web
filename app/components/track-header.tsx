@@ -1,3 +1,4 @@
+import { ErrorToast } from "./ui/error-toast";
 import { Navigation } from "./shell";
 import { BookCover } from "./book-cover";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -246,9 +247,12 @@ function Followers({
 
     if (error) {
       return (
-        <div role="alert">
-          {error.message} <button onClick={() => void refetch()}>Retry</button>
-        </div>
+        <>
+          <ErrorToast title="Couldn’t load followers">
+            {error.message}
+          </ErrorToast>
+          <button onClick={() => void refetch()}>Retry</button>
+        </>
       );
     }
 

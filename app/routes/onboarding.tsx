@@ -1,3 +1,4 @@
+import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import {
@@ -74,12 +75,12 @@ export default function Onboarding() {
   }
 
   function renderHandleFeedback() {
-    if (!handle) {
+    if (!handle || (!valid && checked !== handle)) {
       return null;
     }
 
     if (!valid) {
-      return "Use 3–20 letters, numbers or underscores.";
+      return <ErrorToast>Use 3–20 letters, numbers or underscores.</ErrorToast>;
     }
 
     if (checking) {
@@ -89,7 +90,9 @@ export default function Onboarding() {
     if (check.isError) {
       return (
         <>
-          {check.error.message}{" "}
+          <ErrorToast key={check.errorUpdatedAt}>
+            {check.error.message}
+          </ErrorToast>
           <button type="button" onClick={() => void check.refetch()}>
             Retry
           </button>
@@ -98,7 +101,11 @@ export default function Onboarding() {
     }
 
     if (unavailable) {
-      return check.data?.message || "That handle is taken.";
+      return (
+        <ErrorToast>
+          {check.data?.message || "That handle is taken."}
+        </ErrorToast>
+      );
     }
 
     if (check.data?.available) {

@@ -46,9 +46,6 @@
 .new-read section p span {
   float: right;
 }
-.new-read [role="alert"] {
-  color: var(--danger);
-}
 .isbn,
 .book-upload {
   display: flex;

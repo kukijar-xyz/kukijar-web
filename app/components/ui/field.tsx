@@ -1,3 +1,4 @@
+import { ErrorToast } from "./error-toast";
 import { Label } from "radix-ui";
 import type { ReactNode } from "react";
 
@@ -25,11 +26,7 @@ export function Field({
           {help}
         </p>
       )}
-      {error && (
-        <p id={id + "-error"} role="alert" className="text-sm text-danger">
-          {error}
-        </p>
-      )}
+      {error && <ErrorToast>{error}</ErrorToast>}
     </div>
   );
 }

@@ -31,6 +31,7 @@ export function FollowButton({
           })
         }
         pending="Unfollowing…"
+        errorTitle="Couldn’t unfollow this track"
         aria-pressed={true}
         aria-label="Unfollow track"
       >
@@ -46,6 +47,7 @@ export function FollowButton({
         client.PUT("/api/v1/tracks/{id}/follow", { params: { path: { id } } })
       }
       pending="Following…"
+      errorTitle="Couldn’t follow this track"
       aria-pressed={false}
     >
       {label}

@@ -97,10 +97,6 @@
   margin-top: 7px;
   color: var(--success-text);
 }
-.handle-input:has([aria-invalid="true"]) + #handle-feedback:not(:empty),
-#handle-feedback:has(button) {
-  color: var(--danger);
-}
 .shuffle-color span {
   display: none;
 }

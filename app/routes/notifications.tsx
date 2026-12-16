@@ -247,7 +247,10 @@ export default function Notifications() {
         </div>
         <strong>Always on</strong>
       </div>
-      <Status error={save.isError || !saved}>
+      <Status
+        error={save.isError || !saved}
+        errorTitle="Couldn’t save notification settings"
+      >
         {save.error?.message || renderSaveStatus()}
       </Status>
     </div>

@@ -135,7 +135,7 @@ test("failed saves show an error, prevent double submits, and can be retried", a
   await expect(optimistic).toHaveText("Saved");
   expect(calls).toBe(1);
   release();
-  await expect(page.getByRole("alert")).toHaveText(
+  await expect(page.locator(".error-toast")).toContainText(
     "Saving is temporarily unavailable.",
   );
   await expect(button).toBeEnabled();
@@ -170,7 +170,7 @@ test("profile validation keeps entered values and focuses the invalid field", as
   await page.goto("/settings/profile");
   await page.getByLabel("Display name", { exact: true }).fill("My edited name");
   await page.getByRole("button", { name: "Save changes" }).click();
-  await expect(page.getByRole("alert")).toHaveText(
+  await expect(page.locator(".error-toast")).toContainText(
     "That name is not available.",
   );
   await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
@@ -268,7 +268,7 @@ test("appearance calls PATCH directly and rolls back after a failed save", async
   ).toBeDisabled();
   expect(body).toEqual({ theme: "dark" });
   release();
-  await expect(page.getByRole("alert")).toHaveText(
+  await expect(page.locator(".error-toast")).toContainText(
     "Appearance could not be saved.",
   );
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
@@ -302,7 +302,7 @@ test("an invalid profile picture is rejected without uploading or clearing edits
     mimeType: "text/plain",
     buffer: Buffer.from("not a picture"),
   });
-  await expect(page.getByRole("alert")).toHaveText(
+  await expect(page.locator(".error-toast")).toContainText(
     "That file type isn’t supported. Use a JPEG, PNG or WebP image.",
   );
   await expect(page.getByLabel("Display name", { exact: true })).toHaveValue(
@@ -586,7 +586,7 @@ test("notification switches save immediately and restore the last saved value on
     route.fulfill({ status: 503, json: { error: { message: "Try again." } } }),
   );
   await followers.click();
-  await expect(page.getByRole("alert")).toHaveText("Try again.");
+  await expect(page.locator(".error-toast")).toContainText("Try again.");
   await expect(followers).not.toBeChecked();
   await expect.poll(thumbOffset).toBe(3);
   await page.setViewportSize({ width: 390, height: 844 });
