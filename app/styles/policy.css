@@ -23,7 +23,7 @@
   @apply grid gap-2.5 text-center;
 }
 .rules header > span {
-  font-size: 40px;
+  @apply text-[40px];
 }
 .rules header p {
   @apply text-base leading-normal desktop:text-lg desktop:leading-normal;
@@ -35,7 +35,7 @@
   @apply text-on-ink;
 }
 .rules h2 span {
-  font-size: 22px;
+  @apply text-[22px];
 }
 .rules section:first-of-type h2 span {
   @apply bg-success-bg;

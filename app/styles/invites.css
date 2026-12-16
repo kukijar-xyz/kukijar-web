@@ -24,14 +24,13 @@
   @apply grid size-8.5 place-items-center rounded-full bg-soft text-xs leading-ui font-semibold desktop:size-9;
 }
 .invite-state {
-  border-radius: 7px;
-  @apply data-[state=used]:bg-success-bg data-[state=used]:text-success data-[state=expired]:bg-card data-[state=expired]:text-muted max-desktop:data-[state=valid]:hidden max-desktop:data-[state=expired]:border max-desktop:data-[state=expired]:border-line;
+  @apply rounded-[7px] data-[state=used]:bg-success-bg data-[state=used]:text-success data-[state=expired]:bg-card data-[state=expired]:text-muted max-desktop:data-[state=valid]:hidden max-desktop:data-[state=expired]:border max-desktop:data-[state=expired]:border-line;
 }
 .invite-page li {
   @apply max-desktop:mr-1 max-desktop:inline max-desktop:last:hidden desktop:not-first:mt-1.5;
 }
 .invitation section {
-  max-width: 520px;
+  @apply max-w-130;
 }
 .invitation .avatar-post {
   @apply size-16 self-center text-[22px];
@@ -53,9 +52,9 @@
 }
 @variant max-desktop {
   body:has(.invite-page) .mobile-header {
-    display: none;
+    @apply hidden;
   }
   .app-shell > main:has(.invite-page) {
-    padding-top: 0;
+    @apply pt-0;
   }
 }

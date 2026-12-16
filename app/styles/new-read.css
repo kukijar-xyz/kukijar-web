@@ -15,10 +15,10 @@
 }
 @variant max-desktop {
   body:has(.new-read) .mobile-header {
-    display: none;
+    @apply hidden;
   }
   .app-shell > main:has(.new-read) {
-    padding-top: 0;
+    @apply pt-0;
   }
   .new-read
     section

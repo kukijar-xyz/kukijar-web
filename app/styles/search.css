@@ -2,26 +2,20 @@
   scrollbar-width: none;
 }
 .search-page nav a[aria-current] {
-  color: var(--text);
-  border-color: var(--ink);
+  @apply text-content border-ink;
 }
 .rail-search:has(button) input::-webkit-search-cancel-button {
-  display: none;
+  @apply hidden;
 }
 .rail-search input:placeholder-shown ~ button {
-  display: none;
+  @apply hidden;
 }
 .rail-search button {
-  padding: 10px;
-  margin-right: -10px;
-  color: var(--text-muted);
+  @apply p-2.5 -mr-2.5 text-muted;
 }
 .search-page mark {
   background: var(--highlight);
-  color: var(--text);
-  font-weight: 600;
-  border-radius: 3px;
-  padding: 0 1px;
+  @apply text-content font-semibold rounded-[3px] px-0.25 py-0;
 }
 
 .result-person .avatar-post,
@@ -29,17 +23,16 @@
   @apply size-8 rounded-input text-xs leading-ui desktop:size-10 desktop:rounded-xl desktop:text-sm desktop:leading-ui;
 }
 .result-person .avatar-post {
-  border-radius: 50%;
+  @apply rounded-full;
 }
 .result-tracks .avatar-post {
   @apply desktop:row-span-2 desktop:row-start-1;
 }
 .result-tracks [role="img"] {
-  margin: 0;
+  @apply m-0;
 }
 .result-tracks [role="img"] span {
-  width: 10px;
-  height: 10px;
+  @apply size-2.5;
 }
 @variant max-full {
   .search-page .rail-search {
@@ -49,20 +42,19 @@
 @variant max-desktop {
   body:has(.search-page) .mobile-header,
   .result-post [data-color] {
-    display: none;
+    @apply hidden;
   }
   .app-shell > main:has(.search-page) {
-    padding-top: 0;
+    @apply pt-0;
   }
   .search-page .rail-search {
-    padding: 0 12px;
+    @apply px-3 py-0;
   }
   .search-page .rail-search input {
-    font: 500 16px var(--sans);
+    @apply font-sans text-[16px] font-medium leading-ui;
   }
   .result-tracks .discovery-follow button {
-    min-height: 44px;
-    font-size: 14px;
+    @apply min-h-11 text-[14px];
   }
   .result-post time:before,
   .result-post-track:before {
@@ -72,6 +64,6 @@
 
 @variant full {
   .rail-search:not(:focus-within, :hover) button {
-    opacity: 0;
+    @apply opacity-0;
   }
 }

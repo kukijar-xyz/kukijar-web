@@ -1,41 +1,26 @@
 .explore-track:has(.discovery-follow:last-child) {
-  align-items: center;
+  @apply items-center;
 }
 .explore-track:has(.discovery-follow:last-child) > .avatar-post {
-  grid-row: auto;
+  @apply row-auto;
 }
 .explore-track > .avatar-post {
-  width: 48px;
-  height: 48px;
-  border-radius: 14px;
-  font-size: 15px;
-  grid-row: 1/3;
+  @apply size-12 rounded-tile text-label row-span-2 row-start-1;
 }
 .discovery-follow :is(button, a) {
-  width: 100%;
-  min-height: 38px;
-  border-radius: 10px;
-  gap: 6px;
-  font: 600 13px var(--sans);
+  @apply w-full min-h-9.5 rounded-[10px] gap-1.5 font-sans text-caption font-semibold leading-ui;
 }
 .discovery-follow > div {
-  width: 100%;
-  vertical-align: top;
+  @apply w-full align-top;
 }
 .discovery-follow [aria-pressed="true"] {
-  background: var(--bg-soft);
-  border-color: var(--bg-muted);
+  @apply bg-soft border-band;
 }
 .discovery-activity [role="img"] {
-  display: inline-flex;
-  gap: 3px;
-  margin-right: 10px;
-  vertical-align: middle;
+  @apply inline-flex gap-0.75 mr-2.5 align-middle;
 }
 .discovery-activity [role="img"] span {
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  @apply size-3 rounded-[3px];
   box-shadow: inset 0 0 0 1px rgb(var(--shade) / 6%);
 }
 .discovery-activity .bg-success {
@@ -55,42 +40,34 @@
 @variant max-desktop {
   body:has(.explore-page) .mobile-header,
   .explore-page .desktop-only {
-    display: none;
+    @apply hidden;
   }
   .app-shell > main:has(.explore-page) {
-    padding-top: 0;
+    @apply pt-0;
   }
   .discovery-search .rail-search {
-    height: 44px;
+    @apply h-11;
   }
   .discovery-search .rail-search svg {
-    width: 16px;
+    @apply w-4;
   }
   .explore-track > .avatar-post {
-    grid-row: auto;
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    font-size: 13px;
+    @apply row-auto size-9 rounded-touch text-caption;
   }
   .explore-track .discovery-follow :is(button, a) {
-    min-height: 34px;
-    border-radius: 9px;
-    font-size: 12px;
-    padding: 0 12px;
+    @apply min-h-8.5 rounded-[9px] text-[12px] px-3 py-0;
   }
   .discovery-activity [role="img"] {
-    margin-right: 8px;
+    @apply mr-2;
   }
   .discovery-activity [role="img"] span {
-    width: 10px;
-    height: 10px;
+    @apply size-2.5;
   }
 }
 
 @variant desktop {
   .explore-list[data-preview] .explore-track:nth-child(n + 5) {
-    display: none;
+    @apply hidden;
   }
 }
 .search-page .avatar-post[data-color] {

@@ -367,57 +367,45 @@
 
 @layer components {
   .prose {
-    overflow-wrap: anywhere;
-    color: var(--text-body);
-    line-height: 1.65;
+    @apply wrap-anywhere text-body leading-[1.65];
   }
   .prose p + p {
-    margin-top: 1em;
+    @apply mt-[1em];
   }
-  .prose a {
-    text-decoration: underline;
+  .prose a,
+  .ProseMirror a {
+    @apply underline;
   }
   .prose ul {
-    list-style: disc;
-    padding-left: 1.4em;
+    @apply list-disc pl-[1.4em];
   }
   .prose blockquote {
-    font-family: var(--serif);
-    border-left: 2px solid var(--border);
-    padding-left: 1em;
+    @apply border-l-2 border-line pl-[1em] font-serif;
   }
   .prose pre {
-    overflow: auto;
-    padding: 12px 14px 14px;
+    @apply overflow-auto px-3.5 pt-3 pb-3.5;
     border-radius: var(--r-code);
     background: var(--code-bg);
     color: var(--code-text);
     font: 13px/1.65 var(--mono);
   }
   .prose :not(pre) > code {
-    background: var(--bg-soft);
-    border-radius: 5px;
-    padding: 1px 6px;
+    @apply rounded-[5px] bg-soft px-1.5 py-px;
     font: 13.5px var(--mono);
   }
-  .prose img {
-    max-width: 100%;
-    height: auto;
-    border-radius: 8px;
-  }
+  .prose img,
   .prose svg {
-    max-width: 100%;
-    height: auto;
+    @apply h-auto max-w-full;
+  }
+  .prose img {
+    @apply rounded-lg;
   }
   .prose .code:not(:first-child),
   .prose > .code-toolbar:not(:first-child) {
-    margin-top: 12px;
+    @apply mt-2.5 desktop:mt-3;
   }
   .prose .code-toolbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-left: 14px;
+    @apply hidden items-center justify-between pl-3.5 desktop:flex;
     background: var(--code-bg);
     color: var(--code-head);
     border-radius: var(--r-code) var(--r-code) 0 0;
@@ -425,13 +413,13 @@
     font: 500 12px var(--sans);
   }
   .prose .code-toolbar button {
-    padding: 8px 14px;
+    @apply px-3.5 py-2;
   }
   .prose .code-toolbar + pre {
     border-radius: 0 0 var(--r-code) var(--r-code);
   }
   .prose .code-toolbar:has(+ pre[hidden]) {
-    display: none;
+    @apply hidden;
   }
   .chroma :is(.nf, .nc, .nb, .kt, .k, .kd) {
     color: var(--code-fn);
@@ -446,35 +434,21 @@
     color: var(--code-head);
   }
   @variant max-desktop {
-    .prose .code:not(:first-child),
-    .prose > .code-toolbar:not(:first-child) {
-      margin-top: 10px;
-    }
-    .prose .code-toolbar {
-      display: none;
-    }
     .prose pre,
     .prose .code-toolbar + pre {
       border-radius: var(--r-code);
-      padding: 12px;
+      @apply p-3;
       font: 12px/1.6 var(--mono);
     }
     .prose :not(pre) > code {
-      padding: 1px 5px;
-      font-size: 12.5px;
+      @apply px-1.25 py-px text-[12.5px];
     }
   }
   .ProseMirror {
-    min-height: 120px;
-    padding: 12px 0;
-    outline: none;
+    @apply min-h-30 px-0 py-3 outline-none;
   }
   .ProseMirror ul {
-    list-style: disc;
-    padding-left: 1.5em;
-  }
-  .ProseMirror a {
-    text-decoration: underline;
+    @apply list-disc pl-[1.5em];
   }
 }
 

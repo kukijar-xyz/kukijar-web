@@ -11,15 +11,13 @@
   @apply text-sm leading-ui font-semibold text-provider;
 }
 .onboarding div:has(> #name) {
-  gap: 8px;
+  @apply gap-2;
 }
 @variant max-desktop {
   .onboarding .color-swatches {
-    justify-content: space-between;
-    gap: 0;
+    @apply justify-between gap-0;
   }
   .onboarding .color-swatch {
-    width: min(44px, 13vw);
-    height: min(44px, 13vw);
+    @apply size-[min(44px,13vw)];
   }
 }
