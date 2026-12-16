@@ -52,3 +52,15 @@ test.describe("server-rendered previews", () => {
     );
   });
 });
+
+test("client navigation keeps data request suffixes out of canonical links", async ({
+  page,
+  baseURL,
+}) => {
+  await page.goto("/");
+  await page.locator('a[href="/explore"]:visible').first().click();
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    baseURL + "/explore",
+  );
+});

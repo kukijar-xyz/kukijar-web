@@ -12,7 +12,7 @@ import { PostContent } from "../components/post-content";
 import { date, postPath } from "../components/posts";
 import { LinkButton } from "../components/ui";
 
-export const loader = ({ request, params }: LoaderFunctionArgs) =>
+export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
     if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
@@ -40,7 +40,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return {
       detail,
       roadmap,
-      url: appOrigin(request) + new URL(request.url).pathname,
+      url: appOrigin(request) + url.pathname,
     };
   });
 

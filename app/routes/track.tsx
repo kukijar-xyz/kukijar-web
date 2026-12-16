@@ -7,7 +7,7 @@ import { TrackHeader } from "../components/track-header";
 import { Pagination, PostCard } from "../components/posts";
 import { metadata } from "../meta";
 
-export const loader = ({ request, params }: LoaderFunctionArgs) =>
+export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
     if (!params.handle?.startsWith("@")) {
       throw new Response("Not found", { status: 404 });
@@ -18,8 +18,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         params: {
           path: { handle: params.handle.slice(1), slug: params.slug! },
           query: {
-            cursor:
-              new URL(request.url).searchParams.get("cursor") || undefined,
+            cursor: url.searchParams.get("cursor") || undefined,
           },
         },
       }),
@@ -27,7 +26,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 
     return {
       detail,
-      url: appOrigin(request) + new URL(request.url).pathname,
+      url: appOrigin(request) + url.pathname,
     };
   });
 

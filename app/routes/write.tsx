@@ -33,14 +33,14 @@ export const meta = () => [
   { name: "robots", content: "noindex" },
 ];
 
-export const loader = ({ request }: LoaderFunctionArgs) =>
+export const loader = ({ request, url }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await requireViewer(request);
-    const url = new URL(request.url);
     const id = url.searchParams.get("draft");
     if (!id) {
-      url.searchParams.set("draft", ulid());
-      throw redirect("/write" + url.search);
+      const query = new URLSearchParams(url.search);
+      query.set("draft", ulid());
+      throw redirect("/write?" + query);
     }
 
     const profile = await result(

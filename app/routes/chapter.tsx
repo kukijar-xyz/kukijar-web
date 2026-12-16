@@ -6,16 +6,15 @@ import { EmptyState, LinkButton } from "../components/ui";
 import { page } from "../api/forms.server";
 import { appOrigin, api, result } from "../api/http.server";
 
-export const loader = ({ request, params }: LoaderFunctionArgs) =>
+export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => ({
-    url: appOrigin(request) + new URL(request.url).pathname,
+    url: appOrigin(request) + url.pathname,
     ...(await result(
       api(request).GET("/api/v1/reads/{slug}/chapters/{n}", {
         params: {
           path: { slug: params.slug!, n: Number(params.n) },
           query: {
-            cursor:
-              new URL(request.url).searchParams.get("cursor") || undefined,
+            cursor: url.searchParams.get("cursor") || undefined,
           },
         },
       }),

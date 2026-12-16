@@ -8,10 +8,9 @@ import { TrackCard } from "../components/track-card";
 import { EmptyState, Heading } from "../components/ui";
 import { metadata } from "../meta";
 
-export const loader = ({ request, params }: LoaderFunctionArgs) =>
+export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
-    const u = new URL(request.url);
-    const topic = params.topic || u.searchParams.get("topic") || undefined;
+    const topic = params.topic || url.searchParams.get("topic") || undefined;
 
     return {
       explore: await result(
@@ -19,7 +18,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
           params: { query: { sort: "consistent", topic } },
         }),
       ),
-      url: appOrigin(request) + u.pathname,
+      url: appOrigin(request) + url.pathname,
     };
   });
 
