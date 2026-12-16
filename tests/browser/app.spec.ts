@@ -581,6 +581,9 @@ test("notification switches save immediately and restore the last saved value on
   await followers.click();
   await expect(followers).not.toBeChecked();
   await expect(followers).toBeEnabled();
+  await expect(
+    page.locator(".notice-settings [role=status], .error-toast"),
+  ).toHaveCount(0);
   await expect.poll(thumbOffset).toBe(3);
   await page.route(endpoint, (route) =>
     route.fulfill({ status: 503, json: { error: { message: "Try again." } } }),
@@ -594,6 +597,7 @@ test("notification switches save immediately and restore the last saved value on
   await expect(
     page.getByRole("dialog").getByRole("switch", { name: "New followers" }),
   ).not.toBeChecked();
+  await expect(page.locator(".error-toast")).toHaveCount(1);
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
 });

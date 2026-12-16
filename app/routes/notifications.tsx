@@ -14,7 +14,7 @@ import {
   Button,
   Dialog,
   Switch,
-  Status,
+  ErrorToast,
   Row,
   Text,
   TextLink,
@@ -209,22 +209,6 @@ export default function Notifications() {
     onSuccess: setSaved,
   });
 
-  function renderSaveStatus() {
-    if (!saved) {
-      return "Notification settings are unavailable.";
-    }
-
-    if (save.isPaused) {
-      return "You’re offline. Waiting for a connection…";
-    }
-
-    if (save.isPending) {
-      return "Saving…";
-    }
-
-    return null;
-  }
-
   const settings = (
     <div className="notice-settings" aria-busy={save.isPending}>
       <h2>Notify me about</h2>
@@ -247,17 +231,20 @@ export default function Notifications() {
         </div>
         <strong>Always on</strong>
       </div>
-      <Status
-        error={save.isError || !saved}
-        errorTitle="Couldn’t save notification settings"
-      >
-        {save.error?.message || renderSaveStatus()}
-      </Status>
     </div>
   );
 
   return (
     <div className="notifications-page">
+      {save.error && (
+        <ErrorToast
+          key={save.submittedAt}
+          title="Couldn’t save notification settings"
+        >
+          {save.error.message}
+        </ErrorToast>
+      )}
+      {!saved && <ErrorToast title="Notification settings are unavailable." />}
       <header>
         <h1>Notifications</h1>
         <p>Reactions, follows and invites. Grouped, never counted.</p>
