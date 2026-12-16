@@ -5,39 +5,19 @@ import { startAnalytics } from "../app/analytics.client";
 
 vi.mock("posthog-js", () => ({ default: { init: vi.fn(), capture: vi.fn() } }));
 
-it("tracks client navigation without recording sessions or sending invite links and queries", () => {
+it("uses the original PostHog browser settings without extra overrides", () => {
   vi.stubEnv("VITE_POSTHOG_HOST", "");
-  startAnalytics("phc_test");
-  vi.unstubAllEnvs();
-  expect(posthog.init).toHaveBeenCalledWith(
-    "phc_test",
-    expect.objectContaining({
+  try {
+    startAnalytics("phc_test");
+    expect(posthog.init).toHaveBeenCalledWith("phc_test", {
       api_host: "https://eu.i.posthog.com",
-      capture_pageview: "history_change",
-      capture_exceptions: true,
+      defaults: "2026-08-30",
       disable_session_recording: true,
-    }),
-  );
-  const options = vi.mocked(posthog.init).mock.calls[0][1]!;
-  const properties = {
-    $current_url: "https://kukijar.xyz/write?draft=private",
-    $referrer: "https://kukijar.xyz/invite/token",
-    $pathname: "/write",
-  };
-  expect(options.before_send).toEqual(expect.any(Function));
-  if (typeof options.before_send === "function") {
-    options.before_send({
-      event: "$pageview",
-      properties,
-      uuid: "test",
-      timestamp: new Date(),
+      capture_exceptions: true,
     });
+  } finally {
+    vi.unstubAllEnvs();
   }
-  expect(properties).toEqual({
-    $current_url: "https://kukijar.xyz/write",
-    $referrer: "https://kukijar.xyz/invite",
-    $pathname: "/write",
-  });
 });
 
 it("skips development builds and production builds without a project key", async () => {
