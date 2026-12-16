@@ -2,72 +2,54 @@
 .post-body summary,
 .post-body button,
 .post-body details[open] {
-  position: relative;
-  z-index: 1;
+  @apply relative z-1;
 }
 .avatar-post {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  font-size: 12px;
+  @apply size-8.5 rounded-full text-[12px];
 }
 .post-body .prose {
-  font-size: 16px;
+  @apply text-[16px];
   line-height: 1.6;
-  color: var(--text);
+  @apply text-content;
 }
 .post-body .prose strong {
   font-weight: 650;
 }
 .post-body .prose p {
-  margin: 0;
+  @apply m-0;
 }
 .post-body summary {
-  color: var(--text-muted);
-  font-size: 14px;
-  cursor: pointer;
+  @apply text-muted text-[14px] cursor-pointer;
 }
 .post-actions-row button,
 .post-actions-row a {
-  min-height: 32px;
-  height: 32px;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 9px;
-  background: transparent;
-  color: var(--text-secondary);
-  font: 500 13px var(--sans);
-  gap: 6px;
+  @apply min-h-8 h-8 px-2.5 py-0 border-0 rounded-[9px] bg-transparent text-secondary font-sans text-caption font-medium leading-ui gap-1.5;
 }
 .post-actions-row button:hover,
 .post-actions-row a:hover {
-  background: var(--bg-soft);
+  @apply bg-soft;
 }
 .welcome-mobile-rules {
-  display: none;
+  @apply hidden;
 }
 @variant max-desktop {
   .mobile-header .brand-wordmark {
-    font-size: 22px;
+    @apply text-[22px];
   }
   .welcome-mobile-rules {
-    display: inline;
+    @apply inline;
     font-weight: 400 !important;
   }
   .post-author > .avatar-post {
     grid-row: span 2;
-    width: 36px;
-    height: 36px;
+    @apply size-9;
   }
   .post-body .prose {
-    line-height: 1.55;
-    font-size: 15px;
+    @apply leading-intro text-label;
   }
   .post-actions-row button,
   .post-actions-row a {
-    min-height: 36px;
-    height: 36px;
-    padding: 0 6px;
+    @apply min-h-9 h-9 px-1.5 py-0;
   }
 }
 .feed-welcome p a {
@@ -75,48 +57,27 @@
 }
 
 .reaction-tray {
-  display: flex;
-  align-items: flex-end;
-  gap: 2px;
-  padding: 8px 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 22px;
+  @apply flex items-end gap-0.5 px-2.5 py-2 bg-card border border-solid border-line rounded-[22px];
   box-shadow: 0 12px 32px rgb(var(--shade) / calc(0.16 * var(--shade-k)));
-  z-index: 50;
+  @apply z-50;
   max-width: calc(100vw - 16px);
 }
 .reaction-tray [role="menuitem"] {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 64px;
-  min-width: 0;
-  cursor: pointer;
-  border-radius: 14px;
-  padding: 6px 0 4px;
-  font: 26px/1 var(--sans);
+  @apply flex flex-col items-center gap-1 w-16 min-w-0 cursor-pointer rounded-tile px-0 pt-1.5 pb-1 font-sans text-display font-normal leading-none;
 }
 .reaction-tray [role="menuitem"][data-highlighted] {
-  background: var(--bg-soft);
+  @apply bg-soft;
   outline: none;
 }
 .reaction-tray small {
-  white-space: nowrap;
-  font: 600 11px var(--sans);
-  color: var(--text-secondary);
+  @apply whitespace-nowrap font-sans text-[11px] font-semibold leading-ui text-secondary;
 }
 .reaction-tray [role="separator"] {
-  flex: none;
-  width: 1px;
-  height: 44px;
-  background: var(--border-soft);
-  margin: 0 4px 6px;
+  @apply flex-none w-0.25 h-11 bg-line-soft mx-1 mt-0 mb-1.5;
 }
 .post-actions-row .reaction-toggle {
   border: 1.5px solid transparent;
-  border-radius: 999px;
+  @apply rounded-full;
 }
 [data-kind="sweet"] {
   --reaction: var(--rx-sweet);
@@ -143,129 +104,104 @@
   background: var(--reaction, var(--bg-soft));
 }
 .post-actions-row .reaction-toggle[data-kind] {
-  width: 38px;
-  height: 38px;
+  @apply size-9.5;
   border: 1.5px solid var(--ring, var(--border-strong));
-  border-radius: 50%;
-  padding: 0;
-  font-size: 20px;
+  @apply rounded-full p-0 text-[20px];
 }
 .reaction-reason {
-  order: 10;
+  @apply order-10;
   flex-basis: 100%;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
+  @apply flex items-center gap-2 text-caption;
 }
 .reaction-reason label {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  @apply flex-1 flex items-center gap-2 flex-wrap;
 }
 .reaction-reason input {
   flex: 1 1 220px;
-  min-width: 0;
+  @apply min-w-0;
 }
 @variant max-desktop {
   .reaction-tray [role="menuitem"] {
-    width: 46px;
+    @apply w-11.5;
   }
   .reaction-tray small {
-    display: none;
+    @apply hidden;
   }
   .post-actions-row .bookmark-toggle,
   .post-actions-row .share-post {
-    width: 44px;
-    height: 44px;
+    @apply size-11;
     font-size: 0;
-    gap: 0;
+    @apply gap-0;
   }
 }
 .app-shell > main:has(.followed-feed) {
-  padding-top: 4px;
+  @apply pt-1;
 }
 .feed-filters nav a {
-  display: flex;
-  align-items: center;
+  @apply flex items-center;
 }
 .feed-filters nav {
   scrollbar-width: none;
 }
 .feed-filters nav a {
-  white-space: nowrap;
-  height: 52px;
-  padding: 0 4px;
+  @apply whitespace-nowrap h-13 px-1 py-0;
   border-bottom: 3px solid transparent;
-  color: var(--text-secondary);
-  font: 600 15px var(--sans);
+  @apply text-secondary font-sans text-label font-semibold leading-ui;
 }
 .feed-filters nav [aria-current] {
-  color: var(--ink);
+  @apply text-ink;
   border-color: currentColor;
-  font-weight: 700;
+  @apply font-bold;
 }
 .feed-prompt strong {
-  font-weight: 600;
+  @apply font-semibold;
 }
 .feed-prompt button {
-  min-height: 34px;
-  border-radius: 9px;
-  font: 600 13px var(--sans);
-  padding: 0 14px;
+  @apply min-h-8.5 rounded-[9px] font-sans text-caption font-semibold leading-ui px-3.5 py-0;
 }
 .feed-prompt > div > div + div button {
-  padding: 0 12px;
-  font-weight: 500;
+  @apply px-3 py-0 font-medium;
 }
 @variant max-desktop {
   body:has(.followed-feed) .mobile-header {
-    border-bottom: 0;
-    padding: 8px 6px 4px 16px;
+    @apply border-b-0 pl-4 pr-1.5 pt-2 pb-1;
   }
   .mobile-header a[aria-label="kukijar home"] {
-    color: var(--action-text);
-    gap: 7px;
+    @apply text-action gap-1.75;
   }
   .mobile-header a[aria-label="kukijar home"] svg {
-    width: 26px;
-    height: 26px;
+    @apply size-6.5;
   }
   body:has(.followed-feed) .mobile-header a[href="/following"] {
-    width: 44px;
-    padding: 0;
+    @apply w-11 p-0;
   }
   .app-shell > main:has(.followed-feed) {
-    padding-top: 0;
+    @apply pt-0;
   }
   body:has(.guest-feed) .mobile-header {
-    padding: 10px 6px 6px 16px;
+    @apply pl-4 pr-1.5 pt-2.5 pb-1.5;
   }
   body:has(.guest-feed) .mobile-header a:not([aria-label="kukijar home"]) {
-    min-height: 40px;
-    height: 40px;
+    @apply min-h-10 h-10;
   }
   body:has(.guest-feed) .mobile-header a[href="/explore"] {
-    padding: 0;
-    width: 32px;
+    @apply p-0 w-8;
   }
   .guest-feed .post-actions-row {
-    display: grid;
+    @apply grid;
     grid-template-columns: minmax(0, 1fr) auto auto;
     gap: 6px 2px;
   }
   .guest-feed .guest-react {
-    padding-inline: 10px;
+    @apply px-2.5;
     justify-self: start;
   }
   .guest-feed .reaction-summary {
     grid-area: 2 / 1;
-    margin-left: -8px;
+    @apply -ml-2;
   }
   .guest-feed .post-actions-spacer {
-    display: none;
+    @apply hidden;
   }
   .guest-feed .bookmark-toggle {
     grid-area: 1 / 2 / 3;
@@ -275,37 +211,29 @@
   }
   .guest-feed,
   .followed-feed {
-    gap: 12px;
+    @apply gap-3;
   }
   .feed-filters nav a {
-    height: 46px;
-    padding: 0 2px;
+    @apply h-11.5 px-0.5 py-0;
   }
   .feed-prompt > div > div + div {
-    display: none;
+    @apply hidden;
   }
   .feed-prompt button {
-    min-height: 32px;
-    padding: 0 12px;
-    font-size: 12px;
+    @apply min-h-8 px-3 py-0 text-[12px];
   }
 }
 
 .reaction-emoji {
-  display: block;
-  line-height: 1;
+  @apply block leading-none;
   transform-origin: center 80%;
 }
 .reaction-empty {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  @apply inline-flex items-center gap-1.5;
 }
 .post-actions-row :is(.bookmark-toggle, .reaction-toggle):disabled {
-  opacity: 1;
+  @apply opacity-100;
 }
 .post-actions input[aria-label="Copy post link"] {
-  width: 100%;
-  padding: 6px 8px;
-  font-size: 14px;
+  @apply w-full px-2 py-1.5 text-[14px];
 }

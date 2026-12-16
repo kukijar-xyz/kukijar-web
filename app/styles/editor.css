@@ -29,20 +29,16 @@
   color: var(--title-placeholder, var(--text-faint));
 }
 .composer .tiptap {
-  padding: 0;
-  min-height: 130px;
-  font: 400 18px/1.55 var(--sans);
-  color: var(--text);
-  overflow-wrap: anywhere;
+  @apply p-0 min-h-32.5 font-sans text-[18px] font-normal leading-intro text-content wrap-anywhere;
 }
 .composer .tiptap p {
-  margin: 0;
+  @apply m-0;
 }
 .composer .tiptap p + p {
-  margin-top: 8px;
+  @apply mt-2;
 }
 .composer .tiptap ul {
-  padding-left: 20px;
+  @apply pl-5;
 }
 .composer .tiptap strong {
   font-weight: 650;
@@ -50,33 +46,29 @@
 .composer .tiptap code {
   font-family: var(--mono);
   font-size: 0.86em;
-  background: var(--border-soft);
-  border-radius: 5px;
-  padding: 1px 6px;
+  @apply bg-line-soft rounded-[5px] px-1.5 py-0.25;
 }
 .composer-multiple .tiptap {
-  min-height: 26px;
-  font-size: 16px;
+  @apply min-h-6.5 text-[16px];
 }
 .composer-multiple .composer-chunk {
   border-left: 3px solid var(--border);
-  padding: 0 0 0 14px;
+  @apply pl-3.5 pr-0 py-0;
 }
 .composer-multiple .composer-chunk[data-active="true"] {
-  border-color: var(--text-faint);
+  @apply border-faint;
 }
 .composer-multiple > button {
-  margin-top: -4px;
+  @apply -mt-1;
 }
 @variant desktop {
   .composer-multiple .composer-chunk[data-active="true"] {
-    display: grid;
+    @apply grid;
     grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    row-gap: 10px;
+    @apply items-center gap-y-2.5;
   }
   .composer-multiple .chunk-content {
-    display: contents;
+    @apply contents;
   }
   .composer-multiple .chunk-content > :not(.editor-controls),
   .composer-multiple .editor-controls:has(.editor-link-address) {
@@ -88,30 +80,29 @@
 }
 @variant desktop {
   .composer-track:has(.composer-picker + .composer-picker) {
-    display: grid;
+    @apply grid;
     grid-template-columns: minmax(0, 240px) minmax(0, 240px) minmax(48px, 1fr);
   }
   .composer-track:has(.composer-picker + .composer-picker)
     .composer-track-label {
-    display: none;
+    @apply hidden;
   }
   .composer-track:has(.composer-picker + .composer-picker) .composer-save {
-    text-align: center;
+    @apply text-center;
     line-height: 1.15;
   }
   .composer-track:has(.composer-picker + .composer-picker)
     .composer-picker
     select {
-    width: 100%;
-    max-width: 100%;
+    @apply w-full max-w-full;
   }
 }
 .composer-chunk[data-empty="true"] .tiptap::before {
   content: var(--placeholder);
   float: left;
-  height: 0;
+  @apply h-0;
   pointer-events: none;
-  color: var(--text-muted);
+  @apply text-muted;
 }
 .composer-chunk:first-child {
   --placeholder: "What did you learn or build today?";
@@ -120,154 +111,122 @@
   --placeholder: "The detail, the source, or the mistake";
 }
 .composer .chunk-content {
-  gap: 10px;
+  @apply gap-2.5;
 }
 .writing-tips strong {
-  font-weight: 600;
-  color: var(--text);
+  @apply font-semibold text-content;
 }
 
 @variant max-desktop {
   body:has(.composer) {
-    background: var(--bg-card);
+    @apply bg-card;
   }
   body:has(.composer) .mobile-header {
-    display: none;
+    @apply hidden;
   }
   body:has(.composer) .app-shell > main {
-    padding-top: 0;
+    @apply pt-0;
   }
   .composer-track:has(.composer-picker + .composer-picker)
     .composer-picker
     select {
-    width: auto;
-    max-width: 100%;
+    @apply w-auto max-w-full;
     field-sizing: content;
   }
   .composer-track:has(.composer-picker + .composer-picker) {
-    flex-direction: column;
-    align-items: start;
+    @apply flex-col items-start;
   }
   .composer-multiple .composer-chunk {
-    padding-left: 12px;
+    @apply pl-3;
   }
   .composer .editor-controls {
-    position: fixed;
+    @apply fixed;
     inset: auto 0 0;
-    z-index: 9;
-    background: var(--bg-subtle);
-    border-top: 1px solid var(--border);
+    @apply z-9 bg-subtle border-t border-solid border-t-line;
     padding: 8px 12px max(30px, env(safe-area-inset-bottom));
   }
 }
 
 .editor-picture:has([role="status"]) {
-  padding: 30px 0 36px;
+  @apply px-0 pt-7.5 pb-9;
 }
 .editor-picture button {
-  position: absolute;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  height: 24px;
-  min-width: 24px;
+  @apply absolute flex items-center justify-center gap-1 h-6 min-w-6;
   background: rgb(22 22 26 / 78%);
   color: var(--color-white);
-  font: 700 11px var(--sans);
+  @apply font-sans text-[11px] font-bold leading-ui;
 }
 .editor-notation .katex-display {
-  margin: 0;
-  overflow: auto;
+  @apply m-0 overflow-auto;
 }
 .editor-notation .katex-display > .katex {
-  text-align: left;
-  font-size: 20px;
+  @apply text-left text-[20px];
 }
 .diagram-preview svg {
-  width: auto;
-  max-width: 100%;
-  max-height: 240px;
+  @apply w-auto max-w-full max-h-60;
 }
 .diagram-preview[data-stale="true"] {
-  opacity: 0.45;
+  @apply opacity-45;
 }
 .composer-chunk[data-active="false"]
   :is(.editor-picture button, .notation-source:not(:has(:placeholder-shown))) {
-  display: none;
+  @apply hidden;
 }
 @variant max-desktop {
   .editor-picture button:after {
-    content: "";
-    position: absolute;
-    inset: -10px;
+    @apply content-[''] absolute -inset-2.5;
   }
 }
 .attachment-menu [role="menuitem"] {
-  min-height: 42px;
-  gap: 12px;
-  font: 500 15px var(--sans);
+  @apply min-h-10.5 gap-3 font-sans text-label font-medium leading-ui;
 }
 .attachment-menu svg {
-  width: 18px;
-  height: 18px;
+  @apply size-4.5;
 }
 @variant max-desktop {
   .attachment-menu [role="menuitem"] {
-    min-height: 48px;
+    @apply min-h-12;
   }
 }
 
 .composer .tiptap > .node-kukiBlock + p:last-child:has(> br:only-child) {
   /* Keep the trailing caret in the toolbar gap without shifting controls on blur. */
-  height: 0;
+  @apply h-0;
   line-height: 10px;
-  margin: 0;
+  @apply m-0;
 }
 
 .draft-confirm {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 400px;
-  padding: 24px;
-  border: 0;
-  border-radius: 20px;
+  @apply flex flex-col gap-2.5 max-w-100 p-6 border-0 rounded-panel;
   box-shadow: 0 24px 64px rgb(var(--shade) / calc(0.24 * var(--shade-k)));
 }
 .draft-confirm > div:first-child {
-  margin: 0;
+  @apply m-0;
 }
 .draft-confirm h2 {
-  font: 700 20px var(--sans);
+  @apply font-sans text-[20px] font-bold leading-ui;
   letter-spacing: -0.01em;
 }
 .draft-confirm [aria-label="Close"] {
-  display: none;
+  @apply hidden;
 }
 .draft-confirm > p[id] {
-  margin: 0 0 10px;
-  font: 400 15px/1.5 var(--sans);
-  color: var(--text-secondary);
+  @apply mx-0 mt-0 mb-2.5 font-sans text-label font-normal leading-normal text-secondary;
 }
 .draft-confirm > button {
-  height: 48px;
-  flex: none;
-  border-radius: 12px;
-  font: 600 15px var(--sans);
+  @apply h-12 flex-none rounded-xl font-sans text-label font-semibold leading-ui;
 }
 .draft-confirm > button:nth-of-type(2) {
-  color: var(--danger);
-  border-color: var(--border-strong);
+  @apply text-danger border-line-strong;
 }
 .draft-confirm > button:last-of-type {
-  color: var(--text-body);
+  @apply text-body;
 }
 @variant max-desktop {
   .draft-confirm {
     max-width: none;
     border-radius: 20px 20px 0 0;
-    padding: 24px 20px 34px;
+    @apply px-5 pt-6 pb-8.5;
     box-shadow: none;
   }
 }
@@ -282,6 +241,5 @@
 .composer .tiptap var {
   font-style: normal;
   font-family: var(--mono);
-  background: var(--bg-soft);
-  border-radius: 4px;
+  @apply bg-soft rounded-[4px];
 }

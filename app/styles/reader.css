@@ -1,59 +1,41 @@
 .reader-track > a:first-child,
 .reader-follow {
-  display: none;
+  @apply hidden;
 }
 .reader-track > button {
-  padding: 0;
-  width: 36px;
+  @apply p-0 w-9;
 }
 .reader-author .avatar-post {
-  width: 44px;
-  height: 44px;
-  font-size: 15px;
+  @apply size-11 text-label;
 }
 .reader-chunks .prose {
-  flex: 1;
-  min-width: 0;
-  font: 17px/1.65 var(--sans);
-  color: var(--text);
+  @apply flex-1 min-w-0 font-sans text-subtitle font-normal leading-[1.65] text-content;
 }
 .reader-chunks .prose :not(pre) > code {
-  font-size: 14px;
+  @apply text-[14px];
 }
 .reader-chunks .prose strong {
   font-weight: 650;
 }
 .reader-chunks .prose ul {
-  padding-left: 18px;
-  margin-top: 6px;
+  @apply pl-4.5 mt-1.5;
 }
 .reader-chunks li + li {
-  margin-top: 4px;
+  @apply mt-1;
 }
 .reader .post-actions {
-  padding: 12px 20px;
-  background: var(--bg-subtle);
+  @apply px-5 py-3 bg-subtle;
 }
 .reader .post-actions-row .share-post {
-  height: 36px;
-  background: var(--ink);
-  color: var(--on-ink);
-  padding: 0 14px;
+  @apply h-9 bg-ink text-on-ink px-3.5 py-0;
 }
 .reader nav a,
 .reader nav .no-next {
   flex: 1 1 240px;
-  display: grid;
-  gap: 6px;
-  padding: 14px 16px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  font-weight: 600;
+  @apply grid gap-1.5 px-4 py-3.5 bg-card border border-solid border-line rounded-tile font-semibold;
 }
 .reader nav span {
-  font: 500 13px var(--sans);
-  color: var(--text-secondary);
+  @apply font-sans text-caption font-medium leading-ui text-secondary;
 }
 @variant max-desktop {
   body:has(.reader)
@@ -64,141 +46,107 @@
       .reader-track > span,
       .reader-about
     ) {
-    display: none;
+    @apply hidden;
   }
   body:has(.reader) .app-shell {
-    padding: 0;
-    gap: 0;
+    @apply p-0 gap-0;
   }
   body:has(.reader) .app-shell > main {
-    padding: 0 0 110px;
+    @apply px-0 pt-0 pb-27.5;
   }
   body:has(.reader) {
-    background: var(--bg-card);
+    @apply bg-card;
   }
   .reader-track > a:first-child,
   .reader-track > button {
-    display: grid;
+    @apply grid;
     place-items: center;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
+    @apply size-11 shrink-0;
   }
   .reader-follow {
-    display: flex;
-    margin-right: 8px;
+    @apply flex mr-2;
   }
   .reader-follow :is(a, button) {
-    min-height: 32px;
-    padding: 0 12px;
-    gap: 6px;
-    font: 600 12px var(--sans);
-    border-radius: 9px;
+    @apply min-h-8 px-3 py-0 gap-1.5 font-sans text-[12px] font-semibold leading-ui rounded-[9px];
   }
   .reader-follow button[aria-pressed="true"] {
-    background: var(--bg-soft);
-    border-color: var(--ink);
+    @apply bg-soft border-ink;
   }
   .reader-author .avatar-post {
-    width: 40px;
-    height: 40px;
-    font-size: 14px;
+    @apply size-10 text-[14px];
   }
   .reader-chunks .prose :not(pre) > code {
-    font-size: 13px;
+    @apply text-caption;
   }
   .reader-chunks .prose {
-    font: 16px/1.6 var(--sans);
+    @apply font-sans text-[16px] font-normal leading-[1.6];
   }
   .reader .post-actions {
-    position: fixed;
+    @apply fixed;
     inset: auto 0 0;
-    z-index: 20;
-    border-radius: 0;
-    border-color: var(--border);
+    @apply z-20 rounded-none border-line;
     padding: 10px 12px max(30px, env(safe-area-inset-bottom));
   }
   .reader .post-actions-row .share-post {
-    height: 44px;
-    border-radius: 50%;
-    padding: 0;
+    @apply h-11 rounded-full p-0;
   }
 }
 @variant desktop {
   .reader-track:has(+ .reader-step) > span {
-    position: relative;
-    top: 12px;
+    @apply relative top-3;
   }
 }
 .reader-step svg {
-  flex: none;
-  color: var(--text-secondary);
+  @apply flex-none text-secondary;
 }
 .reader-step span,
 .reader-step strong {
-  text-decoration: underline;
+  @apply underline;
   text-underline-offset: 3px;
 }
 
 .reader-step strong {
-  white-space: nowrap;
-  color: var(--text-secondary);
-  font-weight: 500;
+  @apply whitespace-nowrap text-secondary font-medium;
 }
 .reader .post-actions-row .show-reactors {
-  color: var(--text);
-  font: 600 13px var(--sans);
-  text-decoration: underline;
-  padding: 0;
-  white-space: nowrap;
+  @apply text-content font-sans text-caption font-semibold leading-ui underline p-0 whitespace-nowrap;
 }
 .reader-track button[data-state="open"] {
-  background: var(--bg-soft);
-  border-radius: 50%;
+  @apply bg-soft rounded-full;
 }
 .kuki-menu {
-  min-width: 214px;
-  border-radius: 12px;
-  padding: 6px;
+  @apply min-w-53.5 rounded-xl p-1.5;
 }
 .kuki-menu [role="menuitem"] {
-  font-weight: 500;
-  gap: 12px;
-  min-height: 40px;
+  @apply font-medium gap-3 min-h-10;
 }
 .kuki-menu [role="menuitem"]:nth-child(2) {
-  color: var(--danger);
+  @apply text-danger;
 }
 .kuki-menu [role="menuitem"]:last-child {
-  display: none;
+  @apply hidden;
 }
 [role="dialog"]:has(.reactors) {
-  max-width: 540px;
-  padding: 14px 20px 18px;
-  border: 0;
+  @apply max-w-135 px-5 pt-3.5 pb-4.5 border-0;
   box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
-  display: flex;
-  flex-direction: column;
+  @apply flex flex-col;
 }
 [role="dialog"]:has(.reactors) > div:first-child {
-  margin: 0;
-  flex: none;
+  @apply m-0 flex-none;
 }
 [role="dialog"]:has(.reactors) h2 {
-  font: 700 18px var(--sans);
+  @apply font-sans text-[18px] font-bold leading-ui;
 }
 @variant desktop {
   [role="dialog"]:has(.reactors) {
     top: min(96px, 10dvh);
     translate: none;
     max-height: min(760px, 85dvh);
-    padding-top: 5px;
+    @apply pt-1.25;
   }
 }
 .reactors li .avatar-post {
-  width: 44px;
-  height: 44px;
-  font-size: 14px;
+  @apply size-11 text-[14px];
 }
 @variant max-desktop {
   [data-radix-popper-content-wrapper]:has(.kuki-menu) {
@@ -206,112 +154,83 @@
     transform: none !important;
   }
   .kuki-menu {
-    padding: 10px 16px 32px;
+    @apply px-4 pt-2.5 pb-8;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
   }
   .kuki-menu:before,
   [role="dialog"]:has(.reactors):before {
-    display: block;
-    content: "";
-    width: 40px;
-    height: 4px;
-    border-radius: 5px;
-    background: var(--bg-strong);
-    margin: 0 auto 10px;
+    @apply block content-[''] w-10 h-1 rounded-[5px] bg-strong mx-auto mt-0 mb-2.5;
   }
   .kuki-menu [role="menuitem"] {
-    font: 500 16px var(--sans);
-    min-height: 56px;
+    @apply font-sans text-[16px] font-medium leading-ui min-h-14;
   }
   .kuki-menu [role="menuitem"]:nth-child(2) {
-    border-top: 1px solid var(--border);
-    border-radius: 0;
+    @apply border-t border-solid border-t-line rounded-none;
   }
   .kuki-menu [role="menuitem"]:last-child {
-    display: flex;
-    justify-content: center;
-    font: 600 15px var(--sans);
-    background: var(--bg-soft);
-    min-height: 48px;
-    margin-top: 8px;
+    @apply flex justify-center font-sans text-label font-semibold leading-ui bg-soft min-h-12 mt-2;
   }
   [role="dialog"]:has(.reactors) {
-    padding: 10px 16px 28px;
+    @apply px-4 pt-2.5 pb-7;
     height: calc(100dvh - 96px);
     max-height: calc(100dvh - 96px);
     border-radius: 22px 22px 0 0;
-    border: none;
+    @apply border-0;
   }
   [role="dialog"]:has(.reactors) > div:first-child {
-    height: 36px;
-    margin-bottom: 4px;
+    @apply h-9 mb-1;
   }
   [role="dialog"]:has(.reactors) h2 {
-    font-size: 19px;
+    @apply text-section;
   }
   [role="dialog"]:has(.reactors) [aria-label="Close"] {
-    margin-right: -8px;
+    @apply -mr-2;
   }
   .reader .post-actions-row .show-reactors {
-    font-size: 12px;
-    min-width: 0;
-    width: auto;
+    @apply text-[12px] min-w-0 w-auto;
   }
   .reader
     .post-actions-row:has(.show-reactors)
     .reaction-summary
     > span:last-child {
-    display: none;
+    @apply hidden;
   }
 }
 .reader-about > div span {
-  font: 500 12px var(--sans);
-  padding: 4px 8px;
-  border-radius: 6px;
-  background: var(--bg-soft);
+  @apply font-sans text-[12px] font-medium leading-ui px-2 py-1 rounded-md bg-soft;
 }
 .reader-about > div span[data-status="active"] {
-  background: var(--success-bg);
-  color: var(--success-text);
+  @apply bg-success-bg text-success;
 }
 .reader-about footer > :first-child:not(:only-child) {
-  flex: 1;
-  min-width: 0;
+  @apply flex-1 min-w-0;
 }
 .reader-about footer button,
 .reader-about footer > a:first-child:not(:only-child) {
-  width: 100%;
-  background: var(--ink);
-  color: var(--on-ink);
-  font-weight: 600;
-  min-height: 38px;
+  @apply w-full bg-ink text-on-ink font-semibold min-h-9.5;
 }
 
 @variant desktop {
   .reader-chunks pre {
-    font-size: 13.5px;
+    @apply text-[13.5px];
   }
   .reader .post-actions-row .share-post {
-    font-weight: 600;
+    @apply font-semibold;
   }
 }
 
 @variant desktop {
   .reader-chunks .code {
-    position: relative;
+    @apply relative;
   }
   .reader-chunks .code .code-toolbar:not(:has(+ pre[hidden])) {
-    position: absolute;
-    right: 0;
-    top: 0;
-    z-index: 1;
-    opacity: 0;
+    @apply absolute right-0 top-0 z-1 opacity-0;
     transition: opacity 0.15s;
     border-radius: 0 10px 0 10px;
   }
   .reader-chunks .code:is(:hover, :focus-within) .code-toolbar {
-    opacity: 1;
+    @apply opacity-100;
   }
   .reader-chunks .code .code-toolbar + pre {
     border-radius: var(--r-code);
