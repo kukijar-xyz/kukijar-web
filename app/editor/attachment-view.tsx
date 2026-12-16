@@ -195,7 +195,7 @@ export function Diagram({ text }: { text: string }) {
     }
 
     const timer = setTimeout(() => {
-      void loadMermaid(resolvedTheme).then(async (mermaid) => {
+      void loadMermaid(resolvedTheme, text).then(async (mermaid) => {
         try {
           const out = await mermaid.render(
             "preview-" + crypto.randomUUID(),

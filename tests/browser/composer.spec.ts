@@ -365,9 +365,23 @@ test("formula and diagram previews update, retain the last drawing and can be re
   await add.click();
   await page.getByRole("menuitem", { name: "Diagram" }).click();
   const source = page.getByLabel("Diagram", { exact: true });
-  await source.fill("flowchart LR\nA --> B");
+  await source.fill(`flowchart LR
+  A[Insert key] --> B{Page full?}
+  B -- yes --> C[Split page]
+  B -- no --> D[Write key]
+  C --> D`);
   const drawing = page.locator(".diagram-preview svg");
   await expect(drawing).toBeVisible({ timeout: 10000 });
+  // The artboard has a second chunk, which adds the left gutter.
+  await page.getByRole("button", { name: "Add another chunk" }).click();
+  const chunks = page.getByRole("textbox", { name: "Chunk text" });
+  await expect(chunks).toHaveCount(2);
+  await chunks.first().click({ position: { x: 12, y: 12 } });
+  await source.focus();
+  const preview = await drawing.boundingBox();
+  expect(Math.round(preview!.width)).toBe(541);
+  expect(Math.round(preview!.height)).toBe(93);
+
   await source.fill("flowchart LR\nA --> [");
   await expect(
     page.locator(".error-toast").getByText(/last drawing stays/),
