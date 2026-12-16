@@ -11,7 +11,6 @@ export default [
   route("og/p/:file", "routes/share-card.ts"),
   route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),
-  route("__ui", "routes/gallery.tsx"),
   route("login", "routes/login.tsx"),
   route("invite/:code", "routes/invite.tsx"),
   route("onboarding", "routes/onboarding.tsx"),
