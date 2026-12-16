@@ -10,7 +10,7 @@ Use Node 24. Run `npm ci --include=dev`, copy `.env.example` to `.env`, then `np
 
 ## Deployment
 
-Create a dynamic Railway Website named `kukijar-web` in the same project and environment as Go. Leave automatic GitHub deployments disabled. The Dockerfile runs the React Router SSR server. Railway supplies `PORT`.
+Create a dynamic Railway Website named `kukijar-web` in the same project and environment as Go. Leave automatic GitHub deployments disabled. Railpack uses the build and start scripts in `package.json` to run the React Router SSR server. Railway supplies `PORT`.
 
 Under GitHub **Settings → Secrets and variables → Actions**, add these repository settings.
 
