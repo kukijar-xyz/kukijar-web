@@ -147,7 +147,7 @@
 .reader-about h2 a {
   text-decoration: none;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.reader)
     :is(
       .mobile-header,
@@ -265,7 +265,7 @@
   color: var(--text-body);
   overflow-wrap: anywhere;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .reader-step {
     margin: -5px 0 5px;
   }
@@ -283,7 +283,7 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .reader-step {
     padding: 7px 12px 2px;
   }
@@ -335,7 +335,7 @@
 [role="dialog"]:has(.reactors) h2 {
   font: 700 18px var(--sans);
 }
-@media (min-width: 761px) {
+@variant desktop {
   [role="dialog"]:has(.reactors) {
     top: min(96px, 10dvh);
     translate: none;
@@ -481,7 +481,7 @@
   text-decoration: underline;
   font-weight: 600;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   [data-radix-popper-content-wrapper]:has(.kuki-menu) {
     inset: auto 0 0 !important;
     transform: none !important;
@@ -640,7 +640,7 @@
   color: var(--text-secondary);
 }
 
-@media (min-width: 761px) {
+@variant desktop {
   .reader-chunks pre {
     font-size: 13.5px;
   }
@@ -651,7 +651,7 @@
     display: none;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .reader-author time span:first-child {
     display: none;
   }
@@ -729,7 +729,7 @@
   font-weight: 600;
   text-decoration: underline;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .reader-rail {
     display: none;
   }
@@ -738,7 +738,7 @@
 .reader nav .no-next {
   text-align: right;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .reader-chunks .code {
     position: relative;
   }

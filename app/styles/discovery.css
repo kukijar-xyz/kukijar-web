@@ -104,13 +104,13 @@
   --activity-on: #006d32;
   --activity-off: #292a30;
 }
-@media (max-width: 1199px) {
+@variant max-full {
   .discovery-search {
     display: block;
     margin-bottom: 14px;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.explore-page) .mobile-header,
   .explore-page .desktop-only {
     display: none;
@@ -179,7 +179,7 @@
   }
 }
 
-@media (min-width: 761px) {
+@variant desktop {
   .explore-list[data-preview] .explore-track:nth-child(n + 5) {
     display: none;
   }
@@ -190,7 +190,7 @@
     text-align: center;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .explore-more {
     display: none;
   }

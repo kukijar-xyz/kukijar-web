@@ -223,7 +223,7 @@
   font: 600 13px var(--sans);
   color: var(--text-body);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .club-managed {
     font-size: 13px;
   }
@@ -359,7 +359,7 @@
   padding: 10px 14px;
   flex: none;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.track-page) .mobile-header,
   .track-byline .track-rss,
   .track-name > div + *,

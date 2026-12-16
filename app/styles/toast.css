@@ -53,7 +53,7 @@
 .error-toast button:hover {
   background: var(--bg-soft);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .error-viewport {
     bottom: calc(88px + env(safe-area-inset-bottom));
     width: calc(100% - 24px);

@@ -242,13 +242,13 @@
   color: var(--text-muted);
   margin: 0 0 12px auto;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .profile-tabs:has(.profile-private) {
     flex-wrap: wrap;
     row-gap: 12px;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.profile-page) .mobile-header {
     display: none;
   }
@@ -490,7 +490,7 @@
 .saved-list button {
   color: var(--text);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .profile-library {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -626,7 +626,7 @@
   border-color: var(--border-dashed);
   background: var(--bg-soft);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .profile-tracks article:has(.profile-follow) {
     padding-left: 18px;
   }
@@ -786,7 +786,7 @@
   padding-top: 10px;
   font-weight: 600;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .other-tracks,
   .profile-action > button svg,
   .follow-picker fieldset > div small {
@@ -863,14 +863,14 @@
   border-radius: 6px;
   letter-spacing: normal;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .profile-club {
     position: absolute;
     left: 18px;
     top: 18px;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .profile-tracks h2:has(.profile-club) {
     display: flex;
     flex-wrap: wrap;

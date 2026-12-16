@@ -50,8 +50,11 @@ function Document({ children }: { children: ReactNode }) {
         <Links />
         <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />
       </head>
-      <body>
-        <a href="#main" className="skip">
+      <body className="bg-page font-sans leading-[1.6] text-content">
+        <a
+          href="#main"
+          className="fixed -top-25 left-2 z-100 bg-card p-3 focus:top-2"
+        >
           Skip to content
         </a>
         {children}

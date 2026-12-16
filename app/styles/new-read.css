@@ -122,7 +122,7 @@
 .book-pace p {
   grid-column: 1/-1;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.new-read) .mobile-header,
   .new-read .chapter-buttons,
   .new-read header + p span {

@@ -189,7 +189,7 @@
   border-radius: 12px;
   font: 600 15px var(--sans);
 }
-@media (min-width: 1200px) {
+@variant full {
   .app-shell > main:has(.track-editor) {
     grid-column: 2/-1;
     display: grid;
@@ -275,7 +275,7 @@
     color: var(--text-secondary);
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.track-editor)
     :is(.mobile-header, nav[aria-label="Mobile navigation"]),
   .track-editor header a span,

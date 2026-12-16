@@ -245,7 +245,7 @@
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
 }
-@media (min-width: 761px) {
+@variant desktop {
   .reason-page header {
     row-gap: 16px;
   }
@@ -272,7 +272,7 @@
     height: 36px;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.reason-page, .fold-page) .mobile-header {
     display: none;
   }

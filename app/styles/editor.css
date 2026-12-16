@@ -62,7 +62,7 @@
   background: transparent;
   color: var(--ink);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .editor-toolbar .editor-tool,
   .editor-toolbar .editor-add {
     width: 44px;
@@ -130,7 +130,7 @@
   white-space: pre;
   overflow-x: auto;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .editor-code-controls {
     height: 36px;
   }
@@ -290,7 +290,7 @@
 .composer-multiple > button {
   margin-top: -4px;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .composer-multiple .composer-chunk[data-active="true"] {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -348,7 +348,7 @@
   font: 600 14px var(--sans);
   cursor: pointer;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .composer-track:has(.composer-picker + .composer-picker) {
     display: grid;
     grid-template-columns: minmax(0, 240px) minmax(0, 240px) minmax(48px, 1fr);
@@ -437,7 +437,7 @@
   font-weight: 600;
   color: var(--text);
 }
-@media (max-width: 1199px) {
+@variant max-full {
   .composer > .writing-tips {
     display: flex;
   }
@@ -448,7 +448,7 @@
     text-underline-offset: 2px;
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.composer) {
     background: var(--bg-card);
   }
@@ -575,7 +575,7 @@
 [data-theme="dark"] .composer-picker select {
   padding-left: 12px;
 }
-@media (min-width: 761px) {
+@variant desktop {
   [data-theme="dark"] .composer-track-label {
     display: inline;
     font: 400 13px var(--sans);
@@ -693,7 +693,7 @@
   :is(.editor-picture button, .notation-source:not(:has(:placeholder-shown))) {
   display: none;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .editor-picture img {
     max-height: 180px;
   }
@@ -781,7 +781,7 @@
   width: 32px;
   height: 32px;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .attachment-menu [role="menuitem"] {
     min-height: 48px;
   }
@@ -842,7 +842,7 @@
 .draft-confirm > button:last-of-type {
   color: var(--text-body);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .draft-confirm {
     max-width: none;
     border-radius: 20px 20px 0 0;
@@ -864,7 +864,7 @@
   background: var(--bg-soft);
   border-radius: 4px;
 }
-@media (max-width: 380px) {
+@variant max-[381px] {
   .composer .editor-toolbar {
     gap: 1px;
   }

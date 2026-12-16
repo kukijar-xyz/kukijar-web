@@ -286,12 +286,12 @@
   --avatar-bg: #3a2418;
   --avatar-fg: #f5a77d;
 }
-@media (min-width: 761px) {
+@variant desktop {
   .desktop-sidebar {
     display: flex;
   }
 }
-@media (min-width: 761px) and (max-width: 959px) {
+@variant desktop:max-wide {
   .sidebar-brand {
     padding-left: 12px;
   }

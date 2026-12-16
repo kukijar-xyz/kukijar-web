@@ -248,7 +248,7 @@
   width: 100%;
   min-height: 48px;
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.invite-page) .mobile-header,
   .invite-page header span,
   .invite-page fieldset h2,

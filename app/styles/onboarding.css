@@ -125,7 +125,7 @@
   background: var(--border);
   color: var(--text-secondary);
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   .onboarding {
     padding-inline: 12px;
   }

@@ -240,7 +240,7 @@
 .search-page .mobile-only {
   display: none;
 }
-@media (max-width: 1199px) {
+@variant max-full {
   .search-page .discovery-search {
     display: flex;
     align-items: center;
@@ -256,7 +256,7 @@
     font: 500 15px var(--sans);
   }
 }
-@media (max-width: 760px) {
+@variant max-desktop {
   body:has(.search-page) .mobile-header,
   .search-page
     :is(
@@ -388,7 +388,7 @@
   }
 }
 
-@media (min-width: 1200px) {
+@variant full {
   .rail-search:not(:focus-within, :hover) button {
     opacity: 0;
   }
