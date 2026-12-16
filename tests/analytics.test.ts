@@ -1,4 +1,3 @@
-import { posthogConfig } from "../app/analytics.server";
 import { authorProperties } from "../app/api/event-context";
 import { expect, it, vi } from "vitest";
 import posthog from "posthog-js";
@@ -7,7 +6,9 @@ import { startAnalytics } from "../app/analytics.client";
 vi.mock("posthog-js", () => ({ default: { init: vi.fn(), capture: vi.fn() } }));
 
 it("tracks client navigation without recording sessions or sending invite links and queries", () => {
-  startAnalytics({ key: "phc_test", host: "https://eu.i.posthog.com" });
+  vi.stubEnv("VITE_POSTHOG_HOST", "");
+  startAnalytics("phc_test");
+  vi.unstubAllEnvs();
   expect(posthog.init).toHaveBeenCalledWith(
     "phc_test",
     expect.objectContaining({
@@ -39,18 +40,44 @@ it("tracks client navigation without recording sessions or sending invite links 
   });
 });
 
+it("skips development builds and production builds without a project key", async () => {
+  const { initAnalytics, capture } = await import("../app/analytics");
+  vi.stubGlobal("document", {});
+  try {
+    vi.stubEnv("PROD", false);
+    vi.stubEnv("VITE_POSTHOG_KEY", "phc_test");
+    initAnalytics();
+    capture("composer_opened");
+    vi.stubEnv("PROD", true);
+    vi.stubEnv("VITE_POSTHOG_KEY", " ");
+    initAnalytics();
+    capture("composer_opened");
+    await vi.dynamicImportSettled();
+    expect(posthog.capture).not.toHaveBeenCalled();
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
+});
+
 it("queues early events and keeps each action attributed to its original user", async () => {
   vi.stubGlobal("document", {});
   try {
     const { initAnalytics, capture } = await import("../app/analytics");
-    const config = { key: "phc_test", host: "https://analytics.invalid" };
+    vi.stubEnv("PROD", true);
+    vi.stubEnv("VITE_POSTHOG_KEY", " phc_test ");
+    vi.stubEnv("VITE_POSTHOG_HOST", "https://analytics.invalid/");
     capture("composer_opened");
-    initAnalytics(config, "ada");
+    initAnalytics("ada");
     capture("kuki_posted", { kuki_id: "p1" });
     capture("read_joined", { distinct_id: "reader" });
-    initAnalytics(config);
+    initAnalytics();
     capture("kuki_opened", { kuki_id: "p2" });
     await vi.waitFor(() => expect(posthog.capture).toHaveBeenCalledTimes(3));
+    expect(posthog.init).toHaveBeenLastCalledWith(
+      "phc_test",
+      expect.objectContaining({ api_host: "https://analytics.invalid" }),
+    );
     expect(
       vi
         .mocked(posthog.capture)
@@ -61,25 +88,8 @@ it("queues early events and keeps each action attributed to its original user", 
       ["kuki_opened", { kuki_id: "p2" }],
     ]);
   } finally {
-    vi.unstubAllGlobals();
-  }
-});
-
-it("disables analytics in development, the demo, and production without a project key", () => {
-  try {
-    vi.stubEnv("POSTHOG_KEY", "phc_test");
-    vi.stubEnv("KUKIJAR_MOCK", "0");
-    vi.stubEnv("NODE_ENV", "development");
-    expect(posthogConfig()).toBeNull();
-    vi.stubEnv("NODE_ENV", "production");
-    expect(posthogConfig()?.key).toBe("phc_test");
-    vi.stubEnv("KUKIJAR_MOCK", "1");
-    expect(posthogConfig()).toBeNull();
-    vi.stubEnv("KUKIJAR_MOCK", "0");
-    vi.stubEnv("POSTHOG_KEY", "");
-    expect(posthogConfig()).toBeNull();
-  } finally {
     vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
   }
 });
 

@@ -3,16 +3,18 @@ import type { PostHog } from "posthog-js";
 let sdk: Promise<PostHog> | undefined;
 let viewerId: string | undefined;
 
-export function initAnalytics(
-  config: { key: string; host: string },
-  id?: string,
-) {
+export function initAnalytics(id?: string) {
+  const key = import.meta.env.VITE_POSTHOG_KEY?.trim();
+  if (!import.meta.env.PROD || !key) {
+    return;
+  }
+
   viewerId = id;
-  sdk ??= loadAnalytics(config);
+  sdk ??= loadAnalytics(key);
   void sdk.catch(() => {});
 }
 
-async function loadAnalytics(config: { key: string; host: string }) {
+async function loadAnalytics(key: string) {
   if ("prerendering" in document && document.prerendering) {
     await new Promise<void>((resolve) => {
       document.addEventListener("prerenderingchange", () => resolve(), {
@@ -21,7 +23,7 @@ async function loadAnalytics(config: { key: string; host: string }) {
     });
   }
   const { startAnalytics } = await import("./analytics.client");
-  return startAnalytics(config);
+  return startAnalytics(key);
 }
 
 export function capture(

@@ -28,7 +28,7 @@ Use **Actions → Deploy to Railway → Run workflow** on `main`. After CI passe
 
 The frontend forwards `/sitemap.xml`, `/robots.txt`, `/BingSiteAuth.xml`, track RSS and `/og/` images to the backend. Set `APP_URL` on both services to the public frontend origin so links point to the same domain.
 
-Production loads PostHog only when a project token is configured. The token reaches the browser. Never supply a personal API key. The SDK tracks page views across client navigation, interactions and browser errors. Session recording is disabled. Development and the local demo skip analytics.
+The deploy workflow passes `POSTHOG_KEY` and `POSTHOG_HOST` to Railway as `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST`. Vite embeds these public values in the browser bundle at build time. Rebuild after changing either value. Production loads PostHog only when a project token is configured. Never supply a personal API key. The SDK tracks page views across client navigation, interactions and browser errors. Session recording is disabled. Development and the local demo skip analytics.
 
 React components call [capture](app/analytics.ts) through the browser PostHog SDK. Page events run on mount so link prefetching does not count as a visit. Mutations record success after confirmation. Publishing also records posting limits on a 429 response. Browser blockers can prevent delivery.
 

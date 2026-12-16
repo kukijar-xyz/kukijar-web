@@ -1,8 +1,10 @@
 import posthog from "posthog-js";
 
-export function startAnalytics({ key, host }: { key: string; host: string }) {
+export function startAnalytics(key: string) {
   posthog.init(key, {
-    api_host: host,
+    api_host:
+      import.meta.env.VITE_POSTHOG_HOST?.trim().replace(/\/+$/, "") ||
+      "https://eu.i.posthog.com",
     defaults: "2026-08-30",
     capture_pageview: "history_change",
     capture_exceptions: true,

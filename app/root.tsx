@@ -1,5 +1,4 @@
 import { initAnalytics } from "./analytics";
-import { posthogConfig } from "./analytics.server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
@@ -11,7 +10,6 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
-  useLoaderData,
   useMatches,
   useRouteError,
 } from "react-router";
@@ -68,18 +66,11 @@ function Document({ children }: { children: ReactNode }) {
   );
 }
 
-export const loader = () => posthogConfig();
-
-export const shouldRevalidate = () => false;
-
 export default function App() {
-  const analytics = useLoaderData<typeof loader>();
   const { viewer } = useAppContext();
   useLayoutEffect(() => {
-    if (analytics) {
-      initAnalytics(analytics, viewer?.id);
-    }
-  }, [analytics, viewer?.id]);
+    initAnalytics(viewer?.id);
+  }, [viewer?.id]);
 
   const [queryClient] = useState(() => new QueryClient());
 

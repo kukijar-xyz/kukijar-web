@@ -22,6 +22,7 @@ export default defineConfig({
       reuseExistingServer: false,
       env: {
         NODE_ENV: "production",
+        VITE_POSTHOG_KEY: "",
         PORT: "5178",
         HOST: "127.0.0.1",
         APP_URL: "http://127.0.0.1:5178",
