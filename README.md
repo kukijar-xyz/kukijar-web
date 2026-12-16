@@ -6,7 +6,7 @@ React Router framework SSR frontend for kukijar. React, TypeScript, Tailwind v4,
 
 Use Node 24. Run `npm ci --include=dev`, copy `.env.example` to `.env`, then `npm run dev`. Set API_URL to the Go service origin and APP_URL to this frontend's public origin. The Go service must use that same public APP_URL for OAuth and generated links.
 
-`npm run check` runs formatting checks, lint, typechecking, unit tests and the production build. `npm run test:e2e` runs browser checks. `npm run api:generate` downloads the pinned OpenAPI snapshot and regenerates types; docs/api-gaps.md tracks the current contract and any outstanding gaps.
+`npm run check` runs formatting checks, lint, typechecking, unit tests and the production build. `npm run test:e2e` runs browser checks. `npm run api:generate` downloads the pinned OpenAPI snapshot and regenerates types.
 
 ## Deployment
 
@@ -21,10 +21,6 @@ Under GitHub **Settings → Secrets and variables → Actions**, add these repos
 | Variable | `API_URL`       | `https://api.kukijar.xyz`                                           |
 
 Use **Actions → Deploy to Railway → Run workflow** on `main`. After CI passes, the job sets both origins on the website and deploys the selected commit. Pushes and pull requests only run CI.
-
-## Current work
-
-The rewrite is in progress. See docs/decisions.md and docs/api-gaps.md. Work and progress commits are on main, per the owner's request. Generated types and lockfiles are excluded from the 1,000 changed-line commit limit.
 
 ## HTTP requests
 
