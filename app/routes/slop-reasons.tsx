@@ -34,34 +34,45 @@ export default function Reasons() {
 
   return (
     <div className="reason-page">
-      <header>
-        <Link to={"/@" + me?.handle} aria-label="Your profile">
+      <header className="flex flex-wrap items-center gap-3 desktop:gap-y-4">
+        <Link
+          className="flex w-6.5 items-center gap-1.5 text-sm leading-ui font-medium text-body desktop:w-full"
+          to={"/@" + me?.handle}
+          aria-label="Your profile"
+        >
           <ChevronLeft size={18} />
-          <span>Your profile</span>
+          <span className="max-desktop:hidden">Your profile</span>
         </Link>
-        <h1>Slop reasons</h1>
+        <h1 className="text-base leading-ui tracking-book desktop:text-title desktop:font-bold">
+          Slop reasons
+        </h1>
         <small>
           <LockKeyhole size={12} />
           Only you
         </small>
       </header>
-      <p>
+      <p className="-mt-1.5 max-desktop:hidden">
         Every reason readers gave when they marked one of your kukis as slop,
         grouped by kuki. Readers stay anonymous. Use it to see what to fix, not
         who said it.
       </p>
-      <p>
+      <p className="px-1 leading-intro text-body desktop:hidden">
         What readers said when they marked your kukis as slop, grouped by kuki.
         Readers stay anonymous.
       </p>
-      <div role="group" aria-label="Filter kukis">
+      <div
+        className="flex flex-wrap gap-1.5"
+        role="group"
+        aria-label="Filter kukis"
+      >
         {filters.map((f) => (
           <button
+            className="min-h-11 rounded-full border border-line bg-card px-3.25 text-caption leading-ui font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-on-ink desktop:min-h-9 desktop:px-3.5"
             key={f.label}
             aria-pressed={filter === f.value}
             onClick={() => setFilter(f.value)}
           >
-            {f.label} <span>{f.count}</span>
+            {f.label} <span className="opacity-75">{f.count}</span>
           </button>
         ))}
       </div>
@@ -71,23 +82,33 @@ export default function Reasons() {
         const age = relativeDate(post.posted_at);
 
         return (
-          <article key={post.post_id}>
-            <div>
-              <strong>{post.track_title}</strong> · <span>posted </span>
+          <article
+            className="rounded-tile border border-line bg-card px-4 py-3.5 text-caption text-secondary desktop:rounded-card desktop:px-5.5 desktop:pt-4.5"
+            key={post.post_id}
+          >
+            <div className="flex items-center gap-1 max-desktop:text-xs max-desktop:leading-normal max-desktop:font-semibold">
+              <strong className="font-semibold">{post.track_title}</strong> ·{" "}
+              <span className="max-desktop:hidden">posted </span>
               {age}
-              <span> ago</span>
-              <b data-folded={!!post.folded}>
+              <span className="max-desktop:hidden"> ago</span>
+              <b
+                className="ml-auto rounded-full border border-line-strong bg-soft px-2 py-0.5 text-xs leading-ui font-semibold whitespace-nowrap desktop:px-2.5 desktop:py-0.75"
+                data-folded={!!post.folded}
+              >
                 {post.folded ? "Folded" : "Still open"}
               </b>
             </div>
-            <Link to={"/p/" + post.post_id}>
+            <Link
+              className="my-2.5 block underline decoration-line-strong underline-offset-3 desktop:mb-3.25"
+              to={"/p/" + post.post_id}
+            >
               <PostContent html={post.post_html} />
             </Link>
             <p>
               🗑️ {count} {count === 1 ? "reader" : "readers"} marked this as
               slop
             </p>
-            <section>
+            <section className="mt-2.5 grid gap-2 desktop:-mx-5.5 desktop:mt-4.5 desktop:border-t desktop:border-line-soft desktop:px-5.5 desktop:pt-3.5">
               {post.reasons?.map((r, i) => (
                 <blockquote key={i}>
                   <q>{r.text}</q>
@@ -98,10 +119,10 @@ export default function Reasons() {
           </article>
         );
       })}
-      <footer>
+      <footer className="text-xs leading-ui text-muted desktop:text-caption">
         {foldingRule}{" "}
-        <Link to="/rules#folding">
-          How folding works<span> →</span>
+        <Link className="text-content underline" to="/rules#folding">
+          How folding works<span className="max-desktop:hidden"> →</span>
         </Link>
       </footer>
     </div>

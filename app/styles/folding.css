@@ -1,270 +1,35 @@
 .reason-page,
 .fold-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-  font: 400 15px/1.5 var(--sans);
-  overflow-wrap: anywhere;
-}
-.reason-page header {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.reason-page header a,
-.fold-page > a,
-.reason-page header small,
-.fold-heading small {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.reason-page header a {
-  width: 100%;
-  font: 500 14px var(--sans);
-  color: var(--text-body);
-}
-.reason-page h1 {
-  font: 700 28px var(--sans);
-  letter-spacing: -0.01em;
+  @apply grid grid-cols-1 gap-3 text-sm leading-normal wrap-anywhere desktop:gap-4 desktop:text-label;
 }
 .reason-page header small,
 .fold-heading small {
-  margin-left: auto;
-  font: 500 12px var(--sans);
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-.reason-page header + p {
-  margin-top: -8px;
-}
-.reason-page header + p + p {
-  display: none;
-}
-.reason-page [role="group"] {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-.reason-page button {
-  padding: 0 14px;
-  min-height: 36px;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 99px;
-  font: 600 13px var(--sans);
-}
-.reason-page button span {
-  opacity: 0.75;
-}
-.reason-page button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--on-ink);
-  border-color: var(--ink);
-}
-.reason-page article,
-.fold-page article,
-.fold-info,
-.fold-summary {
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  border-radius: 16px;
-}
-.reason-page article {
-  padding: 18px 22px 14px;
-  font-size: 13px;
-  color: var(--text-secondary);
-}
-.reason-page article > div {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.reason-page article strong {
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-.reason-page article b,
-.fold-page article b {
-  margin-left: auto;
-  font: 600 12px var(--sans);
-  background: var(--bg-soft);
-  border-radius: 99px;
-  padding: 4px 10px;
-  white-space: nowrap;
-}
-.reason-page article b {
-  padding: 3px 10px;
-  border: 1px solid var(--border-strong);
+  @apply ml-auto flex items-center gap-1.5 text-xs leading-ui whitespace-nowrap text-secondary desktop:font-medium;
 }
 .reason-page b[data-folded="false"] {
   background: var(--open-bg);
   border-color: var(--open-border);
   color: var(--open-text);
 }
-.reason-page article > a {
-  display: block;
-  text-decoration: underline;
-  text-decoration-color: var(--border-strong);
-  text-underline-offset: 3px;
-  margin: 10px 0;
-}
 .reason-page article > a * {
-  color: var(--text);
-  font: 600 17px/1.4 var(--sans);
-  margin: 0;
+  @apply m-0 text-label leading-help font-semibold text-content desktop:text-subtitle;
 }
 .reason-page article > a > div {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-.reason-page article section {
-  margin: 18px -22px 0;
-  padding: 14px 22px 0;
-  border-top: 1px solid var(--border-soft);
-  display: grid;
-  gap: 8px;
+  @apply line-clamp-2;
 }
 .reason-page blockquote,
 .fold-info blockquote {
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-soft);
-  padding: 12px 14px;
-  border-radius: 12px;
-  font: italic 16px/1.5 var(--serif);
-  color: var(--text);
+  @apply flex flex-col rounded-input border border-line-soft bg-subtle px-3 py-2.5 font-serif text-label leading-normal text-content italic desktop:rounded-xl desktop:px-3.5 desktop:py-3 desktop:text-base desktop:leading-normal;
 }
 .reason-page blockquote small,
 .fold-info blockquote small {
-  display: block;
-  margin-top: 4px;
-  font: 400 12px var(--sans);
-  color: var(--text-muted);
-}
-.reason-page footer,
-.fold-info > small {
-  font: 13px var(--sans);
-  color: var(--text-muted);
-}
-.reason-page footer a,
-.fold-info small a {
-  text-decoration: underline;
-  color: var(--text);
-}
-.fold-summary {
-  display: flex;
-  align-items: center;
-  width: 100%;
-  padding: 10px 16px;
-  gap: 12px;
-  font: 400 14px/1.4 var(--sans);
-  text-align: left;
-  color: var(--text-secondary);
-}
-.fold-summary > span:first-child,
-.fold-heading > span {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  background: var(--bg-soft);
-  flex: none;
-  color: var(--text-muted);
-}
-.fold-summary > span:last-child {
-  flex: none;
-  white-space: nowrap;
-  font: 500 13px var(--sans);
-  color: var(--text-body);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-}
-.fold-summary strong {
-  color: var(--text);
-  font-weight: 600;
-}
-.fold-summary em {
-  font-style: normal;
-  text-decoration: underline;
-}
-.fold-info,
-.fold-page article {
-  padding: 22px 24px;
-  display: grid;
-  gap: 14px;
-}
-.fold-heading,
-.fold-page article > div:first-child {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.fold-heading h1 {
-  font: 650 18px var(--sans);
+  @apply mt-0.5 font-sans text-[11px] leading-ui font-normal text-muted not-italic desktop:mt-1 desktop:text-xs desktop:leading-ui;
 }
 .fold-info h2 {
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-  font: 600 12px var(--sans);
-}
-.fold-info blockquote + blockquote {
-  margin-top: 8px;
-}
-.fold-page article section {
-  border-left: 3px solid var(--border);
-  padding-left: 12px;
-}
-.fold-page article section + section {
-  margin-top: 10px;
+  @apply text-[11px] leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:text-xs desktop:leading-ui;
 }
 .fold-info p {
-  line-height: 1.6;
-  color: var(--text-body);
-}
-.fold-info .mobile-detail {
-  display: none;
-}
-.fold-page article b {
-  font-weight: 500;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-}
-@variant desktop {
-  .reason-page header {
-    row-gap: 16px;
-  }
-  .reason-page header + p {
-    margin-top: -6px;
-  }
-  .reason-page article > a {
-    margin-bottom: 13px;
-  }
-  .fold-page > a {
-    font: 500 14px var(--sans);
-    color: var(--text-body);
-    gap: 4px;
-  }
-  .fold-info {
-    padding: 20px 22px;
-    gap: 16px;
-  }
-  .fold-heading {
-    gap: 12px;
-  }
-  .fold-heading > span {
-    width: 36px;
-    height: 36px;
-  }
+  @apply leading-intro text-body desktop:leading-excerpt;
 }
 @variant max-desktop {
   body:has(.reason-page, .fold-page) .mobile-header {
@@ -273,140 +38,20 @@
   .app-shell > main:has(.reason-page, .fold-page) {
     padding-top: 0;
   }
-  .reason-page,
-  .fold-page {
-    gap: 12px;
-    font-size: 14px;
-  }
   .reason-page header,
   .fold-page > a {
-    min-height: 57px;
-    margin-inline: -12px;
-    background: var(--bg-card);
-    border-bottom: 1px solid var(--border);
-    padding: 0 18px;
-  }
-  .reason-page header a,
-  .fold-page > a svg {
-    width: 26px;
-  }
-  .reason-page h1,
-  .fold-page > a,
-  .fold-heading h1 {
-    font: 650 16px var(--sans);
-  }
-  .reason-page footer a span,
-  .reason-page header a span,
-  .reason-page header + p,
-  .reason-page article > div span,
-  .fold-summary i,
-  .fold-info blockquote small,
-  .fold-info .desktop-detail {
-    display: none;
-  }
-  .reason-page header + p + p {
-    display: block;
-    padding-inline: 4px;
-  }
-  .reason-page button {
-    min-height: 44px;
-    padding: 0 13px;
-    font-size: 13px;
-  }
-  .reason-page article,
-  .fold-info,
-  .fold-page article {
-    padding: 16px;
-  }
-  .fold-page > a {
-    gap: 12px;
-    font: 600 15px var(--sans);
-  }
-  .reason-page article b {
-    font-size: 11px;
-    padding: 2px 8px;
-  }
-  .reason-page blockquote small {
-    font-size: 11px;
-    margin-top: 2px;
-  }
-  .reason-page article > div {
-    font-size: 12px;
-  }
-  .reason-page article > a * {
-    font-size: 15px;
-  }
-  .reason-page article section {
-    padding: 0;
-    margin: 10px 0 0;
-    border: none;
-  }
-  .reason-page blockquote,
-  .fold-info blockquote {
-    padding: 10px 12px;
-    font-size: 15px;
-    border-radius: 10px;
+    @apply -mx-3 min-h-14.25 border-b border-line bg-card px-4.5;
   }
   .fold-info blockquote {
     line-height: 1.56;
   }
-  .fold-summary {
-    padding: 9px 12px;
-    gap: 8px;
-    font-size: 13px;
+  .reason-page h1 {
+    font-weight: 650;
   }
-  .fold-summary strong {
-    display: block;
-  }
-  .fold-summary em {
-    text-decoration: none;
-  }
-  .fold-heading small,
-  .reason-page header small {
-    font-weight: 400;
-  }
-  .fold-page article b {
+  .reason-page article b {
     font-size: 11px;
-  }
-  .fold-info,
-  .fold-page article {
-    border-radius: 14px;
-  }
-  .fold-info h2 {
-    font-size: 11px;
-  }
-  .fold-info > small,
-  .reason-page footer {
-    font-size: 12px;
-  }
-  .fold-info .mobile-detail {
-    display: inline;
-  }
-  .fold-info p,
-  .reason-page header + p + p {
-    line-height: 1.55;
-    color: var(--text-body);
-  }
-  .reason-page article {
-    border-radius: 14px;
-    padding: 14px 16px;
-  }
-  .reason-page article > div {
-    font-weight: 600;
-    color: var(--text-secondary);
-  }
-  .fold-page article section {
-    font-size: 15px;
   }
   .fold-page article .avatar-post {
-    width: 30px;
-    height: 30px;
+    @apply size-7.5;
   }
-  .fold-page article > div:first-child {
-    font-size: 13px;
-    gap: 8px;
-  }
-}
-.fold-summary i {
-  font-style: normal;
 }
