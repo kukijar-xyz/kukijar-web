@@ -143,7 +143,20 @@ export interface paths {
                     };
                 };
                 401: components["responses"]["Error"];
-                403: components["responses"]["Error"];
+                /** @description onboarding_required, with what the sign-in gives to prefill the profile. */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Error"] & {
+                            /** @enum {string} */
+                            provider?: "github" | "google" | "apple";
+                            /** @description From the provider; absent when it gave none. */
+                            suggested_name?: string;
+                        };
+                    };
+                };
             };
         };
         put?: never;
@@ -203,6 +216,8 @@ export interface paths {
                         display_name?: string;
                         bio?: string;
                         color?: string;
+                        /** @enum {string} */
+                        theme?: "light" | "dark" | "system";
                     };
                 };
             };
@@ -743,7 +758,7 @@ export interface paths {
         post?: never;
         /**
          * Delete an own kuki
-         * @description The kuki is hidden everywhere. It still counts toward the day's posts. Undo it with POST /api/v1/posts/{id}/restore.
+         * @description The kuki is hidden everywhere, and GET answers 404 from now on. It still counts toward the day's posts. Undo it with POST /api/v1/posts/{id}/restore. The answer is all the Undo screen shows.
          */
         delete: {
             parameters: {
@@ -757,11 +772,23 @@ export interface paths {
             requestBody?: never;
             responses: {
                 /** @description Deleted */
-                204: {
+                200: {
                     headers: {
                         [name: string]: unknown;
                     };
-                    content?: never;
+                    content: {
+                        "application/json": {
+                            id?: string;
+                            /** @description The title */
+                            label?: string;
+                            track?: components["schemas"]["TrackRef"] & {
+                                /** @description The owner's. */
+                                handle?: string;
+                            };
+                            /** @description Kukis left on the track. */
+                            total?: number;
+                        };
+                    };
                 };
                 401: components["responses"]["Error"];
                 403: components["responses"]["Error"];
@@ -1457,6 +1484,13 @@ export interface paths {
                             following?: boolean;
                             /** @description The owner only. */
                             followers?: number | null;
+                            /** @description A book club track only. Its cards carry chapter. */
+                            club?: {
+                                slug?: string;
+                                title?: string;
+                                /** Format: uri */
+                                cover_url?: string | null;
+                            };
                         };
                     };
                 };
@@ -1846,6 +1880,8 @@ export interface paths {
                             })[];
                             kukis?: {
                                 id?: string;
+                                /** @description Empty when untitled. */
+                                title?: string;
                                 /** Format: date-time */
                                 created_at?: string;
                                 author?: components["schemas"]["Person"];
@@ -2433,6 +2469,8 @@ export interface paths {
                                 id?: string;
                                 position?: number;
                                 title?: string;
+                                /** Format: date-time */
+                                checked_at?: string | null;
                             }[];
                         };
                     };
@@ -3095,6 +3133,10 @@ export interface components {
             photo_url?: string | null;
         };
         Me: components["schemas"]["Person"] & {
+            /** @description Never changes */
+            id?: string;
+            /** @enum {string} */
+            theme?: "light" | "dark" | "system";
             bio?: string;
             invited_by?: components["schemas"]["Person"] | null;
             provider?: string;
@@ -3167,12 +3209,19 @@ export interface components {
             invited_by?: components["schemas"]["Person"] | null;
             /** Format: date-time */
             joined_at?: string;
+            /**
+             * Format: date-time
+             * @description Their oldest kuki; null before the first.
+             */
+            first_post_at?: string | null;
             is_me?: boolean;
             follow?: components["schemas"]["FollowState"];
             tracks?: (components["schemas"]["TrackDetail"] & {
                 latest_html?: string;
                 recent_posts?: number;
                 activity?: components["schemas"]["Activity"];
+                /** @description A book club track. */
+                club?: boolean;
             })[];
         };
         Kind: {
@@ -3191,8 +3240,15 @@ export interface components {
         /** @description A kuki in a list, first chunk only. */
         Card: {
             id?: string;
+            /** @description Empty when untitled. */
+            title?: string;
             author?: components["schemas"]["Person"];
             track?: components["schemas"]["TrackRef"];
+            /** @description On a book club track's page only, for kukis on a chapter. */
+            chapter?: {
+                n?: number;
+                title?: string;
+            };
             /** Format: date-time */
             created_at?: string;
             html?: string;
@@ -3214,10 +3270,19 @@ export interface components {
         };
         Thread: {
             id?: string;
+            /** @description Empty when untitled. */
+            title?: string;
             author?: components["schemas"]["Person"];
             track?: components["schemas"]["TrackRef"] & {
                 status?: string;
+                description?: string;
             };
+            /** @description The roadmap step the kuki is on. */
+            step_id?: string | null;
+            /** @description Absent without a step. */
+            step_title?: string;
+            /** @description At 200 words a minute. */
+            read_minutes?: number;
             /** Format: date-time */
             created_at?: string;
             /** Format: date-time */
@@ -3263,6 +3328,10 @@ export interface components {
             };
             /** @description The author only, when folded. */
             slop_reasons?: components["schemas"]["SlopReason"][];
+            /** @description The author only. Each picture id in the content to its /media/ path, relative to the API host. Absent without pictures. */
+            image_urls?: {
+                [key: string]: string;
+            };
         };
         PostLink: {
             id?: string;
@@ -3299,6 +3368,8 @@ export interface components {
             post_id?: string;
             /** @description First chunk */
             post_html?: string;
+            /** @description The kuki's title; absent when untitled. */
+            post_title?: string;
             track?: components["schemas"]["TrackRef"] & {
                 handle?: string;
             };
@@ -3371,6 +3442,8 @@ export interface components {
             saves_total?: number;
             /** @description People the viewer follows who follow this track. */
             network?: number;
+            /** @description The name of the first of them; absent when network is 0. */
+            network_name?: string;
             following?: boolean;
             latest_html?: string;
             topic?: null | {
@@ -3383,6 +3456,8 @@ export interface components {
             id?: string;
             /** @description The kuki title */
             title?: string;
+            /** @description The text after the title as one plain line; absent when there is none. */
+            preview?: string;
             /** @description The track's title; empty without a track. */
             track?: string;
             /** @description Chunks with something in them. */
@@ -3399,6 +3474,10 @@ export interface components {
             status?: "editing" | "posted";
             /** @description The kuki */
             post_id?: string | null;
+            /** @description Each picture id in content to its /media/ path */
+            image_urls?: {
+                [key: string]: string;
+            };
         };
         Roadmap: {
             /** @description Send it back when saving. */

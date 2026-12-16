@@ -50,3 +50,22 @@ for (const width of [390, 1280]) {
     },
   );
 }
+
+test("onboarding uses the provider and suggested name from the signed-in 403", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-onboarding",
+      url: "http://127.0.0.1:5178",
+    },
+  ]);
+  await page.goto("/reads");
+  await expect(page).toHaveURL(/onboarding\?next=%2Freads/);
+  await expect(page.getByText("Signed in with Apple")).toBeVisible();
+  await expect(page.getByLabel("Name", { exact: true })).toHaveValue(
+    "Amira Haddad",
+  );
+  await expect(page.locator("body")).not.toContainText("fixture-onboarding");
+});

@@ -10,7 +10,7 @@ export function TrackCard({
   showStatus = false,
 }: {
   showStatus?: boolean;
-  track: Schema<"ExploreTrack"> & { network_name?: string };
+  track: Schema<"ExploreTrack">;
 }) {
   const count = track.network ?? 0;
   const others = count - 1;

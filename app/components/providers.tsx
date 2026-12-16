@@ -26,3 +26,16 @@ export function Providers({ next }: { next: string }) {
     </div>
   );
 }
+
+export function providerLabel(provider?: string) {
+  switch (provider) {
+    case "github":
+      return "GitHub";
+    case "google":
+      return "Google";
+    case "apple":
+      return "Apple";
+    default:
+      return provider;
+  }
+}

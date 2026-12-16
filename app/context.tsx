@@ -9,7 +9,7 @@ import {
 } from "react";
 import type { Me } from "./api/types";
 
-export type Theme = "light" | "dark" | "system";
+export type Theme = NonNullable<Me["theme"]>;
 
 type AppState = {
   viewer: Me | null;

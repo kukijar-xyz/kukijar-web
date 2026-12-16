@@ -6,7 +6,7 @@ React Router framework SSR frontend for kukijar. React, TypeScript, Tailwind v4,
 
 Use Node 24. Run `npm ci --include=dev`, copy `.env.example` to `.env`, then `npm run dev`. Set GO_API_URL to the Go service origin and APP_URL to this frontend's public origin. The Go service must use that same public APP_URL for OAuth and generated links.
 
-`npm run check` runs formatting checks, lint, typechecking, unit tests and the production build. `npm run test:e2e` runs browser checks. `npm run api:generate` downloads the pinned OpenAPI snapshot and regenerates types; missing additions are documented in docs/api-gaps.md.
+`npm run check` runs formatting checks, lint, typechecking, unit tests and the production build. `npm run test:e2e` runs browser checks. `npm run api:generate` downloads the pinned OpenAPI snapshot and regenerates types; docs/api-gaps.md tracks the current contract and any outstanding gaps.
 
 ## Deployment
 

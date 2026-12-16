@@ -5,7 +5,7 @@ import { createDemo } from "../mocks/demo.mjs";
 function demo() {
   const drafts = new Map();
   const person = { id: "ada", handle: "ada" };
-  const track = { id: "track-1", title: "Topology" };
+  const track = { id: "track-1", slug: "topology", title: "Topology" };
   const post = { id: "post-1", track, reactions: {}, html: "<p>Example</p>" };
   const handler = createDemo({ person, author: person, track, post, drafts });
 
@@ -31,6 +31,22 @@ function demo() {
 }
 
 describe("local demo state", () => {
+  it("returns the Undo context, hides deleted posts and rejects deleting another author's post", async () => {
+    const { call } = demo();
+    expect((await call("DELETE", "/api/v1/posts/inference")).status).toBe(404);
+    const deleted = await call("DELETE", "/api/v1/posts/post-1");
+    expect(deleted).toMatchObject({
+      status: 200,
+      body: {
+        id: "post-1",
+        label: "Example",
+        track: { handle: "ada", slug: "topology" },
+        total: 1,
+      },
+    });
+    expect((await call("GET", "/api/v1/posts/post-1")).status).toBe(404);
+  });
+
   it("publishes the saved draft and serves the created post", async () => {
     const { drafts, call } = demo();
     const [id, draft] = [...drafts.entries()][0];

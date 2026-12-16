@@ -1,25 +1,19 @@
-# Frontend API additions
+# Frontend API gaps
 
-Backend snapshot: 71672053d65ef165d30a4964208630b5cd5998cb. No Go source belongs in this repository.
-The React implementation assumes these additions. Fixtures will exercise them until the owner updates the Go API.
+No known missing fields or endpoints remain for the current frontend scope at [Go commit 05f54d5](https://github.com/orkhan-huseyn/kukijar/commit/05f54d56154f0abed36079856117d057369960b5). The frontend pins the [OpenAPI contract](https://github.com/orkhan-huseyn/kukijar/blob/05f54d56154f0abed36079856117d057369960b5/api/openapi.yaml) in `scripts/generate-api.mjs`. Run `npm run api:generate` after changing the pin. Commit the generated TypeScript definitions with the callers and fixtures.
 
-- Return optional `post_title` on Notification for mobile reactions, private Slop feedback and folded post links. The existing post_html field contains the first chunk only.
-- Return optional plain-text `preview` on DraftItem in GET /api/v1/drafts for the desktop cards. Until then the list displays the title without fetching each draft.
-- Return an optional `image_urls` map from picture ID to same-origin media path on Draft and author Thread responses. The upload response includes a URL, but an image ID alone cannot restore the preview after reopening.
-- Explore can show the network count today. Return optional `network_name` for the first visible follower. Weekly activity currently supplies booleans, so only active and inactive colors are possible until the API supplies weekly counts or intensity levels.
-- Return `title` on Card (feed, saved, track, roadmap and chapter lists), Thread and search kuki items. Empty string means untitled.
-- Return optional `read_minutes` on Thread for the byline. The UI omits the estimate when unavailable.
-- Return `step_title` for the roadmap breadcrumb and the original `step_id` on Thread so editing preserves the link to the step. Title and step_id already exist in the saved Content model.
-- Return immutable user `id` and `theme` (`light`, `dark`, `system`) on GET /api/v1/me. id namespaces existing kk-draft:<uid>:<id> browser recovery copies.
-- Accept `theme` on PATCH /api/v1/me and include it in the response.
-- GET /api/v1/posts/{id} should describe a deleted post with its owner/track context, or provide a documented tombstone endpoint; the current API returns 404, preventing the old deleted-link view.
-- Return optional `club` with `slug`, `title` and optional `cover_url` on GET /api/v1/users/{handle}/tracks/{slug} for the link back to the read and club-managed controls.
-- Before profile creation, expose the OAuth provider and suggested display name to the frontend. GET /api/v1/me currently returns only the onboarding_required error. Keep the session token private.
-- Add optional `chapter` with `n` and `title` to club track cards. Include `checked_at` on GET /api/v1/tracks/{id}/steps items for the composer’s checkmarks.
-- Include optional `description` and `cadence` on Thread’s `track` for the desktop track summary.
+## Integration notes
 
-- Return optional `first_post_at` on Profile for “posting since” and a `club` flag on each profile track for its book-club badge. The profile creation date can precede the first post.
+- Run the updated Go API before switching the frontend. Deleting a kuki now returns HTTP 200 with `id`, `label`, `track` and `total`. The Undo page uses that response. GET returns 404 until POST to the restore endpoint succeeds.
+- Before profile creation, GET `/api/v1/me` returns HTTP 403 with `error.code` set to `onboarding_required`. Read `provider` and optional `suggested_name` from the top level. After onboarding, use the immutable user ID for draft recovery and PATCH the theme on the same endpoint.
+- Draft summaries include a plain-text preview when available. Drafts and author threads supply picture URLs. A thread without a roadmap step returns a null step ID. The editor sends the empty string for no step.
+- Cards, threads and search results include titles. Notifications expose `post_title` for titled kukis. Threads include reading time, track description and the linked step when present.
+- Profiles include the first post date and club flags. Club track responses include the club and chapter context. Composer step choices include completion timestamps. Explore can name the first followed person in the network.
 
-Existing OAuth start/callback routes stay proxied. Configure Go APP_URL and OAuth callbacks to the frontend public origin. Tokens stay in HttpOnly kk_at cookies; browser JavaScript never calls the Go API.
+## Decisions
 
-Still under construction: remaining forms, editor, route-wide SEO comparison, and visual/flow parity. Passing fixture tests will not establish live-backend integration.
+Feed chips truncate full track titles in the browser. Weekly activity is active or inactive. The reader omits a posting schedule. Moderator review requests are out of scope.
+
+## Release verification
+
+Verify the deployed API revision, OAuth redirects and image upload and reopening against the target environment. Both services need the same public `APP_URL`. Keep the Go origin private and the session cookie HttpOnly.

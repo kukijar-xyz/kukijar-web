@@ -4,6 +4,7 @@ import {
   useNavigate,
   type LoaderFunctionArgs,
 } from "react-router";
+import type { DeletedPost } from "../api/types";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
@@ -26,64 +27,78 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
   });
 
 export default function DeletePost() {
-  const p = useLoaderData<typeof loader>();
-  const [deleted, setDeleted] = useState(false);
+  const post = useLoaderData<typeof loader>();
+  const [deleted, setDeleted] = useState<DeletedPost>();
   const navigate = useNavigate();
 
-  function renderAction() {
-    if (deleted) {
-      return (
-        <ApiButton
-          action={() =>
-            client.POST("/api/v1/posts/{id}/restore", {
-              params: { path: { id: p.id! } },
-            })
-          }
-          refresh={false}
-          onSuccess={() => navigate("/p/" + p.id)}
-          pending="Restoring…"
-          variant="primary"
-        >
-          Undo
-        </ApiButton>
-      );
-    }
+  if (deleted) {
+    const track = deleted.track;
+    const id = deleted.id ?? post.id!;
+    const handle = track?.handle ?? post.author?.handle;
+    const slug = track?.slug ?? post.track?.slug;
 
     return (
-      <ApiButton
-        action={() =>
-          client.DELETE("/api/v1/posts/{id}", {
-            params: { path: { id: p.id! } },
-          })
-        }
-        refresh={false}
-        onSuccess={() => setDeleted(true)}
-        pending="Deleting…"
-        variant="danger"
-      >
-        Delete kuki
-      </ApiButton>
+      <Card>
+        <Stack>
+          <Heading>Kuki deleted</Heading>
+          {deleted.label && <Text>{deleted.label}</Text>}
+          {track?.title && deleted.total != null && (
+            <Text muted>
+              {track.title} · {deleted.total}{" "}
+              {deleted.total === 1 ? "kuki" : "kukis"} left
+            </Text>
+          )}
+          <Text>
+            It is gone from your track, feeds, Explore and RSS. Undo works until
+            you leave this page.
+          </Text>
+          <Row>
+            <ApiButton
+              action={() =>
+                client.POST("/api/v1/posts/{id}/restore", {
+                  params: { path: { id } },
+                })
+              }
+              refresh={false}
+              onSuccess={() => navigate("/p/" + id, { replace: true })}
+              pending="Restoring…"
+              variant="primary"
+            >
+              Undo
+            </ApiButton>
+            <LinkButton to={`/@${handle}/${slug}`}>
+              Back to your track
+            </LinkButton>
+          </Row>
+          <Text muted>Deleting doesn’t give back today’s kuki.</Text>
+        </Stack>
+      </Card>
     );
   }
 
   return (
     <Card>
       <Stack>
-        <Heading>{deleted ? "Kuki deleted" : "Delete this kuki?"}</Heading>
+        <Heading>Delete this kuki?</Heading>
         <Text>
-          {deleted
-            ? "It is gone from your track, feeds, Explore and RSS. Undo works until you leave this page."
-            : "It disappears from your track, your followers’ feeds, Explore, RSS and everyone’s saved lists. Its reactions go with it."}
+          It disappears from your track, your followers’ feeds, Explore, RSS and
+          everyone’s saved lists. Its reactions go with it.
         </Text>
         <Row>
-          {renderAction()}
-          <LinkButton
-            to={
-              deleted ? `/@${p.author?.handle}/${p.track?.slug}` : "/p/" + p.id
+          <ApiButton
+            action={() =>
+              client.DELETE("/api/v1/posts/{id}", {
+                params: { path: { id: post.id! } },
+              })
             }
+            refresh={false}
+            onSuccess={({ data }) => setDeleted(data)}
+            pending="Deleting…"
+            variant="danger"
           >
-            {deleted ? "Back to your track" : "Cancel"}
-          </LinkButton>
+            Delete kuki
+          </ApiButton>
+          <LinkButton to={"/p/" + post.id}>Cancel</LinkButton>
         </Row>
         <Text muted>Deleting doesn’t give back today’s kuki.</Text>
       </Stack>

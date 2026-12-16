@@ -1,4 +1,4 @@
-import type { DraftData } from "../api/types";
+import type { Schema } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Layers, ChevronDown, Route } from "lucide-react";
@@ -14,7 +14,6 @@ import { ulid } from "ulid";
 import { client, RequestError } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, ApiError, requireViewer, result } from "../api/http.server";
-import type { Me } from "../api/types";
 import {
   Button,
   Dialog,
@@ -35,7 +34,7 @@ export const meta = () => [
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
-    const me = (await requireViewer(request)) as Me;
+    const me = await requireViewer(request);
     const url = new URL(request.url);
     const id = url.searchParams.get("draft");
     if (!id) {
@@ -48,7 +47,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         params: { path: { handle: me.handle! } },
       }),
     );
-    let draft: DraftData | undefined;
+    let draft: Schema<"Draft"> | undefined;
     try {
       draft = await result(
         api(request).GET("/api/v1/drafts/{id}", { params: { path: { id } } }),
@@ -255,7 +254,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                   </option>
                   {steps.data.steps.map((step) => (
                     <option key={step.id} value={step.id}>
-                      {"checked_at" in step && step.checked_at ? "✓ " : ""}
+                      {step.checked_at ? "✓ " : ""}
                       {step.title}
                     </option>
                   ))}

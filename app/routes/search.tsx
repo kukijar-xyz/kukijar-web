@@ -34,7 +34,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
       ...results,
       kukis: kukis?.map(({ html, ...post }) => ({
         ...post,
-        title: (post as { title?: string }).title,
         excerpt: DomUtils.innerText(parseDocument(html || "").children).trim(),
       })),
     };

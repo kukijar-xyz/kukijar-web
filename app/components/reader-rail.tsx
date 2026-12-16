@@ -37,7 +37,6 @@ export function ReaderRail({
           {post.total != null && (
             <span>
               {post.total} {post.total === 1 ? "kuki" : "kukis"} on this track
-              {track.cadence && " · " + track.cadence}
             </span>
           )}
         </div>

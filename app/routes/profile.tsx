@@ -80,7 +80,7 @@ export default function Profile() {
                 </a>
               </div>
               <h2>
-                {"club" in track && !!track.club && (
+                {track.club && (
                   <span className="profile-club">
                     <BookOpen size={13} />
                     Book club

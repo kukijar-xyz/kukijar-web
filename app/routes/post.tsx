@@ -18,7 +18,6 @@ import {
 } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
-import type { ThreadData } from "../api/types";
 import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
 import { useViewer } from "./app";
@@ -36,11 +35,11 @@ import { metadata } from "../meta";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
-    const post = (await result(
+    const post = await result(
       api(request).GET("/api/v1/posts/{id}", {
         params: { path: { id: params.id! } },
       }),
-    )) as ThreadData;
+    );
     const excerpt = DomUtils.innerText(
       parseDocument(post.chunks?.[0]?.html || "").children,
     )

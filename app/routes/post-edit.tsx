@@ -11,7 +11,6 @@ import {
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
-import type { ThreadData } from "../api/types";
 import { Button, Dialog, Heading, Stack, Status } from "../components/ui";
 import { ComposerFields } from "../editor/composer-fields";
 import { checkContent, type Content } from "../editor/content";
@@ -26,7 +25,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
     const id = params.id!;
-    const post: ThreadData = await result(
+    const post = await result(
       api(request).GET("/api/v1/posts/{id}", { params: { path: { id } } }),
     );
     if (!post.own) {
@@ -35,14 +34,14 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       });
     }
 
-    if (!post.chunks?.length || post.deleted) {
+    if (!post.chunks?.length) {
       throw new Response("This kuki is unavailable.", { status: 404 });
     }
 
     const content: Content = {
       v: 1,
       title: post.title,
-      step_id: post.step_id,
+      step_id: post.step_id ?? "",
       chunks: post.chunks.map((chunk) => {
         if (!chunk.content) {
           throw new Response(

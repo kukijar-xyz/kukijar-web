@@ -1,3 +1,4 @@
+import { providerLabel } from "../components/providers";
 import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
@@ -8,7 +9,7 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { client } from "../api/client";
-import { api, cookie, result, safeNext, viewer } from "../api/http.server";
+import { api, cookie, result, safeNext } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
 import { ColorSwatches } from "../components/color-swatches";
 import { AuthLayout } from "../components/auth-layout";
@@ -19,16 +20,36 @@ export async function loader({ request }: LoaderFunctionArgs) {
     throw redirect("/login");
   }
 
+  const backend = api(request);
   const [me, palette] = await Promise.all([
-    viewer(request),
-    result(api(request).GET("/api/v1/colors")),
+    backend.GET("/api/v1/me"),
+    result(backend.GET("/api/v1/colors")),
   ]);
+
+  if (me.response.status === 401) {
+    throw redirect("/login");
+  }
+
+  if (
+    me.error &&
+    (me.response.status !== 403 ||
+      me.error.error?.code !== "onboarding_required")
+  ) {
+    throw new Response(me.error.error?.message, { status: me.response.status });
+  }
+
+  let name = me.data?.name ?? "";
+  let provider = me.data?.provider;
+  if (me.error && "provider" in me.error) {
+    provider = me.error.provider;
+    name = me.error.suggested_name ?? "";
+  }
 
   return {
     next: safeNext(new URL(request.url).searchParams.get("next")),
     colors: palette.colors ?? [],
-    name: me?.name ?? "",
-    provider: me?.provider,
+    name,
+    provider,
   };
 }
 
@@ -65,14 +86,7 @@ export default function Onboarding() {
   const checking = valid && (checked !== handle || check.isFetching);
   const unavailable = valid && !checking && check.data?.available === false;
 
-  let providerName;
-  if (provider === "github") {
-    providerName = "GitHub";
-  } else if (provider === "google") {
-    providerName = "Google";
-  } else {
-    providerName = provider;
-  }
+  const providerName = providerLabel(provider);
 
   function renderHandleFeedback() {
     if (!handle || (!valid && checked !== handle)) {

@@ -73,6 +73,7 @@ createServer(async (req, res) => {
   const raw = bytes.toString("utf8");
   const signed = [
     "Bearer fixture-session",
+    "Bearer fixture-onboarding",
     "Bearer fixture-dark-session",
     "Bearer fixture-probation",
   ].includes(req.headers.authorization || "");
@@ -132,6 +133,24 @@ createServer(async (req, res) => {
   }
 
   if (path === "/api/v1/me") {
+    if (
+      req.method === "GET" &&
+      req.headers.authorization === "Bearer fixture-onboarding"
+    ) {
+      json(
+        {
+          error: {
+            code: "onboarding_required",
+            message: "Pick a handle first.",
+          },
+          provider: "apple",
+          suggested_name: "Amira Haddad",
+        },
+        403,
+      );
+      return;
+    }
+
     if (!signed) {
       json({ error: { code: "unauthorized", message: "Sign in first." } }, 401);
 
@@ -334,7 +353,7 @@ createServer(async (req, res) => {
             ],
           }
         : undefined,
-      step_id: "",
+      step_id: null,
       chunks: [
         {
           position: 1,
@@ -460,7 +479,9 @@ createServer(async (req, res) => {
               preview: draft.content.chunks[0]?.blocks
                 ?.find((block) => block.type === "text")
                 ?.md?.replaceAll("**", "")
-                .slice(0, 240),
+                .replace(/\s+/g, " ")
+                .trim()
+                .slice(0, 160),
               track: track.title,
               chunks: draft.content.chunks.length,
               updated_at: draft.updated_at || new Date().toISOString(),

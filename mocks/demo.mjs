@@ -66,7 +66,6 @@ export function createDemo({ person, author, track, post, drafts }) {
     slug: "inference",
     description:
       "Serving LLMs fast and cheap: batching, KV cache, quantization. Started September.",
-    cadence: "weekly",
     title: "Learning Inference Engineering",
     topics: [
       "Inference engineering",
@@ -885,6 +884,43 @@ export function createDemo({ person, author, track, post, drafts }) {
     );
     if (postMatch && posts.has(postMatch[1])) {
       const item = posts.get(postMatch[1]);
+      const restoring = method === "POST" && postMatch[2] === "restore";
+      const deleting = method === "DELETE" && !postMatch[2];
+
+      if (
+        (item.deleted && !restoring) ||
+        ((deleting || restoring) && (!signed || !item.own))
+      ) {
+        json({ error: { code: "not_found", message: "Kuki not found." } }, 404);
+        return true;
+      }
+
+      if (restoring) {
+        item.deleted = false;
+        res.writeHead(204);
+        res.end();
+        return true;
+      }
+
+      if (deleting) {
+        item.deleted = true;
+        const { id, slug, title } = item.track;
+        const total = [...posts.values()].filter(
+          (p) => !p.deleted && p.track.id === id,
+        ).length;
+        const excerpt = item.html
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .trim();
+        json({
+          id: item.id,
+          label: item.title || excerpt.slice(0, 60),
+          track: { id, slug, title, handle: item.author.handle },
+          total,
+        });
+        return true;
+      }
+
       if (method === "PUT" && !postMatch[2]) {
         if (!item.own) {
           json(
@@ -919,17 +955,11 @@ export function createDemo({ person, author, track, post, drafts }) {
         item.reactions.mine = method === "DELETE" ? null : body.kind;
       }
 
-      if (postMatch[2] === "restore") {
-        item.deleted = false;
-      }
-
-      if (method === "DELETE" && !postMatch[2]) {
-        item.deleted = true;
-      }
-
       json({
         ...item,
         own: signed && item.own,
+        image_urls: signed && item.own ? item.image_urls : undefined,
+        step_id: item.step_id || null,
         step_title: roadmaps
           .get(item.track.id)
           ?.steps.find((step) => step.id === item.step_id)?.title,

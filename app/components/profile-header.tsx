@@ -22,7 +22,7 @@ export function ProfileHeader({
   tab,
   children,
 }: {
-  profile: Schema<"Profile"> & { first_post_at?: string };
+  profile: Schema<"Profile">;
   tab?: "Tracks" | "Drafts" | "Saved";
   children?: ReactNode;
 }) {

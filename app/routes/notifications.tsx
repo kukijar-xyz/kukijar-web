@@ -37,7 +37,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
 
     return {
       ...data,
-      items: data.items?.map(({ post_html, ...item }: Notice) => ({
+      items: data.items?.map(({ post_html, ...item }) => ({
         ...item,
         excerpt: post_html
           ? DomUtils.innerText(parseDocument(post_html).children).trim()
@@ -47,7 +47,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
   });
 
 type Notice = Schema<"Notification"> & {
-  post_title?: string;
   excerpt?: string;
 };
 

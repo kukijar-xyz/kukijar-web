@@ -19,18 +19,9 @@ import { Dialog } from "radix-ui";
 import { useState } from "react";
 import { Link, useRevalidator } from "react-router";
 import { client } from "../api/client";
-import type { Schema } from "../api/types";
+import type { Schema, TrackInfo } from "../api/types";
 import { FollowButton } from "./follow-button";
 import { TabLink, Avatar, Status } from "./ui";
-
-type TrackInfo = {
-  track?: Schema<"TrackDetail">;
-  owner?: Schema<"Person">;
-  following?: boolean;
-  followers?: number | null;
-  is_owner?: boolean;
-  club?: { title: string; slug: string; cover_url?: string | null };
-};
 
 export function TrackHeader({
   detail,

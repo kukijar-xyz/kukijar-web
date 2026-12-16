@@ -1,3 +1,4 @@
+import { providerLabel } from "../components/providers";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft, Lock, Upload } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -31,7 +32,7 @@ import { ColorSwatches } from "../components/color-swatches";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => ({
-    me: (await requireViewer(request)) as Me,
+    me: await requireViewer(request),
     colors: await result(api(request).GET("/api/v1/colors")),
   }));
 
@@ -447,9 +448,7 @@ export default function Settings() {
         </div>
       </Card>
       <Row className="settings-signout">
-        <Text>
-          Signed in with {me.provider === "github" ? "GitHub" : "Google"}
-        </Text>
+        <Text>Signed in with {providerLabel(me.provider)}</Text>
         <Form method="post" action="/logout" pending="Signing out…">
           <Button type="submit">Sign out</Button>
         </Form>
