@@ -29,10 +29,15 @@ export function ChapterFields({
 
   function row(chapter: ChapterInput, index: number) {
     return (
-      <div className="chapter-field">
-        {chapter.open && <LockKeyhole size={13} />}
-        <span>{index + 1}</span>
+      <div className="chapter-field grid min-h-[53px] grid-cols-[18px_minmax(0,1fr)_auto] items-center gap-x-2 gap-y-0.5 py-1 pl-6.5 text-caption text-secondary desktop:flex desktop:min-h-11 desktop:gap-3 desktop:py-0 desktop:pl-9 desktop:has-[>svg]:pr-3 desktop:has-[button]:gap-1.25">
+        {chapter.open && (
+          <LockKeyhole className="absolute left-1 desktop:left-2.5" size={13} />
+        )}
+        <span className="w-4.5 max-desktop:row-start-1 max-desktop:row-end-3">
+          {index + 1}
+        </span>
         <input
+          className="min-w-0 flex-1 text-label leading-ui font-medium text-content max-desktop:px-1.5"
           aria-label={"Chapter " + (index + 1)}
           name="chapters"
           placeholder="Chapter title"
@@ -53,12 +58,13 @@ export function ChapterFields({
           }
         />
         {start && pace && (
-          <small>
+          <small className="text-muted max-desktop:col-start-2 max-desktop:px-1.5 desktop:min-w-24.5 desktop:justify-end">
             {chapter.open ? "Open" : "Opens " + dayOfRead(start, index * pace)}
           </small>
         )}
         {!chapter.open && (
           <Button
+            className="w-8 min-h-9 max-desktop:col-start-3 max-desktop:row-start-1 max-desktop:row-end-3"
             size="icon"
             variant="ghost"
             type="button"
@@ -88,10 +94,11 @@ export function ChapterFields({
       >
         {(c, i) => row(c, i + locked.length)}
       </SortableList>
-      <footer>
+      <footer className="flex min-h-12 items-center justify-between gap-2">
         <Button
           type="button"
           variant="ghost"
+          className="px-1.5 text-content"
           disabled={chapters.length >= 40}
           onClick={() => {
             setChapters([
@@ -104,7 +111,7 @@ export function ChapterFields({
           <Plus size={15} />
           Add chapter
         </Button>
-        <small>
+        <small className="text-caption text-muted max-desktop:text-xs max-desktop:leading-[inherit]">
           {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"} ·
           up to 40
         </small>

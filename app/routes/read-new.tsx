@@ -120,9 +120,14 @@ export default function NewRead() {
 
       return (
         lookup.data && (
-          <p role="status" className="book-found">
-            <Check size={15} aria-hidden /> Found on Open Library. Check the
-            details and fill in any missing fields.
+          <p role="status" className="book-found flex gap-1.5">
+            <Check
+              className="mt-0.5 flex-none text-success"
+              size={15}
+              aria-hidden
+            />{" "}
+            Found on Open Library. Check the details and fill in any missing
+            fields.
           </p>
         )
       );
@@ -130,15 +135,16 @@ export default function NewRead() {
 
     return (
       <>
-        <p className="can-host">
-          <Check size={15} />
+        <p className="flex gap-2 text-caption text-success">
+          <Check className="mt-0.5 flex-none" size={15} />
           You can host. Up to {host.cap} members, you included.
         </p>
-        <section>
+        <section className="grid grid-cols-1 gap-4 desktop:gap-4.5 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card desktop:px-6 desktop:pt-5 desktop:pb-4">
           <div>
             <label htmlFor="isbn">ISBN</label>
-            <div className="isbn">
+            <div className="mt-1.5 flex items-center gap-2">
               <Input
+                className="min-w-0"
                 id="isbn"
                 name="isbn"
                 value={isbn}
@@ -155,6 +161,7 @@ export default function NewRead() {
               />
               <Button
                 type="button"
+                className="min-h-12 flex-none border-ink text-ink desktop:min-h-11"
                 disabled={!number || lookup.isFetching}
                 onClick={findBook}
               >
@@ -163,7 +170,7 @@ export default function NewRead() {
             </div>
             {renderLookupResult()}
           </div>
-          <div className="book-upload">
+          <div className="book-upload flex items-center gap-3.5">
             <BookCover book={{ title, cover_url: image }} />
             <div>
               <strong>Cover</strong>
@@ -178,7 +185,10 @@ export default function NewRead() {
                   Choose a cover up to 5 MB.
                 </ErrorToast>
               )}
-              <label htmlFor="cover">
+              <label
+                className="mt-2 inline-flex min-h-11 cursor-pointer items-center rounded-input border border-line-strong bg-card px-3.5 py-2 desktop:inline-block desktop:min-h-0 desktop:border-line desktop:bg-transparent"
+                htmlFor="cover"
+              >
                 {cover ? "Change cover" : "Upload a cover"}
               </label>
               <input
@@ -222,7 +232,7 @@ export default function NewRead() {
             />
           </Field>
           <div>
-            <h2>Chapters</h2>
+            <h2 className="mb-1.5">Chapters</h2>
             <ChapterFields chapters={chapters} setChapters={setChapters} />
             <p>
               Titles only, in the book’s order. Each member’s track gets these
@@ -230,7 +240,7 @@ export default function NewRead() {
               add or move one before it opens.
             </p>
           </div>
-          <div className="book-pace">
+          <div className="grid grid-cols-1 gap-3 desktop:grid-cols-2">
             <Field id="start" label="Starts">
               <Input
                 id="start"
@@ -241,10 +251,13 @@ export default function NewRead() {
                 onChange={(e) => setStart(e.target.value)}
               />
             </Field>
-            <fieldset>
-              <legend>Pace</legend>
+            <fieldset className="flex min-w-0 gap-2">
+              <legend className="mb-1.5">Pace</legend>
               {[7, 14].map((days) => (
-                <label key={days}>
+                <label
+                  className="grid h-11 flex-1 cursor-pointer place-items-center rounded-input border border-line-strong has-checked:border-ink has-checked:bg-subtle has-checked:inset-ring has-checked:inset-ring-ink max-desktop:text-label!"
+                  key={days}
+                >
                   <input
                     className="sr-only"
                     type="radio"
@@ -258,7 +271,7 @@ export default function NewRead() {
               ))}
             </fieldset>
             {start && (
-              <p>
+              <p className="col-span-full">
                 One chapter every {pace === 7 ? "week" : "2 weeks"}. Chapter 1
                 opens {dayOfRead(start, 0)}
                 {count > 1 &&
@@ -282,7 +295,8 @@ export default function NewRead() {
               />
             </Field>
             <p>
-              <span>{question.length} / 200</span>Only you see the answers.
+              <span className="float-right">{question.length} / 200</span>Only
+              you see the answers.
             </p>
           </div>
           <Topics
@@ -298,7 +312,7 @@ export default function NewRead() {
           >
             <Input id="track" name="track_name" required maxLength={80} />
           </Field>
-          <footer className="chapter-buttons">
+          <footer className="chapter-buttons max-desktop:hidden!">
             <LinkButton to="/reads">Cancel</LinkButton>
             <Button variant="primary" type="submit">
               Start the read
@@ -323,21 +337,31 @@ export default function NewRead() {
       }}
       onSuccess={({ data }) => navigate("/reads/" + data!.slug)}
     >
-      <header>
-        <Link to="/reads" aria-label="Cancel">
+      <header className="max-desktop:sticky max-desktop:top-0 max-desktop:z-2 max-desktop:-mx-4 max-desktop:mb-2 max-desktop:flex max-desktop:min-h-16.25 max-desktop:items-center max-desktop:gap-1 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-2 max-desktop:py-2.5">
+        <Link
+          className="flex size-11 items-center justify-center desktop:hidden"
+          to="/reads"
+          aria-label="Cancel"
+        >
           <X size={20} />
         </Link>
-        <h1>Start a read</h1>
+        <h1 className="text-base leading-ui font-semibold tracking-tight desktop:text-title desktop:font-bold desktop:text-ink">
+          Start a read
+        </h1>
         {host.may_host && (
-          <Button variant="primary" type="submit">
+          <Button
+            className="ml-auto min-h-9 desktop:hidden"
+            variant="primary"
+            type="submit"
+          >
             Start
           </Button>
         )}
       </header>
-      <p>
-        <span>Pick a book and a pace. </span>People ask to join and you approve
-        them. Each member gets a track with the chapters as its roadmap and
-        posts kukis chapter by chapter.
+      <p className="-mt-2.5 text-body">
+        <span className="max-desktop:hidden">Pick a book and a pace. </span>
+        People ask to join and you approve them. Each member gets a track with
+        the chapters as its roadmap and posts kukis chapter by chapter.
       </p>
       {renderForm()}
     </ApiForm>

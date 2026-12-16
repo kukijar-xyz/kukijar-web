@@ -1,205 +1,31 @@
-.new-read > fieldset,
-.new-read section {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1fr);
-  font: 400 15px/1.5 var(--sans);
-}
-.new-read h1 {
-  color: var(--ink);
-  font: 700 28px var(--sans);
-  letter-spacing: -0.025em;
-}
-.new-read header a,
-.new-read header button {
-  display: none;
-}
-.new-read header + p {
-  margin-top: -10px;
-  color: var(--text-body);
-}
-.new-read .can-host {
-  display: flex;
-  gap: 8px;
-  color: var(--success-text);
-  font-size: 13px;
-}
-.can-host svg {
-  flex: none;
-  margin-top: 2px;
-}
-.new-read section {
-  background: var(--bg-card);
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  padding: 20px 24px 16px;
-  gap: 18px;
+.new-read > fieldset {
+  @apply grid grid-cols-1 gap-4 text-sm leading-normal font-normal max-desktop:px-1 desktop:text-label;
 }
 .new-read :is(label, legend, strong, h2) {
-  font: 600 14px/1.4 var(--sans);
+  @apply text-sm leading-help font-semibold;
 }
 .new-read section p {
-  font: 400 13px/1.45 var(--sans);
-  color: var(--text-muted);
-  margin-top: 6px;
+  @apply mt-1.5 text-caption leading-copy font-normal text-muted;
 }
 .new-read section .book-found {
-  display: flex;
-  gap: 6px;
-  color: var(--text-body);
-}
-.book-found svg {
-  color: var(--success-text);
-  flex: none;
-  margin-top: 2px;
-}
-.new-read section p span {
-  float: right;
-}
-.isbn,
-.book-upload {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 6px;
-}
-.isbn input {
-  min-width: 0;
-}
-.isbn button {
-  color: var(--ink);
-  min-height: 44px;
-  flex: none;
-  border-color: var(--ink);
-  padding-inline: 16px;
-}
-.book-upload {
-  gap: 14px;
-  margin: 0;
+  @apply text-body;
 }
 .book-upload .read-cover {
-  width: 72px;
-  height: 96px;
-  flex: none;
-}
-.book-upload label {
-  cursor: pointer;
-  display: inline-block;
-  margin-top: 8px;
-  padding: 8px 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-}
-.new-read h2,
-.book-pace legend {
-  margin-bottom: 6px;
-}
-.book-pace {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-.book-pace fieldset {
-  display: flex;
-  gap: 8px;
-  min-width: 0;
-}
-.book-pace fieldset label {
-  display: grid;
-  place-items: center;
-  flex: 1;
-  border-radius: 10px;
-  height: 44px;
-  border: 1px solid var(--border-strong);
-  font-size: 14px;
-  cursor: pointer;
-}
-.book-pace label:has(:checked) {
-  background: var(--bg-subtle);
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 1px var(--ink);
-}
-.book-pace p {
-  grid-column: 1/-1;
+  @apply h-22 w-16 flex-none desktop:h-24 desktop:w-18;
 }
 @variant max-desktop {
-  body:has(.new-read) .mobile-header,
-  .new-read .chapter-buttons,
-  .new-read header + p span {
+  body:has(.new-read) .mobile-header {
     display: none;
   }
   .app-shell > main:has(.new-read) {
     padding-top: 0;
   }
-  .new-read header {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 65px;
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--border);
-    margin: 0 -16px 8px;
-    position: sticky;
-    top: 0;
-    background: var(--bg-subtle);
-    z-index: 2;
-  }
-  .new-read header a,
-  .new-read header button {
-    display: flex;
-  }
-  .new-read header button {
-    margin-left: auto;
-    min-height: 36px;
-  }
-  .book-pace fieldset label {
-    font-size: 15px;
-  }
-  .new-read h1 {
-    font: 600 16px var(--sans);
-    color: var(--text);
-  }
-  .new-read section {
-    font-size: 14px;
-    background: none;
-    border: none;
-    padding: 0;
-    gap: 16px;
-  }
-  .new-read > fieldset {
-    padding: 0 4px;
-    font-size: 14px;
-  }
-  .new-read header a {
-    width: 44px;
-    height: 44px;
-    align-items: center;
-    justify-content: center;
-  }
-  .isbn button {
-    min-height: 48px;
-  }
-  .book-upload label {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    border-color: var(--border-strong);
-    background: var(--bg-card);
-  }
-
   .new-read
     section
     input:not(.chapter-field input, .track-topics input, .sr-only) {
-    min-height: 48px;
+    @apply min-h-12;
   }
   .new-read .track-topics > div {
-    background: var(--bg-card);
-  }
-  .book-upload .read-cover {
-    width: 64px;
-    height: 88px;
-  }
-  .book-pace {
-    grid-template-columns: minmax(0, 1fr);
+    @apply bg-card;
   }
 }
