@@ -10,10 +10,11 @@ concurrency:
 
 jobs:
   check:
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
     uses: ./.github/workflows/ci.yml
 
   deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 30
