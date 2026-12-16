@@ -580,6 +580,33 @@ export function createDemo({ person, author, track, post, drafts }) {
     };
   }
 
+  const memberBook = {
+    slug: "the-art-of-doing-science",
+    title: "The Art of Doing Science and Engineering",
+    authors: "Richard Hamming",
+    host: author,
+    starts_on: offsetDate(ago(0), -7),
+    pace_days: 7,
+    current: 2,
+    members: 4,
+    cap: 8,
+    state: "member",
+    track: {
+      id: ulid(),
+      slug: "science-notes",
+      title: "Science notes",
+      status: "active",
+      topics: ["Science"],
+    },
+  };
+  tracks.push(memberBook.track);
+  schedule(memberBook, [
+    { title: "Orientation" },
+    { title: "Foundations of the Digital Revolution" },
+    { title: "History of Computers" },
+  ]);
+  reads.push(memberBook);
+
   const invites = [
     {
       code: "sample",
@@ -598,6 +625,11 @@ export function createDemo({ person, author, track, post, drafts }) {
     { code: "old", state: "expired", created_at: "2026-10-02T12:00:00Z" },
   ];
   const images = new Map();
+  let avatarId;
+  const handleTaken = (handle) =>
+    handle === person.handle ||
+    otherTracks.some((t) => t.owner.handle === handle);
+
   const imageUrls = (chunks) =>
     Object.fromEntries(
       chunks
@@ -706,6 +738,18 @@ export function createDemo({ person, author, track, post, drafts }) {
       },
     };
   }
+  function publicPost(item) {
+    return {
+      ...item,
+      own: false,
+      saved: false,
+      saved_at: undefined,
+      image_urls: undefined,
+      reactions: { ...item.reactions, mine: null },
+      chunks: item.chunks?.map(({ position, html }) => ({ position, html })),
+    };
+  }
+
   let notificationSettings = {
     reactions: true,
     follows: true,
@@ -739,14 +783,75 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
 
-    if (path === "/api/v1/images" && method === "POST" && signed) {
+    const privatePage =
+      ["/api/v1/feed", "/api/v1/invites", "/api/v1/notifications"].includes(
+        path,
+      ) || /^\/api\/v1\/(me|drafts)(\/|$)/.test(path);
+    if (!signed && (method !== "GET" || privatePage)) {
+      json({ error: { code: "unauthorized", message: "Sign in first." } }, 401);
+      return true;
+    }
+
+    if (path === "/api/v1/me" && (method === "PATCH" || method === "POST")) {
+      if (body.display_name !== undefined && !body.display_name.trim()) {
+        json(
+          { error: { field: "display_name", message: "Enter your name." } },
+          422,
+        );
+        return true;
+      }
+      if (method === "POST") {
+        if (
+          !/^[a-z0-9_]{3,20}$/.test(body.handle || "") ||
+          handleTaken(body.handle)
+        ) {
+          json(
+            { error: { field: "handle", message: "Choose another handle." } },
+            422,
+          );
+          return true;
+        }
+        person.handle = body.handle;
+      }
+      if (body.display_name !== undefined) {
+        person.name = body.display_name;
+      }
+      if (body.bio !== undefined) {
+        person.bio = body.bio;
+      }
+      if (body.color !== undefined) {
+        person.color = body.color;
+      }
+
+      // The fixture server returns the complete viewer, including theme and standing.
+      return false;
+    }
+
+    if (path === "/api/v1/me/avatar" && method === "DELETE") {
+      images.delete(avatarId);
+      person.photo_url = null;
+      res.writeHead(204);
+      res.end();
+      return true;
+    }
+
+    const avatar = path === "/api/v1/me/avatar" && method === "PUT";
+    if (avatar || (path === "/api/v1/images" && method === "POST")) {
       const form = await new Request("http://127.0.0.1/upload", {
         method: "POST",
         headers: { "content-type": req.headers["content-type"] },
         body: bytes,
       }).formData();
-      const file = form.get("image");
-      if (!file || typeof file === "string") {
+      const file = form.get(avatar ? "photo" : "image");
+      if (
+        !file ||
+        typeof file === "string" ||
+        !file.size ||
+        file.size > 5 * 1024 * 1024 ||
+        !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(
+          file.type,
+        )
+      ) {
         json({ error: { message: "Choose a picture." } }, 422);
 
         return true;
@@ -757,13 +862,24 @@ export function createDemo({ person, author, track, post, drafts }) {
         type: file.type,
         bytes: Buffer.from(await file.arrayBuffer()),
       });
-      json({ id, url: `/media/demo/${id}` }, 201);
+      if (avatar) {
+        images.delete(avatarId);
+        avatarId = id;
+        person.photo_url = "/media/demo/" + id;
+        json({ photo_url: person.photo_url });
+      } else {
+        json({ id, url: `/media/demo/${id}` }, 201);
+      }
 
       return true;
     }
 
-    if (method !== "GET" && !signed) {
-      return false;
+    function visiblePosts() {
+      const items = [...posts.values()].filter((item) => !item.deleted);
+      if (signed) {
+        return items;
+      }
+      return items.map(publicPost);
     }
 
     const following = otherTracks.filter((t) => followed.has(t.id));
@@ -843,10 +959,8 @@ export function createDemo({ person, author, track, post, drafts }) {
           track: topic,
           owner: topic.owner,
           is_owner: false,
-          following: followed.has(topic.id),
-          items: [...posts.values()].filter(
-            (p) => p.track.id === topic.id && !p.deleted,
-          ),
+          following: signed && followed.has(topic.id),
+          items: visiblePosts().filter((p) => p.track.id === topic.id),
         });
 
         return true;
@@ -858,10 +972,31 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
 
-    if (path === "/api/v1/users/ada") {
+    if (path === "/api/v1/drafts" && method === "GET") {
+      json({
+        drafts: [...drafts.values()]
+          .filter((draft) => draft.status === "editing")
+          .map((draft) => ({
+            id: draft.id,
+            title: draft.content.title,
+            preview: draft.content.chunks[0]?.blocks
+              ?.find((block) => block.type === "text")
+              ?.md?.replaceAll("**", "")
+              .replace(/\s+/g, " ")
+              .trim()
+              .slice(0, 160),
+            track: tracks.find((t) => t.id === draft.track_id)?.title,
+            chunks: draft.content.chunks.length,
+            updated_at: draft.updated_at || new Date().toISOString(),
+          })),
+      });
+      return true;
+    }
+
+    if (path === "/api/v1/users/" + person.handle) {
       json({
         ...person,
-        bio: person.bio || "Learning in public.",
+        bio: person.bio ?? "Learning in public.",
         is_me: signed,
         invited_by: orkan,
         first_post_at: post.created_at,
@@ -876,12 +1011,8 @@ export function createDemo({ person, author, track, post, drafts }) {
       ["/api/v1/feed", "/api/v1/feed/public", "/api/v1/me/saved"].includes(path)
     ) {
       const filter = url.searchParams.get("track");
-      const items = [...posts.values()]
+      const items = visiblePosts()
         .filter((p) => {
-          if (p.deleted) {
-            return false;
-          }
-
           if (path === "/api/v1/me/saved") {
             return p.saved;
           }
@@ -905,7 +1036,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         });
       json({
         items,
-        following,
+        following: signed ? following : [],
         prompts:
           showPrompt && !filter && path === "/api/v1/feed"
             ? [{ track: cuda, owner: orkan }]
@@ -941,9 +1072,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (deleting) {
         item.deleted = true;
         const { id, slug, title } = item.track;
-        const total = [...posts.values()].filter(
-          (p) => !p.deleted && p.track.id === id,
-        ).length;
+        const total = visiblePosts().filter((p) => p.track.id === id).length;
         const excerpt = item.html
           .replace(/<[^>]+>/g, " ")
           .replace(/\s+/g, " ")
@@ -992,7 +1121,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       }
 
       json({
-        ...item,
+        ...(signed ? item : publicPost(item)),
         own: signed && item.own,
         image_urls: signed && item.own ? item.image_urls : undefined,
         step_id: item.step_id || null,
@@ -1009,7 +1138,7 @@ export function createDemo({ person, author, track, post, drafts }) {
             : undefined,
         slop_reasons:
           signed && item.own && item.folded ? reasons.get(item.id) : undefined,
-        following: followed.has(item.track.id),
+        following: signed && followed.has(item.track.id),
       });
 
       return true;
@@ -1027,6 +1156,23 @@ export function createDemo({ person, author, track, post, drafts }) {
           410,
         );
 
+        return true;
+      }
+
+      if (draft?.status === "posted" && method !== "GET") {
+        if (draftMatch[2] === "post") {
+          json({ id: draft.post_id });
+        } else {
+          json(
+            {
+              error: {
+                code: "conflict",
+                message: "This draft has already been posted.",
+              },
+            },
+            409,
+          );
+        }
         return true;
       }
 
@@ -1060,7 +1206,15 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
 
-      if (signed && method === "GET" && draft?.status === "editing") {
+      if (draft?.status === "trashed") {
+        json(
+          { error: { code: "gone", message: "Draft is in the trash." } },
+          410,
+        );
+        return true;
+      }
+
+      if (method === "GET" && draft?.status === "editing") {
         json({ ...draft, image_urls: imageUrls(draft.content.chunks) });
 
         return true;
@@ -1180,6 +1334,19 @@ export function createDemo({ person, author, track, post, drafts }) {
 
       if (trackMatch[2] === "roadmap") {
         if (method === "PUT") {
+          if (body.version !== (plan?.version ?? 0)) {
+            json(
+              {
+                error: {
+                  code: "conflict",
+                  message: "The roadmap changed. Reload it and try again.",
+                },
+              },
+              409,
+            );
+            return true;
+          }
+
           const steps = body.steps.map((step, i) => {
             const original = plan?.steps.find((s) => s.id === step.id);
 
@@ -1189,9 +1356,9 @@ export function createDemo({ person, author, track, post, drafts }) {
               id: step.id || ulid(),
               position: i + 1,
               body_html:
-                original?.body_md === step.body_md
+                original && original.body_md === step.body_md
                   ? original.body_html
-                  : "<p>" + escape(step.body_md) + "</p>",
+                  : markdown.parse(step.body_md || "").trim(),
             };
           });
           roadmaps.set(trackMatch[1], {
@@ -1260,9 +1427,8 @@ export function createDemo({ person, author, track, post, drafts }) {
         ...plan,
         steps: plan.steps.map((step) => ({
           ...step,
-          kukis: [...posts.values()].filter(
-            (p) =>
-              !p.deleted && p.track.id === item.id && p.step_id === step.id,
+          kukis: visiblePosts().filter(
+            (p) => p.track.id === item.id && p.step_id === step.id,
           ),
         })),
       });
@@ -1270,7 +1436,10 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
 
-    if (/^\/api\/v1\/users\/ada\/tracks\/[^/]+$/.test(path)) {
+    if (
+      path.startsWith("/api/v1/users/" + person.handle + "/tracks/") &&
+      !roadmapPath
+    ) {
       const item = tracks.find((t) => t.slug === path.split("/").pop());
       if (item) {
         const book = reads.find((r) => r.track?.id === item.id);
@@ -1285,8 +1454,8 @@ export function createDemo({ person, author, track, post, drafts }) {
           is_owner: signed,
           followers: signed ? 2 : null,
           following: false,
-          items: [...posts.values()]
-            .filter((p) => !p.deleted && p.track.id === item.id)
+          items: visiblePosts()
+            .filter((p) => p.track.id === item.id)
             .map((p) => ({
               ...p,
               chapter: book?.chapter_list.find((c) => c.id === p.step_id),
@@ -1396,7 +1565,24 @@ export function createDemo({ person, author, track, post, drafts }) {
 
       const host = signed && book.state === "host";
       if (method !== "GET") {
-        if (
+        if (section === "leave" && method === "POST") {
+          if (book.state !== "member") {
+            json(
+              { error: { message: "Only a member can leave this read." } },
+              403,
+            );
+            return true;
+          }
+
+          book.state = "none";
+          book.members--;
+          const plan = roadmaps.get(book.track.id);
+          plan.club = false;
+          for (const step of plan.steps) {
+            step.open = true;
+          }
+          book.track = null;
+        } else if (
           section === "requests" &&
           !id &&
           book.state === "none" &&
@@ -1457,8 +1643,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         }
       }
 
-      const itemsFor = (c) =>
-        [...posts.values()].filter((p) => !p.deleted && p.step_id === c.id);
+      const itemsFor = (c) => visiblePosts().filter((p) => p.step_id === c.id);
       const chapter_list = book.chapter_list.map((c) => {
         const items = itemsFor(c);
 
@@ -1468,11 +1653,12 @@ export function createDemo({ person, author, track, post, drafts }) {
           readers: new Set(items.map((p) => p.author?.handle)).size,
         };
       });
+      const member = signed && book.state === "member";
       const info = {
         ...summary(book, signed),
         question: book.question,
         chapter_list,
-        track: host ? book.track : null,
+        track: host || member ? book.track : null,
       };
       if (section === "chapters" && id) {
         const chapter = chapter_list[Number(id) - 1];
@@ -1488,7 +1674,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           prev_chapter: chapter_list[chapter.n - 2],
           next_chapter: chapter_list[chapter.n],
           items: itemsFor(chapter),
-          step_id: host && chapter.open ? chapter.id : "",
+          step_id: (host || member) && chapter.open ? chapter.id : "",
         });
       } else {
         json(
@@ -1676,7 +1862,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         measure,
         records,
         cuda,
-        ...tracks.map((t) => ({ ...t, owner: person, mine: true })),
+        ...tracks.map((t) => ({ ...t, owner: person, mine: signed })),
       ];
       const people = new Map(catalog.map((t) => [t.owner.handle, t.owner]));
       const results = {
@@ -1685,7 +1871,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           .map((t) => ({
             ...t,
             posts: t.posts ?? 0,
-            following: followed.has(t.id),
+            following: signed && followed.has(t.id),
           })),
         people: [...people.values()]
           .filter((p) => matches(p.name, p.handle, p.bio))
@@ -1694,8 +1880,8 @@ export function createDemo({ person, author, track, post, drafts }) {
             tracks: catalog.filter((t) => t.owner.handle === p.handle).length,
           })),
         topics: topics.filter((t) => matches(t.name)),
-        kukis: [...posts.values()]
-          .filter((p) => !p.deleted && matches(p.title, p.track.title, p.html))
+        kukis: visiblePosts()
+          .filter((p) => matches(p.title, p.track.title, p.html))
           .map((p) => ({ ...p, position: 1 })),
         suggest: topics,
       };
@@ -1715,7 +1901,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     if (path.startsWith("/api/v1/handles/")) {
       const handle = path.split("/").pop();
       json(
-        ["ada", "amira", "tom"].includes(handle)
+        handleTaken(handle)
           ? {
               available: false,
               message: "@" + handle + " is taken. Try @" + handle + "_reads.",

@@ -44,4 +44,4 @@ MOCK_DELAY_MS=1500 npm run dev:mock
 MOCK_FAIL_WRITES=1 npm run dev:mock
 ```
 
-Ctrl+C stops both servers. These fixtures support UI development, not real Go integration. Some less-used mutations are not implemented yet, and mock publishing currently renders escaped plain text rather than reproducing the Go Markdown renderer. The same base fixture server also powers browser tests; local demo state is in `mocks/demo.mjs`.
+Ctrl+C stops both servers. These fixtures support UI development, not real Go integration. The demo renders Markdown, formulas, quotes and pictures. The Go renderer can differ. Try ISBN `9781603580557` for a local book lookup. Visit `/reads/the-art-of-doing-science` to try leaving a club as a member. Your notes track stays in your profile. The same base fixture server also powers browser tests; local demo state is in `mocks/demo.mjs`.

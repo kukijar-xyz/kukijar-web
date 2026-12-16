@@ -11,7 +11,8 @@ function demo() {
 
   return {
     drafts,
-    call: async (method: string, path: string, body = {}) => {
+    handler,
+    call: async (method: string, path: string, body = {}, signed = true) => {
       let response:
         { body: Record<string, unknown>; status: number } | undefined;
       const handled = await handler({
@@ -19,7 +20,7 @@ function demo() {
         path,
         url: new URL(path, "http://localhost"),
         raw: JSON.stringify(body),
-        signed: true,
+        signed,
         json: (body: Record<string, unknown>, status = 200) => {
           response = { body, status };
         },
@@ -146,6 +147,120 @@ describe("local demo state", () => {
     expect(chunk.html).toContain('<li><a href="https://example.com">Read</a>');
     expect(chunk.html).toContain('<p class="source">— A &amp; B</p>');
     expect(chunk.html).not.toMatch(/<img|javascript:/);
+  });
+
+  it("keeps profile changes and an intentionally empty bio", async () => {
+    const { call } = demo();
+    await call("PATCH", "/api/v1/me", {
+      display_name: "Ada Byron",
+      bio: "",
+      color: "teal",
+    });
+    expect((await call("GET", "/api/v1/users/ada")).body).toMatchObject({
+      name: "Ada Byron",
+      bio: "",
+      color: "teal",
+    });
+    expect((await call("GET", "/api/v1/handles/orkan")).body).toMatchObject({
+      available: false,
+    });
+  });
+
+  it("does not expose saved posts, author tools or drafts to guests", async () => {
+    const { call } = demo();
+    await call("PUT", "/api/v1/posts/post-1/save");
+    for (const path of [
+      "/api/v1/me/saved",
+      "/api/v1/drafts",
+      "/api/v1/notifications",
+    ]) {
+      expect((await call("GET", path, {}, false)).status).toBe(401);
+    }
+    const post = await call("GET", "/api/v1/posts/post-1", {}, false);
+    expect(post.body).toMatchObject({
+      saved: false,
+      own: false,
+      following: false,
+    });
+    expect(post.body!.chunks).toEqual([
+      { position: 1, html: "<p>Example</p>" },
+    ]);
+  });
+
+  it("keeps the member track and protects host membership when leaving", async () => {
+    const { call } = demo();
+    const club = "/api/v1/reads/the-art-of-doing-science";
+    expect((await call("GET", club)).body!.state).toBe("member");
+    expect((await call("POST", club + "/leave")).body!.state).toBe("none");
+    expect(
+      (await call("GET", "/api/v1/users/ada/tracks/science-notes")).body!.club,
+    ).toBeFalsy();
+    expect(
+      (await call("POST", "/api/v1/reads/thinking-in-systems/leave")).status,
+    ).toBe(403);
+  });
+
+  it("returns the existing kuki on a repeated publish and prevents stale saves", async () => {
+    const { call, drafts } = demo();
+    const [id, draft] = [...drafts.entries()][0];
+    const path = "/api/v1/drafts/" + id;
+    const first = await call("POST", path + "/post", {
+      revision: draft.revision,
+    });
+    const second = await call("POST", path + "/post", {
+      revision: draft.revision,
+    });
+    expect(second.body!.id).toBe(first.body!.id);
+    expect(
+      (await call("PUT", path, { base_revision: draft.revision })).status,
+    ).toBe(409);
+  });
+
+  it("keeps rendered roadmap notes and rejects an outdated edit", async () => {
+    const { call } = demo();
+    const path = "/api/v1/tracks/track-1/roadmap";
+    const edit = {
+      version: 1,
+      steps: [{ title: "First", body_md: "**Check**" }],
+    };
+    expect((await call("PUT", path, edit)).body!.steps).toMatchObject([
+      { body_html: "<p><strong>Check</strong></p>" },
+    ]);
+    expect((await call("PUT", path, edit)).status).toBe(409);
+  });
+
+  it("shows uploaded photos on the profile and clears them when removed", async () => {
+    const { handler, call } = demo();
+    const form = new FormData();
+    form.set(
+      "photo",
+      new Blob(["picture"], { type: "image/png" }),
+      "photo.png",
+    );
+    const upload = new Request("http://localhost/api/v1/me/avatar", {
+      method: "PUT",
+      body: form,
+    });
+    const request = {
+      path: "/api/v1/me/avatar",
+      signed: true,
+      req: { method: "PUT", headers: Object.fromEntries(upload.headers) },
+      bytes: await upload.arrayBuffer(),
+      json: () => {},
+    };
+    await handler(request);
+    expect((await call("GET", "/api/v1/users/ada")).body!.photo_url).toMatch(
+      /^\/media\/demo\//,
+    );
+    await handler({
+      ...request,
+      req: { method: "DELETE" },
+      res: {
+        writeHead: (status: number) => expect(status).toBe(204),
+        end: () => {},
+      },
+    });
+    expect((await call("GET", "/api/v1/users/ada")).body!.photo_url).toBeNull();
   });
 
   it("retains a tombstone for discarded drafts", async () => {

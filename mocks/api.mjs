@@ -62,7 +62,7 @@ const handleDemo = createDemo({
   drafts: demo ? drafts : new Map(),
 });
 
-createServer(async (req, res) => {
+async function handleRequest(req, res) {
   const u = new URL(req.url, "http://127.0.0.1:9198");
   const path = u.pathname;
   const parts = [];
@@ -87,7 +87,7 @@ createServer(async (req, res) => {
     return;
   }
 
-  if (path === "/__requests") {
+  if (!demo && path === "/__requests") {
     json(seen);
 
     return;
@@ -117,13 +117,15 @@ createServer(async (req, res) => {
     }
   }
 
-  seen.push({
-    path,
-    method: req.method,
-    timezone: req.headers["x-timezone"],
-    authorization: req.headers.authorization,
-    body: raw,
-  });
+  if (!demo) {
+    seen.push({
+      path,
+      method: req.method,
+      timezone: req.headers["x-timezone"],
+      authorization: req.headers.authorization,
+      body: raw,
+    });
+  }
   if (
     (demo ||
       (signed && req.method === "GET" && path.startsWith("/api/v1/reads/"))) &&
@@ -160,14 +162,11 @@ createServer(async (req, res) => {
     if (req.method === "PATCH") {
       const body = JSON.parse(raw || "{}");
       theme = body.theme || theme;
-      if (demo) {
-        Object.assign(person, body);
-      }
     }
 
     json({
       ...person,
-      bio: person.bio || "Learning in public.",
+      bio: person.bio ?? "Learning in public.",
       theme:
         req.headers.authorization === "Bearer fixture-dark-session"
           ? "dark"
@@ -469,25 +468,7 @@ createServer(async (req, res) => {
   }
 
   if (path === "/api/v1/drafts") {
-    json({
-      drafts: demo
-        ? [...drafts.values()]
-            .filter((draft) => draft.status === "editing")
-            .map((draft) => ({
-              id: draft.id,
-              title: draft.content.title,
-              preview: draft.content.chunks[0]?.blocks
-                ?.find((block) => block.type === "text")
-                ?.md?.replaceAll("**", "")
-                .replace(/\s+/g, " ")
-                .trim()
-                .slice(0, 160),
-              track: track.title,
-              chunks: draft.content.chunks.length,
-              updated_at: draft.updated_at || new Date().toISOString(),
-            }))
-        : [],
-    });
+    json({ drafts: [] });
 
     return;
   }
@@ -567,4 +548,25 @@ createServer(async (req, res) => {
   }
 
   json({ error: { code: "not_found", message: "Not found." } }, 404);
+}
+
+createServer((req, res) => {
+  handleRequest(req, res).catch((error) => {
+    if (res.headersSent) {
+      res.destroy();
+      return;
+    }
+    const invalid = error instanceof SyntaxError || error instanceof TypeError;
+    if (!invalid) {
+      console.error(error);
+    }
+    res.writeHead(invalid ? 400 : 500, { "content-type": "application/json" });
+    res.end(
+      JSON.stringify({
+        error: {
+          message: invalid ? "Invalid mock request." : "Mock server error.",
+        },
+      }),
+    );
+  });
 }).listen(Number(process.env.MOCK_API_PORT || 9198), "127.0.0.1");
