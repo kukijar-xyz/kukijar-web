@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
-import { Button } from "../components/ui";
+import { Button, cn } from "../components/ui";
 import { ImageContext } from "./attachment-view";
 import { ChunkEditor } from "./chunk-editor";
 import type { Chunk } from "./content";
@@ -37,12 +37,12 @@ export function ComposerFields({
 
   return (
     <>
-      <div className="composer-title-wrap">
+      <div className="px-4 pt-1.5 desktop:px-5 desktop:pt-5">
         <textarea
           aria-label="Title"
           placeholder="Title"
           rows={1}
-          className="composer-title"
+          className="composer-title block field-sizing-content w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-2xl leading-tight font-bold tracking-heading text-content desktop:text-title"
           value={content.title || ""}
           onChange={(event) => {
             const title = Array.from(
@@ -62,25 +62,28 @@ export function ComposerFields({
           }}
         />
         {Array.from(content.title || "").length >= 80 && (
-          <span role="status">
+          <span
+            className="block text-right text-caption text-secondary"
+            role="status"
+          >
             {100 - Array.from(content.title || "").length} left
           </span>
         )}
       </div>
       <div
         ref={editorArea}
-        className={
-          content.chunks.length > 1
-            ? "composer-chunks composer-multiple"
-            : "composer-chunks"
-        }
+        className={cn(
+          "composer-chunks flex flex-col gap-3 px-4 pt-3 desktop:px-5 desktop:pt-2 desktop:pb-5",
+          content.chunks.length > 1 &&
+            "composer-multiple gap-6 pt-4 desktop:gap-6.5 desktop:pt-3",
+        )}
       >
         <ImageContext.Provider value={images}>
           {content.chunks.map((chunk, index) => (
             <section
               key={chunk.id}
               aria-label={`Chunk ${index + 1}`}
-              className="composer-chunk"
+              className="composer-chunk min-w-0 pt-1 pb-2 desktop:pb-2.5"
               data-active={activeChunk === chunk.id}
               data-empty={!chunk.blocks.length}
               onPointerDown={() => setActiveChunk(chunk.id)}
@@ -111,7 +114,7 @@ export function ComposerFields({
                 }
               />
               {content.chunks.length > 1 && activeChunk === chunk.id && (
-                <div className="composer-chunk-controls">
+                <div className="composer-chunk-controls flex justify-end desktop:col-start-2 desktop:row-start-2">
                   <Button
                     type="button"
                     variant="ghost"
@@ -154,6 +157,7 @@ export function ComposerFields({
         <Button
           type="button"
           variant="ghost"
+          className="h-12 rounded-tile border border-dashed border-line-heavy text-sm text-body"
           disabled={content.chunks.length >= 10}
           onClick={() => {
             const chunk = { id: crypto.randomUUID(), blocks: [] };

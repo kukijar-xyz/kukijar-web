@@ -11,6 +11,9 @@ import type { Block } from "./content";
 
 export const ImageContext = createContext<Record<string, string>>({});
 
+const sourceStyle =
+  "min-h-11 min-w-0 flex-1 field-sizing-content resize-none overflow-x-auto py-2.5 font-mono text-base leading-normal desktop:min-h-7 desktop:py-0.5 desktop:text-caption desktop:leading-excerpt";
+
 export function AttachmentView({
   node,
   updateAttributes,
@@ -27,6 +30,7 @@ export function AttachmentView({
     if (url && !failed) {
       return (
         <img
+          className="max-h-45 w-auto max-w-full rounded-lg desktop:max-h-50"
           loading="lazy"
           src={url}
           alt={block.alt || ""}
@@ -46,6 +50,7 @@ export function AttachmentView({
     if (block.type === "formula") {
       return (
         <input
+          className={sourceStyle}
           aria-label="Formula"
           placeholder="Type a formula, like x^2"
           spellCheck={false}
@@ -57,6 +62,7 @@ export function AttachmentView({
 
     return (
       <textarea
+        className={sourceStyle}
         aria-label="Diagram"
         rows={1}
         wrap="off"
@@ -79,7 +85,7 @@ export function AttachmentView({
   return (
     <NodeViewWrapper
       data-block-id={block.id}
-      className="editor-attachment"
+      className="editor-attachment mt-2.5"
       contentEditable={false}
     >
       <Stack className="gap-2">
@@ -91,17 +97,19 @@ export function AttachmentView({
           />
         )}
         {block.type === "quote" && (
-          <div className="editor-quote">
+          <div className="editor-quote border-l-3 border-line-strong pl-4 text-body">
             <textarea
               rows={1}
+              className="block field-sizing-content w-full resize-none py-0.5 font-serif text-lg leading-normal italic"
               placeholder="Quote"
               aria-label="Quote"
               value={block.text || ""}
               onChange={(e) => change({ text: e.target.value })}
             />
-            <div>
+            <div className="flex items-center gap-1.5 text-base leading-ui text-secondary desktop:text-sm desktop:leading-ui">
               <span aria-hidden="true">—</span>
               <input
+                className="min-w-0 flex-1 text-ellipsis"
                 aria-label="Quote source"
                 placeholder="Source"
                 value={block.source || ""}
@@ -109,6 +117,7 @@ export function AttachmentView({
               />
               <button
                 type="button"
+                className="grid size-11 place-items-center desktop:size-8"
                 aria-label="Remove quote"
                 onClick={deleteNode}
               >
@@ -118,11 +127,11 @@ export function AttachmentView({
           </div>
         )}
         {block.type === "picture" && (
-          <div className="editor-picture">
+          <div className="editor-picture relative min-h-10 w-fit max-w-full min-w-22">
             {renderPicture()}
             <button
               type="button"
-              className="picture-remove"
+              className="top-1.5 right-1.5 rounded-full"
               aria-label="Remove picture"
               onClick={deleteNode}
             >
@@ -130,14 +139,14 @@ export function AttachmentView({
             </button>
             <Popover.Root>
               <Popover.Trigger
-                className="picture-alt"
+                className="bottom-1.5 left-1.5 rounded-md px-2"
                 aria-label={block.alt ? "Edit alt text" : "Add alt text"}
               >
                 {block.alt && <Check size={11} strokeWidth={3} />} ALT
               </Popover.Trigger>
               <Popover.Portal>
                 <Popover.Content
-                  className="picture-description"
+                  className="z-60 w-75 max-w-[calc(100vw-24px)] rounded-input border border-line bg-card shadow-[0_8px_24px_rgb(var(--shade)/14%)] desktop:w-70"
                   aria-label="Picture description"
                   align="start"
                   alignOffset={-6}
@@ -145,19 +154,26 @@ export function AttachmentView({
                   collisionPadding={12}
                 >
                   <form
+                    className="flex items-center pr-0.5 pl-2.5 desktop:gap-0.5 desktop:py-1 desktop:pr-1"
                     onSubmit={(event) => {
                       event.preventDefault();
                       event.stopPropagation();
                     }}
                   >
                     <input
+                      className="min-w-0 flex-1 text-base leading-ui desktop:text-sm desktop:leading-ui"
                       aria-label="Describe the picture"
                       placeholder="Describe the picture"
                       maxLength={300}
                       value={block.alt || ""}
                       onChange={(e) => change({ alt: e.target.value })}
                     />
-                    <Popover.Close type="submit">Done</Popover.Close>
+                    <Popover.Close
+                      className="h-11 px-2.5 text-sm leading-ui font-semibold desktop:h-7 desktop:px-2 desktop:text-caption"
+                      type="submit"
+                    >
+                      Done
+                    </Popover.Close>
                   </form>
                 </Popover.Content>
               </Popover.Portal>
@@ -166,10 +182,11 @@ export function AttachmentView({
         )}
         {(block.type === "formula" || block.type === "diagram") && (
           <div className="editor-notation">
-            <div className="notation-source">
+            <div className="notation-source flex items-start gap-1.5 text-secondary">
               {renderEditor()}
               <button
                 type="button"
+                className="grid size-11 flex-none place-items-center max-desktop:-mr-2 desktop:size-7"
                 aria-label={"Remove " + block.type}
                 onClick={deleteNode}
               >

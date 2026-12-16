@@ -77,6 +77,9 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     };
   });
 
+const pickerStyle =
+  "h-11 min-h-9 w-64 max-w-full cursor-pointer appearance-none rounded-input border-0 bg-soft py-0 pr-8 pl-8.5 text-sm leading-ui text-ellipsis text-content desktop:h-9 desktop:w-60 dark:pl-3 dark:desktop:w-auto dark:desktop:max-w-80";
+
 export default function Write() {
   const data = useLoaderData<typeof loader>();
 
@@ -201,21 +204,25 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   }
 
   return (
-    <Stack className="composer">
+    <Stack className="composer gap-3 desktop:gap-5">
       <Heading>Post a kuki</Heading>
       <section
         className="composer-card"
         aria-label="Your kuki"
         aria-busy={busy}
       >
-        <fieldset disabled={busy || !draft.ready}>
+        <fieldset className="min-w-0" disabled={busy || !draft.ready}>
           <div className="composer-track">
             <span className="composer-track-label hidden text-caption leading-ui text-muted dark:desktop:inline">
               Track
             </span>
-            <label className="composer-picker">
-              <Layers size={14} />{" "}
+            <label className="composer-picker relative inline-flex min-w-0 max-w-full">
+              <Layers
+                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-secondary dark:hidden"
+                size={14}
+              />{" "}
               <Select
+                className={pickerStyle + " font-semibold"}
                 aria-label="Track"
                 value={snapshot.track_id || ""}
                 onChange={(event) => {
@@ -234,12 +241,19 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                   </option>
                 ))}
               </Select>
-              <ChevronDown size={14} />
+              <ChevronDown
+                className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-secondary"
+                size={14}
+              />
             </label>
             {!!steps.data?.steps?.length && (
-              <label className="composer-picker">
-                <Route size={14} />
+              <label className="composer-picker relative inline-flex min-w-0 max-w-full">
+                <Route
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-secondary dark:hidden"
+                  size={14}
+                />
                 <Select
+                  className={pickerStyle + " font-medium"}
                   aria-label="Roadmap step (optional)"
                   value={content.step_id || ""}
                   onChange={(event) =>
@@ -259,10 +273,16 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                     </option>
                   ))}
                 </Select>
-                <ChevronDown size={14} />
+                <ChevronDown
+                  className="pointer-events-none absolute top-1/2 right-2.5 -translate-y-1/2 text-secondary"
+                  size={14}
+                />
               </label>
             )}
-            <span className="composer-save" role="status">
+            <span
+              className="composer-save text-caption text-muted max-desktop:pointer-events-none max-desktop:fixed max-desktop:left-20 max-desktop:top-0 max-desktop:right-25 max-desktop:z-11 max-desktop:grid max-desktop:h-16.25 max-desktop:place-items-center max-desktop:leading-ui"
+              role="status"
+            >
               {saveStatus}
             </span>
           </div>
@@ -284,7 +304,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           />
         </fieldset>
         <div className="composer-footer">
-          <span>
+          <span className="hidden flex-1 text-caption text-muted desktop:block">
             {data.me.standing?.posts_left} of {data.me.standing?.posts_limit}{" "}
             kukis left today
           </span>
@@ -311,7 +331,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           </Button>
         </div>
       </section>
-      <span className="mobile-limit desktop:hidden">
+      <span className="text-center text-caption leading-ui text-muted desktop:hidden">
         {data.me.standing?.posts_left} of {data.me.standing?.posts_limit} kukis
         left today
       </span>

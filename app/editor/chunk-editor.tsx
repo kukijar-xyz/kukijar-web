@@ -165,7 +165,7 @@ export function ChunkEditor({
       {editor && active && (
         <EditorToolbar editor={editor}>
           <Menu
-            className="attachment-menu"
+            className="attachment-menu w-51 rounded-tile p-1.5 shadow-[0_14px_34px_rgb(var(--shade)/15%)]"
             align="start"
             sideOffset={8}
             collisionPadding={12}

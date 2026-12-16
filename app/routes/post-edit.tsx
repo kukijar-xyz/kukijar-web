@@ -112,14 +112,14 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   });
 
   return (
-    <Stack className="composer">
+    <Stack className="composer gap-3 desktop:gap-5">
       <Heading>Edit kuki</Heading>
       <section
         className="composer-card"
         aria-label="Your kuki"
         aria-busy={change.isPending}
       >
-        <fieldset disabled={change.isPending}>
+        <fieldset className="min-w-0" disabled={change.isPending}>
           <div className="composer-track">
             <Layers size={16} />
             {data.track?.title}
@@ -133,7 +133,7 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           />
         </fieldset>
         <div className="composer-footer">
-          <span>
+          <span className="hidden flex-1 text-caption text-muted desktop:block">
             {data.folded
               ? "Saving will reopen this kuki."
               : "Editing a published kuki"}
