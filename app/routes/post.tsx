@@ -155,7 +155,7 @@ export default function Post() {
     }
 
     return (
-      <div className="no-next">
+      <div className="no-next text-right">
         <span>Next in track →</span>
         {p.following || p.own
           ? "Nothing yet"
@@ -166,24 +166,35 @@ export default function Post() {
 
   return (
     <Stack className="reader">
-      <Link to="/" className="reader-back">
+      <Link
+        to="/"
+        className="reader-back text-sm leading-ui font-medium text-secondary"
+      >
         ← Back to feed
       </Link>
-      <article>
-        <header>
-          <div className="reader-track">
+      <article className="overflow-hidden bg-card desktop:rounded-sheet desktop:border desktop:border-line">
+        <header className="flex flex-col gap-3 border-b border-line-soft px-2 pt-2.5 pb-4.5 leading-ui desktop:gap-3.5 desktop:px-7 desktop:py-5.5">
+          <div className="reader-track flex items-center gap-1 desktop:gap-3">
             <Link to="/" aria-label="Back to feed">
               <ChevronLeft size={22} />
             </Link>
-            <Link prefetch="intent" to={track}>
+            <Link
+              className="mr-auto text-sm leading-ui font-semibold text-body max-desktop:truncate desktop:text-label"
+              prefetch="intent"
+              to={track}
+            >
               {p.track?.title}
             </Link>
-            {p.number != null && <span>kuki {p.number} on this track</span>}
+            {p.number != null && (
+              <span className="text-xs leading-ui font-medium text-muted">
+                kuki {p.number} on this track
+              </span>
+            )}
             {renderPostActions()}
           </div>
           {p.step_title && (
             <Link
-              className="reader-step"
+              className="reader-step flex items-center gap-1.25 text-caption leading-welcome font-medium wrap-anywhere text-body max-desktop:px-3 max-desktop:pt-1.75 max-desktop:pb-0.5 desktop:-mt-1.25 desktop:mb-1.25"
               prefetch="intent"
               to={track + "/roadmap" + (p.step_id ? "#" + p.step_id : "")}
             >
@@ -193,21 +204,31 @@ export default function Post() {
               <span>{p.step_title}</span>
             </Link>
           )}
-          {p.title && <h1>{p.title}</h1>}
-          <div className="reader-author">
+          {p.title && (
+            <h1 className="text-2xl leading-tight font-bold tracking-heading max-desktop:px-3 desktop:mt-0.5 desktop:text-title">
+              {p.title}
+            </h1>
+          )}
+          <div className="reader-author flex items-center gap-2.5 max-desktop:px-3 max-desktop:text-label desktop:gap-3">
             <Avatar person={p.author} />
             <div>
-              <Link prefetch="intent" to={"/@" + p.author?.handle}>
+              <Link
+                className="font-semibold"
+                prefetch="intent"
+                to={"/@" + p.author?.handle}
+              >
                 {p.author?.name}
               </Link>
-              <div>
+              <div className="text-xs leading-ui text-secondary desktop:text-caption">
                 @{p.author?.handle}{" "}
                 {age && (
                   <>
                     ·{" "}
                     <time title={date(p.created_at)} dateTime={p.created_at}>
-                      <span>{relativeDate(p.created_at, "long")}</span>
-                      <span>{age}</span>
+                      <span className="max-desktop:hidden">
+                        {relativeDate(p.created_at, "long")}
+                      </span>
+                      <span className="desktop:hidden">{age}</span>
                     </time>
                   </>
                 )}{" "}
@@ -216,9 +237,12 @@ export default function Post() {
             </div>
           </div>
         </header>
-        <div className="reader-chunks">
+        <div className="reader-chunks px-4 py-1 desktop:px-7 desktop:py-2">
           {p.chunks?.map((ch) => (
-            <section key={ch.position}>
+            <section
+              className="flex gap-3 py-4 not-first:border-t not-first:border-line-soft before:w-0.75 before:rounded-xs before:bg-band desktop:gap-4.5 desktop:py-5"
+              key={ch.position}
+            >
               <PostContent html={ch.html} />
             </section>
           ))}
@@ -228,7 +252,10 @@ export default function Post() {
         </ReactBar>
       </article>
       {(p.prev || p.next) && (
-        <nav aria-label="More in this track">
+        <nav
+          className="flex flex-wrap gap-3 max-desktop:px-4"
+          aria-label="More in this track"
+        >
           {p.prev && (
             <Link prefetch="intent" to={"/p/" + p.prev.id}>
               <span>← Previous in track</span>

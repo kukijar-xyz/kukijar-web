@@ -22,17 +22,21 @@ export function ReaderRail({
   const color = authorColor(author?.color);
 
   return (
-    <div className="reader-rail">
-      <section className="reader-about">
-        <h2>
+    <div className="hidden grid-cols-1 gap-4 text-sm leading-copy wrap-anywhere desktop:grid">
+      <section className="reader-about grid gap-3 rounded-card border border-line bg-card p-4.5 pt-6">
+        <h2 className="text-xl leading-tight font-bold tracking-heading">
           <Link prefetch="intent" to={path}>
             {track.title}
           </Link>
         </h2>
-        {track.description && <p>{track.description}</p>}
-        <div>
+        {track.description && (
+          <p className="text-secondary">{track.description}</p>
+        )}
+        <div className="flex flex-wrap items-center gap-2">
           {track.status && (
-            <span data-status={track.status}>{track.status}</span>
+            <span className="capitalize" data-status={track.status}>
+              {track.status}
+            </span>
           )}
           {post.total != null && (
             <span>
@@ -40,40 +44,63 @@ export function ReaderRail({
             </span>
           )}
         </div>
-        <footer>
+        <footer className="flex items-center gap-2">
           {!post.own && track.id && (
             <FollowButton id={track.id} following={post.following} />
           )}
-          <a href={path + "/rss.xml"} aria-label="RSS feed for this track">
+          <a
+            className="grid size-10 place-items-center rounded-input border border-line text-(--rx-dope-ring)"
+            href={path + "/rss.xml"}
+            aria-label="RSS feed for this track"
+          >
             <Rss size={15} />
           </a>
         </footer>
       </section>
       <section className="share-preview">
-        <h3>Share card preview</h3>
-        <div style={{ background: color, color: contrastInk(color) }}>
-          <small>
+        <h3 className="text-caption leading-ui font-semibold text-muted">
+          Share card preview
+        </h3>
+        <div
+          className="my-2 flex aspect-[1.91] flex-col justify-between rounded-tile p-4.5 text-xs leading-ui wrap-anywhere"
+          style={{ background: color, color: contrastInk(color) }}
+        >
+          <small className="truncate text-[11px] font-medium opacity-85">
             {track.title}
             {post.number != null && " · #" + post.number}
           </small>
-          <div>
-            {post.title && <strong>{post.title}</strong>}
-            {excerpt && <p>{excerpt}</p>}
+          <div className="flex flex-col gap-1.5 py-2">
+            {post.title && (
+              <strong className="line-clamp-2 text-subtitle leading-tight font-bold tracking-book only:line-clamp-3 only:text-2xl only:leading-tight">
+                {post.title}
+              </strong>
+            )}
+            {excerpt && (
+              <p className="line-clamp-2 text-[12.5px] leading-summary opacity-88 only:line-clamp-4 only:text-base only:leading-summary only:font-semibold only:opacity-100">
+                {excerpt}
+              </p>
+            )}
           </div>
-          <footer>
-            <span>@{author?.handle}</span>
-            <b>
+          <footer className="flex items-center justify-between gap-3">
+            <span className="truncate text-caption font-semibold">
+              @{author?.handle}
+            </span>
+            <b className="flex items-center gap-1.25 font-extrabold tracking-[-0.04em]">
               <JarMark size={15} />
               kukijar
             </b>
           </footer>
         </div>
-        <p>Shown on LinkedIn and X. Links back here.</p>
+        <p className="text-caption text-secondary">
+          Shown on LinkedIn and X. Links back here.
+        </p>
       </section>
       {topic?.slug && !!topic.others && (
-        <section className="reader-topic">
+        <section className="rounded-card border border-line bg-card px-4 py-3.5">
           <strong>{topic.others}</strong> others are learning {topic.name}.{" "}
-          <Link to={"/t/" + topic.slug}>See their tracks →</Link>
+          <Link className="font-semibold underline" to={"/t/" + topic.slug}>
+            See their tracks →
+          </Link>
         </section>
       )}
     </div>
