@@ -43,7 +43,7 @@ export default function Explore() {
 
   function renderTitle() {
     if (explore.topic) {
-      return <Heading>{explore.topic.name}</Heading>;
+      return <Heading className="mb-3.5">{explore.topic.name}</Heading>;
     }
 
     return <h1 className="sr-only">Explore</h1>;
@@ -51,7 +51,7 @@ export default function Explore() {
 
   return (
     <section className="explore-page leading-ui">
-      <div className="discovery-search">
+      <div className="discovery-search max-desktop:-mx-3 max-desktop:bg-subtle max-desktop:px-4 max-desktop:pt-3.5 max-desktop:pb-2.5 desktop:mb-3.5 full:hidden">
         <RailSearch />
       </div>
       {renderTitle()}

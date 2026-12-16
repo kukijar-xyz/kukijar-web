@@ -250,6 +250,7 @@
   --radius-chip: var(--r-chip);
   --text-caption: 13px;
   --text-label: 15px;
+  --text-subtitle: 17px;
   --text-section: 19px;
   --text-dialog: 23px;
   --text-display: 26px;
@@ -264,8 +265,11 @@
   --leading-title: 1.3;
   --leading-ui: normal;
   --leading-copy: 1.45;
+  --leading-excerpt: 1.6;
   --leading-help: 1.4;
   --grid-template-columns-reads-header: minmax(0, 1fr) auto;
+  --grid-template-columns-search-track: 40px minmax(0, 1fr) 153px auto;
+  --grid-template-columns-search-mobile: 32px minmax(0, 1fr);
   --grid-template-columns-book: 42px minmax(0, 1fr);
   --grid-template-columns-read: 52px minmax(0, 1fr) auto;
   --container-onboarding: 460px;
