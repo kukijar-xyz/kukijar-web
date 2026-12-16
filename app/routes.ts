@@ -52,7 +52,6 @@ export default [
     "sitemap.xml",
     "robots.txt",
     "BingSiteAuth.xml",
-    "healthz",
   ].map((path, i) => route(path, "routes/proxy.ts", { id: "proxy-" + i })),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
