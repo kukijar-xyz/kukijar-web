@@ -14,11 +14,11 @@ Create a dynamic Railway Website named `kukijar-web` in the same project and env
 
 Under GitHub **Settings → Secrets and variables → Actions**, add these repository settings.
 
-| Type     | Name            | Value                                                                                              |
-| -------- | --------------- | -------------------------------------------------------------------------------------------------- |
-| Secret   | `RAILWAY_TOKEN` | Railway project token scoped to the target environment                                             |
-| Variable | `APP_URL`       | Public HTTPS origin of the website, also configured as the Go service's `APP_URL`                  |
-| Variable | `GO_API_URL`    | Private Go origin, including scheme and listening port, such as `http://web.railway.internal:8080` |
+| Type     | Name            | Value                                                               |
+| -------- | --------------- | ------------------------------------------------------------------- |
+| Secret   | `RAILWAY_TOKEN` | Railway project token scoped to the target environment              |
+| Variable | `APP_URL`       | `https://kukijar.xyz` (also set this as the Go service's `APP_URL`) |
+| Variable | `GO_API_URL`    | `https://api.kukijar.xyz`                                           |
 
 Use **Actions → Deploy to Railway → Run workflow** on `main`. After CI passes, the job sets both origins on the website and deploys the selected commit. Pushes and pull requests only run CI.
 
