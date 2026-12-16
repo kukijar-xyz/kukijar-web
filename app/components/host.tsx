@@ -36,8 +36,8 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
   }
 
   return (
-    <div className="club-page host-page">
-      <Link className="club-back" to={path}>
+    <div className="club-page host-page grid gap-3 desktop:gap-4">
+      <Link className="club-back flex desktop:hidden" to={path}>
         <ChevronLeft size={22} />
         Host tools{" "}
         <small>

@@ -62,26 +62,28 @@ export default function Chapter() {
     }
 
     return (
-      <small>Newest first. Each kuki lives on its member’s own track.</small>
+      <small className="text-center text-caption text-muted">
+        Newest first. Each kuki lives on its member’s own track.
+      </small>
     );
   }
 
   return (
-    <div className="chapter-page">
-      <Link prefetch="intent" to={path} className="club-back">
+    <div className="chapter-page grid gap-3 leading-ui desktop:gap-4">
+      <Link prefetch="intent" to={path} className="club-back flex">
         <ChevronLeft size={18} />
         {read?.title}
       </Link>
-      <header>
-        <div>
+      <header className="relative rounded-card border border-line bg-card p-4 max-desktop:flex max-desktop:flex-col max-desktop:gap-1.5 desktop:px-6 desktop:py-5.5">
+        <div className="text-caption leading-4.5 text-muted desktop:leading-7">
           Chapter {chapter?.n} of {read?.chapters}
           {current && !upcoming && <strong> · This week</strong>}
           {upcoming && <strong> · Up next</strong>}
-          <span>, {range}</span>
+          <span className="max-desktop:hidden">, {range}</span>
         </div>
         <h1>{chapter?.title}</h1>
-        <p>
-          <span>
+        <p className="text-sm leading-ui text-secondary desktop:text-label">
+          <span className="desktop:hidden">
             {range}
             {!upcoming && " · "}
           </span>
@@ -94,6 +96,7 @@ export default function Chapter() {
         </p>
         {step_id && read?.track?.id && !upcoming && (
           <LinkButton
+            className="mt-2 desktop:mt-4"
             variant="primary"
             to={
               "/write?" +
@@ -104,15 +107,23 @@ export default function Chapter() {
             Post a kuki to this chapter
           </LinkButton>
         )}
-        <nav>
+        <nav className="mt-2 flex items-center justify-end gap-6 text-sm leading-7 text-body desktop:absolute desktop:top-5.5 desktop:right-6 desktop:mt-0 desktop:text-caption">
           {prev && (
-            <Link prefetch="intent" to={path + "/" + prev.n}>
+            <Link
+              className="flex items-center gap-1"
+              prefetch="intent"
+              to={path + "/" + prev.n}
+            >
               <ChevronLeft size={15} />
               Chapter {prev.n}
             </Link>
           )}
           {next && (
-            <Link prefetch="intent" to={path + "/" + next.n}>
+            <Link
+              className="flex items-center gap-1"
+              prefetch="intent"
+              to={path + "/" + next.n}
+            >
               Chapter {next.n}
               <ChevronRight size={15} />
             </Link>

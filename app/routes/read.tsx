@@ -66,30 +66,42 @@ export default function Read() {
   function renderChapter(c: (typeof chapters)[number]) {
     return (
       <Link
+        className="flex min-h-18.25 items-center justify-between gap-2.5 border-t border-line-soft px-4 py-3 text-label hover:bg-subtle hover:font-semibold desktop:min-h-17.25 desktop:gap-3.5 desktop:px-6"
         key={c.id}
         prefetch="intent"
         to={path + "/" + c.n}
         aria-current={c.n === r.current ? "step" : undefined}
       >
-        <span>{c.n}</span>
-        <div>
+        <span className="w-5.5 text-caption font-normal text-muted">{c.n}</span>
+        <div className="grid flex-1 items-center justify-between gap-1.5 wrap-anywhere desktop:flex">
           {c.title}
-          {c.n === r.current && <b>This week</b>}
+          {c.n === r.current && (
+            <b className="flex-none rounded-full text-xs leading-ui font-semibold desktop:border desktop:px-2.25 desktop:py-1">
+              This week
+            </b>
+          )}
         </div>
         {c.open && c.kukis != null && c.kukis > 0 && (
-          <strong>
+          <strong className="flex-none rounded-full border px-2.25 py-1 text-xs leading-ui font-semibold">
             🍪 {c.kukis}
-            <span> {c.kukis === 1 ? "kuki" : "kukis"}</span>
+            <span className="max-desktop:hidden">
+              {" "}
+              {c.kukis === 1 ? "kuki" : "kukis"}
+            </span>
           </strong>
         )}
-        {!c.open && <small>Opens {date(c.opens_on)}</small>}
+        {!c.open && (
+          <small className="text-xs leading-ui font-normal text-muted desktop:text-caption">
+            Opens {date(c.opens_on)}
+          </small>
+        )}
       </Link>
     );
   }
 
   return (
-    <div className="club-page">
-      <Link className="club-back" to="/reads">
+    <div className="club-page grid gap-3 leading-ui desktop:gap-4">
+      <Link className="club-back flex desktop:hidden" to="/reads">
         <ChevronLeft size={22} />
         Book club
       </Link>
@@ -98,7 +110,7 @@ export default function Read() {
         <span>Book club</span>
         {r.host && (
           <Link
-            className="club-host"
+            className="club-host my-1 inline-flex items-center gap-2.5 text-sm leading-ui text-body max-desktop:order-1 desktop:my-0 desktop:gap-1.5 desktop:text-caption"
             prefetch="intent"
             to={"/@" + r.host.handle}
           >
@@ -113,7 +125,7 @@ export default function Read() {
           {date(r.starts_on)} to {date(r.ends_on)}.{" "}
           {current && <strong>Now: {current.title}.</strong>}
         </p>
-        <div className="club-actions">
+        <div className="club-actions mt-1 flex flex-col items-center gap-2.5 text-caption text-secondary max-desktop:order-2 desktop:mt-4 desktop:flex-row desktop:gap-3.5">
           {r.state === "host" && (
             <LinkButton variant="primary" to="?host=requests">
               Host tools
@@ -131,10 +143,10 @@ export default function Read() {
                 <>
                   {" "}
                   {first} reads your answer and approves members.{" "}
-                  <span>As a member you</span>
-                  <span>You</span> get your own track with the {r.chapters}{" "}
-                  chapters as its roadmap.
-                  <span>
+                  <span className="max-desktop:hidden">As a member you</span>
+                  <span className="desktop:hidden">You</span> get your own track
+                  with the {r.chapters} chapters as its roadmap.
+                  <span className="max-desktop:hidden">
                     {" "}
                     Kukis you post to a chapter also show on that chapter's
                     page.
@@ -164,7 +176,10 @@ export default function Read() {
                   help={
                     <>
                       Only {first} sees your answer.
-                      <span> It is deleted after the decision.</span>
+                      <span className="max-desktop:hidden">
+                        {" "}
+                        It is deleted after the decision.
+                      </span>
                     </>
                   }
                 >
@@ -210,9 +225,12 @@ export default function Read() {
           </span>
         </div>
       </header>
-      <section className="club-chapters">
-        <h2>
-          Chapters <span>{chapters.length}</span>
+      <section className="club-chapters overflow-hidden rounded-card border border-line bg-card">
+        <h2 className="flex h-10.5 items-center justify-between gap-3.5 px-4 pt-2 font-bold desktop:h-11.5 desktop:px-6">
+          Chapters{" "}
+          <span className="text-caption font-normal text-muted">
+            {chapters.length}
+          </span>
         </h2>
         {chapters.slice(0, visibleCount).map(renderChapter)}
         {showAllHeight != null && (
@@ -227,6 +245,7 @@ export default function Read() {
         )}
         {chapters.length > visibleCount && showAllHeight == null && (
           <button
+            className="w-full border-t border-line px-4 pt-5 pb-1.5 text-left text-sm leading-ui font-semibold desktop:px-6"
             onClick={(event) =>
               setShowAllHeight(event.currentTarget.offsetHeight)
             }
@@ -234,7 +253,7 @@ export default function Read() {
             Show all {chapters.length} chapters
           </button>
         )}
-        <p>
+        <p className="px-4 py-3.5 text-caption text-muted desktop:px-6">
           Members post to their own track. Kukis on a chapter show on its page.
         </p>
       </section>

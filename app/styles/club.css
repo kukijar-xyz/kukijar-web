@@ -1,43 +1,11 @@
-.club-page,
-.chapter-page {
-  display: grid;
-  gap: 16px;
-  line-height: normal;
-}
 .club-back {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  font: 400 14px var(--sans);
-  color: var(--text-secondary);
-  min-height: 32px;
-}
-.club-page > .club-back {
-  display: none;
-}
-.club-info,
-.club-chapters,
-.chapter-page header {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-}
-.club-info,
-.chapter-page header {
-  padding: 22px 24px;
-  position: relative;
+  @apply min-h-8 items-center gap-1.5 text-sm leading-ui text-secondary;
 }
 .club-info {
-  padding-left: 142px;
+  @apply relative rounded-card border border-line bg-card p-4 max-desktop:flex max-desktop:flex-col max-desktop:gap-2.5 desktop:py-5.5 desktop:pr-6 desktop:pl-35.5;
 }
 .club-info .read-cover {
-  position: absolute;
-  top: 22px;
-  left: 24px;
-  width: 96px;
-  height: 128px;
-  padding: 0 0 12px 16px;
-  font-size: 12px;
+  @apply absolute top-4 left-4 h-22 w-16 pb-2 pl-3 text-[10px] desktop:top-5.5 desktop:left-6 desktop:h-32 desktop:w-24 desktop:pb-3 desktop:pl-4 desktop:text-[12px];
   box-shadow: inset 6px 0 var(--border-strong);
 }
 .club-info img.read-cover {
@@ -45,152 +13,50 @@
 }
 .club-info > span,
 .join-form small {
-  font: 600 12px var(--sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  @apply text-[11px] leading-ui font-semibold tracking-section text-muted uppercase desktop:text-xs desktop:leading-ui;
 }
-.club-host {
-  display: inline-flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 13px;
-  color: var(--text-body);
+.club-info > span {
+  @apply max-desktop:ml-19.5;
 }
 .club-host:before {
-  content: "·";
-  margin-left: 8px;
+  @apply ml-2 content-['·'] max-desktop:hidden;
 }
 .club-host > span {
-  width: 20px;
-  height: 20px;
-  font-size: 9px;
+  @apply size-5 text-[9px];
 }
 .club-info h1,
 .chapter-page h1 {
-  color: var(--ink);
-  margin: 8px 0;
-  font: 700 28px/1.14 var(--sans);
-  letter-spacing: -0.025em;
-  overflow-wrap: anywhere;
+  @apply font-bold tracking-tight wrap-anywhere text-ink desktop:my-2 desktop:text-title desktop:leading-[1.14];
 }
-.club-info p,
-.chapter-page header p {
-  font-size: 15px;
-  color: var(--text-secondary);
+.club-info h1 {
+  @apply max-desktop:-mt-1 max-desktop:ml-19.5 max-desktop:min-h-17 max-desktop:text-[21px] max-desktop:leading-[1.14];
+}
+.chapter-page h1 {
+  @apply max-desktop:text-display max-desktop:leading-[1.15];
+}
+.club-info p {
+  @apply text-sm leading-ui text-secondary desktop:text-label;
 }
 .club-info p + p {
-  margin-top: 12px;
-  color: var(--text-body);
-  font: 400 14px/1.5 var(--sans);
-}
-.club-actions {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-top: 16px;
-  font-size: 13px;
-  color: var(--text-secondary);
+  @apply text-sm leading-normal text-body max-desktop:order-2 desktop:mt-3;
 }
 .club-actions button,
 .club-actions a,
 .chapter-page header > a,
 .join-form button {
-  min-height: 40px;
-  padding: 0 18px;
-  border-radius: 10px;
-  font-size: 14px;
+  @apply min-h-12 rounded-input px-4.5 py-0 text-label max-desktop:w-full desktop:min-h-10 desktop:text-[14px];
 }
-.club-chapters {
-  overflow: hidden;
-}
-.club-chapters h2,
-.club-chapters a {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 0 24px;
-}
-.club-chapters h2 {
-  height: 46px;
-  padding-top: 8px;
-  font: 700 16px var(--sans);
-}
-.club-chapters h2 span,
-.club-chapters small,
-.club-chapters a > span,
-.club-chapters p,
-.chapter-page > small {
-  color: var(--text-muted);
-  font: 400 13px var(--sans);
-}
-.club-chapters a {
-  min-height: 69px;
-  padding-block: 12px;
-  border-top: 1px solid var(--border-soft);
-  font-size: 15px;
-}
-.club-chapters a > span {
-  width: 22px;
-}
-.club-chapters a div {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  overflow-wrap: anywhere;
-}
-.club-chapters a:hover,
 .club-chapters a[aria-current] {
-  background: var(--bg-subtle);
-  font-weight: 600;
-}
-.club-chapters b,
-.club-chapters strong {
-  flex: none;
-  font: 600 12px var(--sans);
-  padding: 4px 9px;
-  border-radius: 99px;
-  border: 1px solid currentColor;
+  @apply bg-subtle font-semibold;
 }
 .club-chapters strong {
   background: var(--rx-sweet);
   color: var(--rx-sweet-text);
   border-color: var(--rx-sweet-ring);
 }
-.club-chapters button {
-  border-top: 1px solid var(--border);
-  width: 100%;
-  padding: 20px 24px 6px;
-  text-align: left;
-  font: 600 14px var(--sans);
-}
-.club-chapters p {
-  padding: 14px 24px;
-}
-.join-form fieldset {
-  display: grid;
-  gap: 16px;
-}
-.join-form small {
-  margin-bottom: -10px;
-}
-.join-form fieldset > div:last-child,
-.chapter-page nav,
-.chapter-page nav a {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  justify-content: end;
-}
 .chapter-page .post-actions-row :is(button, a) {
   font-weight: 600;
   color: var(--text-body);
-}
-.chapter-page > small {
-  text-align: center;
 }
 .chapter-page .post-handle {
   display: none;
@@ -261,32 +127,9 @@
   border: 0;
   padding: 0 10px;
 }
-.chapter-page header > div,
-.chapter-page nav {
-  color: var(--text-body);
-  font: 400 13px/28px var(--sans);
-}
-.chapter-page header > div {
-  color: var(--text-muted);
-}
+
 .chapter-page .roadmap-empty h2 {
-  color: var(--ink);
-  font-size: 18px;
-}
-.chapter-page nav {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  gap: 24px;
-}
-.chapter-page nav a {
-  gap: 4px;
-}
-.chapter-page header > a {
-  margin-top: 16px;
-}
-.chapter-page header p span {
-  display: none;
+  @apply text-subtitle text-ink desktop:text-[18px];
 }
 @variant max-desktop {
   body:has(.club-page, .chapter-page) .mobile-header {
@@ -295,131 +138,12 @@
   .app-shell > main:has(.club-page, .chapter-page) {
     padding-top: 0;
   }
-  .club-page,
-  .chapter-page {
-    gap: 12px;
-  }
   .club-page > .club-back,
   .chapter-page > .club-back {
-    display: flex;
-    gap: 14px;
-    min-height: 65px;
-    padding: 0 20px;
-    margin: 0 -12px;
-    border-bottom: 1px solid var(--border);
-    font: 600 16px var(--sans);
-    background: var(--bg-subtle);
-    color: var(--text);
-  }
-  .chapter-page .roadmap-empty h2 {
-    font-size: 17px;
-  }
-  .club-info h1 + p,
-  .chapter-page header p {
-    font-size: 14px;
-  }
-  .club-chapters small {
-    font-size: 12px;
+    @apply -mx-3 min-h-16.25 gap-3.5 border-b border-line bg-subtle px-5 text-base leading-ui font-semibold text-content;
   }
   .club-back > svg {
-    flex: none;
-    width: 22px;
-    height: 22px;
-  }
-  .club-info,
-  .chapter-page header {
-    padding: 16px;
-  }
-  .club-info {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .club-info .read-cover {
-    width: 64px;
-    height: 88px;
-    left: 16px;
-    top: 16px;
-    padding: 0 0 8px 12px;
-    font-size: 10px;
-  }
-  .club-info > span {
-    margin-left: 78px;
-    font-size: 11px;
-  }
-  .club-info h1 {
-    margin: -4px 0 0 78px;
-    font-size: 21px;
-    min-height: 68px;
-  }
-  .club-host {
-    order: 1;
-    margin: 4px 0;
-    gap: 10px;
-    font-size: 14px;
-  }
-  .club-host:before {
-    display: none;
-  }
-  .club-info p + p,
-  .club-actions {
-    order: 2;
-    margin: 0;
-  }
-  .club-actions {
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 4px;
-  }
-  .club-actions button,
-  .club-actions a,
-  .chapter-page header > a {
-    width: 100%;
-    min-height: 48px;
-    font-size: 15px;
-  }
-  .club-chapters h2,
-  .club-chapters a,
-  .club-chapters p,
-  .club-chapters button {
-    padding-inline: 16px;
-  }
-  .club-chapters h2 {
-    height: 42px;
-  }
-  .club-chapters a {
-    min-height: 73px;
-    gap: 10px;
-  }
-  .club-chapters a div {
-    display: grid;
-  }
-  .club-chapters strong span,
-  .chapter-page header > div span {
-    display: none;
-  }
-  .club-chapters b {
-    border: 0;
-    padding: 0;
-  }
-  .chapter-page header > div {
-    line-height: 18px;
-  }
-  .chapter-page header p span {
-    display: inline;
-  }
-  .chapter-page header {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-  .chapter-page h1 {
-    font-size: 26px;
-    line-height: 1.15;
-    margin: 0;
-  }
-  .chapter-page header > a {
-    margin-top: 8px;
+    @apply size-5.5 flex-none;
   }
   .chapter-page .prose > .code-toolbar:not(:first-child) + pre {
     margin-top: 10px;
@@ -452,125 +176,60 @@
     margin-left: -8px;
     height: 44px;
   }
-  .chapter-page nav {
-    position: static;
-    margin-top: 8px;
-    font-size: 14px;
-  }
   .chapter-page nav a:first-child:has(svg:first-child) {
     margin-right: auto;
   }
 }
-
 .join-read {
-  max-width: 480px;
-  top: min(120px, 10dvh);
-  translate: none;
-  padding: 22px 24px;
-  line-height: normal;
+  @apply top-auto max-w-none translate-none max-desktop:rounded-t-panel max-desktop:border-0 px-4.5 pt-2.5 pb-7 leading-ui desktop:top-[min(120px,10dvh)] desktop:max-w-120 desktop:px-6 desktop:py-5.5;
 }
 .join-read > div:first-child {
-  margin: 0 0 6px;
+  @apply mb-1.5;
 }
 .join-read h2 {
-  font: 700 20px var(--sans);
-  letter-spacing: -0.01em;
+  @apply text-xl leading-ui font-bold tracking-normal desktop:tracking-book;
 }
 .join-read [aria-label="Close"] {
-  position: absolute;
-  top: 22px;
-  right: 24px;
-  width: 36px;
-  height: 36px;
+  @apply absolute top-5.5 right-6 size-9 max-desktop:hidden;
 }
 .join-read > p {
-  font: 400 14px/1.5 var(--sans);
-  color: var(--text-body);
-  margin-right: 48px;
+  @apply text-sm leading-normal text-body desktop:mr-12;
 }
-.join-read > p span:nth-child(2) {
-  display: none;
+.join-form fieldset {
+  @apply grid gap-4;
+}
+.join-form small {
+  @apply -mb-2.5;
 }
 .join-form label {
-  font: 600 13px var(--sans);
+  @apply text-caption leading-ui font-semibold;
 }
 .join-form label[for="answer"] {
-  font: 600 15px/1.4 var(--sans);
+  @apply text-label leading-help;
 }
 .join-form #answer-help {
-  font: 400 12px var(--sans);
+  @apply text-xs leading-ui font-normal;
 }
 .join-form textarea {
-  min-height: 0;
-  padding: 10px 12px;
-  font: 400 15px/1.45 var(--sans);
-  resize: none;
+  @apply min-h-0 resize-none px-3 py-2.5 text-base leading-copy font-normal max-desktop:rounded-xl desktop:text-label;
 }
 .join-form input {
-  height: 42px;
-  font: 400 15px var(--sans);
+  @apply h-11 text-base leading-ui font-normal max-desktop:rounded-xl desktop:h-10.5 desktop:text-label;
+}
+.join-form fieldset > div:last-child {
+  @apply flex items-center justify-end gap-1.5 max-desktop:flex-col-reverse desktop:gap-2.5;
+}
+.join-form button {
+  @apply max-desktop:h-12 max-desktop:rounded-xl;
 }
 .join-form button:first-child {
-  border: 1px solid var(--ink);
-  color: var(--ink);
+  @apply border-0 text-secondary desktop:border desktop:border-ink desktop:text-ink;
 }
 .join-form button[type="submit"] {
-  padding: 0 20px;
+  @apply px-5;
 }
 @variant max-desktop {
-  .join-read {
-    top: auto;
-    max-width: none;
-    border: 0;
-    border-radius: 20px 20px 0 0;
-    padding: 10px 18px 28px;
-  }
   .join-read::before {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 4px;
-    border-radius: 4px;
-    background: var(--border-strong);
-    margin: 0 auto 16px;
-  }
-  .join-read h2 {
-    letter-spacing: normal;
-  }
-  .join-read > p {
-    margin-right: 0;
-  }
-  .join-read [aria-label="Close"],
-  .join-read > p span,
-  .join-form #answer-help span {
-    display: none;
-  }
-  .join-read > p span:nth-child(2) {
-    display: inline;
-  }
-  .join-form small {
-    font-size: 11px;
-  }
-  .join-form textarea,
-  .join-form input {
-    font-size: 16px;
-    border-radius: 12px;
-  }
-  .join-form input {
-    height: 44px;
-  }
-  .join-form fieldset > div:last-child {
-    flex-direction: column-reverse;
-    gap: 6px;
-  }
-  .join-form button {
-    width: 100%;
-    height: 48px;
-    border-radius: 12px;
-    font-size: 15px;
-  }
-  .join-form button:first-child {
-    border: 0;
-    color: var(--text-secondary);
+    @apply mx-auto mb-4 block h-1 w-10 rounded-sm bg-line-strong content-[''];
   }
 }
