@@ -1,3 +1,4 @@
+import { composerOpened } from "../analytics.server";
 import type { Schema } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -61,6 +62,8 @@ export const loader = ({ request, url }: LoaderFunctionArgs) =>
     if (draft?.status === "posted" && draft.post_id) {
       throw redirect("/p/" + draft.post_id);
     }
+
+    composerOpened(request, me.id, !!draft);
 
     return {
       id,

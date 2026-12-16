@@ -1,3 +1,4 @@
+import { posthogConfig } from "./analytics.server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
@@ -66,18 +67,7 @@ function Document({ children }: { children: ReactNode }) {
   );
 }
 
-export function loader() {
-  const key = process.env.POSTHOG_KEY?.trim();
-  if (
-    !key ||
-    process.env.NODE_ENV !== "production" ||
-    process.env.KUKIJAR_MOCK === "1"
-  ) {
-    return null;
-  }
-
-  return { key, host: process.env.POSTHOG_HOST || "https://eu.i.posthog.com" };
-}
+export const loader = () => posthogConfig();
 
 export const shouldRevalidate = () => false;
 
