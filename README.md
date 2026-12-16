@@ -51,3 +51,9 @@ MOCK_FAIL_WRITES=1 npm run dev:mock
 ```
 
 Ctrl+C stops both servers. These fixtures support UI development, not real Go integration. The demo renders Markdown, formulas, quotes and pictures. The Go renderer can differ. Try ISBN `9781603580557` for a local book lookup. Visit `/reads/the-art-of-doing-science` to try leaving a club as a member. Your notes track stays in your profile. The same base fixture server also powers browser tests; local demo state is in `mocks/demo.mjs`.
+
+## Contributing and licensing
+
+Read the [contribution guide](CONTRIBUTING.md) and [Contributor License Agreement](CLA.md) before opening a pull request.
+
+The code is licensed under the [GNU Affero General Public License v3.0](LICENSE). The [name and logo policy](TRADEMARKS.md) covers the kukijar brand.
