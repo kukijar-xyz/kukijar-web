@@ -90,7 +90,7 @@
 }
 .editor-code-controls {
   display: flex;
-  height: 30px;
+  height: 34px;
   align-items: center;
   justify-content: space-between;
   padding: 4px 6px 0 14px;
@@ -132,7 +132,7 @@
 }
 @media (max-width: 760px) {
   .editor-code-controls {
-    height: 44px;
+    height: 36px;
   }
   .editor-code-controls button,
   .editor-code-controls select {
@@ -224,7 +224,10 @@
   overflow-wrap: anywhere;
 }
 .composer .tiptap p {
-  margin: 0 0 8px;
+  margin: 0;
+}
+.composer .tiptap p + p {
+  margin-top: 8px;
 }
 .composer .tiptap ul {
   padding-left: 20px;
@@ -280,11 +283,12 @@
 .composer-multiple .composer-chunk[data-active="true"] {
   border-color: var(--text-faint);
 }
-.composer-multiple .tiptap > p:last-child {
-  margin-bottom: 0;
-}
 .composer-multiple {
-  gap: 24px;
+  padding-top: 12px;
+  gap: 26px;
+}
+.composer-multiple > button {
+  margin-top: -4px;
 }
 @media (min-width: 761px) {
   .composer-multiple .composer-chunk[data-active="true"] {
@@ -529,6 +533,7 @@
   }
   .composer-multiple {
     padding-top: 16px;
+    gap: 24px;
   }
   .composer-multiple .composer-chunk {
     padding-left: 12px;
@@ -536,6 +541,7 @@
   .composer-chunk-controls button {
     width: 44px;
     height: 44px;
+    margin-block: -4px;
   }
   .composer .editor-controls {
     position: fixed;
@@ -631,8 +637,8 @@
 .picture-description form {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 10px;
+  gap: 2px;
+  padding: 4px 4px 4px 10px;
 }
 .picture-description input {
   flex: 1;
@@ -699,10 +705,15 @@
   .picture-description {
     width: 300px;
   }
+  .picture-description form {
+    padding: 0 2px 0 10px;
+    gap: 0;
+  }
   .picture-description input {
     font-size: 16px;
   }
   .picture-description button {
+    padding-inline: 10px;
     font-size: 14px;
     height: 44px;
   }
@@ -787,11 +798,10 @@
   margin: 10px 0 0;
 }
 .composer .tiptap > .node-kukiBlock + p:last-child:has(> br:only-child) {
-  line-height: 12px;
+  /* Keep the trailing caret in the toolbar gap without shifting controls on blur. */
+  height: 0;
+  line-height: 10px;
   margin: 0;
-}
-.composer .tiptap:focus > .node-kukiBlock + p:last-child:has(> br:only-child) {
-  line-height: inherit;
 }
 
 .draft-confirm {

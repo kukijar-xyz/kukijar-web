@@ -141,7 +141,7 @@ export function AttachmentView({
                   aria-label="Picture description"
                   align="start"
                   alignOffset={-6}
-                  sideOffset={10}
+                  sideOffset={6}
                   collisionPadding={12}
                 >
                   <form

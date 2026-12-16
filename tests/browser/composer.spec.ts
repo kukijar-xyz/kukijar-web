@@ -309,6 +309,8 @@ for (const width of [390, 1280]) {
         body: '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400"><rect width="500" height="400" fill="teal"/></svg>',
       }),
     );
+    const chunks = page.getByRole("textbox", { name: "Chunk text" });
+    await chunks.first().fill("A B-tree grows.");
     await page.getByLabel("Choose picture").setInputFiles({
       name: "picture.png",
       mimeType: "image/png",
@@ -319,6 +321,9 @@ for (const width of [390, 1280]) {
       "height",
       width === 390 ? "180px" : "200px",
     );
+    await page.getByRole("button", { name: "Add another chunk" }).click();
+    await expect(chunks).toHaveCount(2);
+    await chunks.first().click({ position: { x: 12, y: 12 } });
     await page.getByRole("button", { name: "Add alt text" }).click();
     const input = page.getByRole("textbox", { name: "Describe the picture" });
     await expect(input).toBeFocused();
@@ -343,7 +348,9 @@ test("formula and diagram previews update, retain the last drawing and can be re
   const add = page.getByRole("button", { name: /Add a quote/ });
   await add.click();
   await page.getByRole("menuitem", { name: "Formula" }).click();
-  await page.getByLabel("Formula", { exact: true }).fill("x^2");
+  const formula = page.getByLabel("Formula", { exact: true });
+  await expect(formula).toBeFocused();
+  await page.keyboard.type("x^2");
   await expect(page.locator(".editor-notation .katex")).toBeVisible();
   await page.getByRole("button", { name: "Remove formula" }).click();
   await expect(page.locator(".editor-notation")).toHaveCount(0);

@@ -106,18 +106,17 @@ export function ChunkEditor({
     }
 
     const id = crypto.randomUUID();
-    if (type !== "picture") {
+    editor.commands.insertContentAt(position, {
+      type: "kukiBlock",
+      attrs: { block: { id, type, ...extra } },
+    });
+
+    if (type === "picture") {
+      editor.commands.focus();
+    } else {
+      // The menu focuses the attachment input when it closes.
       addedBlock.current = id;
     }
-
-    editor
-      .chain()
-      .focus()
-      .insertContentAt(position, {
-        type: "kukiBlock",
-        attrs: { block: { id, type, ...extra } },
-      })
-      .run();
   };
   const picture = useMutation({
     mutationFn: async (file: File) => {
