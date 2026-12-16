@@ -14,14 +14,15 @@ export function ColorSwatches({
   showName?: boolean;
 }) {
   return (
-    <div className="color-swatches">
+    <div className="color-swatches mb-2.5 flex flex-wrap items-center max-desktop:justify-between desktop:gap-2.5">
       {colors.map((option) => (
         <label
           key={option}
-          className="color-swatch"
+          className="color-swatch relative block size-11.5 flex-none cursor-pointer rounded-[50%] border-2 border-transparent p-0.75 transition-[border-color] duration-160 ease-[ease] has-checked:border-ink desktop:size-11"
           style={{ "--swatch": authorColor(option) } as CSSProperties}
         >
           <input
+            className="absolute inset-0 size-full cursor-pointer opacity-0"
             type="radio"
             name="color"
             value={option}
@@ -30,6 +31,7 @@ export function ColorSwatches({
             onChange={() => setColor(option)}
           />
           <m.span
+            className="block size-full rounded-[50%] bg-(--swatch)"
             initial={false}
             animate={color === option ? "selected" : "idle"}
             variants={{
@@ -40,7 +42,11 @@ export function ColorSwatches({
           />
         </label>
       ))}
-      {showName && <span className="color-name">{color}</span>}
+      {showName && (
+        <span className="ml-1 text-sm leading-excerpt text-body capitalize max-desktop:hidden">
+          {color}
+        </span>
+      )}
     </div>
   );
 }

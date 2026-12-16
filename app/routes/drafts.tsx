@@ -52,7 +52,7 @@ export default function Drafts() {
   const [deletedId, setDeletedId] = useState<string>();
 
   return (
-    <div className="profile-page">
+    <div className="profile-page leading-ui text-content">
       <ProfileHeader profile={profile} tab="Drafts" />
       {recovery.length > 0 && (
         <Card>

@@ -52,15 +52,23 @@ export function ProfileHeader({
 
   return (
     <>
-      <header className="profile-head">
+      <header className="profile-head grid grid-cols-reads-header items-center gap-2.5 max-desktop:-mx-3 max-desktop:-mt-3 max-desktop:mb-3 max-desktop:bg-subtle max-desktop:px-4 max-desktop:pt-5 max-desktop:pb-3.5 desktop:mb-7 desktop:gap-x-3 desktop:gap-y-2">
         <Avatar person={profile} size="profile" />
-        <div className="profile-name">
-          <h1>{profile.name}</h1>
+        <div className="profile-name flex flex-wrap items-baseline gap-2 text-secondary max-desktop:col-span-full max-desktop:text-sm max-desktop:leading-ui desktop:gap-2.5">
+          <h1 className="text-2xl leading-[1.2] font-bold tracking-tight wrap-anywhere text-content desktop:text-[34px]">
+            {profile.name}
+          </h1>
           <span>@{profile.handle}</span>
         </div>
-        <div className="profile-action">{renderProfileAction()}</div>
-        {profile.bio && <p>{profile.bio}</p>}
-        <div className="profile-details">
+        <div className="profile-action max-desktop:col-start-2 max-desktop:row-start-1 max-desktop:self-end">
+          {renderProfileAction()}
+        </div>
+        {profile.bio && (
+          <p className="col-span-full max-w-135 text-label leading-normal wrap-anywhere desktop:text-base desktop:leading-[1.55]">
+            {profile.bio}
+          </p>
+        )}
+        <div className="profile-details col-span-full flex gap-4 text-caption text-secondary desktop:text-sm desktop:leading-ui">
           {profile.invited_by && (
             <span>
               Invited by{" "}
@@ -85,7 +93,10 @@ export function ProfileHeader({
       </header>
       {standing && <ProfileStanding standing={standing} />}
       {tab && (
-        <nav className="profile-tabs" aria-label="Profile">
+        <nav
+          className="profile-tabs mb-3 flex items-end gap-6 border-b border-line desktop:mb-4.5"
+          aria-label="Profile"
+        >
           <TabLink
             aria-current={tab === "Tracks" ? "page" : undefined}
             to={"/@" + profile.handle}
@@ -111,7 +122,9 @@ export function ProfileHeader({
             </Link>
           )}
           {tab !== "Tracks" && (
-            <span className="profile-private">{renderEmptyMessage()}</span>
+            <span className="profile-private text-caption text-muted max-desktop:mx-1 max-desktop:-mt-3 max-desktop:w-full max-desktop:border-t max-desktop:border-line max-desktop:pt-3 desktop:mb-3 desktop:ml-auto">
+              {renderEmptyMessage()}
+            </span>
           )}
         </nav>
       )}
@@ -243,7 +256,10 @@ function ProfileStanding({ standing }: { standing: Schema<"Standing"> }) {
   }
 
   return (
-    <section className="profile-standing" aria-label="Your standing">
+    <section
+      className="profile-standing mb-3 grid grid-cols-2 flex-wrap items-center gap-1.5 rounded-tile border border-line bg-card px-3.5 py-2 text-caption font-semibold desktop:mb-7 desktop:flex desktop:px-3 desktop:py-1.5 desktop:text-xs desktop:leading-ui"
+      aria-label="Your standing"
+    >
       <strong>
         <Lock size={12} />
         <span>Your standing</span>
@@ -259,7 +275,7 @@ function ProfileStanding({ standing }: { standing: Schema<"Standing"> }) {
       <span>
         <Pencil size={12} />
         {standing.posts_left}/{standing.posts_limit}{" "}
-        <span className="standing-period">today</span>
+        <span className="font-medium text-secondary">today</span>
       </span>
       {renderInvites()}
       <Link to="/rules" aria-label="How standing works">

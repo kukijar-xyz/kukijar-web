@@ -48,7 +48,7 @@ export default function Saved() {
   const [removed, setRemoved] = useState<string>();
 
   return (
-    <div className="profile-page">
+    <div className="profile-page leading-ui text-content">
       <ProfileHeader profile={profile} tab="Saved" />
       {removed && (
         <div role="status">

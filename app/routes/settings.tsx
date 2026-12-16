@@ -128,10 +128,10 @@ export default function Settings() {
     if (me.photo_url) {
       return (
         <>
-          <span className="settings-desktop-copy">
+          <span className="max-desktop:hidden">
             Shown on your profile, kukis and in the top bar.
           </span>
-          <span className="settings-mobile-copy">
+          <span className="desktop:hidden">
             Shown on your profile and kukis.
           </span>
         </>
@@ -141,7 +141,7 @@ export default function Settings() {
     return (
       <>
         JPEG, PNG or WebP, up to 5 MB.{" "}
-        <span className="settings-desktop-copy">We crop it to a square. </span>
+        <span className="max-desktop:hidden">We crop it to a square. </span>
         Without a photo, your initials are shown on your color.
       </>
     );
@@ -176,30 +176,47 @@ export default function Settings() {
   }
 
   return (
-    <Stack className="settings-page">
-      <header className="settings-mobile-header">
-        <TextLink to={"/@" + me.handle} aria-label="Back to your profile">
+    <Stack className="settings-page gap-5.5 desktop:gap-5">
+      <header className="sticky top-0 z-10 -mx-4 -mb-0.5 flex h-14.25 items-center gap-1 border-b border-line bg-subtle px-2 desktop:hidden">
+        <TextLink
+          className="flex size-11 items-center justify-center rounded-full"
+          to={"/@" + me.handle}
+          aria-label="Back to your profile"
+        >
           <ChevronLeft size={22} />
         </TextLink>
-        <h1>Edit profile</h1>
+        <h1 className="flex-1 text-subtitle font-bold">Edit profile</h1>
         <Button
           type="submit"
           form="profile-form"
+          className="mr-1 h-9 min-h-9 min-w-16 rounded-input px-3.5 text-label leading-5 disabled:bg-line disabled:text-secondary disabled:opacity-100"
           disabled={!dirty || !name.trim() || profile.isPending}
           variant="primary"
         >
           {profile.isPending ? "Saving…" : "Save"}
         </Button>
       </header>
-      <div className="settings-heading">
-        <div>
-          <Heading>Edit profile</Heading>
-          <Text>This is how people see you next to your kukis and tracks.</Text>
+      <div className="hidden flex-wrap items-end justify-between gap-3 desktop:flex">
+        <div className="flex flex-col gap-1.5">
+          <h1 className="text-3xl leading-ui font-bold tracking-heading">
+            Edit profile
+          </h1>
+          <Text className="text-label leading-ui text-secondary">
+            This is how people see you next to your kukis and tracks.
+          </Text>
         </div>
-        <TextLink to={"/@" + me.handle}>View your profile</TextLink>
+        <TextLink
+          className="text-sm leading-excerpt font-medium underline-offset-2"
+          to={"/@" + me.handle}
+        >
+          View your profile
+        </TextLink>
       </div>
-      <Card className="profile-editor">
-        <section className="profile-photo" aria-labelledby="photo-heading">
+      <Card className="p-0 max-desktop:flex max-desktop:flex-col max-desktop:gap-5 max-desktop:rounded-none max-desktop:border-0 max-desktop:bg-transparent">
+        <section
+          className="flex flex-wrap items-center gap-3 max-desktop:flex-col desktop:gap-6 desktop:border-b desktop:border-line-soft desktop:p-6"
+          aria-labelledby="photo-heading"
+        >
           <div className="profile-photo-avatar">
             <Avatar
               person={preview}
@@ -207,14 +224,20 @@ export default function Settings() {
               initialsColor="var(--color-white)"
             />
           </div>
-          <div className="profile-photo-controls">
-            <h2 id="photo-heading">Profile picture</h2>
+          <div className="profile-photo-controls flex flex-none flex-col gap-3 max-desktop:items-center desktop:grow desktop:shrink desktop:basis-65 desktop:gap-2.5">
+            <h2
+              className="text-label leading-ui font-semibold max-desktop:hidden"
+              id="photo-heading"
+            >
+              Profile picture
+            </h2>
             <Row>
-              <label className="photo-upload">
+              <label className="photo-upload relative inline-flex h-11.5 cursor-pointer items-center gap-2 rounded-xl border border-ink bg-card px-4 text-label font-semibold text-action desktop:h-10 desktop:rounded-input desktop:text-sm desktop:leading-excerpt">
                 <Upload size={16} aria-hidden="true" />
                 {renderPhotoLabel()}
                 <input
                   type="file"
+                  className="absolute inset-0 size-full cursor-pointer opacity-0"
                   aria-label="Upload photo"
                   aria-describedby="photo-help"
                   accept="image/jpeg,image/png,image/webp"
@@ -261,18 +284,15 @@ export default function Settings() {
             }
           }}
         >
-          <fieldset
-            disabled={profile.isPending}
-            className="profile-form-fieldset"
-          >
-            <div className="profile-fields">
+          <fieldset disabled={profile.isPending} className="min-w-0">
+            <div className="profile-fields flex flex-col gap-5 p-4 max-desktop:rounded-card max-desktop:border max-desktop:border-line max-desktop:bg-card desktop:gap-6 desktop:p-6">
               <Field
                 id="name"
                 label="Display name"
                 help={
                   <>
                     Up to 50 characters.
-                    <span className="settings-desktop-copy">
+                    <span className="max-desktop:hidden">
                       {" "}
                       Shown above your kukis.
                     </span>
@@ -294,7 +314,8 @@ export default function Settings() {
                 id="bio"
                 label={
                   <>
-                    Bio <span className="profile-optional">(optional)</span>
+                    Bio{" "}
+                    <span className="font-normal text-muted">(optional)</span>
                   </>
                 }
                 help="Up to 160 characters. What you’re learning, or where you’re coming from."
@@ -314,14 +335,14 @@ export default function Settings() {
                 label="Username"
                 help={
                   <>
-                    <span className="settings-desktop-copy">
+                    <span className="max-desktop:hidden">
                       Your profile link is kukijar/@{me.handle}.{" "}
                     </span>
                     Usernames can’t be changed yet.
                   </>
                 }
               >
-                <div className="profile-username">
+                <div className="profile-username flex h-12 items-center gap-2 rounded-xl border border-line bg-page px-3.5 text-muted">
                   <span aria-hidden="true">@</span>
                   <Input
                     id="handle"
@@ -332,10 +353,12 @@ export default function Settings() {
                   <Lock size={16} aria-hidden="true" />
                 </div>
               </Field>
-              <fieldset className="profile-colors">
-                <legend>
+              <fieldset className="min-w-0">
+                <legend className="mb-2.5 text-label leading-ui font-semibold">
                   Your color{" "}
-                  <span className="color-name-mobile">· {color}</span>
+                  <span className="font-normal text-muted capitalize desktop:hidden">
+                    · {color}
+                  </span>
                 </legend>
                 <ColorSwatches
                   colors={colors.colors ?? []}
@@ -349,18 +372,26 @@ export default function Settings() {
                     : "Used for your initials avatar, your share cards and the dot next to your tracks."}
                 </Text>
               </fieldset>
-              <div className="profile-preview">
-                <Text>Preview</Text>
-                <div>
+              <div className="profile-preview hidden flex-col gap-2.5! desktop:flex">
+                <Text className="font-semibold tracking-eyebrow uppercase">
+                  Preview
+                </Text>
+                <div className="flex flex-wrap items-center gap-2.5 rounded-card border border-line px-4.5 py-3.5">
                   <Avatar person={preview} initialsColor="var(--color-white)" />
-                  <strong>{name.trim() || "Your name"}</strong>
-                  <span>@{me.handle} · 2h</span>
+                  <strong className="text-label font-semibold">
+                    {name.trim() || "Your name"}
+                  </strong>
+                  <span className="text-sm leading-excerpt text-muted">
+                    @{me.handle} · 2h
+                  </span>
                 </div>
               </div>
             </div>
-            <div className="profile-save">
-              <Text>{dirty ? "You have unsaved changes" : ""}</Text>
-              <Row>
+            <div className="profile-save hidden flex-wrap items-center gap-3 border-t border-line-soft px-6 py-4 desktop:flex">
+              <Text className="text-sm leading-excerpt text-secondary">
+                {dirty ? "You have unsaved changes" : ""}
+              </Text>
+              <Row className="ml-auto gap-2">
                 {dirty && (
                   <Button
                     type="button"
@@ -392,22 +423,31 @@ export default function Settings() {
           </Status>
         </form>
       </Card>
-      <Card className="appearance-panel">
-        <Heading level={2}>Appearance</Heading>
-        <Text>
+      <Card className="appearance-panel flex flex-col gap-3.5 p-4 desktop:p-6">
+        <Heading
+          className="text-label leading-ui font-semibold tracking-normal desktop:text-subtitle"
+          level={2}
+        >
+          Appearance
+        </Heading>
+        <Text className="text-sm leading-copy text-secondary">
           Choose how kukijar looks. It changes right away and is saved to your
           account.
         </Text>
         <div
           role="radiogroup"
           aria-label="Appearance"
-          className="appearance-options"
+          className="grid grid-cols-3 gap-2 desktop:gap-3"
           aria-busy={appearance.isPending}
         >
           {(["light", "dark", "system"] as const).map((theme) => (
-            <label className="appearance-option" key={theme}>
+            <label
+              className="appearance-option relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-tile border border-line bg-card p-2 has-checked:border-ink has-checked:ring-1 has-checked:ring-ink desktop:gap-2.5 desktop:p-2.5"
+              key={theme}
+            >
               <input
                 type="radio"
+                className="absolute inset-0 z-1 size-full cursor-pointer opacity-0"
                 name="appearance"
                 value={theme}
                 checked={mode === theme}
@@ -415,11 +455,11 @@ export default function Settings() {
                 onChange={() => appearance.mutate(theme)}
               />
               <ThemePreview theme={theme} />
-              <span className="appearance-label">
+              <span className="appearance-label flex items-center gap-2 text-sm leading-ui font-semibold desktop:text-label">
                 <i />
                 {theme[0].toUpperCase() + theme.slice(1)}
               </span>
-              <span className="appearance-description">
+              <span className="-mt-2 pl-6.5 text-caption leading-ui text-muted max-desktop:hidden">
                 {
                   {
                     light: "Warm off-white",
@@ -432,12 +472,12 @@ export default function Settings() {
           ))}
         </div>
 
-        <Text>
+        <Text className="text-caption leading-copy text-muted">
           {mode === "system"
             ? "System follows your phone or computer and switches with it, for example dark after sunset."
             : "Applies on every device where you’re signed in. Pick System to follow each device instead."}
         </Text>
-        <div className="appearance-status">
+        <div className="appearance-status min-h-4.5 text-caption leading-ui text-success">
           {" "}
           <Status
             error={appearance.isError}
@@ -447,10 +487,17 @@ export default function Settings() {
           </Status>
         </div>
       </Card>
-      <Row className="settings-signout">
-        <Text>Signed in with {providerLabel(me.provider)}</Text>
+      <Row className="justify-between px-1 pt-1 max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-2">
+        <Text className="text-caption text-secondary max-desktop:text-center desktop:text-sm desktop:leading-excerpt">
+          Signed in with {providerLabel(me.provider)}
+        </Text>
         <Form method="post" action="/logout" pending="Signing out…">
-          <Button type="submit">Sign out</Button>
+          <Button
+            className="text-action max-desktop:h-12 max-desktop:w-full max-desktop:rounded-xl max-desktop:border-ink max-desktop:text-label max-desktop:leading-5"
+            type="submit"
+          >
+            Sign out
+          </Button>
         </Form>
       </Row>
     </Stack>
