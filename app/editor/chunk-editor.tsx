@@ -3,6 +3,7 @@ import { Markdown } from "@tiptap/markdown";
 import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
 import { useEffect, useRef } from "react";
 import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
+import { InlineMathView } from "./inline-math";
 import { EditorToolbar } from "./toolbar";
 import { client } from "../api/client";
 import { Button, Input, Menu, MenuItem, Stack, Status } from "../components/ui";
@@ -17,6 +18,12 @@ import {
   textKit,
   visibleLength,
 } from "./converter";
+
+const inlineFormula = InlineFormula.extend({
+  addNodeView() {
+    return ReactNodeViewRenderer(InlineMathView);
+  },
+});
 
 const attachment = Attachment.extend({
   addNodeView() {
@@ -43,7 +50,7 @@ export function ChunkEditor({
   const upload = useRef<HTMLInputElement>(null);
 
   const editor = useEditor({
-    extensions: [textKit, TextBlock, attachment, InlineFormula, Markdown],
+    extensions: [textKit, TextBlock, attachment, inlineFormula, Markdown],
     content: blocksToDoc(chunk.blocks),
     immediatelyRender: false,
     onUpdate: ({ editor }) => onChange(docToBlocks(editor.getJSON())),

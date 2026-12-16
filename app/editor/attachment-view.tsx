@@ -1,9 +1,10 @@
 import { Check, X, Trash2, Info } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import { Stack, Status } from "../components/ui";
 import { useAppContext } from "../context";
+import { Formula } from "./formula";
 import { CodeAttachment } from "./code-attachment";
 import type { Block } from "./content";
 
@@ -175,47 +176,6 @@ export function AttachmentView({
       </Stack>
     </NodeViewWrapper>
   );
-}
-
-export function Formula({ tex }: { tex: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [error, setError] = useState("");
-  useEffect(() => {
-    let active = true;
-    void Promise.all([
-      import("katex"),
-      import("katex/dist/katex.min.css"),
-    ]).then(([katex]) => {
-      if (!active || !ref.current) {
-        return;
-      }
-
-      try {
-        katex.default.render(tex, ref.current, {
-          displayMode: true,
-          throwOnError: true,
-          trust: false,
-        });
-        setError("");
-      } catch {
-        setError("The formula isn't ready to draw yet.");
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [tex]);
-  if (tex) {
-    return (
-      <>
-        <div ref={ref} role="math" aria-label={tex} />
-        <Status>{error}</Status>
-      </>
-    );
-  }
-
-  return null;
 }
 
 export function Diagram({ text }: { text: string }) {

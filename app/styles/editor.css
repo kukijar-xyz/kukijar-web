@@ -856,3 +856,59 @@
     box-shadow: none;
   }
 }
+
+.inline-expression {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  border-radius: 4px;
+  cursor: pointer;
+  color: inherit;
+}
+.inline-expression:is(:hover, [data-state="open"]),
+.ProseMirror-selectednode .inline-expression {
+  background: var(--bg-soft);
+}
+.math-popover {
+  width: min(320px, calc(100vw - 24px));
+  max-height: var(--radix-popover-content-available-height);
+  overflow: auto;
+  background: var(--bg-card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgb(var(--overlay-ink) / 0.15);
+  padding: 8px 14px 14px;
+  z-index: 50;
+  font-size: 14px;
+}
+.math-popover header,
+.math-popover footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.math-popover footer button:last-child {
+  margin-left: auto;
+}
+.math-popover input {
+  font-family: var(--mono);
+}
+.math-preview {
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 0;
+  overflow: auto;
+  text-align: center;
+}
+@media (max-width: 380px) {
+  .composer .editor-toolbar {
+    gap: 1px;
+  }
+  .composer .editor-toolbar .editor-tool {
+    width: auto;
+    flex: 1;
+    min-width: 0;
+  }
+}

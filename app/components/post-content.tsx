@@ -22,6 +22,9 @@ export function PostContent({ html }: { html?: string }) {
         void import("katex/dist/katex.min.css");
         root.querySelectorAll<HTMLElement>(".math").forEach((el) => {
           const text = el.textContent || "";
+          cleanups.push(() => {
+            el.textContent = text;
+          });
           const tex = text
             .replace(/^\\\(|\\\)$/g, "")
             .replace(/^\\\[|\\\]$/g, "");

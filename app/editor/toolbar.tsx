@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { InlineMath } from "./inline-math";
 import { Button } from "../components/ui";
 
 function linkAddress(value: string) {
@@ -289,6 +290,7 @@ export function EditorToolbar({
             <Code size={18} aria-hidden="true" />
           </Button>
         </Toolbar.Button>
+        {editor.schema.nodes.inlineFormula && <InlineMath editor={editor} />}
       </>
     );
   }

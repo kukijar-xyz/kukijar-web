@@ -644,7 +644,15 @@ export function createDemo({ person, author, track, post, drafts }) {
             return `<div class="code" data-lang="${escape(lang)}"><pre><code>${escape(block.text)}</code></pre></div>`;
           }
 
-          return `<p>${escape(block.md || block.text || "")}</p>`;
+          if (block.type === "text") {
+            const html = escape(block.md).replace(
+              /(?<!\\)\$([^$\n]+)\$/g,
+              '<span class="math inline">$1</span>',
+            );
+            return `<p>${html}</p>`;
+          }
+
+          return `<p>${escape(block.text)}</p>`;
         })
         .join(""),
     }));
