@@ -1,7 +1,7 @@
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { ChevronLeft, ChevronRight, BookOpen, Plus } from "lucide-react";
 import { date, Pagination, PostCard } from "../components/posts";
-import { LinkButton } from "../components/ui";
+import { EmptyState, LinkButton } from "../components/ui";
 import { page } from "../api/forms.server";
 import { api, result } from "../api/http.server";
 
@@ -50,14 +50,15 @@ export default function Chapter() {
   function renderPosts() {
     if (!items?.length) {
       return (
-        <section className="roadmap-empty">
-          <BookOpen />
-          <h2>No kukis on {chapter?.title} yet</h2>
-          <p>
+        <EmptyState
+          icon={BookOpen}
+          title={"No kukis on " + chapter?.title + " yet"}
+        >
+          <p className="max-w-110">
             {upcoming && "The club starts this chapter on " + start + ". "}
             Members post what they learn here as they read.
           </p>
-        </section>
+        </EmptyState>
       );
     }
 

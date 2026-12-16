@@ -10,13 +10,13 @@ import { ApiButton } from "../components/api-form";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Pagination, relativeDate } from "../components/posts";
 import {
+  EmptyState,
   Avatar,
   Button,
   Dialog,
   Switch,
   ErrorToast,
   Row,
-  Text,
   TextLink,
 } from "../components/ui";
 import { metadata } from "../meta";
@@ -498,9 +498,7 @@ export default function Notifications() {
         );
       })}
       {!n.items?.length && (
-        <Text muted className={footerNote}>
-          No notifications yet.
-        </Text>
+        <EmptyState icon={Bell} title="No notifications yet." />
       )}
       <Pagination next={n.next} />
       {n.items?.some((item) => item.kind === "trust_level") && (

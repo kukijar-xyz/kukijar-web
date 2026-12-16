@@ -32,7 +32,13 @@
 .reader nav a,
 .reader nav .no-next {
   flex: 1 1 240px;
-  @apply grid gap-1.5 px-4 py-3.5 bg-card border border-solid border-line rounded-tile font-semibold;
+  @apply grid gap-1.5 px-4 py-3.5 border border-solid border-line rounded-tile font-semibold;
+}
+.reader nav a {
+  @apply bg-card;
+}
+.reader nav .no-next {
+  @apply bg-subtle;
 }
 .reader nav span {
   @apply font-sans text-caption font-medium leading-ui text-secondary;

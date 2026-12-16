@@ -1,8 +1,9 @@
+import { Layers } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { TrackCard } from "../components/track-card";
-import { Heading, Stack, Text, TextLink } from "../components/ui";
+import { EmptyState, Heading, Stack, TextLink } from "../components/ui";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
@@ -30,10 +31,9 @@ export default function Following() {
     }
 
     return (
-      <Text>
-        You aren’t following any tracks yet.{" "}
+      <EmptyState icon={Layers} title="You aren’t following any tracks yet.">
         <TextLink to="/explore">Explore</TextLink>
-      </Text>
+      </EmptyState>
     );
   }
 

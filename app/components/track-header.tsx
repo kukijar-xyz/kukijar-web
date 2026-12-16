@@ -21,7 +21,7 @@ import { Link, useRevalidator } from "react-router";
 import { client } from "../api/client";
 import type { Schema, TrackInfo } from "../api/types";
 import { FollowButton } from "./follow-button";
-import { TabLink, Avatar, Status } from "./ui";
+import { TabLink, Avatar, EmptyState, Status } from "./ui";
 
 export function TrackHeader({
   detail,
@@ -314,7 +314,14 @@ function Followers({
               </div>
             </Link>
           ))}
-          {!people.length && <p role="status">No followers found.</p>}
+          {!people.length && (
+            <EmptyState
+              icon={Users}
+              role="status"
+              title="No followers found."
+              className="my-2 py-5 desktop:py-6"
+            />
+          )}
         </div>
         <footer className="flex items-center gap-3.5 border-t border-line-soft px-5 py-3 text-[12px] text-muted max-desktop:not-has-[button]:hidden">
           <span>

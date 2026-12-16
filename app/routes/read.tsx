@@ -1,7 +1,7 @@
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useState } from "react";
-import { ChevronLeft } from "lucide-react";
+import { BookOpen, ChevronLeft } from "lucide-react";
 import { BookCover } from "../components/book-cover";
 import { date } from "../components/posts";
 import { Host } from "../components/host";
@@ -19,6 +19,7 @@ import {
   Avatar,
   Button,
   Dialog,
+  EmptyState,
   Field,
   Input,
   LinkButton,
@@ -225,38 +226,44 @@ export default function Read() {
           </span>
         </div>
       </header>
-      <section className="club-chapters overflow-hidden rounded-card border border-line bg-card">
-        <h2 className="flex h-10.5 items-center justify-between gap-3.5 px-4 pt-2 font-bold desktop:h-11.5 desktop:px-6">
-          Chapters{" "}
-          <span className="text-caption font-normal text-muted">
-            {chapters.length}
-          </span>
-        </h2>
-        {chapters.slice(0, visibleCount).map(renderChapter)}
-        {showAllHeight != null && (
-          <m.div
-            initial={reduced ? false : { height: showAllHeight, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            transition={{ duration: reduced ? 0 : 0.25 }}
-            style={{ overflow: "clip" }}
-          >
-            {chapters.slice(visibleCount).map(renderChapter)}
-          </m.div>
-        )}
-        {chapters.length > visibleCount && showAllHeight == null && (
-          <button
-            className="w-full border-t border-line px-4 pt-5 pb-1.5 text-left text-sm leading-ui font-semibold desktop:px-6"
-            onClick={(event) =>
-              setShowAllHeight(event.currentTarget.offsetHeight)
-            }
-          >
-            Show all {chapters.length} chapters
-          </button>
-        )}
-        <p className="px-4 py-3.5 text-caption text-muted desktop:px-6">
-          Members post to their own track. Kukis on a chapter show on its page.
-        </p>
-      </section>
+      {!chapters.length && (
+        <EmptyState icon={BookOpen} title="No chapters yet." />
+      )}
+      {chapters.length > 0 && (
+        <section className="club-chapters overflow-hidden rounded-card border border-line bg-card">
+          <h2 className="flex h-10.5 items-center justify-between gap-3.5 px-4 pt-2 font-bold desktop:h-11.5 desktop:px-6">
+            Chapters{" "}
+            <span className="text-caption font-normal text-muted">
+              {chapters.length}
+            </span>
+          </h2>
+          {chapters.slice(0, visibleCount).map(renderChapter)}
+          {showAllHeight != null && (
+            <m.div
+              initial={reduced ? false : { height: showAllHeight, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              transition={{ duration: reduced ? 0 : 0.25 }}
+              style={{ overflow: "clip" }}
+            >
+              {chapters.slice(visibleCount).map(renderChapter)}
+            </m.div>
+          )}
+          {chapters.length > visibleCount && showAllHeight == null && (
+            <button
+              className="w-full border-t border-line px-4 pt-5 pb-1.5 text-left text-sm leading-ui font-semibold desktop:px-6"
+              onClick={(event) =>
+                setShowAllHeight(event.currentTarget.offsetHeight)
+              }
+            >
+              Show all {chapters.length} chapters
+            </button>
+          )}
+          <p className="px-4 py-3.5 text-caption text-muted desktop:px-6">
+            Members post to their own track. Kukis on a chapter show on its
+            page.
+          </p>
+        </section>
+      )}
       {r.state === "member" && (
         <ApiButton
           pending="Leaving…"

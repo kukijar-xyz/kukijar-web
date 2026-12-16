@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { SlidersHorizontal } from "lucide-react";
+import { Newspaper, SlidersHorizontal } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result, viewer } from "../api/http.server";
@@ -8,6 +8,7 @@ import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
 import { Pagination, PostCard } from "../components/posts";
 import {
+  EmptyState,
   TabLink,
   Card,
   LinkButton,
@@ -77,6 +78,11 @@ export const meta = ({
 export default function Home() {
   const { feed, me, track } = useLoaderData<typeof loader>();
   const { following, prompts } = feed;
+
+  let emptyTitle = "No kukis here yet.";
+  if (me) {
+    emptyTitle = "No kukis in your feed yet.";
+  }
 
   function renderFeedHeader() {
     if (me) {
@@ -216,14 +222,10 @@ export default function Home() {
         <PostCard key={post.id} post={post} />
       ))}
       {!feed.items?.length && (
-        <Card>
-          <Text>
-            {me
-              ? "No kukis in your feed yet. Explore tracks to follow."
-              : "No kukis here yet."}
-          </Text>
+        <EmptyState icon={Newspaper} title={emptyTitle}>
+          {me && <p>Explore tracks to follow.</p>}
           <LinkButton to="/explore">Explore</LinkButton>
-        </Card>
+        </EmptyState>
       )}
       <Pagination next={feed.next} />
       {!!feed.items?.length && !feed.next && !track && (

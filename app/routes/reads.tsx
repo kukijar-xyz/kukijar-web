@@ -1,10 +1,10 @@
 import { BookCover } from "../components/book-cover";
-import { ArrowRight, Plus } from "lucide-react";
+import { BookOpen, ArrowRight, Plus } from "lucide-react";
 import { date } from "../components/posts";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
-import { Avatar, LinkButton, Text } from "../components/ui";
+import { EmptyState, Avatar, LinkButton } from "../components/ui";
 import { metadata } from "../meta";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
@@ -131,7 +131,9 @@ export default function Reads() {
               </article>
             );
           })}
-          {!reads[group]?.length && <Text muted>No reads here yet.</Text>}
+          {!reads[group]?.length && (
+            <EmptyState icon={BookOpen} title="No reads here yet." />
+          )}
         </section>
       ))}
       <p className="text-caption leading-normal text-muted">

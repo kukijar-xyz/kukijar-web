@@ -1,10 +1,11 @@
+import { Compass } from "lucide-react";
 import type { LoaderFunctionArgs } from "react-router";
 import { Link, useLoaderData, useSearchParams } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
 import { RailSearch } from "../components/shell";
 import { TrackCard } from "../components/track-card";
-import { Heading, Text } from "../components/ui";
+import { EmptyState, Heading } from "../components/ui";
 import { metadata } from "../meta";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
@@ -62,7 +63,9 @@ export default function Explore() {
         {tracks.map((track) => (
           <TrackCard key={track.id} track={track} />
         ))}
-        {!tracks.length && <Text>No tracks here yet.</Text>}
+        {!tracks.length && (
+          <EmptyState icon={Compass} title="No tracks here yet." />
+        )}
       </div>
       {preview && (
         <Link

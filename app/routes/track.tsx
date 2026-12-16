@@ -1,3 +1,4 @@
+import { EmptyState } from "../components/ui";
 import { Pencil } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
@@ -48,23 +49,18 @@ export default function Track() {
 
   function renderEmptyTrack() {
     return (
-      <section className="track-empty flex flex-col items-center gap-2 rounded-card border border-dashed border-line-dashed bg-subtle px-4 py-7 text-center desktop:gap-2.5 desktop:px-6 desktop:py-10">
-        <Pencil
-          className="box-content rounded-full bg-soft p-3 text-secondary"
-          size={24}
-          strokeWidth={1.8}
-          aria-hidden
-        />
-        <h2 className="mt-1 text-subtitle leading-title font-bold text-ink desktop:text-lg desktop:leading-title">
-          No kukis on {detail.track?.title || "this track"} yet
-        </h2>
+      <EmptyState
+        className="track-empty"
+        icon={Pencil}
+        title={"No kukis on " + (detail.track?.title || "this track") + " yet"}
+      >
         {detail.is_owner && (
           <p className="max-w-110 text-sm leading-normal text-body">
             Post what you learn as you go: a note, a snippet, a mistake. Each
             kuki shows here and in your followers’ feeds.
           </p>
         )}
-      </section>
+      </EmptyState>
     );
   }
 

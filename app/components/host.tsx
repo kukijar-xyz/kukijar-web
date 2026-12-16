@@ -1,4 +1,11 @@
-import { Check, ChevronLeft, CircleAlert, LockKeyhole } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  CircleAlert,
+  LockKeyhole,
+  UserPlus,
+  Users,
+} from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { client } from "../api/client";
@@ -6,7 +13,7 @@ import type { Schema } from "../api/types";
 import { ApiButton } from "./api-form";
 import { BookCover } from "./book-cover";
 import { date } from "./posts";
-import { TabLink, Avatar, Button, Confirm } from "./ui";
+import { TabLink, Avatar, Button, Confirm, EmptyState } from "./ui";
 
 type Read = Schema<"ReadPage">;
 
@@ -165,10 +172,6 @@ function Requests({ read }: { read: Read }) {
   const last = read.chapter_list?.at(-1);
 
   function renderRequestCount() {
-    if (requests.length === 0) {
-      return "No pending requests.";
-    }
-
     return (
       (requests.length === 1
         ? "1 person asked to join."
@@ -198,7 +201,14 @@ function Requests({ read }: { read: Read }) {
           </span>
         </div>
       )}
-      <p>{renderRequestCount()}</p>
+      {!requests.length && (
+        <EmptyState
+          icon={UserPlus}
+          title="No pending requests."
+          role="status"
+        />
+      )}
+      {requests.length > 0 && <p>{renderRequestCount()}</p>}
       {requests.map((q) => {
         const params = { path: { slug: read.slug!, user: q.user_id! } };
 
@@ -299,7 +309,10 @@ function Members({ read }: { read: Read }) {
         {read.members} {read.members === 1 ? "member" : "members"}, you included
         · {left} {left === 1 ? "place" : "places"} left
       </p>
-      <section className="min-w-0 rounded-card bg-card max-desktop:border max-desktop:border-line max-desktop:px-3.5">
+      {!people.length && (
+        <EmptyState icon={Users} title="No members to show." />
+      )}
+      <section className="min-w-0 rounded-card bg-card empty:hidden max-desktop:border max-desktop:border-line max-desktop:px-3.5">
         {visible.map((p) => (
           <header
             className="flex min-h-20 items-center gap-2.5 py-4.5 text-label font-semibold text-content not-first:border-t not-first:border-line-soft desktop:gap-3"

@@ -10,7 +10,7 @@ import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { relativeDate, Pagination } from "../components/posts";
-import { Avatar, Text } from "../components/ui";
+import { EmptyState, Avatar } from "../components/ui";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
@@ -127,7 +127,9 @@ export default function Saved() {
           </article>
         ))}
       </div>
-      {!items?.length && <Text>No saved kukis yet.</Text>}
+      {!items?.length && (
+        <EmptyState icon={Bookmark} title="No saved kukis yet." />
+      )}
       <Pagination next={next} />
     </div>
   );

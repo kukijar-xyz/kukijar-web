@@ -1,4 +1,4 @@
-import { BookOpen, ChevronLeft, Rss } from "lucide-react";
+import { Layers, BookOpen, ChevronLeft, Rss } from "lucide-react";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -8,7 +8,7 @@ import { api, appOrigin, result } from "../api/http.server";
 import { FollowButton } from "../components/follow-button";
 import { PostContent } from "../components/post-content";
 import { Activity } from "../components/posts";
-import { LinkButton } from "../components/ui";
+import { EmptyState, LinkButton } from "../components/ui";
 import { metadata } from "../meta";
 import { useViewer } from "./app";
 
@@ -71,6 +71,9 @@ export default function Profile() {
         </div>
       )}
       <div className="profile-tracks grid gap-2.5 desktop:gap-4">
+        {!p.tracks?.length && (
+          <EmptyState icon={Layers} title="No tracks here yet." />
+        )}
         {p.tracks?.map((track) => (
           <article
             className="min-w-0 rounded-tile border border-line bg-card pt-1.5 desktop:rounded-card"

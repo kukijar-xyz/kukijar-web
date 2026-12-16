@@ -1,10 +1,10 @@
-import { LockKeyhole } from "lucide-react";
+import { LockKeyhole, Smile } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import type { ThreadData } from "../api/types";
 import { relativeDate } from "./posts";
 import { reactions } from "./reaction-picker";
-import { Avatar, Button, Dialog } from "./ui";
+import { Avatar, Button, Dialog, EmptyState } from "./ui";
 
 const filterClass =
   "flex min-h-11 items-center gap-1.25 border-b-2 border-transparent px-2.25 font-medium aria-pressed:border-ink aria-pressed:font-semibold desktop:gap-1.5 desktop:px-2.5";
@@ -121,7 +121,14 @@ export function Reactors({ post }: { post: ThreadData }) {
             );
           })}
         </ul>
-        {!visible.length && <p role="status">No reactions here yet.</p>}
+        {!visible.length && (
+          <EmptyState
+            icon={Smile}
+            role="status"
+            title="No reactions here yet."
+            className="mt-2 overflow-auto py-5 desktop:py-6"
+          />
+        )}
         {!!counts.slop && (
           <footer className="mt-2 -mx-2 flex items-start gap-2.5 border-t border-line-soft px-2 pt-3 text-caption leading-copy text-body desktop:-mx-5 desktop:-mb-0.5 desktop:items-center desktop:px-5">
             <span

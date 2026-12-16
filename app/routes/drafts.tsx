@@ -1,4 +1,4 @@
-import { Trash2 } from "lucide-react";
+import { FilePenLine, Trash2 } from "lucide-react";
 import { relativeDate } from "../components/posts";
 import { Link } from "react-router";
 import { ProfileHeader } from "../components/profile-header";
@@ -8,7 +8,14 @@ import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiButton } from "../components/api-form";
-import { Card, Heading, Row, Text, TextLink } from "../components/ui";
+import {
+  EmptyState,
+  Card,
+  Heading,
+  Row,
+  Text,
+  TextLink,
+} from "../components/ui";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
@@ -128,10 +135,10 @@ export default function Drafts() {
           </article>
         ))}
       </div>
-      {!drafts.drafts?.length && (
-        <Text>
-          No drafts yet. <TextLink to="/write">Post a kuki</TextLink>
-        </Text>
+      {!drafts.drafts?.length && !recovery.length && (
+        <EmptyState icon={FilePenLine} title="No drafts yet.">
+          <TextLink to="/write">Post a kuki</TextLink>
+        </EmptyState>
       )}
     </div>
   );

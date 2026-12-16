@@ -114,9 +114,6 @@
   @apply border-0 px-2.5 py-0;
 }
 
-.chapter-page .roadmap-empty h2 {
-  @apply text-subtitle text-ink desktop:text-[18px];
-}
 @variant max-desktop {
   body:has(.club-page, .chapter-page) .mobile-header {
     @apply hidden;

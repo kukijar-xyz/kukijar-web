@@ -1,3 +1,4 @@
+import { SearchIcon } from "lucide-react";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
@@ -5,7 +6,7 @@ import { api, requireViewer, result } from "../api/http.server";
 import { FollowButton } from "../components/follow-button";
 import { Activity, relativeDate } from "../components/posts";
 import { RailSearch } from "../components/shell";
-import { TabLink, Avatar, Card, TextLink } from "../components/ui";
+import { EmptyState, TabLink, Avatar, TextLink } from "../components/ui";
 import { metadata } from "../meta";
 
 const resultSection = "flex flex-col gap-2 desktop:gap-2.5";
@@ -88,6 +89,11 @@ export default function Search() {
   const empty =
     !tracks.length && !topics.length && !kukis.length && !people.length;
 
+  let searchTitle = "Search tracks, topics, people and kukis";
+  if (q) {
+    searchTitle = `Nothing matches “${q}”`;
+  }
+
   function sectionTitle(kind: "people" | "tracks" | "kukis") {
     return (
       <div className="flex items-center justify-between">
@@ -136,12 +142,7 @@ export default function Search() {
         </p>
       </header>
       {empty && (
-        <Card className={resultSection} role="status">
-          <h2 className="text-lg leading-ui font-bold max-desktop:mx-1">
-            {q
-              ? `Nothing matches “${q}”`
-              : "Search tracks, topics, people and kukis"}
-          </h2>
+        <EmptyState icon={SearchIcon} role="status" title={searchTitle}>
           {q && <p>Try a shorter word or the broader subject.</p>}
           {suggest.map((topic) => (
             <Link
@@ -152,7 +153,7 @@ export default function Search() {
             </Link>
           ))}
           <TextLink to="/explore">Browse all topics in Explore</TextLink>
-        </Card>
+        </EmptyState>
       )}
       {!!topics.length && (
         <section className={resultSection}>

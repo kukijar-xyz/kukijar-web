@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ChevronLeft, Ellipsis } from "lucide-react";
+import { Mail, ChevronLeft, Ellipsis } from "lucide-react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
@@ -10,6 +10,7 @@ import { useRevalidator } from "react-router";
 import { date } from "../components/posts";
 import { useViewer } from "./app";
 import {
+  EmptyState,
   Avatar,
   Button,
   Menu,
@@ -118,16 +119,20 @@ export default function Invites() {
       <h2 className="mx-1 mt-5.5 mb-3.5 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:mx-0 desktop:mt-5 desktop:mb-2.5 desktop:text-caption">
         Your invites
       </h2>
-      <section className="rounded-card border border-line bg-card">
-        {data.invites?.map((item) => (
-          <InviteRow
-            key={item.code}
-            invite={item}
-            created={item.code === created}
-          />
-        ))}
-        {!data.invites?.length && <p>No invites yet.</p>}
-      </section>
+      {!!data.invites?.length && (
+        <section className="rounded-card border border-line bg-card">
+          {data.invites?.map((item) => (
+            <InviteRow
+              key={item.code}
+              invite={item}
+              created={item.code === created}
+            />
+          ))}
+        </section>
+      )}
+      {!data.invites?.length && (
+        <EmptyState icon={Mail} title="No invites yet." />
+      )}
       <aside className="mt-3.5 mb-4 rounded-card border border-line bg-card p-4 desktop:mt-8 desktop:p-4.5">
         <h2 className="mb-2.5 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:text-caption">
           Inviting means vouching

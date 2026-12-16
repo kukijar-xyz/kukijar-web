@@ -17,6 +17,7 @@ import { api, ApiError, requireViewer, result } from "../api/http.server";
 import {
   Button,
   Dialog,
+  EmptyState,
   Heading,
   Select,
   Stack,
@@ -368,9 +369,11 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         </Button>
       )}
       {!data.tracks.length && (
-        <TextLink to="/tracks/new">
-          Create a track to post your first kuki
-        </TextLink>
+        <EmptyState icon={Layers} title="No tracks here yet.">
+          <TextLink to="/tracks/new">
+            Create a track to post your first kuki
+          </TextLink>
+        </EmptyState>
       )}
       <Dialog
         sheet

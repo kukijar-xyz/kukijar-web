@@ -8,6 +8,7 @@ export { cn } from "./cn";
 export { Confirm } from "./confirm";
 export { contrastInk } from "./colors";
 export { Dialog } from "./dialog";
+export { EmptyState } from "./empty-state";
 export { ErrorToast } from "./error-toast";
 export { Field } from "./field";
 export { Heading } from "./heading";

@@ -1,4 +1,5 @@
-import { ChevronLeft, LockKeyhole } from "lucide-react";
+import { EmptyState } from "../components/ui";
+import { ChevronLeft, LockKeyhole, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
@@ -76,7 +77,13 @@ export default function Reasons() {
           </button>
         ))}
       </div>
-      {visible.length === 0 && <p role="status">No reasons to show.</p>}
+      {visible.length === 0 && (
+        <EmptyState
+          icon={MessageSquare}
+          role="status"
+          title="No reasons to show."
+        />
+      )}
       {visible.map((post) => {
         const count = post.reasons?.length ?? 0;
         const age = relativeDate(post.posted_at);
