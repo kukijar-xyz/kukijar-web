@@ -273,7 +273,7 @@ export function ReactBar({
     }
 
     return (
-      <LinkButton to="/login" variant="ghost">
+      <LinkButton to="/login" variant="ghost" className="guest-react">
         <Smile size={16} />
         React
       </LinkButton>
@@ -309,7 +309,12 @@ export function ReactBar({
     }
 
     return (
-      <LinkButton to="/login" variant="ghost">
+      <LinkButton
+        to="/login"
+        variant="ghost"
+        className="bookmark-toggle"
+        aria-label="Save kuki"
+      >
         <Bookmark size={17} />
         Save
       </LinkButton>

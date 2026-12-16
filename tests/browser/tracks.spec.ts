@@ -168,3 +168,63 @@ test("starting a kuki from a track opens its draft through client navigation", a
     page.getByRole("combobox", { name: "Track", exact: true }),
   ).toHaveValue("track-1");
 });
+
+for (const [theme, color] of [
+  ["light", "rgb(226, 221, 211)"],
+  ["dark", "rgb(52, 52, 59)"],
+] as const) {
+  test(`stacked tracks use the same band in ${theme} mode`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: theme });
+
+    for (const [path, selector] of [
+      ["/@ada", ".profile-tracks article"],
+      ["/@tom", ".profile-tracks article"],
+      ["/explore", ".explore-track"],
+      ["/tracks/new", ".track-preview"],
+      ["/tracks/track-1/edit", ".track-preview"],
+      ["/p/post-1", ".reader-about"],
+    ]) {
+      await page.setViewportSize({ width: 1280, height: 960 });
+      await page.goto(path);
+      const card = page.locator(selector).first();
+
+      async function checkBand() {
+        await expect(card).toBeVisible();
+        await expect(card).toHaveCSS("border-top-width", "1px");
+        const band = await card.evaluate((element) => {
+          const style = getComputedStyle(element, "::after");
+          return [style.height, style.backgroundColor, style.top];
+        });
+
+        expect(band).toEqual(["6px", color, "0px"]);
+      }
+
+      await checkBand();
+
+      if (path === "/explore") {
+        await expect(page.locator(".explore-list")).toHaveCSS(
+          "row-gap",
+          "16px",
+        );
+      }
+
+      await page.setViewportSize({ width: 390, height: 844 });
+
+      if (selector === ".track-preview" || selector === ".reader-about") {
+        await expect(card).toBeHidden();
+        continue;
+      }
+
+      await checkBand();
+
+      if (path === "/explore") {
+        await expect(page.locator(".explore-list")).toHaveCSS(
+          "row-gap",
+          "12px",
+        );
+      }
+    }
+  });
+}

@@ -153,7 +153,7 @@
   border: 1px solid var(--border);
   border-radius: 16px;
   background: var(--bg-card);
-  overflow: hidden;
+  padding-top: 6px;
   min-width: 0;
 }
 .profile-tracks header {
@@ -628,13 +628,12 @@
 }
 @media (max-width: 760px) {
   .profile-tracks article:has(.profile-follow) {
-    position: relative;
     padding-left: 18px;
   }
   .profile-tracks article:has(.profile-follow)::before {
     content: "";
     position: absolute;
-    inset: 12px auto 12px 14px;
+    inset: 18px auto 12px 14px;
     width: 6px;
     border-radius: 3px;
     background: var(--border-dashed);
@@ -648,7 +647,7 @@
   .profile-follow {
     position: absolute;
     right: 14px;
-    top: 50%;
+    top: calc(50% + 3px);
     transform: translateY(-50%);
     width: auto;
   }
@@ -770,10 +769,14 @@
   width: min(300px, calc(100vw - 24px));
   font-size: 13px;
 }
+.probation-progress > strong {
+  font-weight: 600;
+}
 .probation-progress p {
   margin: 6px 0 10px;
 }
 .probation-progress li {
+  color: var(--text-body);
   margin: 4px 0;
   gap: 8px;
 }

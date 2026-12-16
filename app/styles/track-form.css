@@ -219,6 +219,9 @@
     border-radius: 16px;
     overflow-wrap: anywhere;
   }
+  .track-editor aside .track-preview {
+    padding-top: 24px;
+  }
   .track-editor aside section > div {
     display: flex;
     gap: 8px;

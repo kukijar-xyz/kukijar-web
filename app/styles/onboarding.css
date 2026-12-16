@@ -53,6 +53,10 @@
 .onboarding .profile-colors legend span {
   color: var(--text-muted);
 }
+.identity-preview strong {
+  color: var(--auth-text);
+  font-weight: 600;
+}
 .identity-preview small {
   margin-left: auto;
   font-size: 12px;

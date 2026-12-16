@@ -196,6 +196,9 @@
   color: var(--text-body);
 }
 @media (max-width: 760px) {
+  .club-managed {
+    font-size: 13px;
+  }
   .track-tools:has(.club-managed) {
     column-gap: 8px;
   }

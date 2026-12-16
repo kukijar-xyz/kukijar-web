@@ -251,10 +251,10 @@ img.read-cover {
     background: var(--bg-subtle);
     color: var(--text);
   }
-  .club-info h1 + p,
   .chapter-page .roadmap-empty h2 {
     font-size: 17px;
   }
+  .club-info h1 + p,
   .chapter-page header p {
     font-size: 14px;
   }

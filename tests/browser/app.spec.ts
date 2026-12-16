@@ -20,6 +20,16 @@ for (const width of [390, 1280]) {
           () => document.documentElement.scrollWidth <= innerWidth,
         ),
       ).toBe(true);
+      if (width === 390) {
+        await expect(page.getByRole("banner")).toHaveCSS("height", "57px");
+        const actions = page.locator(".post-actions-row").first();
+        const save = await actions.getByLabel("Save kuki").boundingBox();
+        const share = await actions.getByLabel("Share").boundingBox();
+
+        expect(save?.height).toBe(44);
+        expect(share?.y).toBe(save?.y);
+      }
+
       const axe = await new AxeBuilder({ page }).analyze();
       expect(axe.violations).toEqual([]);
       await page.screenshot({

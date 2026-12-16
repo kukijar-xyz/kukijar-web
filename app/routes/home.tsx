@@ -180,7 +180,7 @@ export default function Home() {
   }
 
   return (
-    <Stack className={me ? "followed-feed" : undefined}>
+    <Stack className={me ? "followed-feed" : "guest-feed"}>
       {renderFeedHeader()}
       {(feed.items || []).map((post) => (
         <PostCard key={post.id} post={post} />

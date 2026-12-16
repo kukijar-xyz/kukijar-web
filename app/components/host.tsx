@@ -1,5 +1,5 @@
 import { Check, ChevronLeft, LockKeyhole } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { client } from "../api/client";
 import type { Schema } from "../api/types";
@@ -54,7 +54,12 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
             A chapter every {read.pace_days === 14 ? "2 weeks" : "week"},{" "}
             {date(read.starts_on)} to {date(read.ends_on)}.{" "}
           </span>
-          {current && <strong>Now: {current.title}.</strong>}
+          {current && (
+            <strong>
+              Now: {current.title}
+              <span>.</span>
+            </strong>
+          )}
         </div>
         <nav>
           {read.track?.slug && read.host && (
@@ -230,6 +235,14 @@ function Requests({ read }: { read: Read }) {
 }
 
 function Members({ read }: { read: Read }) {
+  const [showAll, setShowAll] = useState(false);
+  const people = read.people ?? [];
+  let visible = people;
+
+  if (!showAll) {
+    visible = people.slice(0, 6);
+  }
+
   const left = (read.cap ?? 0) - (read.members ?? 0);
 
   return (
@@ -239,11 +252,11 @@ function Members({ read }: { read: Read }) {
         · {left} {left === 1 ? "place" : "places"} left
       </p>
       <section>
-        {read.people?.map((p) => (
+        {visible.map((p) => (
           <header key={p.user_id}>
             <Avatar person={p} />
-            <Link to={"/@" + p.handle}>
-              {p.name}
+            <div className="member-info">
+              <Link to={"/@" + p.handle}>{p.name}</Link>
               {p.host && (
                 <>
                   {" "}
@@ -251,10 +264,16 @@ function Members({ read }: { read: Read }) {
                 </>
               )}
               <small>
-                {p.track?.title} ·{" "}
+                {p.track?.slug && p.handle && (
+                  <Link to={"/@" + p.handle + "/" + p.track.slug}>
+                    {p.track.title}
+                  </Link>
+                )}
+                {(!p.track?.slug || !p.handle) && p.track?.title}
+                {p.track?.title && " · "}
                 {p.host ? "Started the read" : "Joined " + date(p.joined_at)}
               </small>
-            </Link>
+            </div>
             {!p.host && (
               <Confirm
                 title={"Remove " + p.name + " from this read?"}
@@ -286,7 +305,20 @@ function Members({ read }: { read: Read }) {
             )}
           </header>
         ))}
+        {visible.length < people.length && (
+          <button type="button" onClick={() => setShowAll(true)}>
+            Show all members
+          </button>
+        )}
       </section>
+      <p className="member-note">
+        Removing someone gives them back their track with its own roadmap. Their
+        kukis stay on it and leave the chapter pages. They get a notification.
+        <span className="hidden desktop:inline">
+          {" "}
+          You can't leave a read you host.
+        </span>
+      </p>
     </div>
   );
 }

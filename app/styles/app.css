@@ -20,6 +20,26 @@
 @import "./roadmap.css";
 @import "./settings.css";
 @import "./editor.css";
+
+:is(.reader-about, .profile-tracks article, .explore-track, .track-preview) {
+  position: relative;
+  overflow: hidden;
+}
+
+:is(
+  .reader-about,
+  .profile-tracks article,
+  .explore-track,
+  .track-preview
+)::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  background: var(--bg-muted);
+  pointer-events: none;
+}
+
 @font-face {
   font-family: "Inter";
   src: url(/static/fonts/inter.woff2) format("woff2");

@@ -165,6 +165,7 @@ function Probation({
       <Popover.Portal>
         <Popover.Content
           className="probation-progress"
+          align="start"
           sideOffset={9}
           collisionPadding={12}
           aria-label="Probation progress"

@@ -188,6 +188,7 @@
   font: 400 14px/1.5 var(--sans);
 }
 .step-details .prose {
+  color: var(--text);
   font: 400 15px/1.55 var(--sans);
 }
 .step-details .prose ul {

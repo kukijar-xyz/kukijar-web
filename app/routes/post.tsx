@@ -1,7 +1,15 @@
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Reactors } from "../components/reactors";
 import { FoldedPost } from "../components/folded-post";
-import { ChevronLeft, Ellipsis, Pencil, Trash2, Check } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  Route,
+  Ellipsis,
+  Pencil,
+  Trash2,
+  Check,
+} from "lucide-react";
 import {
   Link,
   useLoaderData,
@@ -180,7 +188,10 @@ export default function Post() {
               prefetch="intent"
               to={track + "/roadmap" + (p.step_id ? "#" + p.step_id : "")}
             >
-              <strong>Roadmap</strong> › {p.step_title}
+              <Route size={14} aria-hidden />
+              <strong>Roadmap</strong>
+              <ChevronRight size={12} aria-hidden />
+              <span>{p.step_title}</span>
             </Link>
           )}
           {p.title && <h1>{p.title}</h1>}

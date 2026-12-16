@@ -14,7 +14,7 @@
 }
 .host-page h1 {
   font-size: 24px;
-  color: var(--text);
+  color: var(--action-text);
   margin: 4px 0 8px;
 }
 .host-page .club-info nav,
@@ -116,7 +116,8 @@
   height: 36px;
   font-size: 13px;
 }
-.host-list header a {
+.host-list header > a,
+.member-info {
   flex: 1;
   min-width: 0;
 }
@@ -166,12 +167,31 @@
   border-radius: 10px;
 }
 .host-list section {
-  padding: 0 16px;
+  border: 0;
   min-width: 0;
 }
 .host-list section header {
+  min-height: 80px;
   padding: 18px 0;
+  font-size: 15px;
 }
+.host-list section header b {
+  background: var(--bg-soft);
+  border: 0;
+  color: var(--text-body);
+}
+.host-list section > button {
+  width: 100%;
+  text-align: left;
+  padding: 15px 0;
+  font-weight: 600;
+  color: var(--text);
+}
+.host-list .member-note {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+.host-list section > button,
 .host-list section header + header {
   border-top: 1px solid var(--border-soft);
 }
@@ -189,6 +209,24 @@
   flex: none;
   color: var(--danger);
   border-color: currentColor;
+}
+@media (min-width: 761px) {
+  .host-list:has(.member-note) {
+    padding-top: 12px;
+    gap: 8px;
+  }
+  .host-list section header button {
+    font-size: 13px;
+    min-height: 36px;
+    height: 36px;
+    padding-inline: 12px;
+  }
+  .member-info small {
+    color: var(--text-secondary);
+  }
+  .member-info small a {
+    text-decoration: underline;
+  }
 }
 @media (max-width: 760px) {
   .host-page .club-back small svg {
@@ -219,6 +257,7 @@
   }
   .host-page h1 {
     font-size: 15px;
+    font-weight: 600;
     margin: 0 0 2px;
     min-height: 0;
   }
@@ -270,6 +309,17 @@
   }
   .host-list > p {
     padding-inline: 4px;
+  }
+  .host-list section {
+    padding: 0 14px;
+    border: 1px solid var(--border);
+  }
+  .host-list section header {
+    gap: 10px;
+  }
+  .host-list section header button {
+    min-height: 44px;
+    padding-inline: 12px;
   }
   .host-list header {
     gap: 8px;

@@ -302,7 +302,7 @@ export default function TrackForm() {
         <RailSearch />
         <Stack>
           <h2 className="rail-label">Preview on your profile</h2>
-          <Card>
+          <Card className="track-preview">
             <div>
               <Avatar person={me} size="small" />
               <strong>{me.name}</strong>

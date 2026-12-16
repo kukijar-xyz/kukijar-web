@@ -137,7 +137,7 @@
   border-radius: 16px;
 }
 .reader-about {
-  border-top-width: 6px;
+  padding-top: 24px;
   display: grid;
   gap: 12px;
 }
@@ -258,14 +258,40 @@
   }
 }
 .reader-step {
-  font: 500 13px/1.45 var(--sans);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font: 500 13px/1.2 var(--sans);
   color: var(--text-body);
   overflow-wrap: anywhere;
 }
+@media (min-width: 761px) {
+  .reader-step {
+    margin: -5px 0 5px;
+  }
+  .reader-track:has(+ .reader-step) > span {
+    position: relative;
+    top: 12px;
+  }
+}
+.reader-step svg {
+  flex: none;
+  color: var(--text-secondary);
+}
+.reader-step span,
 .reader-step strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 760px) {
+  .reader-step {
+    padding: 7px 12px 2px;
+  }
+}
+.reader-step strong {
+  white-space: nowrap;
   color: var(--text-secondary);
   font-weight: 500;
-  text-decoration: underline;
 }
 .reader .post-actions-row .show-reactors {
   color: var(--text);
