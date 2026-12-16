@@ -1,3 +1,5 @@
+import type { Schema } from "../api/types";
+import { authorHeaders } from "../api/event-context";
 import { Check, Plus } from "lucide-react";
 import { client } from "../api/client";
 import { useViewer } from "../routes/app";
@@ -7,9 +9,11 @@ import { LinkButton } from "./ui";
 export function FollowButton({
   id,
   following,
+  author,
 }: {
   id: string;
   following?: boolean;
+  author?: Schema<"Person">;
 }) {
   const me = useViewer();
   const label = (
@@ -27,6 +31,7 @@ export function FollowButton({
       <ApiButton
         action={() =>
           client.DELETE("/api/v1/tracks/{id}/follow", {
+            headers: authorHeaders(author),
             params: { path: { id } },
           })
         }
@@ -44,7 +49,10 @@ export function FollowButton({
   return (
     <ApiButton
       action={() =>
-        client.PUT("/api/v1/tracks/{id}/follow", { params: { path: { id } } })
+        client.PUT("/api/v1/tracks/{id}/follow", {
+          headers: authorHeaders(author),
+          params: { path: { id } },
+        })
       }
       pending="Following…"
       errorTitle="Couldn’t follow this track"

@@ -1,3 +1,4 @@
+import { capture, isPageView } from "../analytics.server";
 import { SearchIcon } from "lucide-react";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -28,7 +29,7 @@ const filters = {
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
-    await requireViewer(request);
+    const me = await requireViewer(request);
     const params = new URL(request.url).searchParams;
     const q = (params.get("q") || "").trim();
     const type = (params.get("type") || "") as keyof typeof filters;
@@ -37,6 +38,17 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         params: { query: { q, type: type || undefined } },
       }),
     );
+
+    if (q && isPageView(request) && Object.hasOwn(filters, type)) {
+      capture(me.id, "search_performed", {
+        kind: type,
+        result_count:
+          (kukis?.length || 0) +
+          (results.people?.length || 0) +
+          (results.topics?.length || 0) +
+          (results.tracks?.length || 0),
+      });
+    }
 
     return {
       q,
@@ -228,7 +240,11 @@ export default function Search() {
                 </div>
                 {!track.mine && (
                   <div className="discovery-follow max-desktop:col-span-full desktop:col-start-4 desktop:row-span-2 desktop:row-start-1 desktop:w-34">
-                    <FollowButton id={track.id!} following={track.following} />
+                    <FollowButton
+                      author={track.owner}
+                      id={track.id!}
+                      following={track.following}
+                    />
                   </div>
                 )}
               </article>

@@ -46,7 +46,11 @@ export function ReaderRail({
         </div>
         <footer className="flex items-center gap-2">
           {!post.own && track.id && (
-            <FollowButton id={track.id} following={post.following} />
+            <FollowButton
+              author={author}
+              id={track.id}
+              following={post.following}
+            />
           )}
           <a
             className="grid size-10 place-items-center rounded-input border border-line text-(--rx-dope-ring)"

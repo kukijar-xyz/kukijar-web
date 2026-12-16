@@ -1,3 +1,6 @@
+import { authorHeaders } from "../api/event-context";
+import { useEffect } from "react";
+import { posthogConfig } from "../analytics.server";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Reactors } from "../components/reactors";
 import { FoldedPost } from "../components/folded-post";
@@ -49,7 +52,12 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
     const origin = appOrigin(request);
     const canonical = new URL(post.share_url || url.pathname, origin);
 
-    return { post, excerpt, url: origin + canonical.pathname };
+    return {
+      post,
+      excerpt,
+      url: origin + canonical.pathname,
+      analytics: !!posthogConfig(),
+    };
   });
 
 export const meta = ({
@@ -88,9 +96,40 @@ export const meta = ({
 };
 
 export default function Post() {
-  const { post: p } = useLoaderData<typeof loader>();
+  const { post: p, analytics } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   const me = useViewer();
+
+  // A loader also runs on hover and revalidation. Count only a mounted post.
+  useEffect(() => {
+    if (!analytics || !p.id) {
+      return;
+    }
+
+    const id = p.id;
+    let author = p.author;
+    if (p.own && me) {
+      author = me;
+    }
+    function opened() {
+      void fetch("/p/" + encodeURIComponent(id) + "/open", {
+        method: "POST",
+        keepalive: true,
+        headers: {
+          ...authorHeaders(author),
+          "X-Track-ID": p.track?.id || "",
+        },
+      }).catch(() => {});
+    }
+
+    if ("prerendering" in document && document.prerendering) {
+      document.addEventListener("prerenderingchange", opened, { once: true });
+      return () => document.removeEventListener("prerenderingchange", opened);
+    }
+
+    opened();
+  }, [analytics, p.id, p.track?.id]);
+
   if (p.own && p.folded) {
     return <FoldedPost post={p} />;
   }
@@ -141,6 +180,7 @@ export default function Post() {
             action={() =>
               client.DELETE("/api/v1/tracks/{id}/follow", {
                 params: followParams,
+                headers: authorHeaders(p.author),
               })
             }
           >
@@ -156,6 +196,7 @@ export default function Post() {
           action={() =>
             client.PUT("/api/v1/tracks/{id}/follow", {
               params: followParams,
+              headers: authorHeaders(p.author),
             })
           }
         >

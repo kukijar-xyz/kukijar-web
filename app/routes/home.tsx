@@ -1,3 +1,4 @@
+import { authorHeaders } from "../api/event-context";
 import type { LoaderFunctionArgs } from "react-router";
 import { Newspaper, SlidersHorizontal } from "lucide-react";
 import { Link, useLoaderData } from "react-router";
@@ -149,6 +150,10 @@ export default function Home() {
                     action={() =>
                       client.POST("/api/v1/follow-prompts/{track}", {
                         params,
+                        headers: {
+                          ...authorHeaders(owner),
+                          "X-Adding-Track": "true",
+                        },
                         body: { add: true },
                       })
                     }

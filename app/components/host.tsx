@@ -1,3 +1,4 @@
+import { clubId } from "../api/event-context";
 import {
   Check,
   ChevronLeft,
@@ -158,6 +159,7 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
               variant="danger"
               action={() =>
                 client.POST("/api/v1/reads/{slug}/end", {
+                  headers: { "X-Club-ID": clubId(read) || "" },
                   params: { path: { slug: read.slug! } },
                 })
               }
@@ -258,6 +260,7 @@ function Requests({ read }: { read: Read }) {
                 className="host-approve"
                 action={() =>
                   client.POST("/api/v1/reads/{slug}/requests/{user}/approve", {
+                    headers: { "X-Club-ID": clubId(read) || "" },
                     params,
                   })
                 }
@@ -370,6 +373,7 @@ function Members({ read }: { read: Read }) {
                   variant="danger"
                   action={() =>
                     client.DELETE("/api/v1/reads/{slug}/members/{user}", {
+                      headers: { "X-Club-ID": clubId(read) || "" },
                       params: { path: { slug: read.slug!, user: p.user_id! } },
                     })
                   }

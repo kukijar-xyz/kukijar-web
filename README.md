@@ -30,6 +30,10 @@ The frontend forwards `/sitemap.xml`, `/robots.txt`, `/BingSiteAuth.xml`, track 
 
 Production loads PostHog only when a project token is configured. The token reaches the browser. Never supply a personal API key. The SDK tracks page views across client navigation, interactions and browser errors. Session recording is disabled. Development and the local demo skip analytics.
 
+The React Router server sends product events with `posthog-node`, using the same project token as the browser SDK. [Mutation events](app/mutation-events.server.ts) observe successful writes and posting limits. [Kuki opens](app/routes/post-open.ts) count a mounted reader, so hovering a link does not count. The composer, search and notification loaders record opens, result counts and newly reported probation completions.
+
+The server looks up the signed-in user for tracked writes and reads the posted draft for block counts and types. These requests run in the background. Guest opens use a daily anonymous identifier scoped to one server process. The frontend includes author, inviter and club IDs when supplied. Handles and club slugs have separate properties. The public Person and Read schemas do not guarantee IDs.
+
 ## HTTP requests
 
 Page loaders render the initial HTML. Interactive controls call their exact API method and URL using the typed `client` in `app/api/client.ts`. TanStack Query tracks pending, success, and failure states. `ApiForm` and `ApiButton` provide consistent feedback and refresh loader data after a successful write; they do not choose endpoints or dispatch action names.

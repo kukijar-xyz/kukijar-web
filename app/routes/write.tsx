@@ -143,6 +143,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       const saved = await draft.save.mutateAsync(snapshot);
       const { data: post } = await client.POST("/api/v1/drafts/{id}/post", {
         params: { path: { id: saved.id } },
+        headers: { "X-Club-Track": String(!!steps.data?.club) },
         body: { revision: saved.revision },
       });
       if (!post?.id) {

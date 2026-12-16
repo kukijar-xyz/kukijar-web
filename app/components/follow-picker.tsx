@@ -1,3 +1,4 @@
+import { authorHeaders } from "../api/event-context";
 import { ChevronDown } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
@@ -59,6 +60,12 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
             submit={(form) =>
               client.PUT("/api/v1/users/{handle}/follows", {
                 params: { path: { handle: profile.handle! } },
+                headers: {
+                  ...authorHeaders(profile),
+                  "X-Was-Following": String(
+                    !!profile.follow?.all || selected.length > 0,
+                  ),
+                },
                 body: all
                   ? { all: true }
                   : { tracks: form.getAll("tracks").map(String) },

@@ -1,3 +1,5 @@
+import type { Schema } from "../api/types";
+import { authorHeaders } from "../api/event-context";
 import { useMutation } from "@tanstack/react-query";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -21,10 +23,12 @@ type Kind = (typeof reactions)[number]["id"];
 
 export function ReactionPicker({
   id,
+  author,
   mine,
 }: {
   id: string;
   mine?: string | null;
+  author?: Schema<"Person">;
 }) {
   const reduced = useReducedMotion();
   const [reason, setReason] = useState<string | null>(null);
@@ -35,6 +39,7 @@ export function ReactionPicker({
     mutationFn: async (kind: Kind) =>
       client.PUT("/api/v1/posts/{id}/reaction", {
         params,
+        headers: authorHeaders(author),
         body: { kind, reason: kind === "slop" ? reason?.trim() || "" : "" },
       }),
     onSuccess: async () => {

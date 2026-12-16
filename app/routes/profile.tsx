@@ -139,6 +139,7 @@ export default function Profile() {
               {!p.is_me && track.id && (
                 <div className="profile-follow">
                   <FollowButton
+                    author={p}
                     id={track.id}
                     following={
                       p.follow?.all || p.follow?.tracks?.includes(track.id)

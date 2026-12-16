@@ -1,3 +1,5 @@
+import { authorHeaders } from "../api/event-context";
+import { capture, isPageView } from "../analytics.server";
 import { useMutation } from "@tanstack/react-query";
 import { Fragment, useId, useState } from "react";
 import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
@@ -23,7 +25,7 @@ import { metadata } from "../meta";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
-    await requireViewer(request);
+    const me = await requireViewer(request);
     const data = await result(
       api(request).GET("/api/v1/notifications", {
         params: {
@@ -34,6 +36,23 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         },
       }),
     );
+
+    const graduation = data.items?.find(
+      (item) => item.new && item.kind === "probation_ended",
+    );
+    if (isPageView(request) && graduation) {
+      let timestamp;
+      if (graduation.at && Number.isFinite(Date.parse(graduation.at))) {
+        timestamp = new Date(graduation.at);
+      }
+
+      capture(
+        me.id,
+        "probation_ended",
+        { $set: { probation: false } },
+        timestamp,
+      );
+    }
 
     return {
       ...data,
@@ -458,6 +477,10 @@ export default function Notifications() {
                             action={() =>
                               client.POST("/api/v1/follow-prompts/{track}", {
                                 params: { path: { track: x.track!.id! } },
+                                headers: {
+                                  ...authorHeaders(x.actors?.[0]),
+                                  "X-Adding-Track": "true",
+                                },
                                 body: { add: true },
                               })
                             }

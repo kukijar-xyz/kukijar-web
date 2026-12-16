@@ -42,7 +42,9 @@ export function TrackHeader({
       <Rss size={16} />
     </a>
   );
-  const follow = <FollowButton id={track.id!} following={detail.following} />;
+  const follow = (
+    <FollowButton author={owner} id={track.id!} following={detail.following} />
+  );
 
   const renderTrackControls = () => {
     if (club) {

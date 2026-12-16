@@ -1,3 +1,4 @@
+import { personId } from "../api/event-context";
 import { metadata } from "../meta";
 import {
   useLoaderData,
@@ -54,6 +55,7 @@ export default function Invite() {
               action={() =>
                 client.POST("/api/v1/invites/{code}/accept", {
                   params: { path: { code: invite.code! } },
+                  headers: { "X-Inviter-ID": personId(invite.inviter) || "" },
                 })
               }
               refresh={false}

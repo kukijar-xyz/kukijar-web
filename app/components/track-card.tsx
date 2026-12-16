@@ -40,7 +40,11 @@ export function TrackCard({
         </p>
       </div>
       <div className="discovery-follow w-26.5 desktop:w-31">
-        <FollowButton id={track.id!} following={track.following} />
+        <FollowButton
+          author={track.owner}
+          id={track.id!}
+          following={track.following}
+        />
       </div>
       {count > 0 && (
         <p className="col-span-full row-start-3 text-xs leading-ui font-medium text-body desktop:col-start-2 desktop:row-auto desktop:text-caption">

@@ -1,3 +1,4 @@
+import { authorHeaders } from "../api/event-context";
 import { metadata } from "../meta";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
@@ -48,7 +49,7 @@ export const meta = () => metadata("Saved · kukijar");
 
 export default function Saved() {
   const { profile, items, next } = useLoaderData<typeof loader>();
-  const [removed, setRemoved] = useState<string>();
+  const [removed, setRemoved] = useState<Pick<PostCardData, "id" | "author">>();
 
   return (
     <div className="profile-page leading-ui text-content">
@@ -59,7 +60,8 @@ export default function Saved() {
           <ApiButton
             action={() =>
               client.PUT("/api/v1/posts/{id}/save", {
-                params: { path: { id: removed } },
+                params: { path: { id: removed.id! } },
+                headers: authorHeaders(removed.author),
               })
             }
             pending="Restoring…"
@@ -119,7 +121,9 @@ export default function Saved() {
                   })
                 }
                 pending="Removing…"
-                onSuccess={() => setRemoved(post.id)}
+                onSuccess={() =>
+                  setRemoved({ id: post.id, author: post.author })
+                }
               >
                 <Bookmark size={16} fill="currentColor" />
               </ApiButton>

@@ -43,6 +43,7 @@ export function capture(
   distinctId: string | undefined,
   event: string,
   properties: Record<string, unknown> = {},
+  timestamp?: Date,
 ) {
   const config = posthogConfig();
   if (!config || !distinctId) {
@@ -56,5 +57,19 @@ export function capture(
     });
   }
 
-  client.capture({ distinctId, event, properties });
+  client.capture({ distinctId, event, properties, timestamp });
+}
+
+export function eventId(request: Request, header: string) {
+  const value = request.headers.get(header);
+  if (value && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) {
+    return value;
+  }
+}
+
+export function authorProperties(request: Request) {
+  return {
+    author_id: eventId(request, "X-Author-ID"),
+    author_handle: eventId(request, "X-Author-Handle"),
+  };
 }

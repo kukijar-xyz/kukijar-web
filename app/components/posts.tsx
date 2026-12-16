@@ -1,3 +1,4 @@
+import { authorHeaders } from "../api/event-context";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useMutation } from "@tanstack/react-query";
@@ -219,7 +220,10 @@ export function ReactBar({
   children,
 }: {
   children?: ReactNode;
-  post: Pick<PostCardData, "id" | "saved" | "own" | "reactions" | "share_url">;
+  post: Pick<
+    PostCardData,
+    "author" | "id" | "saved" | "own" | "reactions" | "share_url"
+  >;
 }) {
   const me = useViewer();
   const revalidator = useRevalidator();
@@ -227,7 +231,10 @@ export function ReactBar({
   const bookmark = useMutation({
     mutationFn: async (save: boolean) => {
       if (save) {
-        return client.PUT("/api/v1/posts/{id}/save", { params });
+        return client.PUT("/api/v1/posts/{id}/save", {
+          params,
+          headers: authorHeaders(post.author),
+        });
       }
 
       return client.DELETE("/api/v1/posts/{id}/save", { params });
@@ -284,6 +291,7 @@ export function ReactBar({
     if (me) {
       return (
         <ReactionPicker
+          author={post.author}
           key={post.id}
           id={post.id!}
           mine={post.reactions?.mine}
