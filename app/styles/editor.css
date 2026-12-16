@@ -749,7 +749,8 @@
   width: 100%;
   resize: none;
   field-sizing: content;
-  font: italic 18px/1.55 var(--serif);
+  padding: 2px 0;
+  font: italic 18px/1.5 var(--serif);
 }
 .editor-quote > div {
   display: flex;

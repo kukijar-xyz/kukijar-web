@@ -37,7 +37,9 @@ export function Reactors({ post }: { post: ThreadData }) {
               aria-pressed={filter === kind.id}
               onClick={() => setFilter(kind.id)}
             >
-              {kind.emoji}{" "}
+              <span className="reactor-emoji" aria-hidden>
+                {kind.emoji}
+              </span>
               <span>
                 {counts[kind.id] ??
                   people.filter((p) => p.kind === kind.id).length}
@@ -66,7 +68,7 @@ export function Reactors({ post }: { post: ThreadData }) {
                 <Link to={"/@" + person.handle}>
                   <div>
                     <Avatar person={person} tint />
-                    <span>{kind?.emoji}</span>
+                    <span data-kind={kind?.id}>{kind?.emoji}</span>
                   </div>
                   <div>
                     <strong>{person.name}</strong> <span>@{person.handle}</span>

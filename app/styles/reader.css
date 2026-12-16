@@ -375,6 +375,9 @@
   font-weight: 600;
   border-bottom: 2px solid transparent;
 }
+.reactors button[aria-pressed="false"] {
+  font-weight: 500;
+}
 .reactors button[aria-pressed="true"] {
   border-color: var(--ink);
 }
@@ -382,6 +385,10 @@
 .reactors small {
   color: var(--text-secondary);
   font-size: 13px;
+}
+.reactors button .reactor-emoji {
+  font-size: 18px;
+  line-height: 28px;
 }
 .reactors li div > strong + span {
   color: var(--text-muted);
@@ -413,9 +420,15 @@
   position: absolute;
   right: -4px;
   bottom: -4px;
-  padding: 2px;
-  background: var(--bg-card);
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--bg-card);
+  background: var(--reaction, var(--bg-soft));
   border-radius: 50%;
+  font-size: 12px;
+  line-height: 1;
 }
 .reactors li div:nth-child(2) {
   min-width: 0;
@@ -520,7 +533,6 @@
   }
   [role="dialog"]:has(.reactors) [aria-label="Close"] {
     margin-right: -8px;
-    margin-top: -8px;
   }
   .reactors > small span span {
     display: none;
@@ -540,15 +552,9 @@
   .reactors li a {
     padding: 8px 0;
   }
-  .reactors li div:first-child > span:last-child {
-    background: var(--bg-soft);
-    border: 2px solid var(--bg-card);
-    display: grid;
-    place-items: center;
-    width: 26px;
-    height: 26px;
-    font-size: 13px;
-    line-height: 1;
+  .reactors button {
+    gap: 5px;
+    padding-inline: 9px;
   }
   .reactors > small {
     margin: 10px 0 2px;
