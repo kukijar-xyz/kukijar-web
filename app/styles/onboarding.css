@@ -65,7 +65,7 @@
 .onboarding label,
 .onboarding .profile-colors legend {
   color: var(--auth-text);
-  font: 600 14px/1.45 var(--sans);
+  font: 600 14px var(--sans);
 }
 .handle-input,
 .onboarding #name {
@@ -76,11 +76,14 @@
   height: 48px;
   padding: 0 14px;
 }
+.onboarding div:has(> #name) {
+  gap: 8px;
+}
 .onboarding #name {
-  background: field;
+  background: var(--bg-card);
 }
 .handle-input {
-  margin-top: 6px;
+  margin-top: 8px;
   color: var(--text-secondary);
 }
 .handle-input input {
@@ -94,7 +97,8 @@
 }
 #handle-feedback:not(:empty) {
   font-size: 13px;
-  margin-top: 7px;
+  margin-top: 8px;
+  line-height: 1.4;
   color: var(--success-text);
 }
 .shuffle-color span {

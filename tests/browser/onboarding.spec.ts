@@ -33,6 +33,10 @@ for (const width of [390, 1280]) {
       await expect(page.locator(".identity-preview")).toContainText(
         "AHAmira Haddad@amira_reads",
       );
+      await expect(page.locator(".identity-preview .avatar-post")).toHaveCSS(
+        "color",
+        "rgb(255, 255, 255)",
+      );
       const request = page.waitForRequest(
         (r) => r.method() === "POST" && r.url().endsWith("/api/v1/me"),
       );

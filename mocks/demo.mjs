@@ -378,10 +378,7 @@ export function createDemo({ person, author, track, post, drafts }) {
 
   function schedule(book, chapters) {
     book.chapters = chapters.length;
-    book.ends_on = offsetDate(
-      book.starts_on,
-      book.pace_days * chapters.length - 1,
-    );
+    book.ends_on = offsetDate(book.starts_on, book.pace_days * chapters.length);
     book.chapter_list = chapters.map(({ title, id }, index) => ({
       id: id || ulid(),
       n: index + 1,

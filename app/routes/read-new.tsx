@@ -266,7 +266,7 @@ export default function NewRead() {
                     count +
                     " opens " +
                     dayOfRead(start, (count - 1) * pace)}
-                . The read ends {dayOfRead(start, count * pace - 1)}.
+                . The read ends {dayOfRead(start, count * pace)}.
               </p>
             )}
           </div>

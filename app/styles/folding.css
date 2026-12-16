@@ -82,8 +82,8 @@
   gap: 4px;
 }
 .reason-page article strong {
-  font-weight: 500;
-  color: var(--text-body);
+  font-weight: 600;
+  color: var(--text-secondary);
 }
 .reason-page article b,
 .fold-page article b {
@@ -94,9 +94,14 @@
   padding: 4px 10px;
   white-space: nowrap;
 }
+.reason-page article b {
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+}
 .reason-page b[data-folded="false"] {
-  background: var(--success-bg);
-  color: var(--success-text);
+  background: var(--open-bg);
+  border-color: var(--open-border);
+  color: var(--open-text);
 }
 .reason-page article > a {
   display: block;
@@ -240,6 +245,33 @@
   border: 1px solid var(--border-strong);
   color: var(--text-secondary);
 }
+@media (min-width: 761px) {
+  .reason-page header {
+    row-gap: 16px;
+  }
+  .reason-page header + p {
+    margin-top: -6px;
+  }
+  .reason-page article > a {
+    margin-bottom: 13px;
+  }
+  .fold-page > a {
+    font: 500 14px var(--sans);
+    color: var(--text-body);
+    gap: 4px;
+  }
+  .fold-info {
+    padding: 20px 22px;
+    gap: 16px;
+  }
+  .fold-heading {
+    gap: 12px;
+  }
+  .fold-heading > span {
+    width: 36px;
+    height: 36px;
+  }
+}
 @media (max-width: 760px) {
   body:has(.reason-page, .fold-page) .mobile-header {
     display: none;
@@ -292,6 +324,17 @@
   .fold-page article {
     padding: 16px;
   }
+  .fold-page > a {
+    font: 600 15px var(--sans);
+  }
+  .reason-page article b {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  .reason-page blockquote small {
+    font-size: 11px;
+    margin-top: 2px;
+  }
   .reason-page article > div {
     font-size: 12px;
   }
@@ -334,6 +377,10 @@
   .fold-page article b {
     font-size: 11px;
   }
+  .fold-info,
+  .fold-page article {
+    border-radius: 14px;
+  }
   .fold-info h2 {
     font-size: 11px;
   }
@@ -357,10 +404,10 @@
     color: var(--text-body);
   }
   .reason-page article {
+    border-radius: 14px;
     padding: 14px 16px;
   }
-  .reason-page article > div,
-  .reason-page article strong {
+  .reason-page article > div {
     font-weight: 600;
     color: var(--text-secondary);
   }

@@ -100,6 +100,9 @@
   --danger-fill: #b42318;
   --success-text: #17663a;
   --success-bg: #e3f4e8;
+  --open-bg: #eef7f1;
+  --open-text: #1f6b3a;
+  --open-border: #cfe6d6;
   --warning-text: #7a5300;
   --warning-bg: #fff1cc;
   --warning-border: #ebd49a;
@@ -174,6 +177,9 @@
   --danger: #ff8a80;
   --success-text: #7dd3a0;
   --success-bg: #16301f;
+  --open-bg: var(--success-bg);
+  --open-text: var(--success-text);
+  --open-border: #1d3d28;
   --warning-text: #f0c86a;
   --warning-bg: #352b12;
   --warning-border: #5a4a1e;

@@ -60,7 +60,9 @@ for (const width of [390, 1280]) {
       );
       await page.getByLabel("Starts", { exact: true }).fill("2030-01-11");
       await page.getByText("Every 2 weeks", { exact: true }).click();
-      await expect(page.getByText(/chapter 2 opens Jan 25/)).toBeVisible();
+      await expect(
+        page.getByText(/chapter 2 opens Jan 25[.] The read ends Feb 8/),
+      ).toBeVisible();
       await page.getByLabel("Your track name").fill("Reading together");
       await page.getByLabel("Add a topic").fill("Systems");
       await page.route("**/api/v1/reads", (route) =>

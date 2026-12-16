@@ -133,7 +133,10 @@ export default function Onboarding() {
           <h1>Welcome! How should people see you?</h1>
         </header>
         <div className="identity-preview">
-          <Avatar person={{ name: name.trim(), handle, color }} />
+          <Avatar
+            person={{ name: name.trim(), handle, color }}
+            initialsColor="var(--color-white)"
+          />
           <div>
             <strong>{name.trim() || "Your name"}</strong>
             <p>@{handle || "handle"}</p>

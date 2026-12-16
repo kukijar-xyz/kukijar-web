@@ -188,7 +188,7 @@ function Requests({ read }: { read: Read }) {
         return (
           <article key={q.user_id}>
             <header>
-              <Avatar person={q} initialsColor="#fff" />
+              <Avatar person={q} initialsColor="var(--color-white)" />
               <Link to={"/@" + q.handle}>
                 {q.name}
                 <small>

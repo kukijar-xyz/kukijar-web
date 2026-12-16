@@ -200,7 +200,11 @@ export default function Settings() {
       <Card className="profile-editor">
         <section className="profile-photo" aria-labelledby="photo-heading">
           <div className="profile-photo-avatar">
-            <Avatar person={preview} size="profile" />
+            <Avatar
+              person={preview}
+              size="profile"
+              initialsColor="var(--color-white)"
+            />
           </div>
           <div className="profile-photo-controls">
             <h2 id="photo-heading">Profile picture</h2>
@@ -347,7 +351,7 @@ export default function Settings() {
               <div className="profile-preview">
                 <Text>Preview</Text>
                 <div>
-                  <Avatar person={preview} />
+                  <Avatar person={preview} initialsColor="var(--color-white)" />
                   <strong>{name.trim() || "Your name"}</strong>
                   <span>@{me.handle} · 2h</span>
                 </div>

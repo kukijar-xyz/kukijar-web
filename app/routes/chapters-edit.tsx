@@ -79,8 +79,7 @@ export default function ChaptersEdit() {
             <p className="chapter-dates">
               Chapter {chapters.length} opens{" "}
               {dayOfRead(r.starts_on, (chapters.length - 1) * r.pace_days)}. The
-              read ends{" "}
-              {dayOfRead(r.starts_on, chapters.length * r.pace_days - 1)}.{" "}
+              read ends {dayOfRead(r.starts_on, chapters.length * r.pace_days)}.{" "}
               <span className="hidden desktop:inline">
                 {" "}
                 New chapters go at the end, and the dates move with the order.
