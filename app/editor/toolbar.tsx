@@ -165,7 +165,7 @@ export function EditorToolbar({
 
   const toolClass = cn(
     "editor-tool size-11 flex-none rounded-lg bg-transparent p-0 text-body aria-pressed:bg-line hover:bg-line-soft desktop:size-9",
-    children && "max-[381px]:w-auto max-[381px]:min-w-0 max-[381px]:flex-1",
+    children && "max-[387px]:w-auto max-[387px]:min-w-0 max-[387px]:flex-1",
   );
 
   function renderTools() {
@@ -333,7 +333,7 @@ export function EditorToolbar({
         className={cn(
           "mt-0.5 flex items-center gap-0.5",
           children &&
-            "max-desktop:mt-0 max-desktop:h-14 max-desktop:gap-1.5 max-[381px]:gap-px",
+            "max-desktop:mt-0 max-desktop:h-14 max-desktop:gap-1.5 max-[387px]:gap-px",
         )}
         aria-label="Add and format"
         onKeyDown={(event) => {

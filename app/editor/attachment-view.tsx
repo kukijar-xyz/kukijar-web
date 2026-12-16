@@ -231,7 +231,7 @@ export function Diagram({ text }: { text: string }) {
         <div
           role="img"
           aria-label={"Diagram: " + text}
-          className="diagram-preview"
+          className="diagram-preview mt-2.5"
           data-stale={!!error}
           dangerouslySetInnerHTML={{ __html: svg }}
         />

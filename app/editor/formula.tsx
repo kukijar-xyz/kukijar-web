@@ -50,6 +50,7 @@ export function Formula({ tex }: { tex: string }) {
       <span
         ref={output}
         role="math"
+        className="block min-h-8 desktop:mt-0.5"
         aria-label={tex}
         hidden={!tex || !!error}
       />

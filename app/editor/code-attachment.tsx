@@ -30,7 +30,7 @@ export function CodeAttachment({
   const automatic = block.lang_auto || !block.lang;
 
   return (
-    <div className="editor-code">
+    <div className="editor-code mt-0.5">
       <div className="editor-code-controls">
         <Select
           aria-label="Code language"

@@ -561,7 +561,7 @@
   min-width: 0;
   min-height: 28px;
   font: 400 13px/1.6 var(--mono);
-  padding: 4px 0;
+  padding: 2px 0;
   resize: none;
   field-sizing: content;
   overflow-x: auto;
@@ -574,7 +574,7 @@
   flex: none;
 }
 .editor-notation .katex-display {
-  margin: 6px 0 0;
+  margin: 0;
   overflow: auto;
 }
 .editor-notation .katex-display > .katex {
@@ -627,9 +627,6 @@
     height: 44px;
     width: 44px;
     margin-right: -8px;
-  }
-  .diagram-preview svg {
-    max-height: 260px;
   }
 }
 .attachment-menu {

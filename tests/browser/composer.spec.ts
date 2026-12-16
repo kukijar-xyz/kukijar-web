@@ -288,6 +288,14 @@ for (const width of [390, 1280]) {
         window.scrollTo(0, document.documentElement.scrollHeight),
       );
       await expect(page.getByRole("toolbar")).toBeInViewport();
+      expect(
+        await page.getByRole("button", { name: "Bold" }).boundingBox(),
+      ).toEqual({
+        x: 81,
+        y: 764,
+        width: 44,
+        height: 44,
+      });
       await expect(
         page.getByRole("button", { name: "Post", exact: true }),
       ).toBeInViewport();
@@ -461,7 +469,7 @@ for (const width of [390, 1280]) {
   });
 }
 
-for (const width of [320, 1280]) {
+for (const width of [320, 384, 1280]) {
   test(
     "inline math toggles selected text and typing at " + width + "px",
     async ({ page }) => {
