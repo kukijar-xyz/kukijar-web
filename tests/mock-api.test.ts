@@ -125,6 +125,29 @@ describe("local demo state", () => {
       chunks: [{ html: "<p>One &lt; two</p>", content: content.chunks[0] }],
     });
   });
+  it("renders demo Markdown, inline formulas and quotes without executing pasted HTML", async () => {
+    const { drafts, call } = demo();
+    const [id, draft] = [...drafts.entries()][0];
+    draft.content.chunks[0].blocks = [
+      {
+        type: "text",
+        md: "**Bold** and *italic* with $x^2$ and `$code$`\n\n- [Read](https://example.com)\n- [Bad](javascript:alert(1))\n\n<img src=x onerror=alert(1)>",
+      },
+      { type: "quote", text: "Evidence", source: "A & B" },
+    ];
+    const posted = await call("POST", `/api/v1/drafts/${id}/post`, {
+      revision: draft.revision,
+    });
+    const page = await call("GET", `/api/v1/posts/${posted.body!.id}`);
+    const [chunk] = page.body!.chunks as { html: string }[];
+    expect(chunk.html).toContain("<strong>Bold</strong> and <em>italic</em>");
+    expect(chunk.html).toContain('<span class="math inline">x^2</span>');
+    expect(chunk.html).toContain("<code>$code$</code>");
+    expect(chunk.html).toContain('<li><a href="https://example.com">Read</a>');
+    expect(chunk.html).toContain('<p class="source">— A &amp; B</p>');
+    expect(chunk.html).not.toMatch(/<img|javascript:/);
+  });
+
   it("retains a tombstone for discarded drafts", async () => {
     const { drafts, call } = demo();
     const id = [...drafts.keys()][0];

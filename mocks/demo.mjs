@@ -1,4 +1,5 @@
 import { Buffer } from "node:buffer";
+import { Marked } from "marked";
 import { ulid } from "ulid";
 
 // Stateful local examples, separate from the deterministic browser-test responses.
@@ -617,6 +618,36 @@ export function createDemo({ person, author, track, post, drafts }) {
           "'": "&#39;",
         })[c],
     );
+  const markdown = new Marked({
+    renderer: {
+      html: ({ text }) => escape(text),
+      image: ({ text }) => escape(text),
+      link({ href, tokens }) {
+        const label = this.parser.parseInline(tokens);
+        if (!/^https?:\/\//i.test(href)) {
+          return label;
+        }
+
+        return `<a href="${escape(href)}">${label}</a>`;
+      },
+    },
+    extensions: [
+      {
+        name: "inlineFormula",
+        level: "inline",
+        start: (source) => source.indexOf("$"),
+        tokenizer(source) {
+          const match = /^\$([^$\n]+)\$/.exec(source);
+          if (match) {
+            return { type: "inlineFormula", raw: match[0], tex: match[1] };
+          }
+        },
+        renderer: (token) =>
+          `<span class="math inline">${escape(token.tex)}</span>`,
+      },
+    ],
+  });
+
   const renderChunks = (content) =>
     content.chunks.map((chunk, index) => ({
       position: index + 1,
@@ -638,11 +669,16 @@ export function createDemo({ person, author, track, post, drafts }) {
           }
 
           if (block.type === "text") {
-            const html = escape(block.md).replace(
-              /(?<!\\)\$([^$\n]+)\$/g,
-              '<span class="math inline">$1</span>',
-            );
-            return `<p>${html}</p>`;
+            return markdown.parse(block.md || "").trim();
+          }
+
+          if (block.type === "quote") {
+            let source = "";
+            if (block.source) {
+              source = `<p class="source">— ${escape(block.source)}</p>`;
+            }
+
+            return `<blockquote><p>${escape(block.text)}</p>${source}</blockquote>`;
           }
 
           return `<p>${escape(block.text)}</p>`;
