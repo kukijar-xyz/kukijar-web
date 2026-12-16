@@ -36,7 +36,7 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
   }
 
   return (
-    <div className="club-page host-page grid gap-3 desktop:gap-4">
+    <div className="club-page host-page grid gap-3 text-sm leading-normal text-body desktop:gap-4">
       <Link className="club-back flex desktop:hidden" to={path}>
         <ChevronLeft size={22} />
         Host tools{" "}
@@ -47,7 +47,7 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
       </Link>
       <header className="club-info">
         <BookCover book={read} />
-        <span>Book club · You host</span>
+        <span className="max-desktop:hidden">Book club · You host</span>
         <h1>{read.title}</h1>
         <div>
           <span>
@@ -61,33 +61,43 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
             </strong>
           )}
         </div>
-        <nav>
+        <nav className="mt-2.5 mb-3 hidden items-center gap-3.5 font-semibold text-ink desktop:flex">
           {read.track?.slug && read.host && (
-            <Link to={"/@" + read.host.handle + "/" + read.track.slug}>
+            <Link
+              className="flex items-center gap-1.5 rounded-input border px-3.5 py-1.75"
+              to={"/@" + read.host.handle + "/" + read.track.slug}
+            >
               <Check size={14} />
               Hosting · your track
             </Link>
           )}
-          <Link to={path}>See the club page</Link>
+          <Link className="text-content underline" to={path}>
+            See the club page
+          </Link>
         </nav>
         <small>
           {read.members} reading · {read.cap} places{full && " · full"}
         </small>
       </header>
-      <section className="host-tools">
-        <h2>
+      <section className="host-tools min-w-0 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card">
+        <h2 className="hidden items-center justify-between gap-2.5 px-6 pt-4 text-lg leading-normal font-bold text-content desktop:flex">
           Host tools{" "}
           <small>
             <LockKeyhole size={12} />
             Only you see this
           </small>
         </h2>
-        <nav>
+        <nav className="flex items-center rounded-xl bg-soft p-1 desktop:gap-6.5 desktop:rounded-none desktop:border-b desktop:border-line desktop:bg-transparent desktop:px-6 desktop:py-0">
           <TabLink
             to={path + "?host=requests"}
             aria-current={tab === "requests" ? "page" : undefined}
           >
-            Requests {!!count && <b>{count}</b>}
+            Requests{" "}
+            {!!count && (
+              <b className="grid size-5 place-items-center rounded-full bg-ink text-xs leading-normal text-on-ink">
+                {count}
+              </b>
+            )}
           </TabLink>
           <TabLink
             to={path + "?host=members"}
@@ -105,10 +115,12 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
         {children ?? renderPanel()}
       </section>
       {!read.ended && (
-        <section className="host-end">
+        <section className="host-end flex flex-col items-start justify-between gap-3 rounded-tile border border-line bg-card p-3.5 desktop:flex-row desktop:items-center desktop:gap-5 desktop:rounded-card desktop:px-6 desktop:py-4">
           <div>
-            <h3>End the read early</h3>Every chapter opens today and requests
-            close. Tracks
+            <h3 className="text-base leading-normal font-bold text-content max-desktop:mb-2 max-desktop:leading-ui">
+              End the read early
+            </h3>
+            Every chapter opens today and requests close. Tracks
             <span className="hidden desktop:inline">
               , kukis and chapter pages
             </span>
@@ -168,11 +180,16 @@ function Requests({ read }: { read: Read }) {
   return (
     <div className="host-list">
       {full && (
-        <div className="host-full" role="status">
-          <CircleAlert size={16} aria-hidden />
+        <div
+          className="host-full flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-(--warning-text) bg-(--warning-bg) inset-ring inset-ring-(--warning-border)"
+          role="status"
+        >
+          <CircleAlert className="mt-0.5 flex-none" size={16} aria-hidden />
           <span>
-            <strong>All {read.cap} places are taken.</strong> You can approve
-            again when{" "}
+            <strong className="font-semibold">
+              All {read.cap} places are taken.
+            </strong>{" "}
+            You can approve again when{" "}
             <span className="hidden desktop:inline">
               a member leaves or you remove someone.
             </span>
@@ -186,30 +203,39 @@ function Requests({ read }: { read: Read }) {
         const params = { path: { slug: read.slug!, user: q.user_id! } };
 
         return (
-          <article key={q.user_id}>
-            <header>
+          <article
+            className="grid gap-2.5 rounded-tile border border-line bg-card p-3.5 wrap-anywhere desktop:gap-1.5 desktop:rounded-card desktop:border-line-soft desktop:p-4"
+            key={q.user_id}
+          >
+            <header className="flex items-center gap-2.5 text-label leading-title font-semibold text-content desktop:mb-1.5 desktop:gap-4">
               <Avatar person={q} initialsColor="var(--color-white)" />
-              <Link to={"/@" + q.handle}>
+              <Link className="min-w-0 flex-1" to={"/@" + q.handle}>
                 {q.name}
                 <small>
                   @{q.handle} · asked {date(q.at)}
                 </small>
               </Link>
-              {q.again && <b>Asked again</b>}
+              {q.again && (
+                <b className="rounded-panel border border-line-strong px-2 py-1 text-xs leading-ui font-semibold whitespace-nowrap text-secondary">
+                  Asked again
+                </b>
+              )}
             </header>
-            <h4>
-              <span>{read.question}</span>
-              <span>Their answer</span>
+            <h4 className="text-xs leading-ui font-semibold tracking-section text-muted uppercase desktop:text-secondary">
+              <span className="max-desktop:hidden">{read.question}</span>
+              <span className="desktop:hidden">Their answer</span>
             </h4>
-            <p>{q.answer}</p>
-            <small>Track name: {q.track_name}</small>
+            <p className="rounded-input border border-line-soft bg-subtle px-3 py-2.5 whitespace-pre-wrap">
+              {q.answer}
+            </p>
+            <small className="desktop:mt-0.5">Track name: {q.track_name}</small>
             {q.again && (
               <small>
                 You declined {q.name} once. Declining again means they can’t ask
                 to join this read any more.
               </small>
             )}
-            <footer>
+            <footer className="grid grid-cols-2 items-center gap-2 desktop:flex desktop:flex-wrap desktop:gap-2.5">
               <ApiButton
                 variant="primary"
                 disabled={full}
@@ -273,21 +299,30 @@ function Members({ read }: { read: Read }) {
         {read.members} {read.members === 1 ? "member" : "members"}, you included
         · {left} {left === 1 ? "place" : "places"} left
       </p>
-      <section>
+      <section className="min-w-0 rounded-card bg-card max-desktop:border max-desktop:border-line max-desktop:px-3.5">
         {visible.map((p) => (
-          <header key={p.user_id}>
+          <header
+            className="flex min-h-20 items-center gap-2.5 py-4.5 text-label font-semibold text-content not-first:border-t not-first:border-line-soft desktop:gap-3"
+            key={p.user_id}
+          >
             <Avatar person={p} />
-            <div className="member-info">
+            <div className="member-info min-w-0 flex-1">
               <Link to={"/@" + p.handle}>{p.name}</Link>
               {p.host && (
                 <>
                   {" "}
-                  (you) <b>Host</b>
+                  (you){" "}
+                  <b className="rounded-panel bg-soft px-2 py-1 text-xs leading-ui font-semibold whitespace-nowrap text-body">
+                    Host
+                  </b>
                 </>
               )}
               <small>
                 {p.track?.slug && p.handle && (
-                  <Link to={"/@" + p.handle + "/" + p.track.slug}>
+                  <Link
+                    className="desktop:text-secondary desktop:underline"
+                    to={"/@" + p.handle + "/" + p.track.slug}
+                  >
                     {p.track.title}
                   </Link>
                 )}
@@ -328,12 +363,16 @@ function Members({ read }: { read: Read }) {
           </header>
         ))}
         {visible.length < people.length && (
-          <button type="button" onClick={() => setShowAll(true)}>
+          <button
+            className="w-full border-t border-line-soft py-3.75 text-left font-semibold text-content"
+            type="button"
+            onClick={() => setShowAll(true)}
+          >
             Show all members
           </button>
         )}
       </section>
-      <p className="member-note">
+      <p className="member-note text-caption text-secondary">
         Removing someone gives them back their track with its own roadmap. Their
         kukis stay on it and leave the chapter pages. They get a notification.
         <span className="hidden desktop:inline">

@@ -1,412 +1,81 @@
-.host-page {
-  font: 400 14px/1.5 var(--sans);
-  color: var(--text-body);
-}
 .host-page .club-info {
-  padding: 18px 24px 18px 116px;
+  @apply min-h-20 py-4.5 pr-3 pl-16 max-desktop:block max-desktop:text-secondary desktop:pr-6 desktop:pl-29;
 }
 .host-page .read-cover {
-  width: 72px;
-  height: 96px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 10px;
+  @apply top-1/2 h-24 w-18 -translate-y-1/2 text-[10px];
 }
 .host-page h1 {
-  font-size: 24px;
-  color: var(--action-text);
-  margin: 4px 0 8px;
-}
-.host-page .club-info nav,
-.host-tools nav,
-.host-list header,
-.host-list article footer,
-.host-tools h2,
-.host-end,
-.host-page small {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.host-page .club-info nav {
-  margin: 10px 0 12px;
-  gap: 14px;
-  font-weight: 600;
-  color: var(--ink);
-}
-.host-page .club-info nav a:first-child:not(:only-child) {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 14px;
-  border-radius: 10px;
-  border: 1px solid;
-}
-.host-page .club-info nav a:last-child {
-  color: var(--text);
-  text-decoration: underline;
-}
-.host-tools,
-.host-end,
-.host-list article,
-.host-list section {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
+  @apply m-0 mb-0.5 min-h-0 text-label font-semibold text-content desktop:mt-1 desktop:mb-2 desktop:text-[24px] desktop:font-bold desktop:text-action;
 }
 .host-page small {
-  font: 400 13px/1.4 var(--sans);
-  gap: 6px;
-  color: var(--text-muted);
-}
-.host-tools h2 {
-  justify-content: space-between;
-  padding: 16px 24px 0;
-  font-size: 18px;
-  font-weight: 700;
-  color: var(--text);
-}
-.host-tools nav {
-  padding: 0 24px;
-  gap: 26px;
-  border-bottom: 1px solid var(--border);
+  @apply flex items-center gap-1.5 text-caption leading-help font-normal text-muted;
 }
 .host-tools nav a {
-  font-weight: 500;
-  color: var(--text-secondary);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  height: 47px;
+  @apply flex h-10 items-center gap-2 font-medium text-secondary max-desktop:flex-1 max-desktop:justify-center desktop:h-11.75;
 }
 .host-tools nav a[aria-current] {
-  font-weight: 600;
-  color: var(--text);
-  box-shadow: 0 2px var(--ink);
-}
-.host-tools nav b {
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  width: 20px;
-  height: 20px;
-  background: var(--ink);
-  color: var(--on-ink);
-  font-size: 12px;
+  @apply font-semibold text-content max-desktop:rounded-[9px] max-desktop:bg-card max-desktop:ring max-desktop:ring-line;
+  @variant desktop {
+    box-shadow: 0 2px var(--ink);
+  }
 }
 .host-list {
-  display: grid;
-  gap: 12px;
-  padding: 18px 24px 22px;
+  @apply grid gap-2 pt-2.5 max-desktop:grid-cols-1 desktop:gap-3 desktop:px-6 desktop:pt-4.5 desktop:pb-5.5;
 }
 .host-list:has(article) {
-  gap: 14px;
+  @apply gap-3 max-desktop:pt-3 desktop:gap-3.5;
 }
-.host-full {
-  display: flex;
-  align-items: start;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: 12px;
-  background: var(--warning-bg);
-  box-shadow: inset 0 0 0 1px var(--warning-border);
-  color: var(--warning-text);
-}
-.host-full svg {
-  flex: none;
-  margin-top: 2px;
-}
-.host-full strong {
-  font-weight: 600;
+.host-list:has(.member-note) {
+  @apply desktop:gap-2 desktop:pt-3;
 }
 .host-list:has(.host-full) .host-approve:disabled {
-  opacity: 1;
-  color: var(--text-secondary);
-  background: var(--bg-subtle);
-  border: 1px dashed var(--border-dashed);
-}
-.host-list article {
-  display: grid;
-  gap: 12px;
-  padding: 16px;
-  overflow-wrap: anywhere;
-  border-color: var(--border-soft);
-}
-.host-list header {
-  gap: 12px;
-  font-weight: 600;
-  color: var(--text);
+  @apply border border-dashed border-line-dashed bg-subtle text-secondary opacity-100;
 }
 .host-list header .avatar-post {
-  width: 36px;
-  height: 36px;
-  font-size: 13px;
-}
-.host-list header > a,
-.member-info {
-  flex: 1;
-  min-width: 0;
+  @apply size-9 text-caption;
 }
 .host-list header small {
-  display: block;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @apply block truncate;
 }
-.host-list header b {
-  font: 600 12px var(--sans);
-  border-radius: 20px;
-  padding: 4px 8px;
-  white-space: nowrap;
-  border: 1px solid var(--border-strong);
-  color: var(--text-secondary);
-}
-.host-list h4 span:last-child {
-  display: none;
-}
-.host-list h4 {
-  font: 600 12px var(--sans);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-}
-.host-list article p {
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid var(--border-soft);
-  background: var(--bg-subtle);
-  white-space: pre-wrap;
+.host-list article > small:last-of-type {
+  @apply desktop:mb-1.5;
 }
 .host-list article footer > div:last-child button {
-  border-color: var(--ink);
-  color: var(--ink);
-}
-.host-list article footer {
-  flex-wrap: wrap;
+  @apply border-ink text-ink;
 }
 .host-list article footer button,
 .host-end button {
-  padding: 0 18px;
-  min-height: 40px;
-  border-radius: 10px;
+  @apply min-h-12 rounded-xl px-1.5 py-0 max-desktop:w-full max-desktop:text-label desktop:min-h-10 desktop:rounded-input desktop:px-4.5;
 }
-.host-list section {
-  border: 0;
-  min-width: 0;
-}
-.host-list section header {
-  min-height: 80px;
-  padding: 18px 0;
-  font-size: 15px;
-}
-.host-list section header b {
-  background: var(--bg-soft);
-  border: 0;
-  color: var(--text-body);
-}
-.host-list section > button {
-  width: 100%;
-  text-align: left;
-  padding: 15px 0;
-  font-weight: 600;
-  color: var(--text);
-}
-.host-list .member-note {
-  color: var(--text-secondary);
-  font-size: 13px;
-}
-.host-list section > button,
-.host-list section header + header {
-  border-top: 1px solid var(--border-soft);
-}
-.host-end {
-  justify-content: space-between;
-  padding: 16px 24px;
-  gap: 20px;
-}
-.host-end h3 {
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--text);
+.host-list section header button {
+  @apply min-h-11 px-3 desktop:h-9 desktop:min-h-9 desktop:text-caption;
 }
 .host-end button {
-  flex: none;
-  color: var(--danger);
-  border-color: currentColor;
-}
-@variant desktop {
-  .host-list article header {
-    gap: 16px;
-    font: 600 15px/1.3 var(--sans);
-  }
-  .host-list article {
-    gap: 6px;
-  }
-  .host-list article header,
-  .host-list article > small:last-of-type {
-    margin-bottom: 6px;
-  }
-  .host-list article p + small {
-    margin-top: 2px;
-  }
-  .host-list:has(.member-note) {
-    padding-top: 12px;
-    gap: 8px;
-  }
-  .host-list section header button {
-    font-size: 13px;
-    min-height: 36px;
-    height: 36px;
-    padding-inline: 12px;
-  }
-  .member-info small a {
-    color: var(--text-secondary);
-    text-decoration: underline;
-  }
+  @apply flex-none border-current text-danger;
 }
 @variant max-desktop {
-  .host-page .club-back small svg {
-    width: 12px;
-    height: 12px;
-  }
   .host-page .club-back small {
-    font-size: 12px;
-    margin-left: auto;
-  }
-  .host-page .club-info {
-    display: block;
-    padding: 18px 12px 18px 64px;
-    min-height: 80px;
-    color: var(--text-secondary);
+    @apply ml-auto text-[12px];
   }
   .host-page .club-info .read-cover {
-    width: 40px;
-    height: 54px;
-    left: 12px;
-    font-size: 0;
+    @apply left-3 h-13.5 w-10 text-[0px];
   }
-  .host-page .club-info > span,
-  .host-tools h2,
-  .host-page .club-info nav,
   .host-page .club-info div span {
     display: none;
-  }
-  .host-page h1 {
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 600;
-    margin: 0 0 2px;
-    min-height: 0;
   }
   .host-page .club-info div,
   .host-page .club-info small,
   .host-page .club-info strong {
-    display: inline;
-    font-size: 13px;
-    font-weight: 400;
+    @apply inline text-caption font-normal;
   }
   .host-page .club-info div:has(strong):after {
     content: " · ";
   }
-  .host-tools {
-    background: transparent;
-    border: 0;
-    min-width: 0;
-  }
-  .host-tools nav {
-    background: var(--bg-soft);
-    border: 0;
-    border-radius: 12px;
-    padding: 4px;
-    gap: 0;
-  }
-  .host-tools nav a {
-    height: 40px;
-    flex: 1;
-    justify-content: center;
-  }
-  .host-tools nav a[aria-current] {
-    background: var(--bg-card);
-    box-shadow: 0 0 0 1px var(--border);
-    border-radius: 9px;
-  }
-  .host-list {
-    padding: 10px 0 0;
-    gap: 8px;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .host-list:has(article) {
-    padding-top: 12px;
-    gap: 12px;
-  }
-  .host-list article > header {
-    gap: 10px;
-    font: 600 15px/1.3 var(--sans);
-  }
-  .host-end h3 {
-    margin-bottom: 8px;
-    line-height: normal;
-  }
-  .host-list article,
-  .host-end {
-    border-radius: 14px;
-    gap: 10px;
-    padding: 14px;
-  }
-  .host-end {
-    align-items: start;
-    flex-direction: column;
-    gap: 12px;
-  }
   .host-list > p {
-    padding-inline: 4px;
-  }
-  .host-list section {
-    padding: 0 14px;
-    border: 1px solid var(--border);
-  }
-  .host-list section header {
-    gap: 10px;
-  }
-  .host-list section header button {
-    min-height: 44px;
-    padding-inline: 12px;
-  }
-  .host-list header {
-    gap: 8px;
-  }
-  .host-list h4 span:first-child {
-    display: none;
-  }
-  .host-list h4 span:last-child {
-    display: inline;
-  }
-  .host-list article footer {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .host-list article footer button,
-  .host-end button {
-    width: 100%;
-    min-height: 48px;
-    font-size: 15px;
-    border-radius: 12px;
-    padding: 0 6px;
-  }
-  .host-list article footer button {
-    font-weight: 600;
+    @apply px-1;
   }
   .host-list article header .avatar-post {
-    height: 38px;
-    width: 38px;
-  }
-  .host-list h4 {
-    color: var(--text-muted);
-    margin-top: 0;
-  }
-  .host-list article {
-    border-color: var(--border);
+    @apply size-9.5;
   }
 }
 .chapter-buttons {
