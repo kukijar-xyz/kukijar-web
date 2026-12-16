@@ -371,7 +371,7 @@ export default function Settings() {
                   variant="primary"
                   disabled={!dirty || !name.trim() || profile.isPending}
                 >
-                  Save changes
+                  {profile.isPending ? "Saving…" : "Save changes"}
                 </Button>
               </Row>
             </div>
@@ -437,7 +437,7 @@ export default function Settings() {
         <Text>
           Signed in with {me.provider === "github" ? "GitHub" : "Google"}
         </Text>
-        <Form method="post" action="/logout">
+        <Form method="post" action="/logout" pending="Signing out…">
           <Button type="submit">Sign out</Button>
         </Form>
       </Row>

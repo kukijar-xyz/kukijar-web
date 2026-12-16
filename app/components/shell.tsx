@@ -390,11 +390,6 @@ export function Shell({
           aria-busy={navigation.state !== "idle"}
           className="min-w-0 py-5 pb-28 desktop:pb-10"
         >
-          {navigation.state !== "idle" && (
-            <p role="status" className="navigation-progress">
-              Loading…
-            </p>
-          )}
           {children}
         </main>
         <aside
@@ -488,7 +483,12 @@ export function RailSearch() {
   const query = new URLSearchParams(search).get("q") || "";
 
   return (
-    <Form action="/search" role="search" className="rail-search">
+    <Form
+      pending="Searching…"
+      action="/search"
+      role="search"
+      className="rail-search"
+    >
       <Search size={18} aria-hidden="true" />
       <label htmlFor={id} className="sr-only">
         Search

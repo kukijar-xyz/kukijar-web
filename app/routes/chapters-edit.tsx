@@ -91,7 +91,9 @@ export default function ChaptersEdit() {
             <Button type="button" onClick={() => setChapters(original)}>
               Discard<span className="hidden desktop:inline">changes</span>
             </Button>
-            <Button variant="primary">Save chapters</Button>
+            <Button type="submit" variant="primary">
+              Save chapters
+            </Button>
           </footer>
         </ApiForm>
       </div>

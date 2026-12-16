@@ -21,8 +21,9 @@ export function usePendingForm() {
 
 export function Form({
   children,
+  pending = "Saving…",
   ...props
-}: ComponentProps<typeof RouterForm>) {
+}: ComponentProps<typeof RouterForm> & { pending?: string }) {
   const navigation = useNavigation();
   const action = useFormAction(props.action);
   const busy =
@@ -52,7 +53,7 @@ export function Form({
         {children}
         {busy && (
           <p role="status" className="mt-3 text-sm text-muted">
-            Saving…
+            {pending}
           </p>
         )}
       </RouterForm>
