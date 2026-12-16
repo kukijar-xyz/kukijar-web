@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { ErrorToast } from "./ui/error-toast";
+import { loadMermaid } from "../content/diagram";
 import { useAppContext } from "../context";
 
 export function PostContent({ html }: { html?: string }) {
@@ -88,13 +89,7 @@ export function PostContent({ html }: { html?: string }) {
       '.code[data-lang="mermaid"] pre code, code.language-mermaid',
     );
     if (diagrams.length) {
-      void import("mermaid").then(async ({ default: mermaid }) => {
-        mermaid.initialize({
-          startOnLoad: false,
-          securityLevel: "strict",
-          suppressErrorRendering: true,
-          theme: resolvedTheme === "dark" ? "dark" : "neutral",
-        });
+      void loadMermaid(resolvedTheme).then(async (mermaid) => {
         for (const code of diagrams) {
           const pre = code.closest("pre");
           if (!pre || cancelled) {

@@ -311,6 +311,7 @@
   padding: 8px 12px 0;
 }
 .plan-steps .sortable-entry {
+  background: transparent;
   padding: 0;
   position: relative;
   border: none;

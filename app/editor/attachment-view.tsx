@@ -3,6 +3,7 @@ import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { createContext, useContext, useEffect, useState } from "react";
 import { Stack, Status, ErrorToast } from "../components/ui";
+import { loadMermaid } from "../content/diagram";
 import { useAppContext } from "../context";
 import { Formula } from "./formula";
 import { CodeAttachment } from "./code-attachment";
@@ -194,13 +195,7 @@ export function Diagram({ text }: { text: string }) {
     }
 
     const timer = setTimeout(() => {
-      void import("mermaid").then(async ({ default: mermaid }) => {
-        mermaid.initialize({
-          startOnLoad: false,
-          securityLevel: "strict",
-          suppressErrorRendering: true,
-          theme: resolvedTheme === "dark" ? "dark" : "neutral",
-        });
+      void loadMermaid(resolvedTheme).then(async (mermaid) => {
         try {
           const out = await mermaid.render(
             "preview-" + crypto.randomUUID(),
