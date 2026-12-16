@@ -169,9 +169,13 @@ function Probation({
     <Popover.Root>
       <Popover.Trigger className="probation">
         <Clock size={13} /> Probation{" "}
-        <span aria-hidden="true">
+        <span className="flex gap-0.75" aria-hidden="true">
           {goals.map((goal) => (
-            <i key={goal.label} data-met={goal.met} />
+            <i
+              className="size-1.75 rounded-full bg-line-strong data-[met=true]:bg-ink"
+              key={goal.label}
+              data-met={goal.met}
+            />
           ))}
         </span>
       </Popover.Trigger>
@@ -183,8 +187,10 @@ function Probation({
           collisionPadding={12}
           aria-label="Probation progress"
         >
-          <strong>On probation</strong>
-          <p>Your kukis reach only your followers for now.</p>
+          <strong className="font-semibold">On probation</strong>
+          <p className="mt-1.5 mb-2.5">
+            Your kukis reach only your followers for now.
+          </p>
           <ul>
             {goals.map((goal) => {
               function renderGoalIcon() {
@@ -196,14 +202,19 @@ function Probation({
               }
 
               return (
-                <li key={goal.label}>
+                <li
+                  key={goal.label}
+                  className="my-1 flex items-center gap-2 text-body"
+                >
                   {renderGoalIcon()}
                   {goal.label}
                 </li>
               );
             })}
           </ul>
-          <footer>An invite from a full member ends it now.</footer>
+          <footer className="mt-2.5 border-t border-line-soft pt-2.5 font-semibold">
+            An invite from a full member ends it now.
+          </footer>
         </Popover.Content>
       </Popover.Portal>
     </Popover.Root>

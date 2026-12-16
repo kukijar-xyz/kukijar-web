@@ -237,75 +237,25 @@
   max-height: min(85dvh, var(--radix-popover-content-available-height));
   @apply overflow-auto;
 }
-.follow-picker h2 {
-  @apply font-sans text-subtitle font-bold leading-ui mb-3;
-}
-.follow-picker label,
-.probation-progress li {
-  @apply flex items-center gap-3;
-}
-.follow-picker label {
-  @apply min-h-9.5 cursor-pointer px-4 py-0;
-}
-.follow-picker fieldset > label {
-  @apply items-start border border-solid border-line rounded-xl font-semibold px-4 py-2.5 mb-2.5;
-}
-.follow-picker fieldset > label:has(:checked) {
-  @apply border-ink bg-page;
-}
 .follow-picker small {
-  @apply block font-sans text-caption font-normal leading-help text-secondary;
+  @apply font-sans text-caption font-normal leading-help text-secondary desktop:block;
+}
+.follow-picker label > span small {
+  @apply block;
 }
 .follow-picker input {
-  @apply accent-ink h-4 w-4 flex-none;
-}
-.follow-picker input[type="radio"] {
-  @apply mt-0.75;
-}
-.follow-picker label span {
-  @apply wrap-anywhere;
-}
-.follow-picker fieldset > div small {
-  @apply ml-auto capitalize;
-}
-.follow-picker fieldset > div span:before {
-  @apply content-[''] inline-block align-middle bg-line-strong size-2.5 rounded-[3px] mr-2.5;
-}
-.follow-picker button {
-  @apply mt-3 min-h-10 w-full;
+  @apply size-4.5 flex-none accent-ink desktop:size-4;
 }
 .profile-standing .probation {
   @apply flex gap-1.5 items-center rounded-full px-2 py-0 h-7 bg-page text-body;
-}
-.probation span {
-  @apply flex gap-0.75;
-}
-.probation i {
-  @apply rounded-full bg-line-strong size-1.75;
-}
-.probation i[data-met="true"] {
-  @apply bg-ink;
 }
 .probation-progress {
   width: min(300px, calc(100vw - 24px));
   @apply text-caption;
 }
-.probation-progress > strong {
-  @apply font-semibold;
-}
-.probation-progress p {
-  @apply mx-0 mt-1.5 mb-2.5;
-}
-.probation-progress li {
-  @apply text-body mx-0 my-1 gap-2;
-}
-.probation-progress footer {
-  @apply mt-2.5 border-t border-solid border-t-line-soft pt-2.5 font-semibold;
-}
 @variant max-desktop {
   .other-tracks,
-  .profile-action > button svg,
-  .follow-picker fieldset > div small {
+  .profile-action > button svg {
     @apply hidden;
   }
   .profile-action > button {
@@ -331,39 +281,14 @@
   .follow-picker:before {
     @apply content-[''] block w-10 h-1 bg-strong rounded-[4px] mx-auto mt-0 mb-3;
   }
-  .follow-picker fieldset > label {
-    @apply mb-3 px-4.25 py-2.75 gap-3.5;
-  }
-  .follow-picker h2 {
-    @apply text-section;
-  }
-  .follow-picker label {
-    @apply min-h-11 px-3;
-  }
-  .follow-picker button {
-    @apply text-card bg-content rounded-xl text-label min-h-12;
-  }
-  .follow-picker input {
-    @apply h-4.5 w-4.5;
-  }
 }
 .profile-tracks header:has(.profile-club) {
   @apply relative;
 }
-.profile-club {
-  @apply inline-flex items-center gap-1.5 font-sans text-[12px] font-semibold leading-ui border border-solid border-line bg-card text-content px-2.25 py-1.25 rounded-md tracking-normal;
-}
-@variant desktop {
-  .profile-club {
-    @apply absolute left-4.5 top-4.5;
-  }
-}
+
 @variant max-desktop {
   .profile-tracks h2:has(.profile-club) {
     @apply flex flex-wrap gap-2 items-center;
-  }
-  .profile-club {
-    @apply order-1;
   }
   .profile-head:first-child .profile-details:not(:has(a)) {
     @apply hidden;

@@ -57,23 +57,7 @@
 }
 
 .reaction-tray {
-  @apply flex items-end gap-0.5 px-2.5 py-2 bg-card border border-solid border-line rounded-[22px];
   box-shadow: 0 12px 32px rgb(var(--shade) / calc(0.16 * var(--shade-k)));
-  @apply z-50;
-  max-width: calc(100vw - 16px);
-}
-.reaction-tray [role="menuitem"] {
-  @apply flex flex-col items-center gap-1 w-16 min-w-0 cursor-pointer rounded-tile px-0 pt-1.5 pb-1 font-sans text-display font-normal leading-none;
-}
-.reaction-tray [role="menuitem"][data-highlighted] {
-  @apply bg-soft;
-  outline: none;
-}
-.reaction-tray small {
-  @apply whitespace-nowrap font-sans text-[11px] font-semibold leading-ui text-secondary;
-}
-.reaction-tray [role="separator"] {
-  @apply flex-none w-0.25 h-11 bg-line-soft mx-1 mt-0 mb-1.5;
 }
 .post-actions-row .reaction-toggle {
   border: 1.5px solid transparent;
@@ -108,25 +92,7 @@
   border: 1.5px solid var(--ring, var(--border-strong));
   @apply rounded-full p-0 text-[20px];
 }
-.reaction-reason {
-  @apply order-10;
-  flex-basis: 100%;
-  @apply flex items-center gap-2 text-caption;
-}
-.reaction-reason label {
-  @apply flex-1 flex items-center gap-2 flex-wrap;
-}
-.reaction-reason input {
-  flex: 1 1 220px;
-  @apply min-w-0;
-}
 @variant max-desktop {
-  .reaction-tray [role="menuitem"] {
-    @apply w-11.5;
-  }
-  .reaction-tray small {
-    @apply hidden;
-  }
   .post-actions-row .bookmark-toggle,
   .post-actions-row .share-post {
     @apply size-11;

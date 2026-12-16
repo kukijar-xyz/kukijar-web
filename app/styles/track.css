@@ -2,17 +2,9 @@
 .roadmap-panel {
   @apply bg-card border border-solid border-line rounded-2xl px-6 pt-5 pb-0;
 }
-.followers-panel header button svg:last-child {
-  @apply hidden;
-}
 .track-status,
 .track-tools a,
-.track-followers,
-.followers-panel header,
-.followers-panel label,
-.follower-list a,
-.follower-filters,
-.followers-panel footer {
+.track-followers {
   @apply flex items-center;
 }
 .track-byline .avatar-post {
@@ -91,93 +83,25 @@
     @apply gap-x-2;
   }
 }
-.followers-overlay {
-  @apply fixed inset-0;
-  background: var(--bg-list-overlay);
-  @apply z-40;
-}
 .followers-panel {
-  @apply fixed;
-  inset: min(88px, 8dvh) auto auto 50%;
-  transform: translateX(-50%);
-  width: min(540px, 96vw);
-  max-height: min(760px, 90dvh);
-  @apply z-41 flex flex-col bg-card rounded-2xl;
   box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
-  @apply font-sans text-[14px] font-normal leading-ui overflow-hidden;
-}
-.followers-panel header {
-  @apply justify-between px-5 py-3.5 border-b border-solid border-b-line-soft;
-}
-.followers-panel header h2 {
-  @apply text-[18px] font-bold;
-}
-.followers-panel header p {
-  @apply text-secondary text-caption;
-}
-.followers-panel > p {
-  @apply px-5 py-3.5 text-caption text-secondary;
-}
-.followers-panel > p svg {
-  @apply inline mr-1.75;
-}
-.followers-panel label {
-  @apply mx-5 my-0 border border-solid border-line-strong rounded-[10px] px-3 py-0 min-h-10 gap-2.5 text-muted;
-}
-.followers-panel input {
-  @apply flex-1 min-w-0 text-content text-label;
-}
-.follower-filters {
-  @apply gap-1.5 mx-0 mt-3 mb-2 px-5 py-0 overflow-x-auto flex-none;
-}
-.follower-filters button {
-  @apply flex-none px-3 py-1.75 border border-solid border-line-strong font-sans text-caption font-medium leading-ui rounded-[24px];
-}
-.follower-filters button[aria-pressed="true"] {
-  @apply bg-page border-ink;
-}
-.follower-filters span {
-  @apply text-muted ml-0.75;
-}
-.follower-list {
-  @apply overflow-auto px-5 py-0;
-}
-.follower-list a {
-  @apply gap-3 min-h-16 text-label;
+  @variant desktop {
+    inset: min(88px, 8dvh) auto auto 50%;
+    transform: translateX(-50%);
+    width: min(540px, 96vw);
+    max-height: min(760px, 90dvh);
+  }
 }
 .follower-list .avatar-post {
   @apply size-11 text-[14px];
-}
-.follower-list strong {
-  @apply font-semibold;
-}
-.follower-list a:hover strong {
-  @apply underline;
-}
-.follower-list small {
-  @apply block text-caption mt-0.5;
-}
-.follower-list small,
-.follower-list span:not(.avatar-post),
-.followers-panel footer {
-  @apply text-secondary;
-}
-.followers-panel footer {
-  @apply px-5 py-3 border-t border-solid border-t-line-soft gap-3.5 text-[12px] text-muted;
-}
-.followers-panel footer button {
-  @apply border border-solid border-line-strong rounded-[10px] font-semibold px-3.5 py-2.5 flex-none;
 }
 @variant max-desktop {
   body:has(.track-page) .mobile-header,
   .track-byline .track-rss,
   .track-name > div + *,
   .track-tools a span,
-  .followers-panel header button svg:first-child,
-  .followers-panel > p span,
   .follower-list div span,
-  .followers-panel footer span,
-  .followers-panel footer:not(:has(button)) {
+  .followers-panel footer span {
     @apply hidden;
   }
   .app-shell > main:has(.track-page) {
@@ -200,51 +124,7 @@
   .track-header nav a {
     @apply flex-1;
   }
-  .followers-panel {
-    @apply inset-0;
-    transform: none;
-    @apply w-full h-dvh;
-    max-height: none;
-    @apply rounded-none;
-  }
   .followers-panel nav {
     @apply static shrink-0 mt-auto;
-  }
-  .followers-panel > p {
-    @apply text-[12px] px-4 pt-3 pb-2.5;
-  }
-  .followers-panel header p,
-  .follower-list small {
-    @apply text-[12px];
-  }
-  .followers-panel header {
-    @apply justify-start gap-3.5 px-4 py-0 min-h-16.25 bg-subtle;
-  }
-  .followers-panel header button {
-    order: -1;
-  }
-  .followers-panel header button svg:last-child {
-    @apply block;
-  }
-  .followers-panel header h2 {
-    @apply text-[16px];
-  }
-  .followers-panel label {
-    @apply mx-4 my-0 min-h-11 bg-page;
-  }
-  .followers-panel input {
-    @apply text-[16px];
-  }
-  .follower-filters {
-    @apply px-4 py-0 mx-0 my-2.5;
-  }
-  .follower-filters button {
-    @apply px-3 py-2.25;
-  }
-  .follower-list {
-    @apply px-4 py-0;
-  }
-  .follower-list a {
-    @apply gap-2.5 min-h-15;
   }
 }

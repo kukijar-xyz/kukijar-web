@@ -6,6 +6,9 @@ import type { Schema } from "../api/types";
 import { ApiForm } from "./api-form";
 import { Button } from "./ui";
 
+const scopeOption =
+  "mb-3 flex min-h-11 cursor-pointer items-start gap-3.5 rounded-xl border border-line px-4.25 py-2.75 font-semibold has-checked:border-ink has-checked:bg-page desktop:mb-2.5 desktop:min-h-9.5 desktop:gap-3 desktop:px-4 desktop:py-2.5";
+
 export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
   const [open, setOpen] = useState(false);
   const [all, setAll] = useState(!!profile.follow?.all);
@@ -46,7 +49,9 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
           className="follow-picker"
           aria-label={"Follow " + profile.name}
         >
-          <h2>Follow {profile.name}</h2>
+          <h2 className="mb-3 font-sans text-section leading-ui font-bold desktop:text-subtitle">
+            Follow {profile.name}
+          </h2>
           <ApiForm
             success=""
             pending="Saving…"
@@ -60,32 +65,37 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
               })
             }
           >
-            <label>
+            <label className={scopeOption}>
               <input
                 type="radio"
+                className="mt-0.75"
                 name="scope"
                 checked={all}
                 onChange={() => setAll(true)}
               />
-              <span>
+              <span className="wrap-anywhere">
                 All tracks<small>Including tracks they start later</small>
               </span>
             </label>
-            <label>
+            <label className={scopeOption}>
               <input
                 type="radio"
+                className="mt-0.75"
                 name="scope"
                 checked={!all}
                 onChange={() => setAll(false)}
               />
-              <span>
+              <span className="wrap-anywhere">
                 Only selected tracks
                 <small>We’ll ask before adding new ones</small>
               </span>
             </label>
             <div hidden={all}>
               {tracks.map((t) => (
-                <label key={t.id}>
+                <label
+                  key={t.id}
+                  className="flex min-h-11 cursor-pointer items-center gap-3 px-3 desktop:min-h-9.5 desktop:px-4"
+                >
                   <input
                     type="checkbox"
                     name="tracks"
@@ -94,12 +104,20 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
                       !!profile.follow?.all || selected.includes(t)
                     }
                   />
-                  <span>{t.title}</span>
-                  <small>{t.status}</small>
+                  <span className="wrap-anywhere before:mr-2.5 before:inline-block before:size-2.5 before:rounded-[3px] before:bg-line-strong before:align-middle">
+                    {t.title}
+                  </span>
+                  <small className="ml-auto capitalize max-desktop:hidden">
+                    {t.status}
+                  </small>
                 </label>
               ))}
             </div>
-            <Button type="submit" variant="primary">
+            <Button
+              type="submit"
+              variant="primary"
+              className="mt-3 min-h-12 w-full max-desktop:rounded-xl max-desktop:bg-content max-desktop:text-label max-desktop:text-card desktop:min-h-10"
+            >
               Save
             </Button>
           </ApiForm>

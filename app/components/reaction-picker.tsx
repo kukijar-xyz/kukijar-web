@@ -113,7 +113,7 @@ export function ReactionPicker({
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
           <DropdownMenu.Content
-            className="reaction-tray"
+            className="reaction-tray z-50 flex max-w-[calc(100vw-16px)] items-end gap-0.5 rounded-[22px] border border-line bg-card px-2.5 py-2"
             side="top"
             align="start"
             sideOffset={current ? 8 : 14}
@@ -127,7 +127,9 @@ export function ReactionPicker({
           >
             {reactions.map((kind, index) => (
               <Fragment key={kind.id}>
-                {kind.id === "slop" && <DropdownMenu.Separator />}
+                {kind.id === "slop" && (
+                  <DropdownMenu.Separator className="mx-1 mb-1.5 h-11 w-px flex-none bg-line-soft" />
+                )}
                 <DropdownMenu.Item
                   asChild
                   aria-label={kind.label}
@@ -154,6 +156,7 @@ export function ReactionPicker({
                   }}
                 >
                   <m.div
+                    className="flex w-11.5 min-w-0 cursor-pointer flex-col items-center gap-1 rounded-tile px-0 pt-1.5 pb-1 font-sans text-display leading-none font-normal data-highlighted:bg-soft data-highlighted:outline-none desktop:w-16"
                     whileHover={reduced ? undefined : "lift"}
                     whileFocus={reduced ? undefined : "lift"}
                     whileTap={reduced ? undefined : "press"}
@@ -190,7 +193,9 @@ export function ReactionPicker({
                         {kind.emoji}
                       </m.span>
                     </m.span>
-                    <small>{kind.label}</small>
+                    <small className="hidden font-sans text-[11px] leading-ui font-semibold whitespace-nowrap text-secondary desktop:block">
+                      {kind.label}
+                    </small>
                   </m.div>
                 </DropdownMenu.Item>
               </Fragment>
@@ -200,7 +205,7 @@ export function ReactionPicker({
       </DropdownMenu.Root>
       {reason !== null && (
         <form
-          className="reaction-reason"
+          className="reaction-reason order-10 flex basis-full items-center gap-2 text-caption"
           onSubmit={(event) => {
             event.preventDefault();
             if (reason.trim() && !pending) {
@@ -208,9 +213,10 @@ export function ReactionPicker({
             }
           }}
         >
-          <label>
+          <label className="flex flex-1 flex-wrap items-center gap-2">
             Why is this slop?
             <Input
+              className="min-w-0 flex-[1_1_220px]"
               autoFocus
               required
               disabled={pending}

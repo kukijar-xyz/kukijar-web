@@ -267,7 +267,7 @@ function Followers({
 
     return (
       <>
-        <div className="follower-filters">
+        <div className="follower-filters flex flex-none items-center gap-1.5 overflow-x-auto px-4 my-2.5 desktop:mt-3 desktop:mb-2 desktop:px-5">
           {Object.entries({
             All: total,
             "All your tracks": all,
@@ -275,24 +275,29 @@ function Followers({
           }).map(([name, n]) => (
             <button
               key={name}
+              className="flex-none rounded-[24px] border border-line-strong px-3 py-2.25 font-sans text-caption leading-ui font-medium aria-pressed:border-ink aria-pressed:bg-page desktop:py-1.75"
               aria-pressed={name === filter}
               onClick={() => setFilter(name)}
             >
-              {name} <span>{n}</span>
+              {name} <span className="ml-0.75 text-muted">{n}</span>
             </button>
           ))}
         </div>
-        <div className="follower-list">
+        <div className="follower-list overflow-auto px-4 desktop:px-5">
           {people.slice(0, limit).map((p) => (
             <Link
               key={p.handle}
+              className="group flex min-h-15 items-center gap-2.5 text-label desktop:min-h-16 desktop:gap-3"
               to={"/@" + p.handle}
               onClick={() => setOpen(false)}
             >
               <Avatar person={p} tint />
               <div>
-                <strong>{p.name}</strong> <span>@{p.handle}</span>
-                <small>
+                <strong className="font-semibold group-hover:underline">
+                  {p.name}
+                </strong>{" "}
+                <span className="text-secondary">@{p.handle}</span>
+                <small className="mt-0.5 block text-[12px] text-secondary desktop:text-caption">
                   <span>Follows </span>
                   {p.all_tracks ? "All your tracks" : "Only this track"}
                   {p.followed_at && (
@@ -311,13 +316,18 @@ function Followers({
           ))}
           {!people.length && <p role="status">No followers found.</p>}
         </div>
-        <footer>
+        <footer className="flex items-center gap-3.5 border-t border-line-soft px-5 py-3 text-[12px] text-muted max-desktop:not-has-[button]:hidden">
           <span>
             Newest first. “All your tracks” means they follow everything you
             post. Tap a name to see their profile.
           </span>
           {people.length > limit && (
-            <button onClick={() => setLimit(limit + 10)}>Show more</button>
+            <button
+              className="flex-none rounded-[10px] border border-line-strong px-3.5 py-2.5 font-semibold"
+              onClick={() => setLimit(limit + 10)}
+            >
+              Show more
+            </button>
           )}
         </footer>
       </>
@@ -332,27 +342,38 @@ function Followers({
         <LockKeyhole size={11} />
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className="followers-overlay" />
-        <Dialog.Content className="followers-panel">
-          <header>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-(--bg-list-overlay)" />
+        <Dialog.Content className="followers-panel fixed z-41 flex flex-col overflow-hidden bg-card font-sans text-sm leading-ui font-normal max-desktop:inset-0 max-desktop:h-dvh max-desktop:w-full desktop:rounded-2xl">
+          <header className="flex items-center border-b border-line-soft px-4 max-desktop:min-h-16.25 max-desktop:gap-3.5 max-desktop:bg-subtle desktop:justify-between desktop:px-5 desktop:py-3.5">
             <div>
-              <Dialog.Title>{heading}</Dialog.Title>
-              <p>of {title}</p>
+              <Dialog.Title className="text-[16px] font-bold desktop:text-[18px]">
+                {heading}
+              </Dialog.Title>
+              <p className="text-[12px] text-secondary desktop:text-caption">
+                of {title}
+              </p>
             </div>
-            <Dialog.Close aria-label="Close followers">
-              <X size={18} />
-              <ChevronLeft />
+            <Dialog.Close
+              className="max-desktop:-order-1"
+              aria-label="Close followers"
+            >
+              <X className="max-desktop:hidden" size={18} />
+              <ChevronLeft className="desktop:hidden" />
             </Dialog.Close>
           </header>
-          <Dialog.Description>
-            <LockKeyhole size={13} />
+          <Dialog.Description className="px-4 pt-3 pb-2.5 text-[12px] text-secondary desktop:px-5 desktop:py-3.5 desktop:text-caption">
+            <LockKeyhole className="mr-1.75 inline" size={13} />
             Only you see this list and the number.
-            <span> Readers never see follower counts.</span>
+            <span className="max-desktop:hidden">
+              {" "}
+              Readers never see follower counts.
+            </span>
           </Dialog.Description>
-          <label>
+          <label className="mx-4 flex min-h-11 items-center gap-2.5 rounded-[10px] border border-line-strong px-3 text-muted max-desktop:bg-page desktop:mx-5 desktop:min-h-10">
             <Search size={17} />
             <input
               type="search"
+              className="min-w-0 flex-1 text-[16px] text-content desktop:text-label"
               aria-label="Search followers"
               placeholder="Search followers"
               value={query}

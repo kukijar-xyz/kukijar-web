@@ -90,7 +90,7 @@ export default function Profile() {
               </div>
               <h2 className="text-base leading-tight font-bold tracking-track desktop:text-xl desktop:leading-tight">
                 {track.club && (
-                  <span className="profile-club">
+                  <span className="profile-club inline-flex items-center gap-1.5 rounded-md border border-line bg-card px-2.25 py-1.25 font-sans text-xs leading-ui font-semibold tracking-normal text-content max-desktop:order-1 desktop:absolute desktop:top-4.5 desktop:left-4.5">
                     <BookOpen size={13} />
                     Book club
                   </span>
