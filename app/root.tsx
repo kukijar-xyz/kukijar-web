@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   Links,
   Meta,
@@ -9,6 +9,7 @@ import {
   Scripts,
   ScrollRestoration,
   isRouteErrorResponse,
+  useLoaderData,
   useMatches,
   useRouteError,
 } from "react-router";
@@ -65,7 +66,45 @@ function Document({ children }: { children: ReactNode }) {
   );
 }
 
+export function loader() {
+  const key = process.env.POSTHOG_KEY?.trim();
+  if (
+    !key ||
+    process.env.NODE_ENV !== "production" ||
+    process.env.KUKIJAR_MOCK === "1"
+  ) {
+    return null;
+  }
+
+  return { key, host: process.env.POSTHOG_HOST || "https://eu.i.posthog.com" };
+}
+
+export const shouldRevalidate = () => false;
+
 export default function App() {
+  const analytics = useLoaderData<typeof loader>();
+  useEffect(() => {
+    if (!analytics) {
+      return;
+    }
+
+    function start() {
+      void import("./analytics.client")
+        .then(({ startAnalytics }) => startAnalytics(analytics!))
+        .catch(() => {
+          // Analytics can be blocked without affecting the app.
+        });
+    }
+
+    if ("prerendering" in document && document.prerendering) {
+      document.addEventListener("prerenderingchange", start, { once: true });
+
+      return () => document.removeEventListener("prerenderingchange", start);
+    }
+
+    start();
+  }, [analytics]);
+
   const [queryClient] = useState(() => new QueryClient());
 
   return (

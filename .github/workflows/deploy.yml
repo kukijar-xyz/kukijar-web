@@ -27,11 +27,14 @@ jobs:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           APP_URL: ${{ vars.APP_URL }}
           API_URL: ${{ vars.API_URL }}
+          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
         run: |
           : "${RAILWAY_TOKEN:?Set the RAILWAY_TOKEN repository secret}"
           : "${APP_URL:?Set the APP_URL repository variable}"
           : "${API_URL:?Set the API_URL repository variable}"
 
           railway variable set --service kukijar-web --skip-deploys \
-            "APP_URL=$APP_URL" "API_URL=$API_URL"
+            "APP_URL=$APP_URL" "API_URL=$API_URL" \
+            "POSTHOG_KEY=$POSTHOG_KEY" "POSTHOG_HOST=$POSTHOG_HOST"
           railway up --website --service kukijar-web

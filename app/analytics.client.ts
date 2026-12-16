@@ -1,0 +1,41 @@
+import posthog from "posthog-js";
+
+export function startAnalytics({ key, host }: { key: string; host: string }) {
+  posthog.init(key, {
+    api_host: host,
+    defaults: "2026-08-30",
+    capture_pageview: "history_change",
+    capture_exceptions: true,
+    disable_session_recording: true,
+    disable_surveys: true,
+    mask_all_text: true,
+    mask_all_element_attributes: true,
+    person_profiles: "never",
+    save_referrer: false,
+    store_google: false,
+    before_send(event) {
+      if (!event) {
+        return null;
+      }
+
+      const properties = event.properties;
+      for (const key of [
+        "$current_url",
+        "$pathname",
+        "$referrer",
+        "$prev_pageview_pathname",
+        "$entry_current_url",
+        "$entry_pathname",
+      ]) {
+        const value = properties[key];
+        if (typeof value === "string") {
+          properties[key] = value
+            .split(/[?#]/)[0]
+            .replace(/\/invite\/[^/]+/, "/invite");
+        }
+      }
+
+      return event;
+    },
+  });
+}

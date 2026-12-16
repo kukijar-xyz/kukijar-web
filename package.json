@@ -40,6 +40,7 @@
     "mermaid": "^12.4.1",
     "motion": "^15.0.3",
     "openapi-fetch": "latest",
+    "posthog-js": "^1.464.0",
     "radix-ui": "latest",
     "react": "latest",
     "react-dom": "latest",
