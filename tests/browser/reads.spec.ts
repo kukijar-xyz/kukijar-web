@@ -175,6 +175,10 @@ test("mobile host keeps the chapter count beside Add chapter", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/reads/thinking-in-systems/chapters/edit");
 
+  const remove = page.getByRole("button", { name: /Remove chapter/ }).first();
+  await expect(remove).toHaveCSS("width", "44px");
+  await expect(remove).toHaveCSS("height", "44px");
+
   const add = page.getByRole("button", { name: "Add chapter" });
   const count = page.getByText(/chapters · up to 40/);
   await expect(add).toBeVisible();

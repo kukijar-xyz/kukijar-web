@@ -466,7 +466,24 @@
 }
 @variant desktop {
   .host-list .chapter-fields {
-    padding-top: 5px;
+    padding: 5px 8px 0;
+  }
+  .host-list .chapter-field {
+    padding-left: 28px;
+    gap: 4px;
+  }
+  .host-list .chapter-field span {
+    width: 22px;
+  }
+  .host-list .chapter-field input {
+    height: 36px;
+    padding-inline: 8px;
+  }
+  .host-list .chapter-field button {
+    width: 30px;
+  }
+  .host-list .chapter-fields .sort-handles button {
+    width: 24px;
   }
   .chapter-field small {
     justify-content: end;
@@ -496,6 +513,25 @@
   .host-list .chapter-fields {
     padding: 4px 6px 0;
     border-radius: 14px;
+  }
+  .host-list .chapter-field {
+    padding: 0 0 0 30px;
+    grid-template-columns: 20px minmax(0, 1fr) 44px;
+    grid-template-rows: 34px auto;
+    gap: 0 2px;
+  }
+  .host-list .chapter-field input {
+    height: 34px;
+  }
+  .host-list .chapter-field small {
+    padding-bottom: 4px;
+    line-height: normal;
+  }
+  .host-list .chapter-field button {
+    width: 44px;
+  }
+  .host-list .chapter-fields .sort-handles button {
+    width: 28px;
   }
   .host-list .chapter-buttons {
     border-top: 0;
@@ -554,6 +590,9 @@
 }
 
 @variant desktop {
+  body:has(.host-page) .confirm-actions button:last-child {
+    padding-inline: 20px;
+  }
   body:has(.host-page) .confirm-panel {
     top: min(200px, 15dvh);
     max-height: 80dvh;
