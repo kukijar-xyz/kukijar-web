@@ -54,8 +54,7 @@ export default function Invites() {
             New invite link
           </h2>
           <label className="mb-3.5 block text-sm leading-ui font-semibold desktop:my-4.5">
-            Who is it for?{" "}
-            <span className="font-normal text-secondary">(optional)</span>
+            Who is it for? <span>(optional)</span>
             <input name="for_name" maxLength={80} />
             <small>
               Only for you
@@ -66,8 +65,7 @@ export default function Invites() {
             </small>
           </label>
           <label className="mb-3.5 block text-sm leading-ui font-semibold desktop:my-4.5">
-            A note for them{" "}
-            <span className="font-normal text-secondary">(optional)</span>
+            A note for them <span>(optional)</span>
             <textarea
               className="resize-none h-29.5 desktop:h-23.5"
               name="note"
