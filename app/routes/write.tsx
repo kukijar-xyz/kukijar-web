@@ -2,7 +2,7 @@ import type { Schema } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Layers, ChevronDown, Route } from "lucide-react";
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import {
   redirect,
   useBlocker,
@@ -24,7 +24,7 @@ import {
   Status,
   TextLink,
 } from "../components/ui";
-import { ComposerFields } from "../editor/composer-fields";
+import { ComposerFields, useUploading } from "../editor/composer-fields";
 import { checkContent, emptyContent } from "../editor/content";
 import { useDraft } from "../editor/use-draft";
 
@@ -93,11 +93,12 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
     data.revision,
     data.me.id || data.me.handle!,
     data.initial,
+    data.images,
   );
   const { snapshot, setSnapshot } = draft;
   const content = snapshot.content;
   const navigate = useNavigate();
-  const [uploading, setUploading] = useState(false);
+  const uploading = useUploading(snapshot);
   const steps = useQuery({
     queryKey: ["track-steps", snapshot.track_id],
     enabled: !!snapshot.track_id,
@@ -164,7 +165,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   const keep = useMutation({
     mutationFn: async () => {
       await draft.save.mutateAsync(snapshot);
-      draft.complete.current = true;
+      draft.finish();
       blocker.proceed?.();
     },
   });
@@ -297,11 +298,11 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
             </>
           )}
           <ComposerFields
-            initialImages={data.images}
+            images={draft.images}
+            setImages={draft.setImages}
             snapshot={snapshot}
             setSnapshot={setSnapshot}
             busy={busy}
-            setUploading={setUploading}
           />
         </fieldset>
         <div className="composer-footer">
@@ -387,7 +388,11 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           }
         }}
       >
-        <Button variant="primary" disabled={busy} onClick={() => keep.mutate()}>
+        <Button
+          variant="primary"
+          disabled={busy || uploading}
+          onClick={() => keep.mutate()}
+        >
           {keep.isPending ? "Saving…" : "Keep draft"}
         </Button>
         <Button disabled={busy} onClick={() => discard.mutate()}>

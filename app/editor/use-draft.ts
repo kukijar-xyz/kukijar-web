@@ -11,7 +11,10 @@ export function useDraft(
   initialRevision: number,
   userId: string,
   initial: DraftSnapshot,
+  initialImages: Record<string, string> = {},
 ) {
+  const [images, setImages] = useState(initialImages);
+  const recovery = useRef<{ key: string; raw: string } | null>(null);
   const [snapshot, setSnapshot] = useState(initial);
   const [ready, setReady] = useState(false);
   const [notice, setNotice] = useState("");
@@ -22,16 +25,28 @@ export function useDraft(
     revision: initialRevision,
     deleted: false,
   });
+  const recoveryId = useRef(initialId);
   const latest = useRef(snapshot);
   latest.current = snapshot;
   const complete = useRef(false);
   const key = (id: string) => `kk-draft:${userId}:${id}`;
 
+  function clearRecovery() {
+    const copy = recovery.current;
+    if (copy && localStorage.getItem(copy.key) === copy.raw) {
+      localStorage.removeItem(copy.key);
+    }
+    recovery.current = null;
+  }
+
   useEffect(() => {
     try {
       const raw = localStorage.getItem(key(initialId));
       if (raw) {
-        const backup = JSON.parse(raw) as DraftSnapshot;
+        const backup = JSON.parse(raw) as DraftSnapshot & {
+          base_revision?: number;
+          image_urls?: Record<string, string>;
+        };
         if (
           backup.content?.v === 1 &&
           Array.isArray(backup.content.chunks) &&
@@ -40,7 +55,20 @@ export function useDraft(
               typeof chunk.id === "string" && Array.isArray(chunk.blocks),
           )
         ) {
-          setSnapshot(backup);
+          recovery.current = { key: key(initialId), raw };
+          const restored = {
+            content: backup.content,
+            track_id: backup.track_id,
+          };
+          if (JSON.stringify(restored) === JSON.stringify(initial)) {
+            clearRecovery();
+            setReady(true);
+            return;
+          }
+
+          session.current.revision = backup.base_revision ?? 0;
+          setImages({ ...backup.image_urls, ...initialImages });
+          setSnapshot(restored);
           setNotice("Recovered your unsaved draft from this device.");
         }
       }
@@ -107,29 +135,13 @@ export function useDraft(
 
       session.current.revision = data.revision;
       if (session.current.id !== initialId) {
+        recoveryId.current = session.current.id;
         const url = new URL(window.location.href);
         url.searchParams.set("draft", session.current.id);
         window.history.replaceState(window.history.state, "", url);
-        try {
-          localStorage.setItem(
-            key(session.current.id),
-            JSON.stringify(latest.current),
-          );
-        } catch {
-          /* Keep the original recovery copy if storage is full. */
-        }
       }
 
       setSaved(JSON.stringify(copy));
-      if (JSON.stringify(latest.current) === JSON.stringify(copy)) {
-        try {
-          localStorage.removeItem(key(initialId));
-          localStorage.removeItem(key(session.current.id));
-        } catch {
-          /* The server has confirmed this copy. */
-        }
-      }
-
       return { id: session.current.id, revision: data.revision };
     },
   });
@@ -137,23 +149,54 @@ export function useDraft(
   const saveNow = save.mutateAsync;
 
   useEffect(() => {
-    if (!ready || !dirty || complete.current) {
+    if (!ready || complete.current) {
       return;
     }
 
     try {
-      localStorage.setItem(key(session.current.id), JSON.stringify(snapshot));
+      if (!dirty && !save.isPending) {
+        clearRecovery();
+        return;
+      }
+
+      const storageKey = key(recoveryId.current);
+      const raw = JSON.stringify({
+        ...snapshot,
+        base_revision: session.current.revision,
+        image_urls: images,
+      });
+      localStorage.setItem(storageKey, raw);
+      if (recovery.current?.key !== storageKey) {
+        clearRecovery();
+      }
+      recovery.current = { key: storageKey, raw };
     } catch {
       setStorageError(
         "Device recovery is unavailable. Keep this page open until your draft is saved.",
       );
     }
+  }, [
+    snapshot,
+    ready,
+    dirty,
+    saved,
+    images,
+    save.isPending,
+    initialId,
+    userId,
+  ]);
+
+  useEffect(() => {
+    if (!ready || !dirty || complete.current) {
+      return;
+    }
+
     const timer = setTimeout(() => {
       void saveNow(snapshot).catch(() => {});
     }, 700);
 
     return () => clearTimeout(timer);
-  }, [snapshot, ready, dirty, initialId, userId, saveNow]);
+  }, [snapshot, ready, dirty, saveNow]);
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
@@ -191,8 +234,7 @@ export function useDraft(
   function finish() {
     complete.current = true;
     try {
-      localStorage.removeItem(key(initialId));
-      localStorage.removeItem(key(session.current.id));
+      clearRecovery();
     } catch {
       /* The completed draft needs no recovery copy. */
     }
@@ -201,6 +243,8 @@ export function useDraft(
   return {
     snapshot,
     setSnapshot,
+    images,
+    setImages,
     ready,
     dirty,
     save,

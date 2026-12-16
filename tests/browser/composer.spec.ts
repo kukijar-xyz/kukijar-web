@@ -231,13 +231,30 @@ test("reload recovers the unsaved device copy into the actual editor", async ({
   await page
     .getByRole("textbox", { name: "Chunk text" })
     .fill("The text that never reached the server.");
+  await page.route("**/api/v1/images", (route) =>
+    route.fulfill({ json: { id: "offline", url: "/media/offline" } }),
+  );
+  await page.route("**/media/offline", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"/>',
+    }),
+  );
+  await page.getByLabel("Choose picture").setInputFiles({
+    name: "image.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("fixture"),
+  });
+  const preview = page.locator(".editor-picture img");
+  await expect(preview).toBeVisible();
   await expect(page.getByText("Offline save", { exact: true })).toBeVisible();
   page.on("dialog", (dialog) => dialog.accept());
   await page.reload();
   await expect(
     page.getByRole("textbox", { name: "Title", exact: true }),
   ).toHaveValue("Recover me");
-  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveText(
+  await expect(preview).toBeVisible();
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toContainText(
     "The text that never reached the server.",
   );
   await expect(
@@ -533,3 +550,100 @@ for (const width of [320, 384, 1280]) {
     },
   );
 }
+
+test("reverting before autosave clears the device copy", async ({ page }) => {
+  const title = page.getByRole("textbox", { name: "Title", exact: true });
+  await title.fill("Keep this");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await title.fill("Temporary");
+  await title.fill("Keep this");
+  await page.reload();
+  await expect(title).toHaveValue("Keep this");
+  await expect(page.getByText(/Recovered your unsaved/)).toHaveCount(0);
+});
+
+test("a recovered change keeps the revision it was based on", async ({
+  page,
+}) => {
+  const title = page.getByRole("textbox", { name: "Title", exact: true });
+  await title.fill("On the server");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  const id = new URL(page.url()).searchParams.get("draft")!;
+  await page.evaluate((id) => {
+    localStorage.setItem(
+      "kk-draft:user-ada:" + id,
+      JSON.stringify({
+        track_id: null,
+        base_revision: 0,
+        content: {
+          v: 1,
+          title: "Offline note",
+          chunks: [{ id: "a", blocks: [] }],
+        },
+      }),
+    );
+  }, id);
+  const request = page.waitForRequest(
+    (r) => r.method() === "PUT" && r.url().endsWith("/drafts/" + id),
+  );
+  await page.reload();
+  await expect(title).toHaveValue("Offline note");
+  expect((await request).postDataJSON().base_revision).toBe(0);
+});
+
+test("a new chunk cannot enable posting while a picture uploads", async ({
+  page,
+}) => {
+  await page
+    .getByRole("combobox", { name: "Track", exact: true })
+    .selectOption("track-1");
+  await page.getByRole("textbox", { name: "Chunk text" }).fill("A picture");
+  const post = page.getByRole("button", { name: "Post", exact: true });
+  await expect(post).toBeEnabled();
+  let finish!: () => void;
+  const pending = new Promise<void>((resolve) => {
+    finish = resolve;
+  });
+  await page.route("**/api/v1/images", async (route) => {
+    await pending;
+    await route.fulfill({ json: { id: "demo", url: "/media/demo" } });
+  });
+  await page.route("**/media/demo", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"/>',
+    }),
+  );
+  await page.getByLabel("Choose picture").setInputFiles({
+    name: "demo.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("example"),
+  });
+  await expect(post).toBeDisabled();
+  await page.getByRole("button", { name: "Add another chunk" }).click();
+  await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveCount(
+    2,
+  );
+  await expect(post).toBeDisabled();
+  finish();
+  await expect(page.locator(".editor-picture img")).toBeVisible();
+  await expect(post).toBeEnabled();
+});
+
+test("keeping a draft removes the device copy after confirmation", async ({
+  page,
+}) => {
+  const id = new URL(page.url()).searchParams.get("draft")!;
+  await page
+    .getByRole("textbox", { name: "Chunk text" })
+    .fill("Save on close.");
+  await page.getByRole("button", { name: "Close", exact: true }).click();
+  await page.getByRole("button", { name: "Keep draft", exact: true }).click();
+  await expect(page).toHaveURL(/\/drafts$/);
+  expect(
+    await page.evaluate(
+      (id) => localStorage.getItem("kk-draft:user-ada:" + id),
+      id,
+    ),
+  ).toBeNull();
+});

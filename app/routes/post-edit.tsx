@@ -12,7 +12,7 @@ import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { Button, Dialog, Heading, Stack, Status } from "../components/ui";
-import { ComposerFields } from "../editor/composer-fields";
+import { ComposerFields, useUploading } from "../editor/composer-fields";
 import { checkContent, type Content } from "../editor/content";
 import type { DraftSnapshot } from "../editor/use-draft";
 
@@ -74,7 +74,8 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
     content: data.content,
     track_id: data.track?.id || null,
   });
-  const [uploading, setUploading] = useState(false);
+  const uploading = useUploading(snapshot);
+  const [images, setImages] = useState(data.images || {});
   const saved = useRef(false);
   const navigate = useNavigate();
   const path = "/p/" + data.id;
@@ -125,11 +126,11 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
             {data.track?.title}
           </div>
           <ComposerFields
-            initialImages={data.images}
+            images={images}
+            setImages={setImages}
             snapshot={snapshot}
             setSnapshot={setSnapshot}
             busy={change.isPending}
-            setUploading={setUploading}
           />
         </fieldset>
         <div className="composer-footer">

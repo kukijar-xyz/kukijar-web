@@ -1,3 +1,4 @@
+import { useIsMutating } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Button, cn } from "../components/ui";
@@ -6,22 +7,33 @@ import { ChunkEditor } from "./chunk-editor";
 import type { Chunk } from "./content";
 import type { DraftSnapshot } from "./use-draft";
 
+export function useUploading(snapshot: DraftSnapshot) {
+  return (
+    useIsMutating({
+      mutationKey: ["composer-picture"],
+      predicate: (mutation) =>
+        snapshot.content.chunks.some(
+          (chunk) => chunk.id === mutation.options.mutationKey?.[1],
+        ),
+    }) > 0
+  );
+}
+
 export function ComposerFields({
-  initialImages = {},
+  images,
+  setImages,
   snapshot,
   setSnapshot,
   busy,
-  setUploading,
 }: {
-  initialImages?: Record<string, string>;
+  images: Record<string, string>;
+  setImages: Dispatch<SetStateAction<Record<string, string>>>;
   snapshot: DraftSnapshot;
   setSnapshot: Dispatch<SetStateAction<DraftSnapshot>>;
   busy: boolean;
-  setUploading: (pending: boolean) => void;
 }) {
   const content = snapshot.content;
   const editorArea = useRef<HTMLDivElement>(null);
-  const [images, setImages] = useState(initialImages);
   const [activeChunk, setActiveChunk] = useState(content.chunks[0]?.id);
   const updateChunks = (chunks: Chunk[]) =>
     setSnapshot({ ...snapshot, content: { ...content, chunks } });
@@ -93,7 +105,6 @@ export function ComposerFields({
                 chunk={chunk}
                 active={activeChunk === chunk.id}
                 disabled={busy}
-                onUploading={setUploading}
                 onChange={(blocks) =>
                   setSnapshot((current) => ({
                     ...current,

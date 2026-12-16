@@ -28,14 +28,12 @@ export function ChunkEditor({
   chunk,
   active,
   disabled,
-  onUploading,
   onChange,
   onImage,
 }: {
   chunk: Chunk;
   active: boolean;
   disabled: boolean;
-  onUploading: (pending: boolean) => void;
   onChange: (blocks: Block[]) => void;
   onImage: (id: string, url: string) => void;
 }) {
@@ -119,6 +117,7 @@ export function ChunkEditor({
     }
   };
   const picture = useMutation({
+    mutationKey: ["composer-picture", chunk.id],
     mutationFn: async (file: File) => {
       if (
         !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(
@@ -146,6 +145,10 @@ export function ChunkEditor({
       return data;
     },
     onSuccess: (image) => {
+      if (!editor || editor.isDestroyed) {
+        return;
+      }
+
       onImage(image.id!, image.url!);
       add("picture", { image_id: image.id, alt: "" });
     },
@@ -155,9 +158,6 @@ export function ChunkEditor({
       }
     },
   });
-  useEffect(() => {
-    onUploading(picture.isPending);
-  }, [picture.isPending, onUploading]);
 
   return (
     <Stack className="chunk-content">
