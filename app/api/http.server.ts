@@ -17,7 +17,7 @@ export function cookie(request: Request, name: string): string {
 }
 
 export function apiOrigin() {
-  const url = new URL(process.env.GO_API_URL || "http://127.0.0.1:8080");
+  const url = new URL(process.env.API_URL || "http://127.0.0.1:8080");
   if (
     !["http:", "https:"].includes(url.protocol) ||
     url.username ||
@@ -25,7 +25,7 @@ export function apiOrigin() {
     url.pathname !== "/"
   ) {
     throw new Error(
-      "GO_API_URL must be an HTTP origin without credentials or a path.",
+      "API_URL must be an HTTP origin without credentials or a path.",
     );
   }
 

@@ -5,7 +5,7 @@ const env = {
   ...process.env,
   NODE_ENV: "development",
   KUKIJAR_MOCK: "1",
-  GO_API_URL: "http://127.0.0.1:9198",
+  API_URL: "http://127.0.0.1:9198",
   APP_URL: "http://127.0.0.1:5173",
 };
 
@@ -59,7 +59,7 @@ for (let attempt = 0; attempt < 50 && !stopping; attempt++) {
   }
 
   try {
-    const response = await fetch(env.GO_API_URL + "/healthz", {
+    const response = await fetch(env.API_URL + "/healthz", {
       signal: AbortSignal.timeout(500),
     });
     ready = response.ok;

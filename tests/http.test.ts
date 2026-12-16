@@ -9,7 +9,7 @@ import {
 
 afterEach(() => {
   delete process.env.APP_URL;
-  delete process.env.GO_API_URL;
+  delete process.env.API_URL;
 });
 
 describe("request boundaries", () => {
@@ -68,7 +68,7 @@ describe("request boundaries", () => {
       "https://user:password@example.test",
       "https://example.test/path",
     ]) {
-      process.env.GO_API_URL = value;
+      process.env.API_URL = value;
       expect(apiOrigin).toThrow();
     }
   });

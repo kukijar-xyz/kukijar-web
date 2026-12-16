@@ -26,12 +26,12 @@ jobs:
         env:
           RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
           APP_URL: ${{ vars.APP_URL }}
-          GO_API_URL: ${{ vars.GO_API_URL }}
+          API_URL: ${{ vars.API_URL }}
         run: |
           : "${RAILWAY_TOKEN:?Set the RAILWAY_TOKEN repository secret}"
           : "${APP_URL:?Set the APP_URL repository variable}"
-          : "${GO_API_URL:?Set the GO_API_URL repository variable}"
+          : "${API_URL:?Set the API_URL repository variable}"
 
           railway variable set --service kukijar-web --skip-deploys \
-            "APP_URL=$APP_URL" "GO_API_URL=$GO_API_URL"
+            "APP_URL=$APP_URL" "API_URL=$API_URL"
           railway up --website --service kukijar-web
