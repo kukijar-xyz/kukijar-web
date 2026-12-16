@@ -65,7 +65,9 @@ export function Brand({ className }: { className?: string }) {
       aria-label="kukijar home"
     >
       <JarMark />
-      <span className="brand-wordmark">kukijar</span>
+      <span className="brand-wordmark text-2xl leading-none font-extrabold tracking-[-0.045em]">
+        kukijar
+      </span>
     </Link>
   );
 }
@@ -148,17 +150,19 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         aria-label={renderNavLabel()}
         aria-current={active(n.to) ? "page" : undefined}
         className={cn(
-          "sidebar-link",
-          "text-content",
+          "relative flex h-12.5 items-center gap-3.5 rounded-xl px-3 text-section leading-ui text-content hover:bg-soft",
           active(n.to) ? "font-bold" : "font-medium",
-          mobile ? "mobile-tab" : "",
+          mobile && "mobile-tab flex-1 justify-center px-1 text-muted",
         )}
       >
         {renderNavIcon()}
         {n.label === "Notifications" &&
           me?.unread &&
           pathname !== "/notifications" && (
-            <span className="unread-dot" aria-hidden="true" />
+            <span
+              className="unread-dot absolute top-3 left-7.75 size-2.25 rounded-full bg-ink ring-2 ring-page"
+              aria-hidden="true"
+            />
           )}
         {!mobile && <span className="hidden wide:inline">{n.label}</span>}
       </Link>
@@ -176,7 +180,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
   }
 
   return (
-    <nav aria-label="Main">
+    <nav className="flex flex-col gap-0.5" aria-label="Main">
       {(me ? nav : nav.filter((n) => n.to === "/explore")).map(item)}
     </nav>
   );
@@ -291,7 +295,7 @@ export function Shell({
     function renderTrackList() {
       if (me) {
         return (
-          <Stack className="rail-following">
+          <Stack className="gap-0.5">
             <Heading level={2} className="rail-label">
               Tracks you follow
             </Heading>
@@ -300,19 +304,24 @@ export function Shell({
                 key={t.id}
                 prefetch="intent"
                 to={`/@${t.owner?.handle}/${t.slug}`}
-                className="rail-track"
+                className="flex items-center gap-3 rounded-xl px-2.5 py-2 leading-ui hover:bg-soft"
               >
                 <Avatar person={t.owner} size="tile" tint />
                 <span>
-                  <strong className="rail-track-title">{t.title}</strong>
-                  <span className="rail-track-detail">
+                  <strong className="block text-label font-semibold">
+                    {t.title}
+                  </strong>
+                  <span className="block text-caption text-muted">
                     {t.owner?.name} · {t.status}
                   </span>
                 </span>
               </Link>
             ))}
-            <TextLink to="/following" className="rail-track rail-manage">
-              <span className="rail-manage-icon">
+            <TextLink
+              to="/following"
+              className="flex items-center gap-3 rounded-xl px-2.5 py-2 text-label leading-ui font-medium text-secondary no-underline hover:bg-soft"
+            >
+              <span className="flex size-7.5 flex-none items-center justify-center rounded-lg bg-soft text-body">
                 <SlidersHorizontal size={16} />
               </span>
               Manage what you follow
@@ -322,18 +331,24 @@ export function Shell({
       }
 
       return (
-        <Stack className="rail-signed-out">
-          <Card className="rail-welcome">
-            <Heading level={2}>New to kukijar?</Heading>
-            <Text>
+        <Stack className="gap-5">
+          <Card className="flex flex-col gap-2.5 p-4">
+            <h2 className="text-subtitle leading-ui font-bold tracking-book">
+              New to kukijar?
+            </h2>
+            <Text className="text-sm leading-normal">
               Reading is free. Sign in to follow just the tracks you want, react
               and post. New members start on probation, so the feed stays real.
             </Text>
-            <LinkButton to="/login" variant="primary">
+            <LinkButton
+              className="h-11 rounded-full text-label leading-5"
+              to="/login"
+              variant="primary"
+            >
               Sign in
             </LinkButton>
           </Card>
-          <nav aria-labelledby="rail-topics" className="rail-topics">
+          <nav aria-labelledby="rail-topics" className="flex flex-col gap-0.5">
             <Heading level={2} id="rail-topics" className="rail-label">
               Topics
             </Heading>
@@ -341,10 +356,14 @@ export function Shell({
               <TextLink
                 key={topic.slug}
                 to={"/t/" + topic.slug}
-                className="rail-topic"
+                className="flex items-center justify-between gap-3 rounded-xl p-2.5 leading-ui no-underline hover:bg-soft"
               >
-                <strong>{topic.name}</strong>
-                <span>{topic.learners} learning</span>
+                <strong className="text-label font-semibold">
+                  {topic.name}
+                </strong>
+                <span className="text-caption text-muted">
+                  {topic.learners} learning
+                </span>
               </TextLink>
             ))}
           </nav>
@@ -359,16 +378,16 @@ export function Shell({
     <>
       <div
         role="banner"
-        className="mobile-header border-b border-line bg-subtle desktop:hidden"
+        className="mobile-header border-b border-line bg-subtle px-3.5 py-2.5 desktop:hidden"
       >
         <Row className="justify-between">
           {renderMobileBrand()}
           <Row>{renderMobileActions()}</Row>
         </Row>
       </div>
-      <div className="app-shell mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
-        <header className="desktop-sidebar">
-          <div className="sidebar-brand">
+      <div className="app-shell mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-3 desktop:px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
+        <header className="sticky top-0 hidden max-h-dvh flex-col gap-0.5 overflow-auto pt-5 pb-8 desktop:flex">
+          <div className="sidebar-brand overflow-hidden px-3 pb-4.5">
             <Brand />
           </div>
           <Navigation />
@@ -376,7 +395,7 @@ export function Shell({
             to={me ? "/write" : "/login"}
             variant="primary"
             size="large"
-            className="sidebar-post"
+            className="mt-4.5 h-12.5 self-start text-subtitle leading-ui desktop:max-wide:w-12.5 desktop:max-wide:has-[svg]:px-0 wide:mx-3 not-has-[svg]:px-7"
           >
             {me && <PenLine size={20} />}
             <span className="hidden wide:inline">
@@ -390,7 +409,7 @@ export function Shell({
         <main
           id="main"
           aria-busy={navigation.state !== "idle"}
-          className="min-w-0 py-5 pb-28 desktop:pb-10"
+          className="min-w-0 pt-3 pb-28 desktop:pt-5 desktop:pb-10"
         >
           {children}
         </main>
@@ -499,13 +518,14 @@ export function RailSearch() {
       pending="Searching…"
       action="/search"
       role="search"
-      className="rail-search"
+      className="rail-search flex h-11.5 items-center gap-2.5 rounded-xl bg-soft px-3.5 text-secondary"
     >
-      <Search size={18} aria-hidden="true" />
+      <Search className="flex-none" size={18} aria-hidden="true" />
       <label htmlFor={id} className="sr-only">
         Search
       </label>
       <input
+        className="min-w-0 flex-1 border-0 bg-transparent text-label leading-ui font-normal text-content"
         id={id}
         type="search"
         name="q"

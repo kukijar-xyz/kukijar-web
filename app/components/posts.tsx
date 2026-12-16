@@ -76,7 +76,7 @@ export function PostCard({
 
   return (
     <m.article
-      className="post-card"
+      className="post-card relative flex flex-col rounded-card border border-line bg-card"
       initial={
         foldHeight && !reduced
           ? { height: foldHeight, opacity: 0.6, overflow: "hidden" }
@@ -96,23 +96,25 @@ export function PostCard({
       <TextLink
         prefetch="intent"
         to={path}
-        className="post-open"
+        className="post-open absolute inset-0 z-0 rounded-card"
         aria-label={`Open the full kuki by ${post.author?.name || "this author"}`}
       >
         <span className="sr-only">Open kuki</span>
       </TextLink>
-      <div className="post-body">
-        <div className="post-author">
+      <div className="post-body flex flex-col gap-2.5 px-4 pt-3.5 pb-3 desktop:gap-3 desktop:px-5 desktop:pt-4 desktop:pb-3.5">
+        <div className="post-author grid flex-wrap items-center gap-x-2.5 max-desktop:grid-cols-[36px_1fr] desktop:flex desktop:gap-y-2.5">
           <Avatar person={post.author} tint />
-          <div className="post-byline">
+          <div className="post-byline flex flex-wrap items-baseline gap-1 text-sm leading-ui text-muted max-desktop:col-start-2 desktop:gap-1.5">
             <TextLink
               prefetch="intent"
               to={"/@" + post.author?.handle}
-              className="post-author-name"
+              className="post-author-name font-semibold text-content no-underline hover:text-content"
             >
               {post.author?.name}
             </TextLink>
-            <span className="post-handle">@{post.author?.handle}</span>
+            <span className="post-handle max-desktop:hidden">
+              @{post.author?.handle}
+            </span>
             <span aria-hidden="true">·</span>
             <time dateTime={post.created_at} title={date(post.created_at)}>
               {relativeDate(post.created_at)}
@@ -122,7 +124,7 @@ export function PostCard({
             <TextLink
               prefetch="intent"
               to={`/@${post.author?.handle}/${post.track?.slug}`}
-              className="post-track"
+              className="post-track col-start-2 text-xs leading-ui font-semibold text-secondary no-underline desktop:ml-auto desktop:rounded-lg desktop:bg-soft desktop:px-2.5 desktop:py-1 desktop:text-caption desktop:text-body desktop:hover:text-body"
             >
               {post.track?.title}
             </TextLink>
@@ -135,8 +137,8 @@ export function PostCard({
           </div>
         )}
         {post.title && (
-          <h2>
-            <TextLink prefetch="intent" to={path}>
+          <h2 className="text-subtitle leading-summary font-bold tracking-book text-content desktop:text-lg desktop:leading-summary">
+            <TextLink className="no-underline" prefetch="intent" to={path}>
               {post.title}
             </TextLink>
           </h2>
@@ -351,19 +353,24 @@ export function ReactBar({
   }
 
   return (
-    <div className="post-actions">
-      <div className="post-actions-row">
+    <div className="post-actions relative z-1 rounded-b-card border-t border-line-soft bg-card px-2.5 py-2 desktop:px-4 desktop:py-2.5">
+      <div className="post-actions-row flex flex-wrap items-center gap-1 desktop:gap-2">
         {!post.own && renderReactions()}
-        <div className="reaction-summary">
-          <span className="reaction-top">
+        <div className="reaction-summary flex items-center gap-2 text-caption leading-ui text-secondary max-desktop:ml-px">
+          <span className="reaction-top flex items-center">
             {post.reactions?.top?.map((reaction) => (
-              <span key={reaction.id}>{reaction.emoji}</span>
+              <span
+                className="flex size-8 items-center justify-center rounded-full border border-line bg-card text-lg leading-ui not-first:-ml-2"
+                key={reaction.id}
+              >
+                {reaction.emoji}
+              </span>
             ))}
           </span>
           <span>{post.reactions?.summary}</span>
         </div>
         {children}
-        <span className="post-actions-spacer" />
+        <span className="post-actions-spacer flex-1" />
         {renderSaveButton()}
         <Button
           variant="ghost"

@@ -246,6 +246,7 @@
   --font-mono: var(--mono);
   --radius-card: var(--r-card);
   --radius-button: var(--r-btn);
+  --radius-touch: 11px;
   --radius-input: var(--r-input);
   --radius-chip: var(--r-chip);
   --text-caption: 13px;
@@ -264,6 +265,8 @@
   --tracking-heading: -0.02em;
   --tracking-eyebrow: 0.06em;
   --leading-summary: 1.35;
+  --leading-welcome: 1.2;
+  --leading-intro: 1.55;
   --leading-title: 1.3;
   --leading-ui: normal;
   --leading-copy: 1.45;

@@ -10,7 +10,6 @@ import { Pagination, PostCard } from "../components/posts";
 import {
   TabLink,
   Card,
-  Heading,
   LinkButton,
   Row,
   Stack,
@@ -83,8 +82,11 @@ export default function Home() {
     if (me) {
       return (
         <>
-          <div className="feed-filters">
-            <nav aria-label="Tracks you follow">
+          <div className="feed-filters flex items-center gap-1 border-b border-line max-desktop:-mx-3 max-desktop:bg-subtle">
+            <nav
+              className="flex min-w-0 flex-1 items-center gap-6 overflow-x-auto px-4 desktop:gap-5.5 desktop:px-1"
+              aria-label="Tracks you follow"
+            >
               <TabLink to="/" aria-current={!track ? "page" : undefined}>
                 All followed
               </TabLink>
@@ -101,7 +103,11 @@ export default function Home() {
                 </TabLink>
               ))}
             </nav>
-            <Link to="/following" aria-label="Manage what you follow">
+            <Link
+              className="hidden size-11 items-center justify-center text-body desktop:flex"
+              to="/following"
+              aria-label="Manage what you follow"
+            >
               <SlidersHorizontal size={22} />
             </Link>
           </div>
@@ -113,14 +119,21 @@ export default function Home() {
             const params = { path: { track: track.id } };
 
             return (
-              <section className="feed-prompt" key={track.id}>
-                <span>New track</span>
+              <section
+                className="feed-prompt flex items-center justify-between gap-2.5 rounded-tile border border-line bg-card px-3.5 py-3 text-caption leading-help desktop:flex-col desktop:items-stretch desktop:justify-start desktop:p-4 desktop:text-sm desktop:leading-normal"
+                key={track.id}
+              >
+                <span className="text-xs leading-ui font-semibold tracking-section text-muted uppercase max-desktop:hidden">
+                  New track
+                </span>
                 <p>
                   <strong>{owner.name}</strong> started{" "}
                   <strong>{track.title}</strong>
-                  <span>. Add it to your feed?</span>
+                  <span className="max-desktop:hidden">
+                    . Add it to your feed?
+                  </span>
                 </p>
-                <Row>
+                <Row className="gap-2">
                   <ApiButton
                     variant="primary"
                     pending="Adding…"
@@ -157,20 +170,34 @@ export default function Home() {
     }
 
     return (
-      <Card className="feed-welcome">
-        <Stack>
-          <Heading>Learn and build in public.</Heading>
-          <Text>
+      <Card className="feed-welcome rounded-tile p-4 desktop:rounded-card desktop:px-6 desktop:py-5.5">
+        <Stack className="gap-2.5 desktop:gap-3">
+          <h1 className="text-xl leading-tight font-bold tracking-heading text-action desktop:text-display desktop:leading-welcome">
+            Learn and build in public.
+          </h1>
+          <Text className="text-sm leading-normal desktop:text-label desktop:leading-intro">
             Short notes from people doing the work. Follow the tracks you care
             about, not everything they post.
           </Text>
-          <Row>
-            <LinkButton to="/login" variant="primary">
+          <Row className="gap-2.5 max-desktop:block">
+            <LinkButton
+              className="h-11 min-h-10 rounded-touch text-label leading-ui max-desktop:flex desktop:h-10 desktop:min-h-10 desktop:rounded-input desktop:text-sm desktop:leading-5"
+              to="/login"
+              variant="primary"
+            >
               Sign in to follow
             </LinkButton>
-            <LinkButton to="/rules">How it works</LinkButton>
+            <LinkButton
+              className="h-10 min-h-10 rounded-input border-ink text-action max-desktop:hidden desktop:min-h-10"
+              to="/rules"
+            >
+              How it works
+            </LinkButton>
           </Row>
-          <Text muted>
+          <Text
+            muted
+            className="text-xs leading-ui max-desktop:text-center desktop:text-caption desktop:leading-normal"
+          >
             Free to read. Anyone can post: start a track, or{" "}
             <TextLink to="/reads">join a book club</TextLink>.{" "}
             <TextLink to="/rules" className="welcome-mobile-rules">
@@ -200,7 +227,7 @@ export default function Home() {
       )}
       <Pagination next={feed.next} />
       {!!feed.items?.length && !feed.next && !track && (
-        <p className="feed-note">
+        <p className="mx-1 my-1.5 text-caption leading-copy text-muted max-desktop:hidden">
           {me
             ? "Newest first, only from tracks you follow. Reactions sort and fold kukis. Counts are never shown."
             : "Newest first, from every topic. Sign in to follow just the tracks you want."}
