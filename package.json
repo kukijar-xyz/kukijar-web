@@ -41,6 +41,7 @@
     "motion": "^15.0.3",
     "openapi-fetch": "latest",
     "posthog-js": "^1.464.0",
+    "posthog-node": "^6.10.1",
     "radix-ui": "latest",
     "react": "latest",
     "react-dom": "latest",

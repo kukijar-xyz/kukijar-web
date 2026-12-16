@@ -1,3 +1,7 @@
+import { PostHog } from "posthog-node";
+
+let client: PostHog | undefined;
+
 export function posthogConfig() {
   const key = process.env.POSTHOG_KEY?.trim();
   if (
@@ -16,55 +20,41 @@ export function posthogConfig() {
   };
 }
 
+export function isPageView(request: Request) {
+  return (
+    request.method === "GET" &&
+    !request.signal.aborted &&
+    !request.headers.get("sec-purpose")?.includes("prefetch") &&
+    request.headers.get("purpose") !== "prefetch"
+  );
+}
+
 export function composerOpened(
   request: Request,
   userId: string | undefined,
   draft: boolean,
 ) {
-  if (
-    !userId ||
-    request.method !== "GET" ||
-    request.signal.aborted ||
-    request.headers.get("sec-purpose")?.includes("prefetch") ||
-    request.headers.get("purpose") === "prefetch"
-  ) {
-    return;
+  if (isPageView(request)) {
+    capture(userId, "composer_opened", { draft });
   }
-
-  capture(userId, "composer_opened", { draft });
 }
 
-function capture(
-  distinctId: string,
+export function capture(
+  distinctId: string | undefined,
   event: string,
-  properties: Record<string, unknown>,
+  properties: Record<string, unknown> = {},
 ) {
   const config = posthogConfig();
-  if (!config) {
+  if (!config || !distinctId) {
     return;
   }
 
-  void fetch(config.host + "/i/v0/e/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    redirect: "error",
-    signal: AbortSignal.timeout(5000),
-    body: JSON.stringify({
-      api_key: config.key,
-      event,
-      distinct_id: distinctId,
-      timestamp: new Date().toISOString(),
-      properties,
-    }),
-  })
-    .then((response) => {
-      if (!response.ok) {
-        console.warn("PostHog rejected event", event, response.status);
-      }
-
-      return response.body?.cancel();
-    })
-    .catch(() => {
-      console.warn("PostHog delivery failed", event);
+  if (!client) {
+    client = new PostHog(config.key, { host: config.host });
+    process.once("beforeExit", async () => {
+      await client?.shutdown(5000);
     });
+  }
+
+  client.capture({ distinctId, event, properties });
 }
