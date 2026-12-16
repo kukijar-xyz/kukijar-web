@@ -1,32 +1,17 @@
-import { Node, mergeAttributes, type JSONContent } from "@tiptap/core";
+import { Mark, Node, type JSONContent } from "@tiptap/core";
 import { MarkdownManager } from "@tiptap/markdown";
 import StarterKit from "@tiptap/starter-kit";
 import type { Block } from "./content";
 
-export const InlineFormula = Node.create({
+export const InlineFormula = Mark.create({
   name: "inlineFormula",
-  group: "inline",
-  inline: true,
-  atom: true,
-  addAttributes() {
-    return { tex: { default: "" } };
-  },
+  code: true,
+  excludes: "_",
   parseHTML() {
-    return [
-      {
-        tag: "var",
-        getAttrs: (el) => ({ tex: (el as HTMLElement).textContent || "" }),
-      },
-    ];
+    return [{ tag: "var" }];
   },
-  renderHTML({ node, HTMLAttributes }) {
-    return [
-      "var",
-      mergeAttributes(HTMLAttributes, {
-        "aria-label": "Formula: " + node.attrs.tex,
-      }),
-      node.attrs.tex,
-    ];
+  renderHTML() {
+    return ["var", 0];
   },
   markdownTokenizer: {
     name: "inlineFormula",
@@ -43,11 +28,13 @@ export const InlineFormula = Node.create({
       return { type: "inlineFormula", raw: m[0], tex: m[1] };
     },
   },
-  parseMarkdown(token) {
-    return { type: "inlineFormula", attrs: { tex: String(token.tex || "") } };
+  parseMarkdown(token, helpers) {
+    return helpers.applyMark("inlineFormula", [
+      { type: "text", text: String(token.tex) },
+    ]);
   },
-  renderMarkdown(node) {
-    return "$" + String(node.attrs?.tex || "").replace(/\$/g, "") + "$";
+  renderMarkdown(node, helpers) {
+    return "$" + helpers.renderChildren(node.content || []) + "$";
   },
 });
 
@@ -184,10 +171,6 @@ export function visibleLength(blocks: Block[]) {
   function visit(node: JSONContent) {
     if (node.type === "text") {
       count += Array.from((node.text || "").replace(/[\r\n]/g, "")).length;
-    }
-
-    if (node.type === "inlineFormula") {
-      count += Array.from(node.attrs?.tex || "").length;
     }
 
     node.content?.forEach(visit);

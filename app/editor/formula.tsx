@@ -1,15 +1,7 @@
 import { ErrorToast } from "../components/ui/error-toast";
 import { useEffect, useRef, useState } from "react";
 
-export function Formula({
-  tex,
-  inline = false,
-  onValid,
-}: {
-  tex: string;
-  inline?: boolean;
-  onValid?: (tex: string) => void;
-}) {
+export function Formula({ tex }: { tex: string }) {
   const output = useRef<HTMLSpanElement>(null);
   const [error, setError] = useState("");
 
@@ -26,11 +18,6 @@ export function Formula({
       return;
     }
 
-    if (inline && tex.includes("$")) {
-      setError("Enter the expression without dollar signs.");
-      return;
-    }
-
     void Promise.all([import("katex"), import("katex/dist/katex.min.css")])
       .then(([katex]) => {
         if (cancelled) {
@@ -39,11 +26,10 @@ export function Formula({
 
         try {
           katex.default.render(tex, element, {
-            displayMode: !inline,
+            displayMode: true,
             trust: false,
             throwOnError: true,
           });
-          onValid?.(tex);
         } catch {
           setError("Check the LaTeX syntax.");
         }
@@ -57,7 +43,7 @@ export function Formula({
     return () => {
       cancelled = true;
     };
-  }, [tex, inline, onValid]);
+  }, [tex]);
 
   return (
     <>
@@ -65,9 +51,9 @@ export function Formula({
         ref={output}
         role="math"
         aria-label={tex}
-        hidden={!tex || (!!error && (!inline || !!onValid))}
+        hidden={!tex || !!error}
       />
-      {error && (!inline || onValid) && (
+      {error && (
         <ErrorToast title="Couldn’t preview the formula">{error}</ErrorToast>
       )}
     </>

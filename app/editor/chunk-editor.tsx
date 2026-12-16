@@ -3,7 +3,7 @@ import { Markdown } from "@tiptap/markdown";
 import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
 import { useEffect, useRef } from "react";
 import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
-import { InlineMathView } from "./inline-math";
+import { inlineFormula } from "./inline-math";
 import { EditorToolbar } from "./toolbar";
 import { client } from "../api/client";
 import { Button, Input, Menu, MenuItem, Stack, Status } from "../components/ui";
@@ -13,17 +13,10 @@ import {
   Attachment,
   blocksToDoc,
   docToBlocks,
-  InlineFormula,
   TextBlock,
   textKit,
   visibleLength,
 } from "./converter";
-
-const inlineFormula = InlineFormula.extend({
-  addNodeView() {
-    return ReactNodeViewRenderer(InlineMathView);
-  },
-});
 
 const attachment = Attachment.extend({
   addNodeView() {

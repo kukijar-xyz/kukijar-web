@@ -38,6 +38,14 @@ describe("stored content", () => {
     const doc = schema.nodeFromJSON(blocksToDoc(blocks)).toJSON();
     expect(docToBlocks(doc)).toEqual(blocks);
   });
+  it("preserves TeX when surrounding text changes", () => {
+    const md = "Use $\\frac{x_1}{2}$ here.";
+    const doc = blocksToDoc([{ type: "text", md }]);
+    doc.content![0].content![0].content![0].text = "Keep ";
+    expect(docToBlocks(doc)).toEqual([
+      { type: "text", md: md.replace("Use", "Keep") },
+    ]);
+  });
   it.each([
     "\\# a heading",
     "\\> a quote",

@@ -1,7 +1,16 @@
 import { ErrorToast } from "../components/ui/error-toast";
 import type { Editor } from "@tiptap/react";
 import { useEditorState } from "@tiptap/react";
-import { Bold, Italic, Link2, List, Code, Unlink, X } from "lucide-react";
+import {
+  Bold,
+  Italic,
+  Link2,
+  List,
+  Code,
+  Superscript,
+  Unlink,
+  X,
+} from "lucide-react";
 import { Toolbar } from "radix-ui";
 import {
   useCallback,
@@ -10,7 +19,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { InlineMath } from "./inline-math";
 import { Button } from "../components/ui";
 
 function linkAddress(value: string) {
@@ -59,6 +67,8 @@ export function EditorToolbar({
       italic: editor.isActive("italic"),
       list: editor.isActive("bulletList"),
       code: editor.isActive("code"),
+      math:
+        !!editor.schema.marks.inlineFormula && editor.isActive("inlineFormula"),
       link: editor.isActive("link"),
     }),
   });
@@ -289,7 +299,24 @@ export function EditorToolbar({
             <Code size={18} aria-hidden="true" />
           </Button>
         </Toolbar.Button>
-        {editor.schema.nodes.inlineFormula && <InlineMath editor={editor} />}
+        {editor.schema.marks.inlineFormula && (
+          <Toolbar.Button asChild>
+            <Button
+              type="button"
+              variant="ghost"
+              className="editor-tool"
+              aria-label="Inline math"
+              title="Inline math"
+              aria-pressed={active.math}
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() =>
+                editor.chain().focus().toggleMark("inlineFormula").run()
+              }
+            >
+              <Superscript size={18} aria-hidden />
+            </Button>
+          </Toolbar.Button>
+        )}
       </>
     );
   }

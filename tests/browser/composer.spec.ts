@@ -456,7 +456,7 @@ for (const width of [390, 1280]) {
 
 for (const width of [320, 1280]) {
   test(
-    "inline math previews, saves and reopens at " + width + "px",
+    "inline math toggles selected text and typing at " + width + "px",
     async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       const editor = page.getByRole("textbox", { name: "Chunk text" });
@@ -464,32 +464,32 @@ for (const width of [320, 1280]) {
         name: "Inline math",
         exact: true,
       });
-      const input = page.getByLabel("LaTeX expression");
-      await editor.fill("Area is ");
-      await editor.press("End");
+      await editor.fill("x+2");
+      await editor.press("ControlOrMeta+a");
       await expect(tool).toBeInViewport({ ratio: 1 });
       await tool.click();
-      await expect(input).toBeFocused();
-      await input.fill("\\frac{");
-      await expect(page.locator(".error-toast")).toContainText("LaTeX");
-      await expect(page.getByRole("button", { name: "Insert" })).toBeDisabled();
-      await input.fill("x^2");
-      await expect(page.locator(".math-preview .katex")).toBeVisible();
-      await input.press("Enter");
-      await expect(editor.locator(".katex")).toBeVisible();
-      await page.keyboard.type(" today.");
-      await editor
-        .getByRole("button", { name: "Edit inline math: x^2" })
-        .click();
-      await expect(input).toHaveValue("x^2");
-      await input.fill("\\pi r^2");
+      await expect(tool).toHaveAttribute("aria-pressed", "true");
+      await expect(editor.locator("annotation")).toHaveText("x+2");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
+      await tool.click();
+      await expect(tool).toHaveAttribute("aria-pressed", "false");
+      await expect(editor).toHaveText("x+2");
+
+      await editor.fill("Area is ");
+      await editor.press("End");
+      await tool.click();
+      await expect(editor).toBeFocused();
+      await page.keyboard.type("\\pi r^2");
       const saved = page.waitForRequest(
         (r) =>
           r.method() === "PUT" &&
           r.url().includes("/api/v1/drafts/") &&
-          r.postData()?.includes("pi r^2") === true,
+          r.postData()?.includes("today.") === true,
       );
-      await page.getByRole("button", { name: "Save", exact: true }).click();
+      await tool.click();
+      await expect(tool).toHaveAttribute("aria-pressed", "false");
+      await expect(editor).toBeFocused();
+      await page.keyboard.type(" today.");
       expect((await saved).postDataJSON().content.chunks[0].blocks[0].md).toBe(
         "Area is $\\pi r^2$ today.",
       );
@@ -499,12 +499,8 @@ for (const width of [320, 1280]) {
       await page.reload();
       await expect(editor.locator("annotation")).toHaveText("\\pi r^2");
       await editor.locator(".inline-expression").click();
-      await input.fill("z");
-      await input.press("Escape");
-      await expect(editor.locator("annotation")).toHaveText("\\pi r^2");
-      await editor.locator(".inline-expression").click();
-      await page.getByRole("button", { name: "Remove inline math" }).click();
-      await expect(editor).toHaveText("Area is today.");
+      await tool.click();
+      await expect(editor).toHaveText("Area is \\pi r^2 today.");
     },
   );
 }
