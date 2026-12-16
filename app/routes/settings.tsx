@@ -1,3 +1,4 @@
+import { ThemePreview } from "../components/theme-preview";
 import { providerLabel } from "../components/providers";
 import { useMutation } from "@tanstack/react-query";
 import { ChevronLeft, Lock, Upload } from "lucide-react";
@@ -442,7 +443,7 @@ export default function Settings() {
         >
           {(["light", "dark", "system"] as const).map((theme) => (
             <label
-              className="appearance-option relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-tile border border-line bg-card p-2 has-checked:border-ink has-checked:ring-1 has-checked:ring-ink desktop:gap-2.5 desktop:p-2.5"
+              className="appearance-option group relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-tile border border-line bg-card p-2 has-checked:border-ink has-checked:ring-1 has-checked:ring-ink desktop:gap-2.5 desktop:p-2.5"
               key={theme}
             >
               <input
@@ -456,7 +457,7 @@ export default function Settings() {
               />
               <ThemePreview theme={theme} />
               <span className="appearance-label flex items-center gap-2 text-sm leading-ui font-semibold desktop:text-label">
-                <i />
+                <i className="flex size-4.5 flex-none items-center justify-center rounded-full border-2 border-muted group-has-checked:border-ink group-has-checked:after:size-2 group-has-checked:after:rounded-full group-has-checked:after:bg-ink" />
                 {theme[0].toUpperCase() + theme.slice(1)}
               </span>
               <span className="-mt-2 pl-6.5 text-caption leading-ui text-muted max-desktop:hidden">
@@ -501,48 +502,5 @@ export default function Settings() {
         </Form>
       </Row>
     </Stack>
-  );
-}
-
-function ThemePreview({ theme }: { theme: "light" | "dark" | "system" }) {
-  const miniature = (palette: string) => (
-    <span className={`theme-miniature theme-miniature-${palette}`}>
-      <span className="theme-miniature-bar">
-        <i />
-        <i />
-        <i />
-      </span>
-      <span className="theme-miniature-card">
-        <span>
-          <i />
-          <i />
-        </span>
-        <i />
-        <i />
-      </span>
-    </span>
-  );
-
-  function renderThemePreview() {
-    if (theme === "system") {
-      return (
-        <>
-          <span className="theme-half theme-half-light">
-            {miniature("light")}
-          </span>
-          <span className="theme-half theme-half-dark">
-            {miniature("dark")}
-          </span>
-        </>
-      );
-    }
-
-    return miniature(theme);
-  }
-
-  return (
-    <span aria-hidden="true" className={`theme-preview theme-preview-${theme}`}>
-      {renderThemePreview()}
-    </span>
   );
 }

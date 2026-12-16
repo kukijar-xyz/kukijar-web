@@ -1,53 +1,37 @@
 .profile-photo-avatar > span {
-  width: 96px;
-  height: 96px;
-  border-radius: 28px;
-  font-size: 34px;
+  @apply size-24 rounded-[28px] text-[34px];
 }
 .profile-photo-controls > p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-muted);
+  @apply text-caption leading-copy text-muted;
 }
 .profile-fields > div {
-  gap: 8px;
+  @apply gap-2;
 }
 .profile-fields label {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: normal;
+  @apply text-label font-semibold leading-ui;
 }
 .profile-fields input:not([type="radio"]),
 .profile-fields textarea {
-  border-radius: 12px;
-  padding: 0 14px;
-  font: 400 16px var(--sans);
+  @apply rounded-xl px-3.5 py-0 font-sans text-[16px] font-normal leading-ui;
 }
 .profile-fields input:not([type="radio"]) {
-  height: 48px;
+  @apply h-12;
 }
 .profile-fields #name,
 .profile-fields textarea {
   background: field;
 }
 .profile-fields textarea {
-  min-height: 0;
-  padding: 12px 14px;
-  line-height: 1.5;
+  @apply min-h-0 px-3.5 py-3 leading-normal;
 }
 .profile-fields p {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--text-muted);
+  @apply text-caption leading-copy text-muted;
 }
 .profile-username input {
-  flex: 1;
-  min-width: 0;
+  @apply flex-1 min-w-0;
   height: 44px !important;
   padding: 0 !important;
-  border: 0;
-  background: transparent;
-  color: var(--text-body);
+  @apply border-0 bg-transparent text-body;
 }
 .profile-photo-avatar > span,
 .profile-preview .avatar-post,
@@ -57,46 +41,21 @@
     color 220ms ease;
 }
 .profile-save button {
-  height: 44px;
-  border-radius: 12px;
-  padding: 0 20px;
-  font-size: 15px;
+  @apply h-11 rounded-xl px-5 py-0 text-label;
 }
 .profile-save button:disabled {
-  background: var(--border);
-  color: var(--text-secondary);
-  opacity: 1;
+  @apply bg-line text-secondary opacity-100;
 }
 .profile-form > p:not(:empty) {
-  padding: 0 24px 16px;
-}
-.appearance-label i {
-  display: block;
-  width: 18px;
-  height: 18px;
-  box-sizing: border-box;
-  flex: none;
-  border-radius: 50%;
-  border: 2px solid var(--text-muted);
-}
-.appearance-option:has(input:checked) .appearance-label i {
-  border-color: var(--ink);
+  @apply px-6 pt-0 pb-4;
 }
 .theme-preview {
-  position: relative;
-  display: block;
-  height: 92px;
-  border-radius: 8px;
-  overflow: hidden;
   background: #f7f5f0;
   border: 1px solid #d9d4c9;
 }
 .theme-miniature {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
   background: var(--mini-page);
+  --mini-avatar: #6d5bd0;
   --mini-page: #f7f5f0;
   --mini-card: #fefefe;
   --mini-border: #e7e2d7;
@@ -112,70 +71,6 @@
   --mini-line: #55555d;
   --mini-text: #d9d5cc;
 }
-.theme-miniature-bar {
-  height: 15px;
-  background: var(--mini-card);
-  border-bottom: 1px solid var(--mini-border);
-  display: flex;
-  align-items: center;
-  padding: 0 8px;
-  gap: 5px;
-}
-.theme-miniature-bar i:first-child {
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background: var(--mini-ink);
-}
-.theme-miniature-bar i:nth-child(2) {
-  width: 26px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--mini-line);
-}
-.theme-miniature-bar i:last-child {
-  margin-left: auto;
-  width: 18px;
-  height: 7px;
-  border-radius: 3px;
-  background: var(--mini-ink);
-}
-.theme-miniature-card {
-  margin: 9px 10px 0;
-  padding: 7px 8px;
-  border-radius: 6px;
-  background: var(--mini-card);
-  border: 1px solid var(--mini-border);
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.theme-miniature-card > span {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.theme-miniature-card > span > i:first-child {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #6d5bd0;
-}
-.theme-miniature-card > span > i:last-child {
-  width: 34%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--mini-text);
-}
-.theme-miniature-card > i {
-  width: 88%;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--mini-line);
-}
-.theme-miniature-card > i:last-child {
-  width: 64%;
-}
 .theme-preview-system .theme-half-light {
   clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
 }
@@ -185,62 +80,25 @@
 
 @variant max-desktop {
   body:has(.settings-page) .mobile-header {
-    display: none;
+    @apply hidden;
   }
   body:has(.settings-page) .app-shell {
-    padding-left: 16px;
-    padding-right: 16px;
+    @apply pl-4 pr-4;
   }
   body:has(.settings-page) .app-shell > main {
-    padding-top: 0;
+    @apply pt-0;
   }
   .profile-photo-avatar > span {
-    width: 88px;
-    height: 88px;
-    border-radius: 26px;
-    font-size: 30px;
+    @apply size-22 rounded-[26px] text-[30px];
   }
   .profile-photo-controls > p {
-    max-width: 300px;
-    text-align: center;
-  }
-  .theme-preview {
-    height: 60px;
-  }
-  .theme-miniature-bar {
-    height: 10px;
-  }
-  .theme-miniature-card {
-    margin-top: 6px;
+    @apply max-w-75 text-center;
   }
 }
 
 .appearance-status p {
   font-size: inherit;
   line-height: inherit;
-}
-.theme-preview,
-.theme-miniature-bar,
-.theme-miniature-card {
-  box-sizing: content-box;
-}
-
-.appearance-label i {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.appearance-option:has(input:checked) .appearance-label i::after {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
-.theme-half {
-  position: absolute;
-  inset: 0;
 }
 .theme-half-light {
   background: #f7f5f0;

@@ -1,142 +1,102 @@
 .profile-head > span {
   grid-column: 1/-1;
-  border-radius: 26px;
-  font-size: 34px;
-  margin-bottom: 6px;
+  @apply rounded-[26px] text-[34px] mb-1.5;
 }
 .profile-action > a,
 .profile-tabs .new-track {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  height: 32px;
-  padding: 0 12px;
-  font: 600 13px var(--sans);
-  color: var(--text-body);
+  @apply inline-flex items-center gap-1.5 border border-solid border-line rounded-full h-8 px-3 py-0 font-sans text-caption font-semibold leading-ui text-body;
 }
 .profile-details a {
-  font-weight: 500;
-  text-decoration: underline;
-  color: var(--text);
+  @apply font-medium underline text-content;
 }
 .profile-standing > *,
 .profile-tabs a {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  @apply inline-flex items-center gap-1.5;
 }
 .profile-standing > strong,
 .profile-standing > a:last-child {
-  color: var(--text-muted);
+  @apply text-muted;
 }
 .profile-standing > strong {
-  font-weight: 600;
-  margin-right: 6px;
+  @apply font-semibold mr-1.5;
 }
 .profile-standing > strong span:last-child {
-  display: none;
+  @apply hidden;
 }
 .profile-standing > span,
 .profile-standing > a:first-of-type {
-  border-radius: 999px;
-  padding: 0 8px;
-  height: 28px;
-  background: var(--bg-page);
+  @apply rounded-full px-2 py-0 h-7 bg-page;
 }
 .profile-standing > .member {
-  background: var(--success-bg);
-  color: var(--success-text);
+  @apply bg-success-bg text-success;
 }
 .profile-standing > .locked-invites {
-  color: var(--text-muted);
+  @apply text-muted;
 }
 .profile-standing > a:first-of-type {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
+  @apply bg-card border border-solid border-line;
 }
 .profile-standing > a:last-child {
-  margin-left: auto;
+  @apply ml-auto;
 }
 .profile-tabs a {
-  height: 44px;
-  margin: 3px 0 -1px;
-  font: 600 15px var(--sans);
-  color: var(--text-muted);
-  padding: 0 2px;
+  @apply h-11 mx-0 mt-0.75 -mb-0.25 font-sans text-label font-semibold leading-ui text-muted px-0.5 py-0;
 }
 .profile-tabs a[aria-current] {
-  color: var(--text);
+  @apply text-content;
   box-shadow: inset 0 -2px var(--ink);
 }
 .profile-tabs .new-track {
-  margin: 0 0 8px auto;
-  color: var(--action-text);
-  background: var(--bg-card);
-  height: 38px;
-  border-radius: 9px;
-  border-color: var(--ink);
-  font-size: 14px;
+  @apply ml-auto mr-0 mt-0 mb-2 text-action bg-card h-9.5 rounded-[9px] border-ink text-[14px];
 }
 .profile-latest > div,
 .profile-latest p {
   font: 400 14px/22px var(--sans);
-  margin: 0;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  @apply m-0 overflow-hidden whitespace-nowrap text-ellipsis;
 }
 .profile-activity [role="img"] {
-  gap: 3px;
-  margin-right: 7px;
+  @apply gap-0.75 mr-1.75;
 }
 .profile-activity [role="img"] span {
-  width: 12px;
-  height: 12px;
+  @apply size-3;
 }
 @variant desktop {
   .profile-tabs:has(.profile-private) {
-    flex-wrap: wrap;
-    row-gap: 12px;
+    @apply flex-wrap gap-y-3;
   }
 }
 @variant max-desktop {
   body:has(.profile-page) .mobile-header {
-    display: none;
+    @apply hidden;
   }
   .profile-head > span {
     grid-column: 1;
-    margin: 0;
-    border-radius: 20px;
-    font-size: 24px;
+    @apply m-0 rounded-panel text-[24px];
   }
   .profile-action > a {
-    height: 36px;
+    @apply h-9;
   }
   .profile-back + .profile-head {
     background: none;
-    margin: 0 8px 18px;
-    padding: 0;
+    @apply mx-2 mt-0 mb-4.5 p-0;
   }
   .profile-back + .profile-head .profile-details {
-    gap: 4px;
+    @apply gap-1;
   }
   .profile-back + .profile-head .profile-details > span + span:before {
     content: "· ";
   }
   .profile-head:first-child .profile-details > span:last-child {
-    display: none;
+    @apply hidden;
   }
   .profile-standing > strong {
-    height: 32px;
-    font-size: 12px;
+    @apply h-8 text-[12px];
   }
   .profile-standing > strong span:first-of-type {
-    display: none;
+    @apply hidden;
   }
   .profile-standing > strong span:last-child {
-    display: inline;
+    @apply inline;
   }
   .profile-standing > a:last-child {
     grid-column: 2;
@@ -144,23 +104,19 @@
   }
   .profile-standing > span,
   .profile-standing > a:first-of-type {
-    height: 32px;
-    padding: 0 10px;
+    @apply h-8 px-2.5 py-0;
   }
   .profile-tabs a {
-    margin-top: 1px;
+    @apply mt-0.25;
   }
   .profile-tabs .new-track {
-    display: none;
+    @apply hidden;
   }
   .profile-activity [role="img"] span {
-    width: 10px;
-    height: 10px;
+    @apply size-2.5;
   }
   .profile-tabs:has(.profile-private) {
-    flex-wrap: wrap;
-    row-gap: 12px;
-    border-bottom: 0;
+    @apply flex-wrap gap-y-3 border-b-0;
   }
 }
 .profile-library {
@@ -210,218 +166,150 @@
 .profile-action:has(> button) {
   grid-column: 2;
   grid-row: 1;
-  align-self: end;
+  @apply self-end;
 }
 .profile-action > button {
-  height: 44px;
-  padding-inline: 20px;
-  font-size: 15px;
-  border-radius: 12px;
+  @apply h-11 px-5 text-label rounded-xl;
 }
 .profile-head:has(.profile-action > button) .profile-name {
   grid-column: 1/-1;
 }
 .other-tracks {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-  font-size: 13px;
-  color: var(--text-muted);
+  @apply flex items-center justify-between gap-3 mb-3.5 text-caption text-muted;
 }
 .other-tracks h2 {
-  font: 700 22px var(--sans);
-  color: var(--text);
+  @apply font-sans text-[22px] font-bold leading-ui text-content;
 }
 .profile-follow,
 .profile-follow > div,
 .profile-follow button,
 .profile-follow a {
-  width: 100%;
+  @apply w-full;
 }
 .profile-follow button,
 .profile-follow a {
-  border-radius: 9px;
-  min-height: 36px;
-  height: 36px;
-  font-size: 13px;
+  @apply rounded-[9px] min-h-9 h-9 text-caption;
 }
 .profile-follow [aria-pressed="true"] {
-  border-color: var(--border-dashed);
-  background: var(--bg-soft);
+  @apply border-line-dashed bg-soft;
 }
 @variant max-desktop {
   .profile-tracks article:has(.profile-follow) {
-    padding-left: 18px;
+    @apply pl-4.5;
   }
   .profile-tracks article:has(.profile-follow)::before {
-    content: "";
-    position: absolute;
+    @apply content-[''] absolute;
     inset: 18px auto 12px 14px;
-    width: 6px;
-    border-radius: 3px;
-    background: var(--border-dashed);
+    @apply w-1.5 rounded-[3px] bg-line-dashed;
   }
   .profile-tracks article:has(.profile-follow) header {
-    padding-right: 88px;
+    @apply pr-22;
   }
   .profile-tracks article:has(.profile-follow) .profile-activity [role="img"] {
-    display: none;
+    @apply hidden;
   }
   .profile-follow {
-    position: absolute;
-    right: 14px;
+    @apply absolute right-3.5;
     top: calc(50% + 3px);
     transform: translateY(-50%);
-    width: auto;
+    @apply w-auto;
   }
   .profile-follow button {
-    border: none;
-    padding: 0;
+    @apply border-0 p-0;
     background: none;
-    font-size: 12px;
-    color: var(--text-secondary);
+    @apply text-[12px] text-secondary;
   }
   .profile-follow [aria-pressed="true"] {
     background: none;
   }
   .profile-follow svg {
-    display: none;
+    @apply hidden;
   }
 }
 
 .follow-picker,
 .probation-progress {
-  border-radius: 16px;
-  background: var(--bg-card);
+  @apply rounded-2xl bg-card;
   box-shadow: 0 14px 48px var(--bg-overlay);
-  border: 1px solid var(--border);
-  padding: 16px;
+  @apply border border-solid border-line p-4;
   width: min(374px, calc(100vw - 24px));
-  z-index: 60;
-  font: 400 14px/1.4 var(--sans);
+  @apply z-60 font-sans text-[14px] font-normal leading-help;
   max-height: min(85dvh, var(--radix-popover-content-available-height));
-  overflow: auto;
+  @apply overflow-auto;
 }
 .follow-picker h2 {
-  font: 700 17px var(--sans);
-  margin-bottom: 12px;
+  @apply font-sans text-subtitle font-bold leading-ui mb-3;
 }
 .follow-picker label,
 .probation-progress li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  @apply flex items-center gap-3;
 }
 .follow-picker label {
-  min-height: 38px;
-  cursor: pointer;
-  padding: 0 16px;
+  @apply min-h-9.5 cursor-pointer px-4 py-0;
 }
 .follow-picker fieldset > label {
-  align-items: start;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  font-weight: 600;
-  padding: 10px 16px;
-  margin-bottom: 10px;
+  @apply items-start border border-solid border-line rounded-xl font-semibold px-4 py-2.5 mb-2.5;
 }
 .follow-picker fieldset > label:has(:checked) {
-  border-color: var(--ink);
-  background: var(--bg-page);
+  @apply border-ink bg-page;
 }
 .follow-picker small {
-  display: block;
-  font: 400 13px/1.4 var(--sans);
-  color: var(--text-secondary);
+  @apply block font-sans text-caption font-normal leading-help text-secondary;
 }
 .follow-picker input {
-  accent-color: var(--ink);
-  height: 16px;
-  width: 16px;
-  flex: none;
+  @apply accent-ink h-4 w-4 flex-none;
 }
 .follow-picker input[type="radio"] {
-  margin-top: 3px;
+  @apply mt-0.75;
 }
 .follow-picker label span {
-  overflow-wrap: anywhere;
+  @apply wrap-anywhere;
 }
 .follow-picker fieldset > div small {
-  margin-left: auto;
-  text-transform: capitalize;
+  @apply ml-auto capitalize;
 }
 .follow-picker fieldset > div span:before {
-  content: "";
-  display: inline-block;
-  vertical-align: middle;
-  background: var(--border-strong);
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  margin-right: 10px;
+  @apply content-[''] inline-block align-middle bg-line-strong size-2.5 rounded-[3px] mr-2.5;
 }
 .follow-picker button {
-  margin-top: 12px;
-  min-height: 40px;
-  width: 100%;
+  @apply mt-3 min-h-10 w-full;
 }
 .profile-standing .probation {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  border-radius: 99px;
-  padding: 0 8px;
-  height: 28px;
-  background: var(--bg-page);
-  color: var(--text-body);
+  @apply flex gap-1.5 items-center rounded-full px-2 py-0 h-7 bg-page text-body;
 }
 .probation span {
-  display: flex;
-  gap: 3px;
+  @apply flex gap-0.75;
 }
 .probation i {
-  border-radius: 50%;
-  background: var(--border-strong);
-  width: 7px;
-  height: 7px;
+  @apply rounded-full bg-line-strong size-1.75;
 }
 .probation i[data-met="true"] {
-  background: var(--ink);
+  @apply bg-ink;
 }
 .probation-progress {
   width: min(300px, calc(100vw - 24px));
-  font-size: 13px;
+  @apply text-caption;
 }
 .probation-progress > strong {
-  font-weight: 600;
+  @apply font-semibold;
 }
 .probation-progress p {
-  margin: 6px 0 10px;
+  @apply mx-0 mt-1.5 mb-2.5;
 }
 .probation-progress li {
-  color: var(--text-body);
-  margin: 4px 0;
-  gap: 8px;
+  @apply text-body mx-0 my-1 gap-2;
 }
 .probation-progress footer {
-  margin-top: 10px;
-  border-top: 1px solid var(--border-soft);
-  padding-top: 10px;
-  font-weight: 600;
+  @apply mt-2.5 border-t border-solid border-t-line-soft pt-2.5 font-semibold;
 }
 @variant max-desktop {
   .other-tracks,
   .profile-action > button svg,
   .follow-picker fieldset > div small {
-    display: none;
+    @apply hidden;
   }
   .profile-action > button {
-    padding-inline: 20px;
-    font-size: 15px;
-    min-height: 40px;
-    height: auto;
+    @apply px-5 text-label min-h-10 h-auto;
   }
   .profile-head:has(.profile-action > button) > span {
     max-width: min(72px, 20vw);
@@ -432,80 +320,52 @@
     transform: none !important;
   }
   .follow-picker {
-    border: 0;
+    @apply border-0;
     max-height: 85dvh;
     width: 100vw;
-    padding: 10px 16px 32px;
+    @apply px-4 pt-2.5 pb-8;
     border-radius: 22px 22px 0 0;
     box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
-    font-size: 15px;
+    @apply text-label;
   }
   .follow-picker:before {
-    content: "";
-    display: block;
-    width: 40px;
-    height: 4px;
-    background: var(--bg-strong);
-    border-radius: 4px;
-    margin: 0 auto 12px;
+    @apply content-[''] block w-10 h-1 bg-strong rounded-[4px] mx-auto mt-0 mb-3;
   }
   .follow-picker fieldset > label {
-    margin-bottom: 12px;
-    padding: 11px 17px;
-    gap: 14px;
+    @apply mb-3 px-4.25 py-2.75 gap-3.5;
   }
   .follow-picker h2 {
-    font-size: 19px;
+    @apply text-section;
   }
   .follow-picker label {
-    min-height: 44px;
-    padding-inline: 12px;
+    @apply min-h-11 px-3;
   }
   .follow-picker button {
-    color: var(--bg-card);
-    background: var(--text);
-    border-radius: 12px;
-    font-size: 15px;
-    min-height: 48px;
+    @apply text-card bg-content rounded-xl text-label min-h-12;
   }
   .follow-picker input {
-    height: 18px;
-    width: 18px;
+    @apply h-4.5 w-4.5;
   }
 }
 .profile-tracks header:has(.profile-club) {
-  position: relative;
+  @apply relative;
 }
 .profile-club {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font: 600 12px var(--sans);
-  border: 1px solid var(--border);
-  background: var(--bg-card);
-  color: var(--text);
-  padding: 5px 9px;
-  border-radius: 6px;
-  letter-spacing: normal;
+  @apply inline-flex items-center gap-1.5 font-sans text-[12px] font-semibold leading-ui border border-solid border-line bg-card text-content px-2.25 py-1.25 rounded-md tracking-normal;
 }
 @variant desktop {
   .profile-club {
-    position: absolute;
-    left: 18px;
-    top: 18px;
+    @apply absolute left-4.5 top-4.5;
   }
 }
 @variant max-desktop {
   .profile-tracks h2:has(.profile-club) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
+    @apply flex flex-wrap gap-2 items-center;
   }
   .profile-club {
-    order: 1;
+    @apply order-1;
   }
   .profile-head:first-child .profile-details:not(:has(a)) {
-    display: none;
+    @apply hidden;
   }
 }
