@@ -47,10 +47,6 @@ export default function Track() {
   const { detail } = useLoaderData<typeof loader>();
 
   function renderEmptyTrack() {
-    if (!detail.is_owner) {
-      return <p>No kukis on this track yet.</p>;
-    }
-
     return (
       <section className="track-empty flex flex-col items-center gap-2 rounded-card border border-dashed border-line-dashed bg-subtle px-4 py-7 text-center desktop:gap-2.5 desktop:px-6 desktop:py-10">
         <Pencil
@@ -62,10 +58,12 @@ export default function Track() {
         <h2 className="mt-1 text-subtitle leading-title font-bold text-ink desktop:text-lg desktop:leading-title">
           No kukis on {detail.track?.title || "this track"} yet
         </h2>
-        <p className="max-w-110 text-sm leading-normal text-body">
-          Post what you learn as you go: a note, a snippet, a mistake. Each kuki
-          shows here and in your followers’ feeds.
-        </p>
+        {detail.is_owner && (
+          <p className="max-w-110 text-sm leading-normal text-body">
+            Post what you learn as you go: a note, a snippet, a mistake. Each
+            kuki shows here and in your followers’ feeds.
+          </p>
+        )}
       </section>
     );
   }
