@@ -27,6 +27,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return result(api(request).GET("/api/v1/invites"));
   });
 
+export const meta = () => [{ title: "Invites · kukijar" }];
+
 export default function Invites() {
   const data = useLoaderData<typeof loader>();
   const me = useViewer();

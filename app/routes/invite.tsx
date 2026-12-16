@@ -37,6 +37,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     };
   });
 
+export const meta = () => [{ title: "Invitation · kukijar" }];
+
 export default function Invite() {
   const { invite, me, tracks } = useLoaderData<typeof loader>();
   const navigate = useNavigate();

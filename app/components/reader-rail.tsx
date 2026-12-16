@@ -65,7 +65,7 @@ export function ReaderRail({
           className="my-2 flex aspect-[1.91] flex-col justify-between rounded-tile p-4.5 text-xs leading-ui wrap-anywhere"
           style={{ background: color, color: contrastInk(color) }}
         >
-          <small className="truncate text-[11px] font-medium opacity-85">
+          <small className="truncate text-[11px] font-medium">
             {track.title}
             {post.number != null && " · #" + post.number}
           </small>
@@ -76,7 +76,7 @@ export function ReaderRail({
               </strong>
             )}
             {excerpt && (
-              <p className="line-clamp-2 text-[12.5px] leading-summary opacity-88 only:line-clamp-4 only:text-base only:leading-summary only:font-semibold only:opacity-100">
+              <p className="line-clamp-2 text-[12.5px] leading-summary only:line-clamp-4 only:text-base only:leading-summary only:font-semibold">
                 {excerpt}
               </p>
             )}

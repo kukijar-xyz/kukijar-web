@@ -32,6 +32,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     };
   });
 
+export const meta = () => [{ title: "Drafts · kukijar" }];
+
 export default function Drafts() {
   const { me, drafts, profile } = useLoaderData<typeof loader>();
   const [recovery, setRecovery] = useState<{ id: string; title: string }[]>([]);

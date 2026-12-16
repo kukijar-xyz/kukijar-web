@@ -27,7 +27,9 @@ for (const width of [390, 1280]) {
       route.fulfill({ status: 204 }),
     );
     const request = page.waitForRequest("**/api/v1/tracks/track-1/follow");
-    await card.getByRole("button", { name: "Unfollow track" }).click();
+    await card
+      .getByRole("button", { name: "Following, unfollow track" })
+      .click();
     expect((await request).method()).toBe("DELETE");
   });
 
@@ -74,6 +76,7 @@ for (const width of [390, 1280]) {
     await expect(field).toBeFocused();
     await expect(field).toHaveValue("");
     await expect(field).toHaveCSS("outline-style", "none");
+    await expect(page.getByRole("search")).toHaveCSS("outline-style", "solid");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);

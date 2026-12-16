@@ -33,7 +33,7 @@ export function FollowButton({
         pending="Unfollowing…"
         errorTitle="Couldn’t unfollow this track"
         aria-pressed={true}
-        aria-label="Unfollow track"
+        aria-label="Following, unfollow track"
       >
         <Check size={14} aria-hidden="true" />
         Following

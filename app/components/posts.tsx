@@ -305,7 +305,7 @@ export function ReactBar({
         <Button
           variant="ghost"
           className="bookmark-toggle"
-          aria-label={saved ? "Unsave kuki" : "Save kuki"}
+          aria-label={saved ? "Saved kuki, remove from saved" : "Save kuki"}
           aria-pressed={saved}
           aria-busy={bookmark.isPending}
           disabled={bookmark.isPending}

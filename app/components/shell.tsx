@@ -105,6 +105,10 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         )));
   const item = (n: (typeof nav)[number]) => {
     function renderNavLabel() {
+      if (!n.icon) {
+        return undefined;
+      }
+
       if (
         n.label === "Notifications" &&
         me?.unread &&
@@ -135,7 +139,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
       }
 
       return (
-        <span className="nav-avatar">
+        <span aria-hidden="true" className="nav-avatar">
           <Avatar person={me!} size="small" tint />
         </span>
       );
@@ -164,7 +168,9 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
               aria-hidden="true"
             />
           )}
-        {!mobile && <span className="hidden wide:inline">{n.label}</span>}
+        <span className={cn("sr-only", !mobile && "wide:not-sr-only")}>
+          {n.label}
+        </span>
       </Link>
     );
   };
@@ -412,8 +418,24 @@ export function Shell({
           className="min-w-0 pt-3 pb-28 desktop:pt-5 desktop:pb-10"
         >
           {children}
+          {me &&
+            !writing &&
+            !planning &&
+            (roots.includes(pathname) ||
+              ["/drafts", "/saved"].includes(pathname)) && (
+              <LinkButton
+                to="/write"
+                variant="primary"
+                size="icon"
+                className="fixed right-4 bottom-25 z-20 size-14 rounded-full desktop:hidden"
+                aria-label="Post a kuki"
+              >
+                <PenLine />
+              </LinkButton>
+            )}
         </main>
         <aside
+          aria-label="Sidebar"
           className={cn(
             "hidden min-w-0 flex-col gap-5 py-5 full:sticky full:top-0 full:flex full:max-h-dvh full:overflow-auto",
             aside && "flex pb-28 desktop:col-start-2 full:col-start-3",
@@ -430,23 +452,7 @@ export function Shell({
           </Row>
         </aside>
       </div>
-      {me && !writing && !planning && (
-        <>
-          <Navigation mobile />
-          {(roots.includes(pathname) ||
-            ["/drafts", "/saved"].includes(pathname)) && (
-            <LinkButton
-              to="/write"
-              variant="primary"
-              size="icon"
-              className="fixed right-4 bottom-25 z-20 size-14 rounded-full desktop:hidden"
-              aria-label="Post a kuki"
-            >
-              <PenLine />
-            </LinkButton>
-          )}
-        </>
-      )}
+      {me && !writing && !planning && <Navigation mobile />}
       <CookieNotice />
     </>
   );
@@ -518,14 +524,14 @@ export function RailSearch() {
       pending="Searching…"
       action="/search"
       role="search"
-      className="rail-search flex h-11.5 items-center gap-2.5 rounded-xl bg-soft px-3.5 text-secondary"
+      className="rail-search has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-muted flex h-11.5 items-center gap-2.5 rounded-xl bg-soft px-3.5 text-secondary"
     >
       <Search className="flex-none" size={18} aria-hidden="true" />
       <label htmlFor={id} className="sr-only">
         Search
       </label>
       <input
-        className="min-w-0 flex-1 border-0 bg-transparent text-label leading-ui font-normal text-content"
+        className="min-w-0 flex-1 border-0 bg-transparent text-label leading-ui font-normal text-content outline-none"
         id={id}
         type="search"
         name="q"

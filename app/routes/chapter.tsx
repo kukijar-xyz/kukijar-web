@@ -20,6 +20,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     ),
   );
 
+export const meta = () => [{ title: "Book club chapter · kukijar" }];
+
 export default function Chapter() {
   const {
     read,

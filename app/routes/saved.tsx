@@ -43,6 +43,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     };
   });
 
+export const meta = () => [{ title: "Saved · kukijar" }];
+
 export default function Saved() {
   const { profile, items, next } = useLoaderData<typeof loader>();
   const [removed, setRemoved] = useState<string>();
@@ -76,9 +78,6 @@ export default function Saved() {
               className="max-desktop:grid max-desktop:min-w-0 max-desktop:gap-1.5"
               prefetch="intent"
               to={"/p/" + post.id}
-              aria-label={
-                "Open " + (post.title || "kuki by " + post.author?.name)
-              }
             >
               <small className="block">
                 <b className="font-semibold text-content desktop:hidden">

@@ -127,7 +127,7 @@ test("failed saves show an error, prevent double submits, and can be retried", a
   const button = page.getByRole("button", { name: "Save kuki" });
   await button.click();
   const optimistic = page.getByRole("button", {
-    name: "Unsave kuki",
+    name: "Saved kuki, remove from saved",
     exact: true,
   });
   await expect(optimistic).toBeDisabled();
@@ -601,3 +601,36 @@ test("notification switches save immediately and restore the last saved value on
   await page.getByRole("button", { name: "Done" }).click();
   await expect(page.getByRole("dialog")).toBeHidden();
 });
+
+for (const width of [390, 1280]) {
+  test(
+    "signed-in pages have accessible names, headings and landmarks at " +
+      width +
+      "px",
+    async ({ page }) => {
+      await page.context().addCookies([
+        {
+          name: "kk_at",
+          value: "fixture-session",
+          url: "http://127.0.0.1:5178",
+          httpOnly: true,
+        },
+        { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+      ]);
+      await page.setViewportSize({ width, height: 920 });
+      for (const path of ["/", "/settings/profile", "/write"]) {
+        await page.goto(path);
+        await expect(
+          page.getByRole("main").getByRole("heading", { level: 1 }),
+        ).toHaveCount(1);
+        await expect(page).toHaveTitle(/kukijar/i);
+        const result = await new AxeBuilder({ page }).analyze();
+        expect(result.violations, path).toEqual([]);
+      }
+      const title = page.getByRole("textbox", { name: "Title", exact: true });
+      await page.keyboard.press("Tab");
+      await title.focus();
+      await expect(title).toHaveCSS("outline-style", "solid");
+    },
+  );
+}

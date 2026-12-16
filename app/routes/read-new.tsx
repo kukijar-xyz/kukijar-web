@@ -32,6 +32,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return { host, topics: topics.topics };
   });
 
+export const meta = () => [{ title: "Start a book club · kukijar" }];
+
 export default function NewRead() {
   const { host, topics } = useLoaderData<typeof loader>();
   const navigate = useNavigate();

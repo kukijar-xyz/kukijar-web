@@ -12,6 +12,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return result(api(request).GET("/api/v1/me/following"));
   });
 
+export const meta = () => [{ title: "Tracks you follow · kukijar" }];
+
 export default function Following() {
   const { tracks } = useLoaderData<typeof loader>();
 

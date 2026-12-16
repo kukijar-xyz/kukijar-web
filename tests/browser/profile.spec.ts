@@ -52,7 +52,7 @@ for (const width of [390, 1280]) {
           card.getByRole("button", { name: "Remove from saved" }),
         ).toBeVisible();
         await expect(
-          card.getByRole("link", { name: "Tomás Ruiz", exact: false }),
+          card.locator('a[href="/@tom"]').filter({ hasText: "Tomás Ruiz" }),
         ).toBeVisible({ visible: width === 1280 });
         if (width === 1280) {
           await expect(card).toHaveCSS("width", "600px");

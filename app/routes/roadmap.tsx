@@ -39,6 +39,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return { detail, roadmap };
   });
 
+export const meta = () => [{ title: "Roadmap · kukijar" }];
+
 export default function Roadmap() {
   const { detail, roadmap } = useLoaderData<typeof loader>();
   const steps = roadmap?.steps ?? [];

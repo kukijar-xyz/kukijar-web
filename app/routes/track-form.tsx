@@ -61,6 +61,14 @@ function linkFromTitle(title: string) {
     .replace(/-$/, "");
 }
 
+export function meta({ params }: { params: { id?: string } }) {
+  if (params.id) {
+    return [{ title: "Edit track · kukijar" }];
+  }
+
+  return [{ title: "New track · kukijar" }];
+}
+
 export default function TrackForm() {
   const { me, track, topics } = useLoaderData<typeof loader>();
   const navigate = useNavigate();

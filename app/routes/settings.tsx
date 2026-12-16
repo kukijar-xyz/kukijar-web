@@ -37,6 +37,8 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     colors: await result(api(request).GET("/api/v1/colors")),
   }));
 
+export const meta = () => [{ title: "Edit profile · kukijar" }];
+
 export default function Settings() {
   const { me, colors } = useLoaderData<typeof loader>();
   const revalidator = useRevalidator();

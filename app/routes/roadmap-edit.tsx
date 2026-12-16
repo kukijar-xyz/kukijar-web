@@ -41,6 +41,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return { me, track, roadmap };
   });
 
+export const meta = () => [{ title: "Edit roadmap · kukijar" }];
+
 export default function RoadmapEdit() {
   const { me, track, roadmap } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
@@ -105,7 +107,7 @@ export default function RoadmapEdit() {
           <Link
             className="col-span-full flex items-center gap-1.5 text-sm leading-ui text-secondary max-desktop:w-8.5 max-desktop:justify-center"
             to={back}
-            aria-label="Back to roadmap"
+            aria-label={"Back to roadmap for " + track.title}
           >
             <ChevronLeft size={18} />
             <span>{track.title}</span>

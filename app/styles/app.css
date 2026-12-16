@@ -289,12 +289,11 @@
   :focus {
     outline: none;
   }
-  :focus-visible:not(input, textarea, [contenteditable]),
-  input:is([type="checkbox"], [type="radio"]):focus-visible,
+  :focus-visible,
   :is(.photo-upload, .color-swatch, .appearance-option):has(
     input:focus-visible
   ) {
-    outline: 2px solid var(--border-heavy);
+    outline: 2px solid var(--text-muted);
     outline-offset: 2px;
   }
   @media (forced-colors: active) {
@@ -445,7 +444,7 @@
     }
   }
   .ProseMirror {
-    @apply min-h-30 px-0 py-3 outline-none;
+    @apply min-h-30 px-0 py-3;
   }
   .ProseMirror ul {
     @apply list-disc pl-[1.5em];

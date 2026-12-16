@@ -26,6 +26,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return p;
   });
 
+export const meta = () => [{ title: "Delete kuki · kukijar" }];
+
 export default function DeletePost() {
   const post = useLoaderData<typeof loader>();
   const [deleted, setDeleted] = useState<DeletedPost>();

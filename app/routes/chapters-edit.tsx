@@ -31,6 +31,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return r;
   });
 
+export const meta = () => [{ title: "Edit chapters · kukijar" }];
+
 export default function ChaptersEdit() {
   const r = useLoaderData<typeof loader>();
   const navigate = useNavigate();

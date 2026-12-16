@@ -2,7 +2,7 @@
   @apply bg-card max-desktop:-mx-3 max-desktop:pt-16.25 desktop:overflow-hidden desktop:rounded-card desktop:border desktop:border-line;
 }
 .composer > h1 {
-  @apply text-3xl leading-welcome font-bold tracking-heading max-desktop:hidden;
+  @apply text-3xl leading-welcome font-bold tracking-heading max-desktop:sr-only;
 }
 .composer-track {
   @apply flex flex-wrap items-center gap-2.5 px-4 py-2.5 desktop:border-b desktop:border-line-soft desktop:px-5 desktop:py-3.5;

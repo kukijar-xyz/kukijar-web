@@ -107,7 +107,7 @@ export default function Post() {
       if (p.following) {
         return (
           <ApiButton
-            aria-label="Unfollow track"
+            aria-label="Following, unfollow track"
             aria-pressed
             variant="secondary"
             pending="Unfollowing…"

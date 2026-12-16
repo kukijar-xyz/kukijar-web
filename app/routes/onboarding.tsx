@@ -53,6 +53,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
   };
 }
 
+export const meta = () => [{ title: "Set up your profile · kukijar" }];
+
 export default function Onboarding() {
   const {
     next,

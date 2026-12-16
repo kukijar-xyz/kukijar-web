@@ -68,7 +68,10 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
             </strong>
           )}
         </div>
-        <nav className="mt-2.5 mb-3 hidden items-center gap-3.5 font-semibold text-ink desktop:flex">
+        <nav
+          aria-label="Book club"
+          className="mt-2.5 mb-3 hidden items-center gap-3.5 font-semibold text-ink desktop:flex"
+        >
           {read.track?.slug && read.host && (
             <Link
               className="flex items-center gap-1.5 rounded-input border px-3.5 py-1.75"
@@ -87,14 +90,17 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
         </small>
       </header>
       <section className="host-tools min-w-0 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card">
-        <h2 className="hidden items-center justify-between gap-2.5 px-6 pt-4 text-lg leading-normal font-bold text-content desktop:flex">
+        <h2 className="max-desktop:sr-only items-center justify-between gap-2.5 px-6 pt-4 text-lg leading-normal font-bold text-content desktop:flex">
           Host tools{" "}
           <small>
             <LockKeyhole size={12} />
             Only you see this
           </small>
         </h2>
-        <nav className="flex items-center rounded-xl bg-soft p-1 desktop:gap-6.5 desktop:rounded-none desktop:border-b desktop:border-line desktop:bg-transparent desktop:px-6 desktop:py-0">
+        <nav
+          aria-label="Host tools"
+          className="flex items-center rounded-xl bg-soft p-1 desktop:gap-6.5 desktop:rounded-none desktop:border-b desktop:border-line desktop:bg-transparent desktop:px-6 desktop:py-0"
+        >
           <TabLink
             to={path + "?host=requests"}
             aria-current={tab === "requests" ? "page" : undefined}
@@ -124,9 +130,9 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
       {!read.ended && (
         <section className="host-end flex flex-col items-start justify-between gap-3 rounded-tile border border-line bg-card p-3.5 desktop:flex-row desktop:items-center desktop:gap-5 desktop:rounded-card desktop:px-6 desktop:py-4">
           <div>
-            <h3 className="text-base leading-normal font-bold text-content max-desktop:mb-2 max-desktop:leading-ui">
+            <h2 className="text-base leading-normal font-bold text-content max-desktop:mb-2 max-desktop:leading-ui">
               End the read early
-            </h3>
+            </h2>
             Every chapter opens today and requests close. Tracks
             <span className="hidden desktop:inline">
               , kukis and chapter pages
@@ -231,10 +237,10 @@ function Requests({ read }: { read: Read }) {
                 </b>
               )}
             </header>
-            <h4 className="text-xs leading-ui font-semibold tracking-section text-muted uppercase desktop:text-secondary">
+            <h3 className="text-xs leading-ui font-semibold tracking-section text-muted uppercase desktop:text-secondary">
               <span className="max-desktop:hidden">{read.question}</span>
               <span className="desktop:hidden">Their answer</span>
-            </h4>
+            </h3>
             <p className="rounded-input border border-line-soft bg-subtle px-3 py-2.5 whitespace-pre-wrap">
               {q.answer}
             </p>
