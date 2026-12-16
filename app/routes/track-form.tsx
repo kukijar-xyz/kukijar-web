@@ -11,6 +11,7 @@ import {
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
+import { Activity } from "../components/posts";
 import { RailSearch } from "../components/shell";
 import { ApiForm } from "../components/api-form";
 import {
@@ -157,6 +158,8 @@ export default function TrackForm() {
     !fields.title ||
     (!track && (checking || unavailable || (!valid && !!slug)));
   const status = track?.status || "active";
+  const recent = track?.recent_posts ?? 0;
+
   let availabilityClass = "";
   if (unavailable) {
     availabilityClass = "track-unavailable";
@@ -303,11 +306,13 @@ export default function TrackForm() {
             <div>
               <Avatar person={me} size="small" />
               <strong>{me.name}</strong>
-              <span>{status}</span>
+              <span className="track-status" data-status={status}>
+                {status}
+              </span>
             </div>
             <h3>{title || "Your track name"}</h3>
             {!!selected.length && (
-              <div>
+              <div className="preview-topics">
                 {selected.map((t) => (
                   <span title={t} key={t}>
                     {t}
@@ -316,7 +321,17 @@ export default function TrackForm() {
               </div>
             )}
             {description && <p>{description}</p>}
-            {!track && <small>No kukis yet</small>}
+            <div className="track-preview-activity">
+              <Activity
+                weeks={track?.activity?.weeks ?? Array(12).fill(false)}
+              />
+              {recent > 0 && (
+                <span>
+                  {recent} {recent === 1 ? "kuki" : "kukis"} · 12 weeks
+                </span>
+              )}
+              {recent === 0 && <span>No kukis yet</span>}
+            </div>
           </Card>
         </Stack>
         <Card>

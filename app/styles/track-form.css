@@ -225,11 +225,13 @@
     align-items: center;
     font-size: 13px;
   }
-  .track-editor aside section > div:first-child > span:last-child {
-    margin-left: auto;
-    text-transform: capitalize;
+  .track-editor aside .track-status {
+    color: var(--text-secondary);
   }
-  .track-editor aside section > div:not(:first-child) span {
+  .track-editor aside .track-status::before {
+    box-shadow: none;
+  }
+  .track-editor aside .preview-topics span {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -253,7 +255,14 @@
     font: 400 14px/1.5 var(--sans);
     color: var(--text-body);
   }
-  .track-editor aside small {
+  .track-editor aside section > p {
+    font: 400 14px/1.5 var(--sans);
+    color: var(--text-body);
+  }
+  .track-editor aside section > .track-preview-activity {
+    gap: 9px;
+    border-top: 1px solid var(--border-soft);
+    padding-top: 6px;
     font: 400 12px var(--sans);
     color: var(--text-muted);
   }
