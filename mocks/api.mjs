@@ -82,25 +82,6 @@ async function handleRequest(req, res) {
     res.writeHead(status, { "content-type": "application/json" });
     res.end(JSON.stringify(body));
   };
-  const origin = process.env.APP_URL || "http://127.0.0.1:5178";
-  if (path === "/robots.txt") {
-    res.setHeader("content-type", "text/plain");
-    res.end(
-      "User-agent: *\nDisallow: /api/\nSitemap: " + origin + "/sitemap.xml\n",
-    );
-
-    return;
-  }
-
-  if (path === "/sitemap.xml") {
-    res.setHeader("content-type", "application/xml");
-    res.end(
-      `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${origin}/</loc></url></urlset>`,
-    );
-
-    return;
-  }
-
   if (path === "/healthz") {
     res.end("ok");
 

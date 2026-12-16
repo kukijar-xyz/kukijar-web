@@ -1,16 +1,30 @@
 import { expect, test } from "@playwright/test";
 
-test("crawlers reach the upstream robots file and sitemap", async ({
+test("crawlers reach frontend robots rules and sitemap", async ({
   request,
   baseURL,
 }) => {
   const robots = await request.get("/robots.txt");
   expect(robots.headers()["content-type"]).toContain("text/plain");
-  expect(await robots.text()).toContain("Sitemap: " + baseURL + "/sitemap.xml");
+  const rules = await robots.text();
+  expect(rules).toContain("Disallow: /settings/");
+  expect(rules).toContain("Sitemap: " + baseURL + "/sitemap.xml");
+
+  const bing = await request.get("/BingSiteAuth.xml");
+  expect(bing.headers()["content-type"]).toContain("xml");
+  expect(await bing.text()).toContain(
+    "<user>07D581470670AB053CA0FD7C8D1763C1</user>",
+  );
 
   const sitemap = await request.get("/sitemap.xml");
   expect(sitemap.headers()["content-type"]).toContain("application/xml");
-  expect(await sitemap.text()).toContain("<loc>" + baseURL + "/</loc>");
+  const xml = await sitemap.text();
+  expect(xml.match(/<loc>.*?<\/loc>/g)).toEqual([
+    `<loc>${baseURL}/</loc>`,
+    `<loc>${baseURL}/explore</loc>`,
+    `<loc>${baseURL}/rules</loc>`,
+    `<loc>${baseURL}/privacy</loc>`,
+  ]);
 });
 
 test.describe("server-rendered previews", () => {
