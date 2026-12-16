@@ -211,7 +211,9 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       >
         <fieldset disabled={busy || !draft.ready}>
           <div className="composer-track">
-            <span className="composer-track-label">Track</span>
+            <span className="composer-track-label hidden text-caption leading-ui text-muted dark:desktop:inline">
+              Track
+            </span>
             <label className="composer-picker">
               <Layers size={14} />{" "}
               <Select

@@ -83,9 +83,6 @@
 .profile-standing > a:last-child {
   color: var(--text-muted);
 }
-[data-theme="light"] .profile-standing .trust-icon {
-  font-size: 15px;
-}
 .profile-standing .standing-period {
   font-weight: 500;
   color: var(--text-secondary);

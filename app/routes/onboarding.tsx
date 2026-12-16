@@ -11,7 +11,7 @@ import { client } from "../api/client";
 import { api, cookie, result, safeNext, viewer } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
 import { ColorSwatches } from "../components/color-swatches";
-import { Brand } from "../components/shell";
+import { AuthLayout } from "../components/auth-layout";
 import { Avatar, Button, Field, Input } from "../components/ui";
 
 export async function loader({ request }: LoaderFunctionArgs) {
@@ -116,8 +116,7 @@ export default function Onboarding() {
   }
 
   return (
-    <main id="main" className="sign-in onboarding">
-      <Brand />
+    <AuthLayout className="onboarding">
       <ApiForm
         refresh={false}
         pending="Creating profile…"
@@ -130,7 +129,9 @@ export default function Onboarding() {
       >
         <header>
           {providerName && <p>Signed in with {providerName}</p>}
-          <h1>Welcome! How should people see you?</h1>
+          <h1 className="text-dialog font-bold tracking-heading text-provider desktop:text-display dark:text-content">
+            Welcome! How should people see you?
+          </h1>
         </header>
         <div className="identity-preview">
           <Avatar
@@ -216,6 +217,6 @@ export default function Onboarding() {
         You can read, follow, react, save and post right away. On probation,
         your kukis reach only your followers at first.
       </p>
-    </main>
+    </AuthLayout>
   );
 }

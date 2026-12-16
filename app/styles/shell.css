@@ -4,6 +4,13 @@
   letter-spacing: -0.045em;
   line-height: 1;
 }
+.login-brand .brand-wordmark {
+  font-size: 23px;
+}
+.login-brand svg {
+  width: 28px;
+  height: 28px;
+}
 .desktop-sidebar {
   position: sticky;
   top: 0;
@@ -244,12 +251,6 @@
   border-color: var(--ink);
   color: var(--action-text);
 }
-.avatar-tile {
-  width: 30px;
-  height: 30px;
-  border-radius: 8px;
-  font-size: 11px;
-}
 .avatar-tint {
   background: var(--avatar-bg, var(--avatar-color));
   color: var(--avatar-fg, var(--avatar-ink));
@@ -257,35 +258,44 @@
 .avatar-tint[data-color="#6d5bd0"] {
   --avatar-bg: #efecfb;
   --avatar-fg: #4b3bb0;
+  @variant dark {
+    --avatar-bg: #24203a;
+    --avatar-fg: #b9adf5;
+  }
 }
 .avatar-tint[data-color="#0e8a7e"] {
   --avatar-bg: #e2f4f1;
   --avatar-fg: #0a5f57;
+  @variant dark {
+    --avatar-bg: #14302c;
+    --avatar-fg: #6fd6c9;
+  }
 }
 .avatar-tint[data-color="#e0662d"] {
   --avatar-bg: #fcebe1;
   --avatar-fg: #9a3f14;
+  @variant dark {
+    --avatar-bg: #3a2418;
+    --avatar-fg: #f5a77d;
+  }
 }
 .avatar-tint[data-color="#2f64c9"] {
   --avatar-bg: #e6eefb;
   --avatar-fg: #234ea0;
+  @variant dark {
+    --avatar-bg: #1a2538;
+    --avatar-fg: #9dbcf5;
+  }
 }
 .avatar-tint[data-color="#c2417a"] {
   --avatar-bg: #fae6ef;
   --avatar-fg: #8c2b59;
+  @variant dark {
+    --avatar-bg: #3a1c29;
+    --avatar-fg: #f19cc2;
+  }
 }
-[data-theme="dark"] .avatar-tint[data-color="#6d5bd0"] {
-  --avatar-bg: #24203a;
-  --avatar-fg: #b9adf5;
-}
-[data-theme="dark"] .avatar-tint[data-color="#0e8a7e"] {
-  --avatar-bg: #14302c;
-  --avatar-fg: #6fd6c9;
-}
-[data-theme="dark"] .avatar-tint[data-color="#e0662d"] {
-  --avatar-bg: #3a2418;
-  --avatar-fg: #f5a77d;
-}
+
 @variant desktop {
   .desktop-sidebar {
     display: flex;
@@ -307,13 +317,4 @@
     width: 50px;
     justify-content: center;
   }
-}
-
-[data-theme="dark"] .avatar-tint[data-color="#2f64c9"] {
-  --avatar-bg: #1a2538;
-  --avatar-fg: #9dbcf5;
-}
-[data-theme="dark"] .avatar-tint[data-color="#c2417a"] {
-  --avatar-bg: #3a1c29;
-  --avatar-fg: #f19cc2;
 }

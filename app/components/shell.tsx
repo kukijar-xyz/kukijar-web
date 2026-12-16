@@ -57,11 +57,11 @@ export function JarMark({ size = 32 }: { size?: number }) {
   );
 }
 
-export function Brand() {
+export function Brand({ className }: { className?: string }) {
   return (
     <Link
       to="/"
-      className="flex items-center gap-2 text-ink"
+      className={clsx("flex items-center gap-2", className || "text-ink")}
       aria-label="kukijar home"
     >
       <JarMark />

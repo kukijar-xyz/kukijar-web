@@ -53,10 +53,10 @@
 :root {
   --activity-on: #2da44e;
   --activity-off: #ebedf0;
-}
-[data-theme="dark"] {
-  --activity-on: #006d32;
-  --activity-off: #292a30;
+  @variant dark {
+    --activity-on: #006d32;
+    --activity-off: #292a30;
+  }
 }
 @variant max-full {
   .discovery-search {

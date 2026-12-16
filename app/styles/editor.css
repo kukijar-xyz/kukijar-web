@@ -114,7 +114,7 @@
   letter-spacing: -0.02em;
 }
 .composer-title::placeholder {
-  color: var(--text-faint);
+  color: var(--title-placeholder, var(--text-faint));
 }
 .composer-title-wrap [role="status"] {
   display: block;
@@ -247,6 +247,9 @@
 }
 .composer-picker svg:first-child {
   left: 12px;
+  @variant dark {
+    display: none;
+  }
 }
 .composer-picker svg:last-child {
   right: 10px;
@@ -263,6 +266,13 @@
   color: var(--text);
   font: 600 14px var(--sans);
   cursor: pointer;
+  @variant dark {
+    padding-left: 12px;
+    @variant desktop {
+      width: auto;
+      max-width: 320px;
+    }
+  }
 }
 @variant desktop {
   .composer-track:has(.composer-picker + .composer-picker) {
@@ -323,7 +333,6 @@
   color: var(--text-secondary);
   opacity: 1;
 }
-.composer-track-label,
 .composer > .writing-tips,
 .writing-tips a {
   display: none;
@@ -477,26 +486,6 @@
   }
 }
 
-[data-theme="dark"] .composer-title::placeholder {
-  color: var(--title-placeholder);
-}
-[data-theme="dark"] .composer-picker svg:first-child {
-  display: none;
-}
-[data-theme="dark"] .composer-picker select {
-  padding-left: 12px;
-}
-@variant desktop {
-  [data-theme="dark"] .composer-track-label {
-    display: inline;
-    font: 400 13px var(--sans);
-    color: var(--text-muted);
-  }
-  [data-theme="dark"] .composer-picker select {
-    width: auto;
-    max-width: 320px;
-  }
-}
 .editor-picture {
   position: relative;
   width: fit-content;

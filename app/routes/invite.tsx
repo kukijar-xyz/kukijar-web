@@ -8,7 +8,7 @@ import { page } from "../api/forms.server";
 import { api, result, viewer } from "../api/http.server";
 import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
-import { Brand } from "../components/shell";
+import { AuthLayout } from "../components/auth-layout";
 import { Providers } from "../components/providers";
 import { Avatar, LinkButton, TextLink } from "../components/ui";
 
@@ -139,11 +139,10 @@ export default function Invite() {
   }
 
   return (
-    <main id="main" className="sign-in invitation">
-      <Brand />
-      <section>
+    <AuthLayout className="invitation">
+      <section className="flex w-full flex-col rounded-sheet border border-line bg-card px-4.5 py-5.5 desktop:rounded-panel desktop:p-8">
         <Avatar person={invite.inviter} />
-        <h1>
+        <h1 className="font-bold tracking-heading text-provider dark:text-content">
           {invite.inviter?.name} invited you to learn and build in public on
           kukijar
         </h1>
@@ -167,7 +166,9 @@ export default function Invite() {
         )}
         {renderInvitation()}
       </section>
-      <TextLink to="/explore">Not now, just let me read</TextLink>
-    </main>
+      <TextLink className="leading-normal underline-offset-2" to="/explore">
+        Not now, just let me read
+      </TextLink>
+    </AuthLayout>
   );
 }

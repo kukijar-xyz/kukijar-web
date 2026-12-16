@@ -2,7 +2,7 @@ import { authorColor, contrastInk } from "./colors";
 import { cn } from "./cn";
 
 const sizes = {
-  tile: "avatar-tile",
+  tile: "size-7.5 rounded-lg text-[11px]",
   profile: "size-18 rounded-2xl text-2xl desktop:size-22",
   small: "size-7 rounded-full text-xs",
   default: "avatar-post",

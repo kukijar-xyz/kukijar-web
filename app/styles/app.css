@@ -8,7 +8,6 @@
 @import "./host.css";
 @import "./new-read.css";
 @import "./notifications.css";
-@import "./sign-in.css";
 @import "./onboarding.css";
 @import "./invites.css";
 @import "./profile.css";
@@ -70,6 +69,7 @@
 
 :root {
   color-scheme: light;
+  --auth-text: #17151f;
   --bg-page: #f6f4ef;
   --bg-card: #ffffff;
   --bg-subtle: #fbfaf7;
@@ -151,6 +151,7 @@
 
   @variant dark {
     color-scheme: dark;
+    --auth-text: var(--text);
     --bg-page: #121214;
     --bg-card: #1c1c20;
     --bg-subtle: #18181c;
@@ -214,6 +215,9 @@
 }
 
 @theme inline {
+  --color-google-line: var(--google-border);
+  --color-google-ink: var(--google-text);
+  --color-provider: var(--auth-text);
   --color-page: var(--bg-page);
   --color-card: var(--bg-card);
   --color-soft: var(--bg-soft);
@@ -247,7 +251,12 @@
   --text-caption: 13px;
   --text-label: 15px;
   --text-section: 19px;
+  --text-dialog: 23px;
+  --text-display: 26px;
   --text-title: 28px;
+  --radius-panel: 20px;
+  --radius-sheet: 18px;
+  --radius-tile: 14px;
   --tracking-heading: -0.02em;
   --tracking-eyebrow: 0.06em;
   --leading-ui: normal;

@@ -251,7 +251,7 @@ function ProfileStanding({ standing }: { standing: Schema<"Standing"> }) {
       </strong>
       {renderStanding()}
       <span>
-        <span className="trust-icon" aria-hidden="true">
+        <span className="not-dark:text-label" aria-hidden="true">
           {renderTrustIcon()}
         </span>
         {standing.trust}
