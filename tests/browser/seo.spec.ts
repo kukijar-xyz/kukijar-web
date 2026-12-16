@@ -78,3 +78,30 @@ test("client navigation keeps data request suffixes out of canonical links", asy
     baseURL + "/explore",
   );
 });
+
+test("public share cards are PNGs with version-aware caching", async ({
+  request,
+}) => {
+  const response = await request.get("/og/p/post-1.png", {
+    headers: { cookie: "kk_at=fixture-session" },
+  });
+  expect(response.status()).toBe(200);
+  expect(response.headers()["content-type"]).toBe("image/png");
+  expect(response.headers()["cache-control"]).toBe("public, max-age=3600");
+  const png = await response.body();
+  const requests = await (
+    await request.get("http://127.0.0.1:9298/__requests")
+  ).json();
+  const lookup = requests.at(-1);
+  expect(lookup.path).toBe("/api/v1/posts/post-1");
+  expect(lookup.authorization).toBeUndefined();
+  expect(png.subarray(1, 4).toString()).toBe("PNG");
+  expect(png.readUInt32BE(16)).toBe(1200);
+  expect(png.readUInt32BE(20)).toBe(630);
+
+  const versioned = await request.get("/og/p/post-1.png?v=1");
+  expect(versioned.headers()["cache-control"]).toBe(
+    "public, max-age=31536000, immutable",
+  );
+  expect((await request.get("/og/p/post-1.jpg")).status()).toBe(404);
+});

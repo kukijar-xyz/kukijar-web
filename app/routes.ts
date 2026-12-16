@@ -8,6 +8,7 @@ import {
 export default [
   route("sitemap.xml", "routes/sitemap.ts"),
   route("robots.txt", "routes/robots.ts"),
+  route("og/p/:file", "routes/share-card.ts"),
   route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),
   route("__ui", "routes/gallery.tsx"),
@@ -46,7 +47,7 @@ export default [
     route("tracks/:id/roadmap/edit", "routes/roadmap-edit.tsx"),
     route("tracks/:id/roadmap/delete", "routes/roadmap-delete.tsx"),
   ]),
-  ...["auth/*", "media/*", "og/*", ":handle/:slug/rss.xml"].map((path, i) =>
+  ...["auth/*", "media/*", ":handle/:slug/rss.xml"].map((path, i) =>
     route(path, "routes/proxy.ts", { id: "proxy-" + i }),
   ),
   route("*", "routes/not-found.tsx"),

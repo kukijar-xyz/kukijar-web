@@ -342,6 +342,7 @@ async function handleRequest(req, res) {
   if (path === "/api/v1/posts/post-1") {
     json({
       ...post,
+      number: 1,
       own: signed,
       reactors: signed
         ? {

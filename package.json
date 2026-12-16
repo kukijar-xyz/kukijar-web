@@ -25,6 +25,7 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@react-router/node": "8.5.4",
     "@react-router/serve": "8.5.4",
+    "@resvg/resvg-js": "^2.6.2",
     "@tanstack/react-query": "^5.108.7",
     "@tiptap/markdown": "^3.35.2",
     "@tiptap/pm": "^3.35.2",
@@ -45,6 +46,7 @@
     "react": "latest",
     "react-dom": "latest",
     "react-router": "8.5.4",
+    "satori": "^0.66.1",
     "tailwind-merge": "latest",
     "ulid": "^3.0.2"
   },

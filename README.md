@@ -26,7 +26,7 @@ Use **Actions → Deploy to Railway → Run workflow** on `main`. After CI passe
 
 ## Search and analytics
 
-The frontend serves `/robots.txt`, `/BingSiteAuth.xml` and a four-page `/sitemap.xml` independently of the API. Track RSS and `/og/` images still use the backend. Set `APP_URL` on both services to the public frontend origin so links point to the same domain.
+The frontend serves `/robots.txt`, `/BingSiteAuth.xml` and a four-page `/sitemap.xml` independently of the API. The frontend renders `/og/p/{id}.png` from public post data using the bundled Inter fonts. The backend serves track RSS. Set `APP_URL` on both services to the public frontend origin so links point to the same domain.
 
 The deploy workflow passes `POSTHOG_KEY` and `POSTHOG_HOST` to Railway as `VITE_POSTHOG_KEY` and `VITE_POSTHOG_HOST`. Vite embeds these public values in the browser bundle at build time. Rebuild after changing either value. Production loads PostHog only when a project token is configured. Never supply a personal API key. The SDK tracks page views across client navigation, interactions and browser errors. Session recording is disabled. Development and the local demo skip analytics.
 
