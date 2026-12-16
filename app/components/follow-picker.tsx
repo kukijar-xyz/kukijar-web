@@ -1,4 +1,5 @@
-import { authorHeaders } from "../api/event-context";
+import { capture } from "../analytics";
+import { authorProperties } from "../api/event-context";
 import { ChevronDown } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
@@ -56,21 +57,34 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
           <ApiForm
             success=""
             pending="Saving…"
-            onSuccess={() => setOpen(false)}
             submit={(form) =>
               client.PUT("/api/v1/users/{handle}/follows", {
                 params: { path: { handle: profile.handle! } },
-                headers: {
-                  ...authorHeaders(profile),
-                  "X-Was-Following": String(
-                    !!profile.follow?.all || selected.length > 0,
-                  ),
-                },
                 body: all
                   ? { all: true }
                   : { tracks: form.getAll("tracks").map(String) },
               })
             }
+            onSuccess={({ data }) => {
+              const count = data?.tracks?.length || 0;
+              let mode = "none";
+              if (data?.all) {
+                mode = "all";
+              } else if (count) {
+                mode = "selected";
+              }
+              const properties = {
+                ...authorProperties(profile),
+                mode,
+                track_count: count,
+              };
+              if (!profile.follow?.all && !selected.length && mode !== "none") {
+                capture("follow_created", properties);
+              } else {
+                capture("follow_changed", properties);
+              }
+              setOpen(false);
+            }}
           >
             <label className={scopeOption}>
               <input

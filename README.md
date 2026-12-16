@@ -30,9 +30,9 @@ The frontend forwards `/sitemap.xml`, `/robots.txt`, `/BingSiteAuth.xml`, track 
 
 Production loads PostHog only when a project token is configured. The token reaches the browser. Never supply a personal API key. The SDK tracks page views across client navigation, interactions and browser errors. Session recording is disabled. Development and the local demo skip analytics.
 
-The React Router server sends product events with `posthog-node`, using the same project token as the browser SDK. [Mutation events](app/mutation-events.server.ts) observe successful writes and posting limits. [Kuki opens](app/routes/post-open.ts) count a mounted reader, so hovering a link does not count. The composer, search and notification loaders record opens, result counts and newly reported probation completions.
+React components call [capture](app/analytics.ts) through the browser PostHog SDK. Page events run on mount so link prefetching does not count as a visit. Mutations record success after confirmation. Publishing also records posting limits on a 429 response. Browser blockers can prevent delivery.
 
-The server looks up the signed-in user for tracked writes and reads the posted draft for block counts and types. These requests run in the background. Guest opens use a daily anonymous identifier scoped to one server process. The frontend includes author, inviter and club IDs when supplied. Handles and club slugs have separate properties. The public Person and Read schemas do not guarantee IDs.
+Product events use the signed-in user ID or the browser’s anonymous ID for guests. Club approvals and removals use the affected reader’s ID. Author, inviter and club IDs are included when supplied. Handles and club slugs have separate properties. The public Person and Read schemas do not guarantee IDs.
 
 ## HTTP requests
 

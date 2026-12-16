@@ -1,4 +1,4 @@
-import { composerOpened } from "../analytics.server";
+import { capture } from "../analytics";
 import type { Schema } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -63,13 +63,12 @@ export const loader = ({ request, url }: LoaderFunctionArgs) =>
       throw redirect("/p/" + draft.post_id);
     }
 
-    composerOpened(request, me.id, !!draft);
-
     return {
       id,
       me,
       tracks: profile.tracks || [],
       images: draft?.image_urls,
+      existing: !!draft,
       revision: draft?.revision || 0,
       initial: {
         content: draft?.content || {
@@ -91,6 +90,10 @@ export default function Write() {
 }
 
 function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
+  useEffect(() => {
+    capture("composer_opened", { draft: data.existing });
+  }, [data.id]);
+
   const draft = useDraft(
     data.id,
     data.revision,
@@ -141,17 +144,42 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
       }
 
       const saved = await draft.save.mutateAsync(snapshot);
-      const { data: post } = await client.POST("/api/v1/drafts/{id}/post", {
-        params: { path: { id: saved.id } },
-        headers: { "X-Club-Track": String(!!steps.data?.club) },
-        body: { revision: saved.revision },
-      });
+      const { data: post } = await client
+        .POST("/api/v1/drafts/{id}/post", {
+          params: { path: { id: saved.id } },
+          body: { revision: saved.revision },
+        })
+        .catch((error) => {
+          if (error instanceof RequestError && error.status === 429) {
+            capture("rate_limited", { limit: data.me.standing?.posts_limit });
+          }
+          throw error;
+        });
       if (!post?.id) {
         throw new Error(
           "The server didn't confirm the post. Your draft is still here.",
         );
       }
 
+      const chunks = content.chunks.filter((chunk) => chunk.blocks.length);
+      const blocks = chunks.flatMap((chunk) =>
+        chunk.blocks.map((block) => block.type),
+      );
+      let update;
+      if ("kukis_count" in post && typeof post.kukis_count === "number") {
+        update = { kukis_count: post.kukis_count };
+      }
+      capture("kuki_posted", {
+        kuki_id: post.id,
+        track_id: snapshot.track_id,
+        club: steps.data?.club,
+        chunk_count: chunks.length,
+        has_code: blocks.includes("code"),
+        has_image: blocks.includes("picture"),
+        has_math: blocks.includes("formula"),
+        has_diagram: blocks.includes("diagram"),
+        $set: update,
+      });
       draft.finish();
       await navigate("/p/" + post.id);
     },

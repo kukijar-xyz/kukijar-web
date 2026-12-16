@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { personId } from "../api/event-context";
 import { metadata } from "../meta";
 import {
@@ -55,12 +56,20 @@ export default function Invite() {
               action={() =>
                 client.POST("/api/v1/invites/{code}/accept", {
                   params: { path: { code: invite.code! } },
-                  headers: { "X-Inviter-ID": personId(invite.inviter) || "" },
                 })
               }
               refresh={false}
               pending="Accepting…"
-              onSuccess={() => navigate("/tracks/new")}
+              onSuccess={() => {
+                const inviter_id = personId(invite.inviter);
+                capture("invite_accepted", {
+                  distinct_id: me?.id,
+                  inviter_id,
+                  inviter_handle: invite.inviter?.handle,
+                  $set: { inviter_id, probation: false },
+                });
+                return navigate("/tracks/new");
+              }}
               variant="primary"
             >
               Accept invite and start a track

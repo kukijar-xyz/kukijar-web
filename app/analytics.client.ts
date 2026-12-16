@@ -19,6 +19,13 @@ export function startAnalytics({ key, host }: { key: string; host: string }) {
       }
 
       const properties = event.properties;
+      if (
+        !event.event.startsWith("$") &&
+        properties.$set &&
+        properties.distinct_id
+      ) {
+        properties.$process_person_profile = true;
+      }
       for (const key of [
         "$current_url",
         "$pathname",
@@ -38,4 +45,5 @@ export function startAnalytics({ key, host }: { key: string; host: string }) {
       return event;
     },
   });
+  return posthog;
 }

@@ -1,7 +1,7 @@
-import { authorHeaders } from "../api/event-context";
-import { capture, isPageView } from "../analytics.server";
+import { capture } from "../analytics";
+import { authorProperties } from "../api/event-context";
 import { useMutation } from "@tanstack/react-query";
-import { Fragment, useId, useState } from "react";
+import { Fragment, useEffect, useId, useState } from "react";
 import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
@@ -25,7 +25,7 @@ import { metadata } from "../meta";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
-    const me = await requireViewer(request);
+    await requireViewer(request);
     const data = await result(
       api(request).GET("/api/v1/notifications", {
         params: {
@@ -36,23 +36,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         },
       }),
     );
-
-    const graduation = data.items?.find(
-      (item) => item.new && item.kind === "probation_ended",
-    );
-    if (isPageView(request) && graduation) {
-      let timestamp;
-      if (graduation.at && Number.isFinite(Date.parse(graduation.at))) {
-        timestamp = new Date(graduation.at);
-      }
-
-      capture(
-        me.id,
-        "probation_ended",
-        { $set: { probation: false } },
-        timestamp,
-      );
-    }
 
     return {
       ...data,
@@ -233,6 +216,20 @@ function Preference({
 export default function Notifications() {
   const n = useLoaderData<typeof loader>();
   const [open, setOpen] = useState(false);
+  const graduation = n.items?.find(
+    (item) => item.new && item.kind === "probation_ended",
+  );
+  useEffect(() => {
+    if (!graduation) {
+      return;
+    }
+    let timestamp;
+    if (graduation.at && Number.isFinite(Date.parse(graduation.at))) {
+      timestamp = new Date(graduation.at);
+    }
+    capture("probation_ended", { $set: { probation: false } }, timestamp);
+  }, [graduation?.id, graduation?.at, !!graduation]);
+
   const [saved, setSaved] = useState(n.settings);
   const save = useMutation({
     mutationFn: async (body: Schema<"NotificationSettings">) => {
@@ -477,16 +474,19 @@ export default function Notifications() {
                             action={() =>
                               client.POST("/api/v1/follow-prompts/{track}", {
                                 params: { path: { track: x.track!.id! } },
-                                headers: {
-                                  ...authorHeaders(x.actors?.[0]),
-                                  "X-Adding-Track": "true",
-                                },
                                 body: { add: true },
                               })
                             }
                             variant="primary"
                             className="h-11 rounded-input leading-ui desktop:h-9 desktop:rounded-button desktop:px-3.5 desktop:text-caption"
                             pending="Adding…"
+                            onSuccess={() =>
+                              capture("follow_changed", {
+                                ...authorProperties(x.actors?.[0]),
+                                track_id: x.track?.id,
+                                mode: "selected",
+                              })
+                            }
                             success="Added to your feed"
                           >
                             <span className="max-desktop:hidden">

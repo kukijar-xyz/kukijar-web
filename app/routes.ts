@@ -6,7 +6,6 @@ import {
 } from "@react-router/dev/routes";
 
 export default [
-  route("p/:id/open", "routes/post-open.ts"),
   route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),
   route("__ui", "routes/gallery.tsx"),

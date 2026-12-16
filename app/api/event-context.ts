@@ -10,10 +10,19 @@ export function personId(person?: Schema<"Person"> | null) {
   }
 }
 
-export function authorHeaders(author?: Schema<"Person">) {
+export function authorProperties(author?: Schema<"Person">, result?: unknown) {
+  let id = personId(author);
+  if (
+    result &&
+    typeof result === "object" &&
+    "author_id" in result &&
+    typeof result.author_id === "string"
+  ) {
+    id = result.author_id;
+  }
   return {
-    "X-Author-ID": personId(author) || "",
-    "X-Author-Handle": author?.handle || "",
+    author_id: id,
+    author_handle: author?.handle,
   };
 }
 

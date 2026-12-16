@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { metadata } from "../meta";
 import { useState } from "react";
 import { Mail, ChevronLeft, Ellipsis } from "lucide-react";
@@ -52,7 +53,10 @@ export default function Invites() {
               },
             })
           }
-          onSuccess={(result) => setCreated(result.data?.code)}
+          onSuccess={({ data }) => {
+            capture("invite_created", { has_note: !!data?.note?.trim() });
+            setCreated(data?.code);
+          }}
         >
           <h2 className="text-subtitle font-bold max-desktop:hidden">
             New invite link

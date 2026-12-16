@@ -1,8 +1,9 @@
+import { initAnalytics } from "./analytics";
 import { posthogConfig } from "./analytics.server";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useLayoutEffect, useState, type ReactNode } from "react";
 import {
   Links,
   Meta,
@@ -73,27 +74,12 @@ export const shouldRevalidate = () => false;
 
 export default function App() {
   const analytics = useLoaderData<typeof loader>();
-  useEffect(() => {
-    if (!analytics) {
-      return;
+  const { viewer } = useAppContext();
+  useLayoutEffect(() => {
+    if (analytics) {
+      initAnalytics(analytics, viewer?.id);
     }
-
-    function start() {
-      void import("./analytics.client")
-        .then(({ startAnalytics }) => startAnalytics(analytics!))
-        .catch(() => {
-          // Analytics can be blocked without affecting the app.
-        });
-    }
-
-    if ("prerendering" in document && document.prerendering) {
-      document.addEventListener("prerenderingchange", start, { once: true });
-
-      return () => document.removeEventListener("prerenderingchange", start);
-    }
-
-    start();
-  }, [analytics]);
+  }, [analytics, viewer?.id]);
 
   const [queryClient] = useState(() => new QueryClient());
 

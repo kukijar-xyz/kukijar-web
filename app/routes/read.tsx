@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { clubId } from "../api/event-context";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -160,7 +161,6 @@ export default function Read() {
                 className="join-form"
                 submit={(form) =>
                   client.POST("/api/v1/reads/{slug}/requests", {
-                    headers: { "X-Club-ID": clubId(r) || "" },
                     params: { path: { slug: r.slug! } },
                     body: {
                       answer: String(form.get("answer")),
@@ -170,7 +170,13 @@ export default function Read() {
                 }
                 pending="Sending request…"
                 success=""
-                onSuccess={() => setJoin(false)}
+                onSuccess={() => {
+                  capture("read_join_requested", {
+                    club_id: clubId(r),
+                    club_slug: r.slug,
+                  });
+                  setJoin(false);
+                }}
               >
                 <small>{first} asks</small>
                 <Field
@@ -269,9 +275,15 @@ export default function Read() {
       {r.state === "member" && (
         <ApiButton
           pending="Leaving…"
+          onSuccess={() =>
+            capture("read_left", {
+              club_id: clubId(r),
+              club_slug: r.slug,
+              removed: false,
+            })
+          }
           action={() =>
             client.POST("/api/v1/reads/{slug}/leave", {
-              headers: { "X-Club-ID": clubId(r) || "" },
               params: { path: { slug: r.slug! } },
             })
           }

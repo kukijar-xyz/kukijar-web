@@ -1,4 +1,5 @@
-import { capture, isPageView } from "../analytics.server";
+import { capture } from "../analytics";
+import { useEffect } from "react";
 import { SearchIcon } from "lucide-react";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -29,7 +30,7 @@ const filters = {
 
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
-    const me = await requireViewer(request);
+    await requireViewer(request);
     const params = new URL(request.url).searchParams;
     const q = (params.get("q") || "").trim();
     const type = (params.get("type") || "") as keyof typeof filters;
@@ -38,17 +39,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         params: { query: { q, type: type || undefined } },
       }),
     );
-
-    if (q && isPageView(request) && Object.hasOwn(filters, type)) {
-      capture(me.id, "search_performed", {
-        kind: type,
-        result_count:
-          (kukis?.length || 0) +
-          (results.people?.length || 0) +
-          (results.topics?.length || 0) +
-          (results.tracks?.length || 0),
-      });
-    }
 
     return {
       q,
@@ -91,6 +81,14 @@ export default function Search() {
     kukis = [],
     suggest = [],
   } = useLoaderData<typeof loader>();
+  const resultCount =
+    kukis.length + people.length + topics.length + tracks.length;
+  useEffect(() => {
+    if (q && Object.hasOwn(filters, type)) {
+      capture("search_performed", { kind: type, result_count: resultCount });
+    }
+  }, [q, type]);
+
   const url = (value: string) =>
     "?" + new URLSearchParams(value ? { q, type: value } : { q });
   const empty =

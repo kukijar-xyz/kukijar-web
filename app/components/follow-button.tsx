@@ -1,5 +1,6 @@
+import { capture } from "../analytics";
 import type { Schema } from "../api/types";
-import { authorHeaders } from "../api/event-context";
+import { authorProperties } from "../api/event-context";
 import { Check, Plus } from "lucide-react";
 import { client } from "../api/client";
 import { useViewer } from "../routes/app";
@@ -31,11 +32,17 @@ export function FollowButton({
       <ApiButton
         action={() =>
           client.DELETE("/api/v1/tracks/{id}/follow", {
-            headers: authorHeaders(author),
             params: { path: { id } },
           })
         }
         pending="Unfollowing…"
+        onSuccess={() =>
+          capture("follow_changed", {
+            ...authorProperties(author),
+            track_id: id,
+            following: false,
+          })
+        }
         errorTitle="Couldn’t unfollow this track"
         aria-pressed={true}
         aria-label="Following, unfollow track"
@@ -50,11 +57,17 @@ export function FollowButton({
     <ApiButton
       action={() =>
         client.PUT("/api/v1/tracks/{id}/follow", {
-          headers: authorHeaders(author),
           params: { path: { id } },
         })
       }
       pending="Following…"
+      onSuccess={() =>
+        capture("follow_created", {
+          ...authorProperties(author),
+          track_id: id,
+          mode: "selected",
+        })
+      }
       errorTitle="Couldn’t follow this track"
       aria-pressed={false}
     >

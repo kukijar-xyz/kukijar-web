@@ -1,3 +1,5 @@
+import { clubId } from "../api/event-context";
+import { capture } from "../analytics";
 import { metadata } from "../meta";
 import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
@@ -338,7 +340,15 @@ export default function NewRead() {
 
         return client.POST("/api/v1/reads", { body: form as never });
       }}
-      onSuccess={({ data }) => navigate("/reads/" + data!.slug)}
+      onSuccess={({ data }) => {
+        capture("read_started", {
+          club_id: clubId(data),
+          club_slug: data?.slug,
+          chapters: data?.chapters,
+          pace_days: data?.pace_days,
+        });
+        return navigate("/reads/" + data!.slug);
+      }}
     >
       <header className="max-desktop:sticky max-desktop:top-0 max-desktop:z-2 max-desktop:-mx-4 max-desktop:mb-2 max-desktop:flex max-desktop:min-h-16.25 max-desktop:items-center max-desktop:gap-1 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-2 max-desktop:py-2.5">
         <Link

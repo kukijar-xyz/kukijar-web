@@ -1,5 +1,7 @@
+import { useViewer } from "../routes/app";
+import { capture } from "../analytics";
 import type { Schema } from "../api/types";
-import { authorHeaders } from "../api/event-context";
+import { authorProperties } from "../api/event-context";
 import { useMutation } from "@tanstack/react-query";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -30,6 +32,7 @@ export function ReactionPicker({
   mine?: string | null;
   author?: Schema<"Person">;
 }) {
+  const me = useViewer();
   const reduced = useReducedMotion();
   const [reason, setReason] = useState<string | null>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -39,10 +42,19 @@ export function ReactionPicker({
     mutationFn: async (kind: Kind) =>
       client.PUT("/api/v1/posts/{id}/reaction", {
         params,
-        headers: authorHeaders(author),
         body: { kind, reason: kind === "slop" ? reason?.trim() || "" : "" },
       }),
-    onSuccess: async () => {
+    onSuccess: async ({ data }, kind) => {
+      const properties = {
+        ...authorProperties(author, data),
+        kuki_id: id,
+        kind,
+        reactor_trust_bucket: me?.standing?.trust,
+      };
+      capture("reaction_added", properties);
+      if (kind === "slop") {
+        capture("slop_flagged", properties);
+      }
       setReason(null);
       await revalidator.revalidate();
     },
@@ -51,6 +63,7 @@ export function ReactionPicker({
     mutationFn: async () =>
       client.DELETE("/api/v1/posts/{id}/reaction", { params }),
     onSuccess: async () => {
+      capture("reaction_removed", { kuki_id: id });
       await revalidator.revalidate();
     },
   });

@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { clubId } from "../api/event-context";
 import {
   Check,
@@ -159,11 +160,17 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
               variant="danger"
               action={() =>
                 client.POST("/api/v1/reads/{slug}/end", {
-                  headers: { "X-Club-ID": clubId(read) || "" },
                   params: { path: { slug: read.slug! } },
                 })
               }
               pending="Ending…"
+              onSuccess={() =>
+                capture("read_ended", {
+                  club_id: clubId(read),
+                  club_slug: read.slug,
+                  early: true,
+                })
+              }
             >
               End the read
             </ApiButton>
@@ -260,11 +267,17 @@ function Requests({ read }: { read: Read }) {
                 className="host-approve"
                 action={() =>
                   client.POST("/api/v1/reads/{slug}/requests/{user}/approve", {
-                    headers: { "X-Club-ID": clubId(read) || "" },
                     params,
                   })
                 }
                 pending="Approving…"
+                onSuccess={() =>
+                  capture("read_joined", {
+                    distinct_id: q.user_id,
+                    club_id: clubId(read),
+                    club_slug: read.slug,
+                  })
+                }
               >
                 Approve
               </ApiButton>
@@ -373,11 +386,18 @@ function Members({ read }: { read: Read }) {
                   variant="danger"
                   action={() =>
                     client.DELETE("/api/v1/reads/{slug}/members/{user}", {
-                      headers: { "X-Club-ID": clubId(read) || "" },
                       params: { path: { slug: read.slug!, user: p.user_id! } },
                     })
                   }
                   pending="Removing…"
+                  onSuccess={() =>
+                    capture("read_left", {
+                      distinct_id: p.user_id,
+                      club_id: clubId(read),
+                      club_slug: read.slug,
+                      removed: true,
+                    })
+                  }
                 >
                   Remove from read
                 </ApiButton>

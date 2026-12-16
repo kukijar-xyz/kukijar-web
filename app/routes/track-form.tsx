@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { metadata } from "../meta";
 import { ErrorToast } from "../components/ui/error-toast";
 import { Topics } from "../components/topics";
@@ -195,7 +196,15 @@ export default function TrackForm() {
         submit={submit}
         refresh={false}
         pending={track ? "Saving…" : "Creating…"}
-        onSuccess={({ data }) => navigate(profile + "/" + data!.slug)}
+        onSuccess={({ data }) => {
+          if (!track) {
+            capture("track_created", {
+              track_id: data?.id,
+              topics: data?.topics,
+            });
+          }
+          return navigate(profile + "/" + data!.slug);
+        }}
       >
         <header className="max-desktop:sticky max-desktop:top-0 max-desktop:z-5 max-desktop:-mx-4 max-desktop:mb-4 max-desktop:flex max-desktop:h-14.25 max-desktop:items-center max-desktop:gap-1 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-2">
           <Link

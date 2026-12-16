@@ -1,4 +1,5 @@
-import { authorHeaders } from "../api/event-context";
+import { capture } from "../analytics";
+import { authorProperties } from "../api/event-context";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useMutation } from "@tanstack/react-query";
@@ -233,13 +234,18 @@ export function ReactBar({
       if (save) {
         return client.PUT("/api/v1/posts/{id}/save", {
           params,
-          headers: authorHeaders(post.author),
         });
       }
 
       return client.DELETE("/api/v1/posts/{id}/save", { params });
     },
-    onSuccess: async () => {
+    onSuccess: async ({ data }, save) => {
+      if (save) {
+        capture("kuki_saved", {
+          kuki_id: post.id,
+          ...authorProperties(post.author, data),
+        });
+      }
       await revalidator.revalidate();
     },
   });

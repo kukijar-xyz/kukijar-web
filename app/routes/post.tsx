@@ -1,6 +1,6 @@
-import { authorHeaders } from "../api/event-context";
+import { capture } from "../analytics";
+import { authorProperties } from "../api/event-context";
 import { useEffect } from "react";
-import { posthogConfig } from "../analytics.server";
 import { DomUtils, parseDocument } from "htmlparser2";
 import { Reactors } from "../components/reactors";
 import { FoldedPost } from "../components/folded-post";
@@ -56,7 +56,6 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
       post,
       excerpt,
       url: origin + canonical.pathname,
-      analytics: !!posthogConfig(),
     };
   });
 
@@ -96,39 +95,24 @@ export const meta = ({
 };
 
 export default function Post() {
-  const { post: p, analytics } = useLoaderData<typeof loader>();
+  const { post: p } = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   const me = useViewer();
 
   // A loader also runs on hover and revalidation. Count only a mounted post.
   useEffect(() => {
-    if (!analytics || !p.id) {
-      return;
+    if (p.id) {
+      let author = p.author;
+      if (p.own && me) {
+        author = me;
+      }
+      capture("kuki_opened", {
+        kuki_id: p.id,
+        track_id: p.track?.id,
+        ...authorProperties(author),
+      });
     }
-
-    const id = p.id;
-    let author = p.author;
-    if (p.own && me) {
-      author = me;
-    }
-    function opened() {
-      void fetch("/p/" + encodeURIComponent(id) + "/open", {
-        method: "POST",
-        keepalive: true,
-        headers: {
-          ...authorHeaders(author),
-          "X-Track-ID": p.track?.id || "",
-        },
-      }).catch(() => {});
-    }
-
-    if ("prerendering" in document && document.prerendering) {
-      document.addEventListener("prerenderingchange", opened, { once: true });
-      return () => document.removeEventListener("prerenderingchange", opened);
-    }
-
-    opened();
-  }, [analytics, p.id, p.track?.id]);
+  }, [p.id]);
 
   if (p.own && p.folded) {
     return <FoldedPost post={p} />;
@@ -177,10 +161,16 @@ export default function Post() {
             aria-pressed
             variant="secondary"
             pending="Unfollowing…"
+            onSuccess={() =>
+              capture("follow_changed", {
+                ...authorProperties(p.author),
+                track_id: p.track?.id,
+                following: false,
+              })
+            }
             action={() =>
               client.DELETE("/api/v1/tracks/{id}/follow", {
                 params: followParams,
-                headers: authorHeaders(p.author),
               })
             }
           >
@@ -193,10 +183,16 @@ export default function Post() {
         <ApiButton
           variant="primary"
           pending="Following…"
+          onSuccess={() =>
+            capture("follow_created", {
+              ...authorProperties(p.author),
+              track_id: p.track?.id,
+              mode: "selected",
+            })
+          }
           action={() =>
             client.PUT("/api/v1/tracks/{id}/follow", {
               params: followParams,
-              headers: authorHeaders(p.author),
             })
           }
         >

@@ -1,3 +1,4 @@
+import { capture } from "../analytics";
 import { metadata } from "../meta";
 import { providerLabel } from "../components/providers";
 import { ErrorToast } from "../components/ui/error-toast";
@@ -147,7 +148,16 @@ export default function Onboarding() {
             body: { handle, display_name: name.trim(), color },
           })
         }
-        onSuccess={() => navigate(next, { replace: true })}
+        onSuccess={({ data, response }) => {
+          if (response.status === 201 && data?.id) {
+            capture("signed_up", {
+              distinct_id: data.id,
+              provider: data.provider,
+              $set: { handle: data.handle },
+            });
+          }
+          return navigate(next, { replace: true });
+        }}
       >
         <header>
           {providerName && (

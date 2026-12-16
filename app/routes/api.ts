@@ -1,8 +1,6 @@
-import { recordMutation } from "../mutation-events.server";
 import type { LoaderFunctionArgs } from "react-router";
 import { apiOrigin, checkOrigin, cookie, timezone } from "../api/http.server";
 
-// Callers choose the API URL and method. Analytics never changes the response.
 export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
   const url = new URL(request.url);
   const resource = url.pathname.split("/")[3];
@@ -54,10 +52,6 @@ export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
       redirect: "error",
       signal: AbortSignal.any([request.signal, AbortSignal.timeout(30000)]),
     } as RequestInit);
-
-    void recordMutation(request, response).catch(() => {
-      console.warn("Could not record product event");
-    });
 
     return new Response(response.body, {
       status: response.status,

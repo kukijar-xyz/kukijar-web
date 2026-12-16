@@ -1,4 +1,5 @@
-import { authorHeaders } from "../api/event-context";
+import { capture } from "../analytics";
+import { authorProperties } from "../api/event-context";
 import { metadata } from "../meta";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
@@ -61,11 +62,16 @@ export default function Saved() {
             action={() =>
               client.PUT("/api/v1/posts/{id}/save", {
                 params: { path: { id: removed.id! } },
-                headers: authorHeaders(removed.author),
               })
             }
             pending="Restoring…"
-            onSuccess={() => setRemoved(undefined)}
+            onSuccess={({ data }) => {
+              capture("kuki_saved", {
+                kuki_id: removed.id,
+                ...authorProperties(removed.author, data),
+              });
+              setRemoved(undefined);
+            }}
           >
             Undo
           </ApiButton>
