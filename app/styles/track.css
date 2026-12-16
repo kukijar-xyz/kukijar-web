@@ -1,12 +1,9 @@
 .track-header,
 .roadmap-panel {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 20px 24px 0;
+  @apply bg-card border border-solid border-line rounded-2xl px-6 pt-5 pb-0;
 }
 .followers-panel header button svg:last-child {
-  display: none;
+  @apply hidden;
 }
 .track-status,
 .track-tools a,
@@ -16,27 +13,16 @@
 .follower-list a,
 .follower-filters,
 .followers-panel footer {
-  display: flex;
-  align-items: center;
+  @apply flex items-center;
 }
 .track-byline .avatar-post {
-  width: 22px;
-  height: 22px;
-  font-size: 10px;
+  @apply size-5.5 text-[10px];
 }
 .track-status {
-  margin-left: auto;
-  gap: 6px;
-  font-size: 13px;
-  text-transform: capitalize;
-  color: var(--text);
+  @apply ml-auto gap-1.5 text-caption capitalize text-content;
 }
 .track-status:before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-faint);
+  @apply content-[''] size-2 rounded-full bg-faint;
   box-shadow: 0 0 0 3px var(--bg-soft);
 }
 .track-status[data-status="active"]:before {
@@ -46,203 +32,141 @@
 .track-status select {
   appearance: none;
   field-sizing: content;
-  cursor: pointer;
+  @apply cursor-pointer;
 }
 .track-rss {
   color: var(--rx-dope-ring);
 }
 .track-name > div + * {
-  flex: none;
+  @apply flex-none;
 }
 .track-tools a,
 .track-followers {
-  gap: 7px;
-  min-height: 32px;
+  @apply gap-1.75 min-h-8;
 }
 .track-tools a span {
-  margin-left: -4px;
+  @apply -ml-1;
 }
 .track-followers {
-  margin-left: auto;
+  @apply ml-auto;
 }
 .track-tools :is(a, button):hover {
-  text-decoration: underline;
+  @apply underline;
 }
 .track-header nav a {
-  display: grid;
+  @apply grid;
   place-items: center;
-  height: 46px;
+  @apply h-11.5;
   border-bottom: 2px solid transparent;
-  font: 600 15px var(--sans);
-  color: var(--text-muted);
-  padding: 0 3px;
+  @apply font-sans text-label font-semibold leading-ui text-muted px-0.75 py-0;
 }
 .track-header nav [aria-current] {
-  border-color: var(--ink);
-  color: var(--text);
+  @apply border-ink text-content;
 }
 .track-club .read-cover {
-  width: 26px;
-  height: 36px;
-  font-size: 6px;
-  padding: 0 0 4px 5px;
-  flex: none;
+  @apply w-6.5 h-9 text-[6px] pl-1.25 pr-0 pt-0 pb-1 flex-none;
   box-shadow: inset 2px 0 var(--border-strong);
-  border-radius: 3px;
+  @apply rounded-[3px];
 }
 .track-club img.read-cover {
-  padding: 0;
+  @apply p-0;
 }
 .track-club small,
 .club-managed,
 .post-chapter {
-  display: flex;
-  align-items: center;
-  gap: 5px;
+  @apply flex items-center gap-1.25;
 }
 .club-managed {
-  color: var(--text-secondary);
-  gap: 8px;
+  @apply text-secondary gap-2;
 }
 .post-chapter {
   width: fit-content;
-  border-radius: 6px;
-  padding: 5px 9px;
-  background: var(--bg-soft);
-  font: 600 13px var(--sans);
-  color: var(--text-body);
+  @apply rounded-md px-2.25 py-1.25 bg-soft font-sans text-caption font-semibold leading-ui text-body;
 }
 @variant max-desktop {
   .club-managed {
-    font-size: 13px;
+    @apply text-caption;
   }
   .track-tools:has(.club-managed) {
-    column-gap: 8px;
+    @apply gap-x-2;
   }
 }
 .followers-overlay {
-  position: fixed;
-  inset: 0;
+  @apply fixed inset-0;
   background: var(--bg-list-overlay);
-  z-index: 40;
+  @apply z-40;
 }
 .followers-panel {
-  position: fixed;
+  @apply fixed;
   inset: min(88px, 8dvh) auto auto 50%;
   transform: translateX(-50%);
   width: min(540px, 96vw);
   max-height: min(760px, 90dvh);
-  z-index: 41;
-  display: flex;
-  flex-direction: column;
-  background: var(--bg-card);
-  border-radius: 16px;
+  @apply z-41 flex flex-col bg-card rounded-2xl;
   box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
-  font: 400 14px var(--sans);
-  overflow: hidden;
+  @apply font-sans text-[14px] font-normal leading-ui overflow-hidden;
 }
 .followers-panel header {
-  justify-content: space-between;
-  padding: 14px 20px;
-  border-bottom: 1px solid var(--border-soft);
+  @apply justify-between px-5 py-3.5 border-b border-solid border-b-line-soft;
 }
 .followers-panel header h2 {
-  font-size: 18px;
-  font-weight: 700;
+  @apply text-[18px] font-bold;
 }
 .followers-panel header p {
-  color: var(--text-secondary);
-  font-size: 13px;
+  @apply text-secondary text-caption;
 }
 .followers-panel > p {
-  padding: 14px 20px;
-  font-size: 13px;
-  color: var(--text-secondary);
+  @apply px-5 py-3.5 text-caption text-secondary;
 }
 .followers-panel > p svg {
-  display: inline;
-  margin-right: 7px;
+  @apply inline mr-1.75;
 }
 .followers-panel label {
-  margin: 0 20px;
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  padding: 0 12px;
-  min-height: 40px;
-  gap: 10px;
-  color: var(--text-muted);
+  @apply mx-5 my-0 border border-solid border-line-strong rounded-[10px] px-3 py-0 min-h-10 gap-2.5 text-muted;
 }
 .followers-panel input {
-  flex: 1;
-  min-width: 0;
-  color: var(--text);
-  font-size: 15px;
+  @apply flex-1 min-w-0 text-content text-label;
 }
 .follower-filters {
-  gap: 6px;
-  margin: 12px 0 8px;
-  padding: 0 20px;
-  overflow-x: auto;
-  flex: none;
+  @apply gap-1.5 mx-0 mt-3 mb-2 px-5 py-0 overflow-x-auto flex-none;
 }
 .follower-filters button {
-  flex: none;
-  padding: 7px 12px;
-  border: 1px solid var(--border-strong);
-  font: 500 13px var(--sans);
-  border-radius: 24px;
+  @apply flex-none px-3 py-1.75 border border-solid border-line-strong font-sans text-caption font-medium leading-ui rounded-[24px];
 }
 .follower-filters button[aria-pressed="true"] {
-  background: var(--bg-page);
-  border-color: var(--ink);
+  @apply bg-page border-ink;
 }
 .follower-filters span {
-  color: var(--text-muted);
-  margin-left: 3px;
+  @apply text-muted ml-0.75;
 }
 .follower-list {
-  overflow: auto;
-  padding: 0 20px;
+  @apply overflow-auto px-5 py-0;
 }
 .follower-list a {
-  gap: 12px;
-  min-height: 64px;
-  font-size: 15px;
+  @apply gap-3 min-h-16 text-label;
 }
 .follower-list .avatar-post {
-  width: 44px;
-  height: 44px;
-  font-size: 14px;
+  @apply size-11 text-[14px];
 }
 .follower-list strong {
-  font-weight: 600;
+  @apply font-semibold;
 }
 .follower-list a:hover strong {
-  text-decoration: underline;
+  @apply underline;
 }
 .follower-list small {
-  display: block;
-  font-size: 13px;
-  margin-top: 2px;
+  @apply block text-caption mt-0.5;
 }
 .follower-list small,
 .follower-list span:not(.avatar-post),
 .followers-panel footer {
-  color: var(--text-secondary);
+  @apply text-secondary;
 }
 .followers-panel footer {
-  padding: 12px 20px;
-  border-top: 1px solid var(--border-soft);
-  gap: 14px;
-  font-size: 12px;
-  color: var(--text-muted);
+  @apply px-5 py-3 border-t border-solid border-t-line-soft gap-3.5 text-[12px] text-muted;
 }
 .followers-panel footer button {
-  border: 1px solid var(--border-strong);
-  border-radius: 10px;
-  font-weight: 600;
-  padding: 10px 14px;
-  flex: none;
+  @apply border border-solid border-line-strong rounded-[10px] font-semibold px-3.5 py-2.5 flex-none;
 }
 @variant max-desktop {
   body:has(.track-page) .mobile-header,
@@ -254,89 +178,73 @@
   .follower-list div span,
   .followers-panel footer span,
   .followers-panel footer:not(:has(button)) {
-    display: none;
+    @apply hidden;
   }
   .app-shell > main:has(.track-page) {
-    padding-top: 0;
+    @apply pt-0;
   }
   .track-mobile-head > a:first-child {
-    justify-content: center;
-    width: 44px;
+    @apply justify-center w-11;
   }
   .track-mobile-head :is(button, a) {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
+    @apply flex items-center min-h-11;
   }
   .track-header,
   .roadmap-panel {
-    padding: 14px 16px 0;
-    border-radius: 16px;
+    @apply px-4 pt-3.5 pb-0 rounded-2xl;
   }
   .track-tools a,
   .track-followers {
-    min-height: 44px;
+    @apply min-h-11;
   }
   .track-header nav a {
-    flex: 1;
+    @apply flex-1;
   }
   .followers-panel {
-    inset: 0;
+    @apply inset-0;
     transform: none;
-    width: 100%;
-    height: 100dvh;
+    @apply w-full h-dvh;
     max-height: none;
-    border-radius: 0;
+    @apply rounded-none;
   }
   .followers-panel nav {
-    position: static;
-    flex-shrink: 0;
-    margin-top: auto;
+    @apply static shrink-0 mt-auto;
   }
   .followers-panel > p {
-    font-size: 12px;
-    padding: 12px 16px 10px;
+    @apply text-[12px] px-4 pt-3 pb-2.5;
   }
   .followers-panel header p,
   .follower-list small {
-    font-size: 12px;
+    @apply text-[12px];
   }
   .followers-panel header {
-    justify-content: flex-start;
-    gap: 14px;
-    padding: 0 16px;
-    min-height: 65px;
-    background: var(--bg-subtle);
+    @apply justify-start gap-3.5 px-4 py-0 min-h-16.25 bg-subtle;
   }
   .followers-panel header button {
     order: -1;
   }
   .followers-panel header button svg:last-child {
-    display: block;
+    @apply block;
   }
   .followers-panel header h2 {
-    font-size: 16px;
+    @apply text-[16px];
   }
   .followers-panel label {
-    margin: 0 16px;
-    min-height: 44px;
-    background: var(--bg-page);
+    @apply mx-4 my-0 min-h-11 bg-page;
   }
   .followers-panel input {
-    font-size: 16px;
+    @apply text-[16px];
   }
   .follower-filters {
-    padding: 0 16px;
-    margin: 10px 0;
+    @apply px-4 py-0 mx-0 my-2.5;
   }
   .follower-filters button {
-    padding: 9px 12px;
+    @apply px-3 py-2.25;
   }
   .follower-list {
-    padding: 0 16px;
+    @apply px-4 py-0;
   }
   .follower-list a {
-    gap: 10px;
-    min-height: 60px;
+    @apply gap-2.5 min-h-15;
   }
 }

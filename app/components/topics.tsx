@@ -52,15 +52,19 @@ export function Topics({
       {chosen.map((t) => (
         <input type="hidden" name="topics" key={t} value={t} />
       ))}
-      <legend>
+      <legend className="mb-2">
         Topics <span>(up to 3)</span>
       </legend>
-      <div>
+      <div className="flex min-h-12 flex-wrap items-center gap-1.5 rounded-xl border border-line-strong px-2 py-1.5">
         {selected.map((topic) => (
-          <span key={topic}>
+          <span
+            key={topic}
+            className="inline-flex max-w-full items-center gap-0.5 rounded-lg bg-soft pr-0.5 pl-2.5 text-sm leading-ui font-semibold wrap-anywhere text-body"
+          >
             {topic}
             <Button
               variant="ghost"
+              className="w-9 min-h-9 shrink-0 p-0 desktop:w-8 desktop:min-h-8"
               type="button"
               aria-label={"Remove " + topic}
               onClick={() => setSelected(selected.filter((t) => t !== topic))}
@@ -72,6 +76,7 @@ export function Topics({
         {selected.length < 3 && (
           <Input
             id="topics"
+            className="min-h-8.5 min-w-0 grow shrink basis-40 rounded-none border-0 bg-transparent px-1.5 py-0 text-label leading-ui"
 
             maxLength={40}
             value={query}
@@ -105,7 +110,9 @@ export function Topics({
             ))}
         </datalist>
       </div>
-      <p id="topic-help">{help ?? renderTopicHint()}</p>
+      <p id="topic-help" className="mt-2">
+        {help ?? renderTopicHint()}
+      </p>
     </fieldset>
   );
 }

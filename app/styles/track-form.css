@@ -1,127 +1,65 @@
 .app-shell:has(.track-editor) > aside {
-  display: none;
+  @apply hidden;
 }
 .track-editor > form > fieldset {
-  display: flex;
-  flex-direction: column;
-  line-height: normal;
+  @apply flex flex-col leading-ui;
 }
 .track-fields > div {
-  gap: 8px;
+  @apply gap-2;
 }
 .track-fields :is(label, legend) {
-  font: 600 15px var(--sans);
+  @apply font-sans text-label font-semibold leading-ui;
 }
 .track-fields :is(label, legend) span {
   font-size: inherit;
-  font-weight: 400;
-  color: var(--text-muted);
+  @apply font-normal text-muted;
 }
 .track-fields p {
-  font: 13px/1.45 var(--sans);
-  color: var(--text-muted);
+  @apply font-sans text-caption font-normal leading-copy text-muted;
 }
 .track-fields #title,
 .track-slug,
-.track-fields textarea,
-.track-topics > div {
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  padding: 0 14px;
+.track-fields textarea {
+  @apply border border-solid border-line-strong rounded-xl px-3.5 py-0;
 }
 .track-fields #title,
 .track-fields textarea {
   background: field;
 }
-.track-slug input,
-.track-topics input {
-  border: none;
-  border-radius: 0;
-  min-width: 0;
-  padding: 0;
-  background: transparent;
+.track-slug input {
+  @apply border-0 rounded-none min-w-0 p-0 bg-transparent;
 }
 .track-slug:has(input[readonly]) {
-  background: var(--bg-subtle);
-  border-color: var(--border);
+  @apply bg-subtle border-line;
 }
 .track-slug input {
   font: inherit;
-  flex: 1;
+  @apply flex-1;
 }
 .track-available {
-  color: var(--success-text);
+  @apply text-success;
 }
 .track-available svg {
-  display: inline;
-  margin-right: 4px;
+  @apply inline mr-1;
 }
 .track-fields textarea {
-  min-height: 98px;
-  padding: 12px 14px;
-  font: 16px/1.5 var(--sans);
-}
-.track-topics legend {
-  margin-bottom: 8px;
-}
-.track-topics > div {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  min-height: 48px;
-  padding: 6px 8px;
-}
-.track-topics > div > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  max-width: 100%;
-  padding: 0 2px 0 10px;
-  background: var(--bg-soft);
-  border-radius: 8px;
-  color: var(--text-body);
-  font: 600 14px var(--sans);
-  overflow-wrap: anywhere;
-}
-.track-topics button {
-  padding: 0;
-  width: 32px;
-  min-height: 32px;
-  flex-shrink: 0;
-}
-.track-topics input {
-  flex: 1 1 160px;
-  min-height: 34px;
-  padding: 0 6px;
-  font: 15px var(--sans);
-}
-.track-topics p {
-  margin-top: 8px;
+  @apply min-h-24.5 px-3.5 py-3 font-sans text-[16px] font-normal leading-normal;
 }
 .track-fields .track-state-help {
-  display: flex;
-  gap: 8px;
-  color: var(--text-secondary);
+  @apply flex gap-2 text-secondary;
 }
 .track-state-help::before {
-  content: "";
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--success-text);
-  flex: none;
-  margin-top: 5px;
+  @apply content-[''] size-2 rounded-full bg-success flex-none mt-1.25;
 }
 @variant full {
   .app-shell > main:has(.track-editor) {
     grid-column: 2/-1;
-    display: grid;
+    @apply grid;
     grid-template-columns: subgrid;
-    align-items: start;
+    @apply items-start;
   }
   .track-editor aside .track-status {
-    color: var(--text-secondary);
+    @apply text-secondary;
   }
   .track-editor aside .track-status::before {
     box-shadow: none;
@@ -130,22 +68,18 @@
 @variant max-desktop {
   body:has(.track-editor)
     :is(.mobile-header, nav[aria-label="Mobile navigation"]) {
-    display: none;
+    @apply hidden;
   }
   body:has(.track-editor) .app-shell {
-    padding: 0 16px;
+    @apply px-4 py-0;
   }
   .app-shell > main:has(.track-editor) {
-    padding: 0 0 32px;
+    @apply px-0 pt-0 pb-8;
   }
   .track-slug {
-    padding-inline: 12px;
+    @apply px-3;
   }
   .track-fields #description-help {
-    line-height: normal;
-  }
-  .track-topics button {
-    width: 36px;
-    min-height: 36px;
+    @apply leading-ui;
   }
 }
