@@ -68,24 +68,40 @@ export default function Saved() {
       )}
       <div className="profile-library saved-list">
         {items?.map((post) => (
-          <article key={post.id}>
+          <article
+            className="max-desktop:flex max-desktop:flex-col max-desktop:gap-1.5 max-desktop:rounded-tile max-desktop:border max-desktop:border-line max-desktop:bg-card max-desktop:px-4 max-desktop:pt-3.5 max-desktop:pb-1"
+            key={post.id}
+          >
             <Link
+              className="max-desktop:grid max-desktop:min-w-0 max-desktop:gap-1.5"
               prefetch="intent"
               to={"/p/" + post.id}
               aria-label={
                 "Open " + (post.title || "kuki by " + post.author?.name)
               }
             >
-              <small>
-                <b>{post.author?.name} · </b>
+              <small className="block">
+                <b className="font-semibold text-content desktop:hidden">
+                  {post.author?.name} ·{" "}
+                </b>
                 {post.track?.title}
               </small>
-              {post.title && <h2>{post.title}</h2>}
-              <p>{post.excerpt}</p>
+              {post.title && (
+                <h2 className="overflow-hidden text-base leading-summary font-bold tracking-book text-ellipsis desktop:mb-0.5 desktop:truncate desktop:leading-5.5">
+                  {post.title}
+                </h2>
+              )}
+              <p className="line-clamp-3 text-label leading-normal wrap-anywhere desktop:leading-5.75">
+                {post.excerpt}
+              </p>
             </Link>
-            <footer>
+            <footer className="max-desktop:mt-auto max-desktop:justify-between">
               {post.author && (
-                <Link prefetch="intent" to={"/@" + post.author.handle}>
+                <Link
+                  className="relative mr-auto hidden items-center gap-2 truncate text-sm leading-ui font-semibold text-content desktop:flex"
+                  prefetch="intent"
+                  to={"/@" + post.author.handle}
+                >
                   <Avatar person={post.author} size="small" tint />
                   {post.author.name}
                 </Link>
