@@ -44,9 +44,9 @@ export function ReactionPicker({
         params,
         body: { kind, reason: kind === "slop" ? reason?.trim() || "" : "" },
       }),
-    onSuccess: async ({ data }, kind) => {
+    onSuccess: async (_, kind) => {
       const properties = {
-        ...authorProperties(author, data),
+        ...authorProperties(author),
         kuki_id: id,
         kind,
         reactor_trust_bucket: me?.standing?.trust,

@@ -13,6 +13,7 @@ const person = {
 };
 
 const author = {
+  id: "user-tom",
   handle: "tom",
   name: "Tomás Ruiz",
   color: "teal",
@@ -242,7 +243,7 @@ async function handleRequest(req, res) {
         path === "/api/v1/feed"
           ? [
               {
-                owner: { name: "Orkan" },
+                owner: { id: "user-orkan", name: "Orkan" },
                 track: { id: "cuda", title: "Profiling CUDA kernels" },
               },
             ]
@@ -367,7 +368,12 @@ async function handleRequest(req, res) {
             counts: { sweet: 1, insight: 1, slop: 1 },
             people: [
               { ...author, kind: "sweet" },
-              { name: "Mina Park", handle: "mina", kind: "insight" },
+              {
+                id: "user-mina",
+                name: "Mina Park",
+                handle: "mina",
+                kind: "insight",
+              },
             ],
           }
         : undefined,

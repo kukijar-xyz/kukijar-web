@@ -1,5 +1,4 @@
 import { capture } from "../analytics";
-import { personId } from "../api/event-context";
 import { metadata } from "../meta";
 import {
   useLoaderData,
@@ -61,7 +60,7 @@ export default function Invite() {
               refresh={false}
               pending="Accepting…"
               onSuccess={() => {
-                const inviter_id = personId(invite.inviter);
+                const inviter_id = invite.inviter?.id;
                 capture("invite_accepted", {
                   distinct_id: me?.id,
                   inviter_id,

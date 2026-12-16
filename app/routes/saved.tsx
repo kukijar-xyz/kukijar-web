@@ -65,10 +65,10 @@ export default function Saved() {
               })
             }
             pending="Restoring…"
-            onSuccess={({ data }) => {
+            onSuccess={() => {
               capture("kuki_saved", {
                 kuki_id: removed.id,
-                ...authorProperties(removed.author, data),
+                ...authorProperties(removed.author),
               });
               setRemoved(undefined);
             }}

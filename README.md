@@ -32,7 +32,7 @@ Production loads PostHog only when a project token is configured. The token reac
 
 React components call [capture](app/analytics.ts) through the browser PostHog SDK. Page events run on mount so link prefetching does not count as a visit. Mutations record success after confirmation. Publishing also records posting limits on a 429 response. Browser blockers can prevent delivery.
 
-Product events use the signed-in user ID or the browser’s anonymous ID for guests. Club approvals and removals use the affected reader’s ID. Author, inviter and club IDs are included when supplied. Handles and club slugs have separate properties. The public Person and Read schemas do not guarantee IDs.
+Product events use the signed-in user ID or the browser’s anonymous ID for guests. Club approvals and removals use the affected reader’s ID. Author and inviter IDs come from `Person.id`, and club IDs come from `Read.id` in the [REST API contract](https://github.com/kukijar-xyz/kukijar-api/blob/main/api/openapi.yaml). Handles and club slugs have separate properties.
 
 ## HTTP requests
 

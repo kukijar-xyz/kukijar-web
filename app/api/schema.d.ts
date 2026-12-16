@@ -4,6 +4,387 @@
  */
 
 export interface paths {
+    "/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness and optional database readiness */
+        get: {
+            parameters: {
+                query?: {
+                    db?: "1";
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Healthy */
+                200: {
+                    headers: {
+                        /** @description Deployed commit */
+                        "X-App-Version"?: string;
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": "ok";
+                    };
+                };
+                /** @description Database absent or unavailable */
+                503: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Start browser OAuth with a client-generated S256 challenge
+         * @description Navigate here; do not fetch. Exactly one challenge is required. Return URLs are configured, never supplied by the caller.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Next.js S256 challenge; returns to FRONTEND_URL/auth/callback */
+                    code_challenge?: string;
+                    /** @description Mobile S256 challenge; returns to MOBILE_REDIRECT_URL */
+                    app_challenge?: string;
+                };
+                header?: never;
+                path: {
+                    provider: "github" | "google";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Provider redirect with short-lived HttpOnly SameSite=Lax flow cookies */
+                303: {
+                    headers: {
+                        Location?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                404: components["responses"]["Error"];
+                422: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/auth/{provider}/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * OAuth provider callback
+         * @description Requires the flow cookies and matching state. Clears the cookies and redirects with a two-minute PKCE-bound code or an error. No API session cookie is issued.
+         */
+        get: {
+            parameters: {
+                query: {
+                    state: string;
+                    code?: string;
+                    error?: string;
+                };
+                header?: never;
+                path: {
+                    provider: "github" | "google";
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Frontend or mobile callback */
+                303: {
+                    headers: {
+                        Location?: string;
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                400: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/media/{path}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Stream an image from the private bucket
+         * @description Path can contain slashes. Unpublished pictures require their owner's Bearer token; cookies are ignored. Published images and avatars are public. Draft responses are private/no-cache; public images cache for one year. Range and conditional requests are supported.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    path: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Image bytes */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/*": string;
+                    };
+                };
+                /** @description Partial image bytes */
+                206: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Not modified */
+                304: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+                /** @description Unsatisfiable byte range */
+                416: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                502: components["responses"]["Error"];
+                503: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/og/p/{file}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Render a kuki share card */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Versioned URL caches for one year; otherwise one hour */
+                    v?: string;
+                };
+                header?: never;
+                path: {
+                    /** @description Post ID followed by .png */
+                    file: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Share card */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "image/png": string;
+                    };
+                };
+                404: components["responses"]["Error"];
+                500: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/sitemap.xml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Public frontend URLs for search crawlers */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Sitemap with FRONTEND_URL links */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/xml": string;
+                    };
+                };
+                500: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/users/{handle}/tracks/{slug}/rss.xml": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Track RSS with sanitized kuki content */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    handle: string;
+                    slug: string;
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description RSS 2.0 */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/rss+xml": string;
+                    };
+                };
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/internal/cron/daily": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Run probation, notification, draft, image, trust and chapter jobs */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Jobs completed */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Missing or wrong cron secret */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+                /** @description Job failed; safe to retry */
+                500: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": string;
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/token": {
         parameters: {
             query?: never;
@@ -24,9 +405,9 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @description From the MOBILE_REDIRECT_URL redirect. Valid for two minutes. */
+                        /** @description From the frontend or mobile callback redirect. Valid for two minutes. */
                         code: string;
-                        /** @description The PKCE verifier behind the app_challenge sent at the start. */
+                        /** @description The PKCE verifier behind the code_challenge or app_challenge sent at the start. */
                         code_verifier: string;
                     };
                 };
@@ -3107,7 +3488,7 @@ export interface components {
         Error: {
             error: {
                 /** @enum {string} */
-                code: "unauthorized" | "onboarding_required" | "forbidden" | "not_found" | "conflict" | "gone" | "invalid" | "rate_limited" | "too_large" | "server_error" | "unavailable";
+                code: "unauthorized" | "onboarding_required" | "forbidden" | "not_found" | "conflict" | "gone" | "invalid" | "rate_limited" | "too_large" | "server_error" | "unavailable" | "method_not_allowed" | "storage_error";
                 /** @description For forbidden, it says why when the server knows, e.g. "This read is full." */
                 message: string;
                 field?: string;
@@ -3125,6 +3506,11 @@ export interface components {
             suggested_name?: string;
         };
         Person: {
+            /**
+             * Format: uuid
+             * @description Stable user ID across handle changes.
+             */
+            id: string;
             handle?: string;
             name?: string;
             /** @description Avatar color for initials when there's no photo. */
@@ -3133,8 +3519,6 @@ export interface components {
             photo_url?: string | null;
         };
         Me: components["schemas"]["Person"] & {
-            /** @description Never changes */
-            id?: string;
             /** @enum {string} */
             theme?: "light" | "dark" | "system";
             bio?: string;
@@ -3499,6 +3883,8 @@ export interface components {
             }[];
         };
         Read: {
+            /** @description Stable book club ULID. Use the slug in read URLs. */
+            id: string;
             slug?: string;
             /** @description The book. */
             title?: string;

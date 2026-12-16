@@ -32,6 +32,26 @@ function demo() {
 }
 
 describe("local demo state", () => {
+  it("keeps the same club ID across list and detail and includes person IDs", async () => {
+    const { call } = demo();
+    const list = await call("GET", "/api/v1/reads");
+    const detail = await call("GET", "/api/v1/reads/thinking-in-systems");
+    expect(detail.body?.id).toEqual(expect.any(String));
+    expect(list.body?.underway).toContainEqual(
+      expect.objectContaining({
+        id: detail.body?.id,
+        slug: "thinking-in-systems",
+      }),
+    );
+    const post = await call("GET", "/api/v1/posts/inference");
+    expect(post.body?.author).toMatchObject({
+      id: "user-orkan",
+      handle: "orkan",
+    });
+    const invite = await call("GET", "/api/v1/invites/sample");
+    expect(invite.body?.inviter).toMatchObject({ id: "ada" });
+  });
+
   it("returns the Undo context, hides deleted posts and rejects deleting another author's post", async () => {
     const { call } = demo();
     expect((await call("DELETE", "/api/v1/posts/inference")).status).toBe(404);

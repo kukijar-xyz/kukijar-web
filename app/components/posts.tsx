@@ -239,11 +239,11 @@ export function ReactBar({
 
       return client.DELETE("/api/v1/posts/{id}/save", { params });
     },
-    onSuccess: async ({ data }, save) => {
+    onSuccess: async (_, save) => {
       if (save) {
         capture("kuki_saved", {
           kuki_id: post.id,
-          ...authorProperties(post.author, data),
+          ...authorProperties(post.author),
         });
       }
       await revalidator.revalidate();

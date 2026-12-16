@@ -57,6 +57,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     draft.id = id;
   }
   const orkan = {
+    id: "user-orkan",
     handle: "orkan",
     name: "Orkan",
     color: "violet",
@@ -95,7 +96,12 @@ export function createDemo({ person, author, track, post, drafts }) {
     id: "records",
     slug: "ottoman-records",
     title: "Reading Ottoman court records",
-    owner: { handle: "amira", name: "Amira Haddad", color: "orange" },
+    owner: {
+      id: "user-amira",
+      handle: "amira",
+      name: "Amira Haddad",
+      color: "orange",
+    },
     status: "active",
   };
   const topicName = "Inference engineering";
@@ -105,6 +111,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       slug: "quantizing",
       title: "Quantizing models on a budget",
       owner: {
+        id: "user-mei",
         handle: "mei",
         name: "Mei Wong",
         color: "teal",
@@ -131,7 +138,12 @@ export function createDemo({ person, author, track, post, drafts }) {
       id: "triton",
       slug: "triton",
       title: "Writing Triton kernels",
-      owner: { handle: "sam", name: "Sam Adeyemi", color: "orange" },
+      owner: {
+        id: "user-sam",
+        handle: "sam",
+        name: "Sam Adeyemi",
+        color: "orange",
+      },
       topics: ["GPU programming"],
       status: "active",
       posts: 9,
@@ -146,7 +158,12 @@ export function createDemo({ person, author, track, post, drafts }) {
       id: "speculative",
       slug: "speculative",
       title: "Speculative decoding from scratch",
-      owner: { handle: "ana", name: "Ana Kovač", color: "blue" },
+      owner: {
+        id: "user-ana",
+        handle: "ana",
+        name: "Ana Kovač",
+        color: "blue",
+      },
       topics: [topicName],
       status: "paused",
       posts: 5,
@@ -408,6 +425,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     };
     tracks.push(clubTrack);
     const book = {
+      id: ulid(),
       ...details,
       host: person,
       track: clubTrack,
@@ -472,14 +490,14 @@ export function createDemo({ person, author, track, post, drafts }) {
   read.requests = [
     {
       ...author,
-      user_id: "tom",
+      user_id: author.id,
       at: "2026-12-14",
       answer: "I want to understand feedback loops in our team.",
       track_name: "Systems at work",
     },
     {
       ...orkan,
-      user_id: "orkan",
+      user_id: orkan.id,
       at: "2026-12-15",
       again: true,
       answer: "I’ve caught up on the first three chapters.",
@@ -487,6 +505,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     },
   ];
   const publicBook = {
+    id: ulid(),
     slug: "designing-data-intensive-applications",
     title: "Designing Data-Intensive Applications",
     authors: "2nd edition · Martin Kleppmann and Chris Riccomini",
@@ -520,6 +539,7 @@ export function createDemo({ person, author, track, post, drafts }) {
   );
   reads.push(publicBook);
   const upcoming = {
+    id: ulid(),
     slug: "crafting-interpreters",
     title: "Crafting Interpreters",
     authors: "Robert Nystrom",
@@ -563,6 +583,7 @@ export function createDemo({ person, author, track, post, drafts }) {
     }
 
     return {
+      id: book.id,
       slug: book.slug,
       title: book.title,
       authors: book.authors,
@@ -581,6 +602,7 @@ export function createDemo({ person, author, track, post, drafts }) {
   }
 
   const memberBook = {
+    id: ulid(),
     slug: "the-art-of-doing-science",
     title: "The Art of Doing Science and Engineering",
     authors: "Richard Hamming",
@@ -1626,6 +1648,7 @@ export function createDemo({ person, author, track, post, drafts }) {
           if (decision === "approve") {
             const { name, handle, color, user_id, track_name } = request;
             book.people.push({
+              id: user_id,
               name,
               handle,
               color,

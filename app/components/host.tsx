@@ -1,5 +1,4 @@
 import { capture } from "../analytics";
-import { clubId } from "../api/event-context";
 import {
   Check,
   ChevronLeft,
@@ -166,7 +165,7 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
               pending="Ending…"
               onSuccess={() =>
                 capture("read_ended", {
-                  club_id: clubId(read),
+                  club_id: read.id,
                   club_slug: read.slug,
                   early: true,
                 })
@@ -274,7 +273,7 @@ function Requests({ read }: { read: Read }) {
                 onSuccess={() =>
                   capture("read_joined", {
                     distinct_id: q.user_id,
-                    club_id: clubId(read),
+                    club_id: read.id,
                     club_slug: read.slug,
                   })
                 }
@@ -393,7 +392,7 @@ function Members({ read }: { read: Read }) {
                   onSuccess={() =>
                     capture("read_left", {
                       distinct_id: p.user_id,
-                      club_id: clubId(read),
+                      club_id: read.id,
                       club_slug: read.slug,
                       removed: true,
                     })

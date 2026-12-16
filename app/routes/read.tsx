@@ -1,5 +1,4 @@
 import { capture } from "../analytics";
-import { clubId } from "../api/event-context";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useState } from "react";
@@ -172,7 +171,7 @@ export default function Read() {
                 success=""
                 onSuccess={() => {
                   capture("read_join_requested", {
-                    club_id: clubId(r),
+                    club_id: r.id,
                     club_slug: r.slug,
                   });
                   setJoin(false);
@@ -277,7 +276,7 @@ export default function Read() {
           pending="Leaving…"
           onSuccess={() =>
             capture("read_left", {
-              club_id: clubId(r),
+              club_id: r.id,
               club_slug: r.slug,
               removed: false,
             })

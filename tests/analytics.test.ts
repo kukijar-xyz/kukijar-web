@@ -1,5 +1,5 @@
 import { posthogConfig } from "../app/analytics.server";
-import { authorProperties, clubId } from "../app/api/event-context";
+import { authorProperties } from "../app/api/event-context";
 import { expect, it, vi } from "vitest";
 import posthog from "posthog-js";
 import { startAnalytics } from "../app/analytics.client";
@@ -83,20 +83,13 @@ it("disables analytics in development, the demo, and production without a projec
   }
 });
 
-it("uses confirmed IDs without sending private data or substituting handles and slugs", () => {
-  const author = { handle: "ada", name: "Private name", user_id: "user1" };
+it("keeps the author ID when the handle changes and excludes private profile fields", () => {
+  const author = { id: "user1", handle: "ada", name: "Private name" };
   expect(authorProperties(author)).toEqual({
     author_id: "user1",
     author_handle: "ada",
   });
-  expect(
-    authorProperties(author, { author_id: "user2", reason: "Private reason" }),
-  ).toEqual({
-    author_id: "user2",
-    author_handle: "ada",
-  });
-  expect(authorProperties({ handle: "ada" }).author_id).toBeUndefined();
-  expect(clubId({ slug: "book" })).toBeUndefined();
-  const read = { slug: "book", id: "club1" };
-  expect(clubId(read)).toBe("club1");
+  expect(authorProperties({ ...author, handle: "new-handle" }).author_id).toBe(
+    author.id,
+  );
 });

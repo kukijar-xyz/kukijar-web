@@ -1,4 +1,3 @@
-import { clubId } from "../api/event-context";
 import { capture } from "../analytics";
 import { metadata } from "../meta";
 import { ErrorToast } from "../components/ui/error-toast";
@@ -342,7 +341,7 @@ export default function NewRead() {
       }}
       onSuccess={({ data }) => {
         capture("read_started", {
-          club_id: clubId(data),
+          club_id: data?.id,
           club_slug: data?.slug,
           chapters: data?.chapters,
           pace_days: data?.pace_days,
