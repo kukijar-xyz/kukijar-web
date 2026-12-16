@@ -9,7 +9,7 @@
   gap: 12px;
 }
 .invite-page header a {
-  gap: 4px;
+  gap: 2px;
   color: var(--text-secondary);
   font-size: 14px;
 }
@@ -60,7 +60,6 @@
   background: var(--bg-card);
 }
 .invite-page textarea {
-  background: field;
   height: 94px;
 }
 .invite-page small {
@@ -80,11 +79,12 @@
   margin: 20px 0 10px;
 }
 .invite-page article {
-  padding: 12px 20px;
+  padding: 14px 20px;
+  border-top: 1px solid transparent;
   font-size: 14px;
 }
 .invite-page article + article {
-  border-top: 1px solid var(--border-soft);
+  border-top-color: var(--border-soft);
 }
 .invite-page article > div > div {
   flex: 1;
@@ -94,7 +94,7 @@
   font: 600 15px var(--sans);
 }
 .invite-page article small {
-  margin-top: 3px;
+  margin-top: 2px;
 }
 .invite-page article > div > a,
 .invite-page article button {
@@ -123,14 +123,23 @@
 .invite-state {
   color: var(--text-body);
   text-transform: capitalize;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 3px 9px;
+  border-radius: 7px;
   background: var(--bg-soft);
   font: 600 12px var(--sans);
 }
 .invite-state[data-state="used"] {
   color: var(--success-text);
   background: var(--success-bg);
+}
+.invite-state[data-state="expired"] {
+  background: var(--bg-card);
+  color: var(--text-muted);
+}
+@variant desktop {
+  .invite-page article > div {
+    gap: 14px;
+  }
 }
 .invite-page aside {
   margin: 32px 0 16px;
@@ -266,7 +275,7 @@
   .invite-page header {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 18px;
     background: var(--bg-subtle);
     margin: 0 -12px;
     min-height: 65px;
@@ -307,8 +316,22 @@
   .invite-page aside h2 {
     font-size: 12px;
   }
+  .invite-page > h2 {
+    margin: 22px 4px 14px;
+  }
   .invite-page article {
     padding: 12px 14px;
+  }
+  .invite-avatar,
+  .invite-page .avatar-post {
+    width: 34px;
+    height: 34px;
+  }
+  .invite-state {
+    padding-inline: 8px;
+  }
+  .invite-state[data-state="expired"] {
+    border: 1px solid var(--border);
   }
   .invite-page article [aria-haspopup] {
     display: flex;

@@ -64,18 +64,18 @@
   gap: 14px;
 }
 .rules header {
+  display: grid;
+  gap: 10px;
   text-align: center;
 }
 .rules header > span {
-  font: 34px/1.2 var(--sans);
-}
-.rules h1 {
-  margin-top: 6px;
+  font: 40px/1 var(--sans);
 }
 .rules header p {
   font-size: 18px;
   color: var(--text-body);
-  margin-top: 10px;
+  margin-top: 0;
+  line-height: 1.5;
 }
 .rules aside {
   color: var(--on-ink-muted);
@@ -91,7 +91,7 @@
   gap: 12px;
 }
 .rules aside span {
-  font: 22px/1.2 var(--sans);
+  font: 26px/1 var(--sans);
 }
 .rules section {
   padding: 18px 22px;

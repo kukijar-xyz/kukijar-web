@@ -59,7 +59,7 @@ export default function Invites() {
           </label>
           <label>
             A note for them <span>(optional)</span>
-            <textarea name="note" maxLength={280} />
+            <textarea className="resize-none" name="note" maxLength={280} />
             <small>Shown on their invitation page. Up to 280 characters.</small>
           </label>
           <div>
@@ -210,7 +210,11 @@ function InviteRow({
             </button>
             <Menu
               trigger={
-                <button type="button" aria-label="Invite options">
+                <button
+                  type="button"
+                  className="size-11 items-center justify-center rounded-full text-secondary"
+                  aria-label="Invite options"
+                >
                   <Ellipsis size={18} />
                 </button>
               }
