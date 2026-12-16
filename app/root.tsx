@@ -78,7 +78,7 @@ export default function App() {
           <Toast.Provider duration={6000} label="Error">
             <Outlet />
             <Toast.Viewport
-              className="error-viewport"
+              className="error-viewport pointer-events-none fixed bottom-[calc(88px+env(safe-area-inset-bottom))] left-1/2 z-1000 grid w-[calc(100%-24px)] -translate-x-1/2 gap-2.5 desktop:bottom-[calc(24px+env(safe-area-inset-bottom))] desktop:max-w-100"
               label="Errors ({hotkey})"
             />
           </Toast.Provider>

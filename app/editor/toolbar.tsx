@@ -19,6 +19,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { cn } from "../components/ui/cn";
 import { Button } from "../components/ui";
 
 function linkAddress(value: string) {
@@ -162,13 +163,18 @@ export function EditorToolbar({
     setError("");
   };
 
+  const toolClass = cn(
+    "editor-tool size-11 flex-none rounded-lg bg-transparent p-0 text-body aria-pressed:bg-line hover:bg-line-soft desktop:size-9",
+    children && "max-[381px]:w-auto max-[381px]:min-w-0 max-[381px]:flex-1",
+  );
+
   function renderTools() {
     if (linking) {
       return (
         <>
           <input
             ref={input}
-            className="editor-link-address"
+            className="editor-link-address h-11 min-w-0 max-w-70 flex-1 rounded-lg border border-line-strong bg-card px-2.5 text-base leading-ui font-normal text-content desktop:h-9 desktop:text-sm desktop:leading-ui"
             aria-label="Link address"
             placeholder="Paste a link"
             value={address}
@@ -192,7 +198,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-link-apply"
+            className="h-11 flex-none rounded-lg bg-transparent px-2.5 leading-ui text-content hover:bg-transparent desktop:h-9"
             onClick={apply}
           >
             {editing ? "Save link" : "Add link"}
@@ -201,7 +207,7 @@ export function EditorToolbar({
             <Button
               type="button"
               variant="ghost"
-              className="editor-tool"
+              className={toolClass}
               aria-label="Remove link"
               title="Remove link"
               onClick={() => {
@@ -221,7 +227,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="Cancel link"
             title="Cancel link"
             onClick={cancel}
@@ -238,7 +244,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="Bold"
             title="Bold"
             aria-pressed={active.bold}
@@ -251,7 +257,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="Italic"
             title="Italic"
             aria-pressed={active.italic}
@@ -264,7 +270,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="Link"
             title="Link (Ctrl/⌘ K)"
             aria-pressed={active.link}
@@ -277,7 +283,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="List"
             title="List"
             aria-pressed={active.list}
@@ -290,7 +296,7 @@ export function EditorToolbar({
           <Button
             type="button"
             variant="ghost"
-            className="editor-tool"
+            className={toolClass}
             aria-label="Code in a sentence"
             title="Code in a sentence"
             aria-pressed={active.code}
@@ -304,7 +310,7 @@ export function EditorToolbar({
             <Button
               type="button"
               variant="ghost"
-              className="editor-tool"
+              className={toolClass}
               aria-label="Inline math"
               title="Inline math"
               aria-pressed={active.math}
@@ -324,7 +330,11 @@ export function EditorToolbar({
   return (
     <div className="editor-controls" ref={controls}>
       <Toolbar.Root
-        className="editor-toolbar"
+        className={cn(
+          "mt-0.5 flex items-center gap-0.5",
+          children &&
+            "max-desktop:mt-0 max-desktop:h-14 max-desktop:gap-1.5 max-[381px]:gap-px",
+        )}
         aria-label="Add and format"
         onKeyDown={(event) => {
           if (linking && event.key === "Escape") {
@@ -337,7 +347,7 @@ export function EditorToolbar({
         {children && (
           <>
             {children}
-            <Toolbar.Separator className="editor-toolbar-divider" />
+            <Toolbar.Separator className="mx-1.5 h-5.5 w-px flex-none bg-line desktop:mx-2" />
           </>
         )}
         {renderTools()}

@@ -187,7 +187,7 @@ export function ChunkEditor({
             trigger={
               <Button
                 type="button"
-                className="editor-add"
+                className="size-11 flex-none rounded-full bg-transparent p-0 text-ink hover:bg-transparent data-[state=open]:bg-soft desktop:size-9"
                 disabled={picture.isPending}
                 aria-label="Add a quote, picture, formula, code or diagram"
               >

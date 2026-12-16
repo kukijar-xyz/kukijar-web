@@ -20,7 +20,6 @@
 @import "./roadmap.css";
 @import "./settings.css";
 @import "./editor.css";
-@import "./toast.css";
 
 :is(.reader-about, .profile-tracks article, .explore-track, .track-preview) {
   position: relative;
@@ -245,6 +244,15 @@
   --radius-button: var(--r-btn);
   --radius-input: var(--r-input);
   --radius-chip: var(--r-chip);
+  --text-caption: 13px;
+  --text-label: 15px;
+  --text-section: 19px;
+  --text-title: 28px;
+  --tracking-heading: -0.02em;
+  --tracking-eyebrow: 0.06em;
+  --leading-ui: normal;
+  --leading-copy: 1.45;
+  --leading-help: 1.4;
   --container-center: 600px;
   --container-shell: 1240px;
   --breakpoint-*: initial;

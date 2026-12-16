@@ -1,87 +1,3 @@
-.editor-toolbar {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  margin-top: 2px;
-}
-.editor-toolbar .editor-tool {
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
-  flex: none;
-  padding: 0;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text-body);
-}
-.editor-toolbar .editor-tool[aria-pressed="true"] {
-  background: var(--border);
-}
-.editor-toolbar .editor-tool:hover {
-  background: var(--border-soft);
-}
-.editor-toolbar-divider {
-  width: 1px;
-  height: 22px;
-  flex: none;
-  background: var(--border);
-  margin: 0 8px;
-}
-.editor-link-address {
-  flex: 1;
-  min-width: 0;
-  max-width: 280px;
-  height: 36px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  padding: 0 10px;
-  font: 400 14px var(--sans);
-  background: var(--bg-card);
-  color: var(--text);
-}
-.editor-toolbar .editor-link-apply {
-  height: 36px;
-  min-height: 36px;
-  flex: none;
-  padding: 0 10px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--text);
-  font: 600 14px var(--sans);
-}
-.editor-toolbar .editor-add {
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
-  flex: none;
-  padding: 0;
-  border: 1px solid var(--border-strong);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--ink);
-}
-@variant max-desktop {
-  .editor-toolbar .editor-tool,
-  .editor-toolbar .editor-add {
-    width: 44px;
-    height: 44px;
-    min-height: 44px;
-  }
-  .editor-toolbar-divider {
-    margin: 0 6px;
-  }
-  .editor-link-address {
-    height: 44px;
-    font-size: 16px;
-  }
-  .editor-toolbar .editor-link-apply {
-    height: 44px;
-    min-height: 44px;
-  }
-}
-
 .editor-code {
   min-width: 0;
   border-radius: 12px;
@@ -551,11 +467,6 @@
     border-top: 1px solid var(--border);
     padding: 8px 12px max(30px, env(safe-area-inset-bottom));
   }
-  .composer .editor-toolbar {
-    margin: 0;
-    height: 56px;
-    gap: 6px;
-  }
   .composer > .writing-tips {
     margin: 0 4px;
   }
@@ -747,9 +658,6 @@
   width: 18px;
   height: 18px;
 }
-.editor-toolbar .editor-add[data-state="open"] {
-  background: var(--bg-soft);
-}
 .editor-quote {
   padding-left: 16px;
   border-left: 3px solid var(--border-strong);
@@ -863,14 +771,4 @@
   font-family: var(--mono);
   background: var(--bg-soft);
   border-radius: 4px;
-}
-@variant max-[381px] {
-  .composer .editor-toolbar {
-    gap: 1px;
-  }
-  .composer .editor-toolbar .editor-tool {
-    width: auto;
-    flex: 1;
-    min-width: 0;
-  }
 }

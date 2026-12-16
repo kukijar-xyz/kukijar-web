@@ -28,7 +28,7 @@ export function ErrorToast({
       }}
     >
       <m.li
-        className="error-toast"
+        className="error-toast pointer-events-auto flex items-start gap-3 rounded-[14px] border border-line bg-card p-4 pr-2 text-label leading-help font-semibold text-content shadow-[0_12px_32px_rgb(22_22_26/14%)] desktop:py-3.5 desktop:pr-2.5 desktop:text-sm desktop:leading-help dark:shadow-[0_12px_32px_rgb(0_0_0/56%)]"
         onFocusCapture={(event) => {
           const from = event.relatedTarget;
           if (
@@ -41,14 +41,21 @@ export function ErrorToast({
         initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
       >
-        <CircleAlert size={20} aria-hidden />
-        <div>
+        <CircleAlert
+          className="mt-px flex-none text-danger"
+          size={20}
+          aria-hidden
+        />
+        <div className="min-w-0 flex-1 wrap-anywhere">
           <Toast.Title>{title || children}</Toast.Title>
           {title && children && (
-            <Toast.Description>{children}</Toast.Description>
+            <Toast.Description className="mt-0.5 text-sm leading-copy font-normal text-body desktop:text-caption">
+              {children}
+            </Toast.Description>
           )}
         </div>
         <Toast.Close
+          className="-mt-1.5 grid size-11 flex-none place-items-center rounded-input text-muted hover:bg-soft desktop:size-9"
           aria-label="Dismiss error"
           onClick={(event) => {
             // Leave the viewport before it unmounts so Radix resumes the next toast’s timer.

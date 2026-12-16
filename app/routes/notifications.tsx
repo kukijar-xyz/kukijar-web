@@ -170,6 +170,11 @@ const preferences = [
   ],
 ] as const;
 
+const preferenceRow =
+  "flex min-h-14.25 items-center gap-3 border-t border-line-soft text-label font-medium desktop:min-h-0 desktop:items-start desktop:py-2.5 desktop:text-sm desktop:leading-ui desktop:font-semibold desktop:last-of-type:pb-0";
+const preferenceHelp =
+  "mt-0.5 hidden text-caption leading-help font-normal text-secondary desktop:block";
+
 function Preference({
   label,
   help,
@@ -184,10 +189,12 @@ function Preference({
   const id = useId();
 
   return (
-    <div className="notice-preference">
-      <div>
+    <div className={preferenceRow}>
+      <div className="flex-1">
         <label htmlFor={id}>{label}</label>
-        <small id={id + "-help"}>{help}</small>
+        <small className={preferenceHelp} id={id + "-help"}>
+          {help}
+        </small>
       </div>
       <Switch id={id} aria-describedby={id + "-help"} {...props} />
     </div>
@@ -210,8 +217,13 @@ export default function Notifications() {
   });
 
   const settings = (
-    <div className="notice-settings" aria-busy={save.isPending}>
-      <h2>Notify me about</h2>
+    <div
+      className="notice-settings flex flex-col gap-1 leading-ui desktop:overflow-hidden desktop:rounded-card desktop:border desktop:border-line desktop:bg-card desktop:p-4.5"
+      aria-busy={save.isPending}
+    >
+      <h2 className="mb-1.5 text-section font-bold desktop:mb-2 desktop:text-caption desktop:font-semibold desktop:tracking-eyebrow desktop:text-muted desktop:uppercase">
+        Notify me about
+      </h2>
       {preferences.map(([name, label, help]) => (
         <Preference
           key={name}
@@ -224,18 +236,22 @@ export default function Notifications() {
           }
         />
       ))}
-      <div className="notice-preference">
-        <div>
+      <div className={preferenceRow}>
+        <div className="flex-1">
           Invites, access and moderation
-          <small>Slop reasons, folded kukis, probation and invites.</small>
+          <small className={preferenceHelp}>
+            Slop reasons, folded kukis, probation and invites.
+          </small>
         </div>
-        <strong>Always on</strong>
+        <strong className="text-caption font-semibold text-secondary desktop:mt-0.5">
+          Always on
+        </strong>
       </div>
     </div>
   );
 
   return (
-    <div className="notifications-page">
+    <div className="notifications-page grid grid-cols-1 gap-4.5 leading-ui desktop:gap-5">
       {save.error && (
         <ErrorToast
           key={save.submittedAt}
@@ -245,9 +261,13 @@ export default function Notifications() {
         </ErrorToast>
       )}
       {!saved && <ErrorToast title="Notification settings are unavailable." />}
-      <header>
-        <h1>Notifications</h1>
-        <p>Reactions, follows and invites. Grouped, never counted.</p>
+      <header className="max-desktop:-mx-3 max-desktop:-mt-3 max-desktop:flex max-desktop:h-16.25 max-desktop:items-center max-desktop:justify-between max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:pr-2 max-desktop:pl-4">
+        <h1 className="text-xl leading-ui font-bold tracking-heading text-ink desktop:text-title desktop:text-content">
+          Notifications
+        </h1>
+        <p className="mt-1 hidden text-label text-secondary desktop:block">
+          Reactions, follows and invites. Grouped, never counted.
+        </p>
         <Dialog
           sheet
           open={open}
@@ -257,6 +277,7 @@ export default function Notifications() {
             <Button
               variant="ghost"
               size="icon"
+              className="flex desktop:hidden"
               aria-label="Notification settings"
             >
               <SlidersHorizontal size={18} />
@@ -264,11 +285,12 @@ export default function Notifications() {
           }
         >
           {settings}
-          <p>
+          <p className="mt-2.5 mb-4 text-caption leading-copy text-secondary">
             No emails or push for now. New kukis are in your feed, not here.
           </p>
           <Button
             variant="primary"
+            className="h-12 w-full rounded-xl text-label leading-ui"
             disabled={save.isPending}
             onClick={() => setOpen(false)}
           >
@@ -286,7 +308,10 @@ export default function Notifications() {
           if (isNew) {
             return (
               <>
-                New<span> since your last visit</span>
+                New
+                <span className="max-desktop:hidden">
+                  {" since your last visit"}
+                </span>
               </>
             );
           }
@@ -296,8 +321,10 @@ export default function Notifications() {
 
         return (
           <section key={String(isNew)}>
-            <h2>{renderGroupTitle()}</h2>
-            <ul>
+            <h2 className="mb-2.5 pl-1 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:pl-0 desktop:text-caption">
+              {renderGroupTitle()}
+            </h2>
+            <ul className="overflow-hidden rounded-card border border-line bg-card">
               {items.map((x) => {
                 if (x.kind === "trust_level" && x.trust) {
                   return <TrustNotice key={x.id} item={x} />;
@@ -449,16 +476,19 @@ export default function Notifications() {
         </p>
       )}
       <p>Notifications older than 90 days are cleared.</p>
-      <aside aria-label="Notification settings">
+      <aside className="max-desktop:hidden" aria-label="Notification settings">
         {settings}
-        <footer>
+        <footer className="mx-1 mt-4 grid gap-2 text-caption leading-normal text-secondary">
           <p>
             No emails and no push for now. Everything waits here, and the dot on
             the bell clears when you open this page.
           </p>
           <p>
             New kukis from tracks you follow are in your{" "}
-            <TextLink to="/">feed</TextLink>, not here.
+            <TextLink className="text-content hover:text-content" to="/">
+              feed
+            </TextLink>
+            , not here.
           </p>
         </footer>
       </aside>
