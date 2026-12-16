@@ -67,6 +67,7 @@ export default function Read() {
     return (
       <Link
         key={c.id}
+        prefetch="intent"
         to={path + "/" + c.n}
         aria-current={c.n === r.current ? "step" : undefined}
       >
@@ -96,7 +97,11 @@ export default function Read() {
         <BookCover book={r} />
         <span>Book club</span>
         {r.host && (
-          <Link className="club-host" to={"/@" + r.host.handle}>
+          <Link
+            className="club-host"
+            prefetch="intent"
+            to={"/@" + r.host.handle}
+          >
             <Avatar size="small" person={r.host} tint />
             Hosted by {r.host.name}
           </Link>

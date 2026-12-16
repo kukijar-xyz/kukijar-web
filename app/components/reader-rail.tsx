@@ -25,7 +25,9 @@ export function ReaderRail({
     <div className="reader-rail">
       <section className="reader-about">
         <h2>
-          <Link to={path}>{track.title}</Link>
+          <Link prefetch="intent" to={path}>
+            {track.title}
+          </Link>
         </h2>
         {track.description && <p>{track.description}</p>}
         <div>

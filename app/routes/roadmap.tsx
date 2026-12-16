@@ -177,7 +177,7 @@ export default function Roadmap() {
                     {step.body_html && <PostContent html={step.body_html} />}
                     {!!posts.length && <h3>Kukis on this step</h3>}
                     {posts.map((post) => (
-                      <Link key={post.id} to={postPath(post)}>
+                      <Link key={post.id} prefetch="intent" to={postPath(post)}>
                         {post.title || "Kuki"} · {date(post.created_at)}
                       </Link>
                     ))}

@@ -156,7 +156,10 @@ export default function Search() {
                 <Avatar person={track.owner} />
                 <div className="result-track-title">
                   <h3>
-                    <Link to={`/@${track.owner?.handle}/${track.slug}`}>
+                    <Link
+                      prefetch="intent"
+                      to={`/@${track.owner?.handle}/${track.slug}`}
+                    >
                       <Match text={track.title} query={q} />
                     </Link>
                   </h3>
@@ -203,6 +206,7 @@ export default function Search() {
             <Link
               className="result-person"
               key={person.handle}
+              prefetch="intent"
               to={"/@" + person.handle}
             >
               <Avatar person={person} />
@@ -228,7 +232,12 @@ export default function Search() {
         <section>
           {sectionTitle("kukis")}
           {kukis.map((post) => (
-            <Link className="result-post" key={post.id} to={"/p/" + post.id}>
+            <Link
+              className="result-post"
+              key={post.id}
+              prefetch="intent"
+              to={"/p/" + post.id}
+            >
               <div>
                 <Avatar person={post.author} size="small" />
                 <strong>{post.author?.name}</strong>

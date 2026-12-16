@@ -66,3 +66,23 @@ test("a slow invite shows progress on its submit button and prevents a second su
   await expect(page.getByRole("alert")).toContainText("Please retry.");
   await expect(submit).toBeEnabled();
 });
+
+test("post links prefetch on intent without opening the post", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_notice", value: "1", url },
+    { name: "kk_at", value: "fixture-session", url },
+  ]);
+  await page.goto("/", { waitUntil: "networkidle" });
+  const prefetch = page.locator('link[rel="prefetch"][href*="/p/post-1.data"]');
+  await expect(prefetch).toHaveCount(0);
+  const title = page.getByRole("link", {
+    name: "A different way to see a circle",
+    exact: true,
+  });
+  await title.hover();
+  await expect(prefetch.first()).toBeAttached();
+  await expect(page).toHaveURL(url + "/");
+});

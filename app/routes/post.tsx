@@ -140,7 +140,7 @@ export default function Post() {
   function renderNextPost() {
     if (p.next) {
       return (
-        <Link to={"/p/" + p.next.id}>
+        <Link prefetch="intent" to={"/p/" + p.next.id}>
           <span>Next in track →</span>
           {p.next.excerpt}
         </Link>
@@ -168,13 +168,16 @@ export default function Post() {
             <Link to="/" aria-label="Back to feed">
               <ChevronLeft size={22} />
             </Link>
-            <Link to={track}>{p.track?.title}</Link>
+            <Link prefetch="intent" to={track}>
+              {p.track?.title}
+            </Link>
             {p.number != null && <span>kuki {p.number} on this track</span>}
             {renderPostActions()}
           </div>
           {p.step_title && (
             <Link
               className="reader-step"
+              prefetch="intent"
               to={track + "/roadmap" + (p.step_id ? "#" + p.step_id : "")}
             >
               <strong>Roadmap</strong> › {p.step_title}
@@ -184,7 +187,9 @@ export default function Post() {
           <div className="reader-author">
             <Avatar person={p.author} />
             <div>
-              <Link to={"/@" + p.author?.handle}>{p.author?.name}</Link>
+              <Link prefetch="intent" to={"/@" + p.author?.handle}>
+                {p.author?.name}
+              </Link>
               <div>
                 @{p.author?.handle}{" "}
                 {age && (
@@ -215,7 +220,7 @@ export default function Post() {
       {(p.prev || p.next) && (
         <nav aria-label="More in this track">
           {p.prev && (
-            <Link to={"/p/" + p.prev.id}>
+            <Link prefetch="intent" to={"/p/" + p.prev.id}>
               <span>← Previous in track</span>
               {p.prev.excerpt}
             </Link>

@@ -39,7 +39,12 @@ export function Avatar({
   function renderContent() {
     if (person?.photo_url) {
       return (
-        <img src={person.photo_url} alt="" className="size-full object-cover" />
+        <img
+          loading="lazy"
+          src={person.photo_url}
+          alt=""
+          className="size-full object-cover"
+        />
       );
     }
 

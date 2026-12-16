@@ -86,6 +86,7 @@ export function PostCard({
       transition={{ duration: reduced ? 0 : 0.26, ease: [0.2, 0.8, 0.25, 1] }}
     >
       <TextLink
+        prefetch="intent"
         to={path}
         className="post-open"
         aria-label={`Open the full kuki by ${post.author?.name || "this author"}`}
@@ -97,6 +98,7 @@ export function PostCard({
           <Avatar person={post.author} tint />
           <div className="post-byline">
             <TextLink
+              prefetch="intent"
               to={"/@" + post.author?.handle}
               className="post-author-name"
             >
@@ -110,6 +112,7 @@ export function PostCard({
           </div>
           {!onTrack && (
             <TextLink
+              prefetch="intent"
               to={`/@${post.author?.handle}/${post.track?.slug}`}
               className="post-track"
             >
@@ -125,7 +128,9 @@ export function PostCard({
         )}
         {post.title && (
           <h2>
-            <TextLink to={path}>{post.title}</TextLink>
+            <TextLink prefetch="intent" to={path}>
+              {post.title}
+            </TextLink>
           </h2>
         )}
         <PostContent html={post.html} />

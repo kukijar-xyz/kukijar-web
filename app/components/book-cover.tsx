@@ -2,7 +2,14 @@ import type { Schema } from "../api/types";
 
 export function BookCover({ book }: { book: Schema<"Read"> }) {
   if (book.cover_url) {
-    return <img className="read-cover" src={book.cover_url} alt={book.title} />;
+    return (
+      <img
+        loading="lazy"
+        className="read-cover"
+        src={book.cover_url}
+        alt={book.title}
+      />
+    );
   }
 
   return (

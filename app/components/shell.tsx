@@ -297,6 +297,7 @@ export function Shell({
             {following.map((t) => (
               <Link
                 key={t.id}
+                prefetch="intent"
                 to={`/@${t.owner?.handle}/${t.slug}`}
                 className="rail-track"
               >

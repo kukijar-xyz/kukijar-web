@@ -12,6 +12,7 @@ export function TabLink(
   return (
     <MotionLink
       {...props}
+      prefetch="intent"
       viewTransition={!reduced}
       whileTap={{ opacity: 0.7 }}
       transition={{ duration: 0.12 }}

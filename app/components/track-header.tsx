@@ -73,7 +73,7 @@ export function TrackHeader({
   return (
     <>
       <div className="track-mobile-head">
-        <Link to={profile} aria-label="Back to profile">
+        <Link prefetch="intent" to={profile} aria-label="Back to profile">
           <ChevronLeft />
         </Link>
         <strong>{track.title}</strong>
@@ -81,7 +81,7 @@ export function TrackHeader({
       </div>
       <header className="track-header">
         <div className="track-byline">
-          <Link to={profile}>
+          <Link prefetch="intent" to={profile}>
             <Avatar person={owner} tint />
             {owner.name}
           </Link>
@@ -96,7 +96,11 @@ export function TrackHeader({
           {!own && follow}
         </div>
         {club && (
-          <Link className="track-club" to={"/reads/" + club.slug}>
+          <Link
+            className="track-club"
+            prefetch="intent"
+            to={"/reads/" + club.slug}
+          >
             <BookCover book={club} />
             <span>
               <small>

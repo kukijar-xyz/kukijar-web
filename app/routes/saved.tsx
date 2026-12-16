@@ -70,6 +70,7 @@ export default function Saved() {
         {items?.map((post) => (
           <article key={post.id}>
             <Link
+              prefetch="intent"
               to={"/p/" + post.id}
               aria-label={
                 "Open " + (post.title || "kuki by " + post.author?.name)
@@ -84,7 +85,7 @@ export default function Saved() {
             </Link>
             <footer>
               {post.author && (
-                <Link to={"/@" + post.author.handle}>
+                <Link prefetch="intent" to={"/@" + post.author.handle}>
                   <Avatar person={post.author} size="small" tint />
                   {post.author.name}
                 </Link>

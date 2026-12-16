@@ -134,7 +134,9 @@ export function PostContent({ html }: { html?: string }) {
     <div
       ref={ref}
       className="prose"
-      dangerouslySetInnerHTML={{ __html: html || "" }}
+      dangerouslySetInnerHTML={{
+        __html: html?.replaceAll("<img ", '<img loading="lazy" ') || "",
+      }}
     />
   );
 }

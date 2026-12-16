@@ -25,7 +25,12 @@ export function AttachmentView({
   function renderPicture() {
     if (url && !failed) {
       return (
-        <img src={url} alt={block.alt || ""} onError={() => setFailed(true)} />
+        <img
+          loading="lazy"
+          src={url}
+          alt={block.alt || ""}
+          onError={() => setFailed(true)}
+        />
       );
     }
 

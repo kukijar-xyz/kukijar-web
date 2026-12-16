@@ -68,7 +68,7 @@ export default function Chapter() {
 
   return (
     <div className="chapter-page">
-      <Link to={path} className="club-back">
+      <Link prefetch="intent" to={path} className="club-back">
         <ChevronLeft size={18} />
         {read?.title}
       </Link>
@@ -106,13 +106,13 @@ export default function Chapter() {
         )}
         <nav>
           {prev && (
-            <Link to={path + "/" + prev.n}>
+            <Link prefetch="intent" to={path + "/" + prev.n}>
               <ChevronLeft size={15} />
               Chapter {prev.n}
             </Link>
           )}
           {next && (
-            <Link to={path + "/" + next.n}>
+            <Link prefetch="intent" to={path + "/" + next.n}>
               Chapter {next.n}
               <ChevronRight size={15} />
             </Link>

@@ -19,12 +19,14 @@ export function TrackCard({
       <Avatar person={track.owner} />
       <div className="explore-title">
         <h2>
-          <Link to={`/@${track.owner?.handle}/${track.slug}`}>
+          <Link prefetch="intent" to={`/@${track.owner?.handle}/${track.slug}`}>
             {track.title}
           </Link>
         </h2>
         <p>
-          <Link to={"/@" + track.owner?.handle}>by {track.owner?.name}</Link>
+          <Link prefetch="intent" to={"/@" + track.owner?.handle}>
+            by {track.owner?.name}
+          </Link>
           {showStatus && track.status && ` · ${track.status}`}
         </p>
       </div>

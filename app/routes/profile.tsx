@@ -86,7 +86,9 @@ export default function Profile() {
                     Book club
                   </span>
                 )}
-                <Link to={`/@${p.handle}/${track.slug}`}>{track.title}</Link>
+                <Link prefetch="intent" to={`/@${p.handle}/${track.slug}`}>
+                  {track.title}
+                </Link>
               </h2>
               {!!track.topics?.length && (
                 <div className="profile-topics">

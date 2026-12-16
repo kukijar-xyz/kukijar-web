@@ -74,7 +74,9 @@ export default function Reads() {
               <article key={read.slug}>
                 <BookCover book={read} />
                 <div className="read-title">
-                  <Link to={path}>{read.title}</Link>
+                  <Link prefetch="intent" to={path}>
+                    {read.title}
+                  </Link>
                   <span>{read.authors}</span>
                 </div>
                 <div className="read-host">
@@ -83,7 +85,7 @@ export default function Reads() {
                     {read.host && (
                       <>
                         Hosted by{" "}
-                        <Link to={"/@" + read.host.handle}>
+                        <Link prefetch="intent" to={"/@" + read.host.handle}>
                           {read.host.name}
                         </Link>{" "}
                         ·{" "}
@@ -100,7 +102,7 @@ export default function Reads() {
                   />
                   {read.members} of {read.cap} places taken
                 </div>
-                <LinkButton variant="primary" to={path}>
+                <LinkButton variant="primary" prefetch="intent" to={path}>
                   {joined ? "Open" : "Join"}
                   <span> this read</span>
                   <ArrowRight size={15} />
