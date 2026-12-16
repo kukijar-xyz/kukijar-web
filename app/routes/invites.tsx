@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { useState } from "react";
 import { Mail, ChevronLeft, Ellipsis } from "lucide-react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
@@ -27,7 +28,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return result(api(request).GET("/api/v1/invites"));
   });
 
-export const meta = () => [{ title: "Invites · kukijar" }];
+export const meta = () => metadata("Invites · kukijar");
 
 export default function Invites() {
   const data = useLoaderData<typeof loader>();

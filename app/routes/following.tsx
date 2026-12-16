@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { Layers } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../api/forms.server";
@@ -12,7 +13,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return result(api(request).GET("/api/v1/me/following"));
   });
 
-export const meta = () => [{ title: "Tracks you follow · kukijar" }];
+export const meta = () => metadata("Tracks you follow · kukijar");
 
 export default function Following() {
   const { tracks } = useLoaderData<typeof loader>();

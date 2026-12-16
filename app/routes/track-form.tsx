@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { ErrorToast } from "../components/ui/error-toast";
 import { Topics } from "../components/topics";
 import { useQuery } from "@tanstack/react-query";
@@ -63,10 +64,10 @@ function linkFromTitle(title: string) {
 
 export function meta({ params }: { params: { id?: string } }) {
   if (params.id) {
-    return [{ title: "Edit track · kukijar" }];
+    return metadata("Edit track · kukijar");
   }
 
-  return [{ title: "New track · kukijar" }];
+  return metadata("New track · kukijar");
 }
 
 export default function TrackForm() {

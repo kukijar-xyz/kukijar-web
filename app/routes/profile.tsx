@@ -37,6 +37,7 @@ export const meta = ({
     (data?.profile.name || "Profile") + " · kukijar",
     data?.profile.bio,
     data?.url,
+    { noindex: !data?.profile.tracks?.length },
   );
 
 export default function Profile() {

@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import {
   useLoaderData,
   useNavigate,
@@ -12,7 +13,7 @@ import { Card, Heading, LinkButton, Row, Stack, Text } from "../components/ui";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(() => ownedTrack(request, params.id!));
 
-export const meta = () => [{ title: "Delete roadmap · kukijar" }];
+export const meta = () => metadata("Delete roadmap · kukijar");
 
 export default function DeleteRoadmap() {
   const { me, track } = useLoaderData<typeof loader>();

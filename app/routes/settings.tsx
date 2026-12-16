@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { ThemePreview } from "../components/theme-preview";
 import { providerLabel } from "../components/providers";
 import { useMutation } from "@tanstack/react-query";
@@ -37,7 +38,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     colors: await result(api(request).GET("/api/v1/colors")),
   }));
 
-export const meta = () => [{ title: "Edit profile · kukijar" }];
+export const meta = () => metadata("Edit profile · kukijar");
 
 export default function Settings() {
   const { me, colors } = useLoaderData<typeof loader>();

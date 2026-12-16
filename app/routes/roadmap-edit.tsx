@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useState } from "react";
@@ -41,7 +42,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return { me, track, roadmap };
   });
 
-export const meta = () => [{ title: "Edit roadmap · kukijar" }];
+export const meta = () => metadata("Edit roadmap · kukijar");
 
 export default function RoadmapEdit() {
   const { me, track, roadmap } = useLoaderData<typeof loader>();

@@ -40,8 +40,7 @@ export const meta = ({
     (data?.detail.track?.title || "Track") + " · kukijar",
     data?.detail.track?.description,
     data?.url,
-    false,
-    data?.url + "/rss.xml",
+    { rss: data && data.url + "/rss.xml" },
   );
 
 export default function Track() {

@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import {
   useLoaderData,
   useNavigate,
@@ -37,7 +38,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     };
   });
 
-export const meta = () => [{ title: "Invitation · kukijar" }];
+export const meta = () => metadata("Invitation · kukijar");
 
 export default function Invite() {
   const { invite, me, tracks } = useLoaderData<typeof loader>();

@@ -50,12 +50,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
   });
 
 export const meta = () =>
-  metadata(
-    "Search · kukijar",
-    "Search tracks, topics, people.",
-    undefined,
-    true,
-  );
+  metadata("Search · kukijar", "Search tracks, topics, people.");
 
 function Match({ text = "", query }: { text?: string; query: string }) {
   const start = text.toLowerCase().indexOf(query.toLowerCase());

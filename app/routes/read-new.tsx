@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
 import { Check, X } from "lucide-react";
@@ -32,7 +33,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return { host, topics: topics.topics };
   });
 
-export const meta = () => [{ title: "Start a book club · kukijar" }];
+export const meta = () => metadata("Start a book club · kukijar");
 
 export default function NewRead() {
   const { host, topics } = useLoaderData<typeof loader>();

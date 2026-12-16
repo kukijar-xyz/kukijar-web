@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
@@ -43,7 +44,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     };
   });
 
-export const meta = () => [{ title: "Saved · kukijar" }];
+export const meta = () => metadata("Saved · kukijar");
 
 export default function Saved() {
   const { profile, items, next } = useLoaderData<typeof loader>();

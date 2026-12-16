@@ -46,19 +46,46 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
       .trim()
       .slice(0, 260);
 
-    return { post, excerpt, url: appOrigin(request) + url.pathname };
+    const origin = appOrigin(request);
+    const canonical = new URL(post.share_url || url.pathname, origin);
+
+    return { post, excerpt, url: origin + canonical.pathname };
   });
 
 export const meta = ({
   loaderData: data,
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
-}) =>
-  metadata(
-    (data?.post.title || "Kuki") + " · kukijar",
-    "A kuki by " + (data?.post.author?.name || ""),
-    data?.url,
+}) => {
+  if (!data || data.post.folded) {
+    return metadata("Kuki · kukijar");
+  }
+
+  const { post, excerpt, url } = data;
+  const origin = new URL(url).origin;
+  const title = post.title || excerpt.slice(0, 70) || "Kuki";
+  const author = post.author?.name;
+  let image;
+  if (post.id) {
+    image = origin + "/og/p/" + post.id + ".png";
+    if (post.updated_at) {
+      image += "?v=" + encodeURIComponent(post.updated_at);
+    }
+  }
+
+  let rss;
+  if (post.author?.handle && post.track?.slug) {
+    rss =
+      origin + "/@" + post.author.handle + "/" + post.track.slug + "/rss.xml";
+  }
+
+  return metadata(
+    [title, author, "kukijar"].filter(Boolean).join(" · "),
+    excerpt.slice(0, 200),
+    url,
+    { type: "article", image, rss },
   );
+};
 
 export default function Post() {
   const { post: p } = useLoaderData<typeof loader>();

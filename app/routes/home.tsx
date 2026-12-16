@@ -73,6 +73,7 @@ export const meta = ({
     "kukijar · Learn and build in public.",
     "Short notes from people doing the work. Follow the tracks you care about, not everything they post.",
     data?.url,
+    { image: data && data.url + "static/img/og-home.png" },
   );
 
 export default function Home() {

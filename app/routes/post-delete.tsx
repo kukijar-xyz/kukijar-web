@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { useState } from "react";
 import {
   useLoaderData,
@@ -26,7 +27,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
     return p;
   });
 
-export const meta = () => [{ title: "Delete kuki · kukijar" }];
+export const meta = () => metadata("Delete kuki · kukijar");
 
 export default function DeletePost() {
   const post = useLoaderData<typeof loader>();

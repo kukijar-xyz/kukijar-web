@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { FilePenLine, Trash2 } from "lucide-react";
 import { relativeDate } from "../components/posts";
 import { Link } from "react-router";
@@ -32,7 +33,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     };
   });
 
-export const meta = () => [{ title: "Drafts · kukijar" }];
+export const meta = () => metadata("Drafts · kukijar");
 
 export default function Drafts() {
   const { me, drafts, profile } = useLoaderData<typeof loader>();

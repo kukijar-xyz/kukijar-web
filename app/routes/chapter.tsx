@@ -1,13 +1,15 @@
+import { metadata } from "../meta";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { ChevronLeft, ChevronRight, BookOpen, Plus } from "lucide-react";
 import { date, Pagination, PostCard } from "../components/posts";
 import { EmptyState, LinkButton } from "../components/ui";
 import { page } from "../api/forms.server";
-import { api, result } from "../api/http.server";
+import { appOrigin, api, result } from "../api/http.server";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
-  page(() =>
-    result(
+  page(async () => ({
+    url: appOrigin(request) + new URL(request.url).pathname,
+    ...(await result(
       api(request).GET("/api/v1/reads/{slug}/chapters/{n}", {
         params: {
           path: { slug: params.slug!, n: Number(params.n) },
@@ -17,10 +19,21 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
           },
         },
       }),
-    ),
-  );
+    )),
+  }));
 
-export const meta = () => [{ title: "Book club chapter · kukijar" }];
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
+  metadata(
+    [data?.chapter?.title || "Book club chapter", data?.read?.title, "kukijar"]
+      .filter(Boolean)
+      .join(" · "),
+    data?.read?.title,
+    data?.url,
+  );
 
 export default function Chapter() {
   const {

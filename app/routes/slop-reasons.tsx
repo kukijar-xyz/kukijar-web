@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { EmptyState } from "../components/ui";
 import { ChevronLeft, LockKeyhole, MessageSquare } from "lucide-react";
 import { useState } from "react";
@@ -19,7 +20,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return result(api(request).GET("/api/v1/me/slop-reasons"));
   });
 
-export const meta = () => [{ title: "Slop reasons · kukijar" }];
+export const meta = () => metadata("Slop reasons · kukijar");
 
 export default function Reasons() {
   const { posts = [] } = useLoaderData<typeof loader>();

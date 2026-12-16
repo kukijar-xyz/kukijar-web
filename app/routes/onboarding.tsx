@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import { providerLabel } from "../components/providers";
 import { ErrorToast } from "../components/ui/error-toast";
 import { useQuery } from "@tanstack/react-query";
@@ -53,7 +54,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   };
 }
 
-export const meta = () => [{ title: "Set up your profile · kukijar" }];
+export const meta = () => metadata("Set up your profile · kukijar");
 
 export default function Onboarding() {
   const {

@@ -54,8 +54,6 @@ export const meta = () =>
   metadata(
     "Notifications · kukijar",
     "Reactions, follows and invites. Grouped, never counted.",
-    undefined,
-    true,
   );
 
 const noticeRow =

@@ -1,3 +1,4 @@
+import { metadata } from "../meta";
 import type { PostCardData } from "../api/types";
 import { Check, ChevronRight, ListChecks, Pencil, Plus } from "lucide-react";
 import { Link } from "react-router";
@@ -5,7 +6,7 @@ import { TrackHeader } from "../components/track-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
-import { api, ApiError, result } from "../api/http.server";
+import { appOrigin, api, ApiError, result } from "../api/http.server";
 import { ApiButton } from "../components/api-form";
 import { PostContent } from "../components/post-content";
 import { date, postPath } from "../components/posts";
@@ -36,10 +37,24 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
       }
     }
 
-    return { detail, roadmap };
+    return {
+      detail,
+      roadmap,
+      url: appOrigin(request) + new URL(request.url).pathname,
+    };
   });
 
-export const meta = () => [{ title: "Roadmap · kukijar" }];
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) =>
+  metadata(
+    "Roadmap · " + (data?.detail.track?.title || "Track") + " · kukijar",
+    data?.detail.track?.description,
+    data?.url,
+    { rss: data?.url.replace(/\/roadmap$/, "/rss.xml") },
+  );
 
 export default function Roadmap() {
   const { detail, roadmap } = useLoaderData<typeof loader>();

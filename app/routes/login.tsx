@@ -20,7 +20,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
 }
 
 export const meta = () =>
-  metadata("Sign in · kukijar", "Learn and build in public.", undefined, true);
+  metadata("Sign in · kukijar", "Learn and build in public.");
 
 export default function Login() {
   const { next, cancelled, signedout } = useLoaderData<typeof loader>();
