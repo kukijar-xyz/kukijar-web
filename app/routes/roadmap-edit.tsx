@@ -80,7 +80,7 @@ export default function RoadmapEdit() {
   const submit = roadmap ? "Save roadmap" : "Create roadmap";
 
   return (
-    <div className="plan-editor">
+    <div className="plan-editor leading-ui">
       <ApiForm
         refresh={false}
         success=""
@@ -101,13 +101,19 @@ export default function RoadmapEdit() {
         }
         onSuccess={() => navigate(back)}
       >
-        <header>
-          <Link to={back} aria-label="Back to roadmap">
+        <header className="flex items-center gap-2 max-desktop:-mx-3 max-desktop:min-h-16.25 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-3.5 desktop:grid desktop:grid-cols-reads-header desktop:gap-1.5">
+          <Link
+            className="col-span-full flex items-center gap-1.5 text-sm leading-ui text-secondary max-desktop:w-8.5 max-desktop:justify-center"
+            to={back}
+            aria-label="Back to roadmap"
+          >
             <ChevronLeft size={18} />
             <span>{track.title}</span>
           </Link>
-          <div>
-            <h1>{name}</h1>
+          <div className="min-w-0 flex-1">
+            <h1 className="text-base leading-ui font-bold tracking-heading desktop:text-display desktop:text-ink">
+              {name}
+            </h1>
             <small>{track.title}</small>
           </div>
           {roadmap && (
@@ -144,7 +150,7 @@ export default function RoadmapEdit() {
             {roadmap ? "Save" : "Create"}
           </Button>
         </header>
-        <p className="plan-help">
+        <p className="plan-help mx-1 my-3 text-caption leading-normal text-muted desktop:mx-0 desktop:mt-2 desktop:mb-4.5 desktop:text-sm desktop:leading-normal">
           <span>
             Steps in order. Open a step to paste what to learn and read.
           </span>
@@ -157,8 +163,9 @@ export default function RoadmapEdit() {
           <SortableList items={steps} onChange={setSteps}>
             {(step, i) => (
               <>
-                <div className="plan-step">
+                <div className="plan-step ml-8.5 flex min-h-12 items-center desktop:ml-10 desktop:min-h-11.5">
                   <input
+                    className="min-w-0 flex-1 text-base leading-ui font-semibold desktop:text-label"
                     id={step.id}
                     aria-label={"Step " + (i + 1)}
                     placeholder="Step title"
@@ -212,7 +219,10 @@ export default function RoadmapEdit() {
                       transition={{ duration: reduced ? 0 : 0.2 }}
                       style={{ overflow: "clip" }}
                     >
-                      <div className="plan-notes" data-empty={!step.body_md}>
+                      <div
+                        className="plan-notes mr-1 mb-3.5 ml-6.5 flex min-w-0 flex-col rounded-xl border border-line desktop:mr-0 desktop:ml-12"
+                        data-empty={!step.body_md}
+                      >
                         <RichText
                           label="Step notes"
                           value={step.body_md}
@@ -225,17 +235,28 @@ export default function RoadmapEdit() {
               </>
             )}
           </SortableList>
-          <div className="plan-add">
-            <button type="button" onClick={add} disabled={steps.length >= 30}>
+          <div className="plan-add flex items-center justify-between px-1.5 desktop:px-1">
+            <button
+              className="flex h-12 items-center gap-2 text-sm leading-ui font-semibold desktop:h-12.5 desktop:gap-1.5"
+              type="button"
+              onClick={add}
+              disabled={steps.length >= 30}
+            >
               <Plus size={16} /> Add step
             </button>
-            <small>{steps.length} of 30 steps</small>
+            <small className="max-desktop:absolute max-desktop:-bottom-6.5 max-desktop:left-2">
+              {steps.length} of 30 steps
+            </small>
           </div>
-          <footer>
+          <footer className="-mx-3 hidden items-center justify-end gap-5 rounded-b-card border-t border-line bg-subtle px-4 py-3 text-sm leading-ui font-medium desktop:flex">
             {!roadmap && (
-              <small>Give the first step a title. The rest is optional.</small>
+              <small className="mr-auto font-normal">
+                Give the first step a title. The rest is optional.
+              </small>
             )}
-            <Link to={back}>Cancel</Link>
+            <Link className="text-caption font-semibold text-body" to={back}>
+              Cancel
+            </Link>
             <Button type="submit" variant="primary" disabled={!steps.length}>
               {submit}
             </Button>

@@ -181,24 +181,37 @@ export default function TrackForm() {
   const heading = track ? "Edit track" : "New track";
 
   return (
-    <div className="track-editor">
+    <div className="track-editor full:contents">
       <ApiForm
         submit={submit}
         refresh={false}
         pending={track ? "Saving…" : "Creating…"}
         onSuccess={({ data }) => navigate(profile + "/" + data!.slug)}
       >
-        <header>
-          <Link to={back} aria-label={track?.title || "Your profile"}>
+        <header className="max-desktop:sticky max-desktop:top-0 max-desktop:z-5 max-desktop:-mx-4 max-desktop:mb-4 max-desktop:flex max-desktop:h-14.25 max-desktop:items-center max-desktop:gap-1 max-desktop:border-b max-desktop:border-line max-desktop:bg-subtle max-desktop:px-2">
+          <Link
+            className="inline-flex min-h-8 items-center gap-0.5 text-sm leading-ui font-medium max-desktop:size-11 max-desktop:justify-center desktop:text-secondary"
+            to={back}
+            aria-label={track?.title || "Your profile"}
+          >
             <ChevronLeft size={20} />
-            <span>{track?.title || "Your profile"}</span>
+            <span className="max-desktop:hidden">
+              {track?.title || "Your profile"}
+            </span>
           </Link>
-          <h1>{heading}</h1>
-          <Button variant="primary" type="submit" disabled={disabled}>
+          <h1 className="flex-1 text-subtitle font-bold desktop:mt-5 desktop:mb-1.5 desktop:text-3xl desktop:leading-ui desktop:tracking-heading">
+            {heading}
+          </h1>
+          <Button
+            className="mr-1 flex min-h-9 min-w-18 rounded-input px-3.5 text-label leading-ui desktop:hidden"
+            variant="primary"
+            type="submit"
+            disabled={disabled}
+          >
             {track ? "Save" : "Create"}
           </Button>
         </header>
-        <p className="track-intro">
+        <p className="mb-4 text-sm leading-normal text-secondary desktop:mb-5 desktop:text-label">
           <span className="hidden desktop:inline">
             {track
               ? "Change the name, description or topics. Its kukis and followers stay as they are, and followers aren’t notified."
@@ -210,7 +223,7 @@ export default function TrackForm() {
               : "One thing you’re learning or building. Every kuki goes in a track, and readers can follow just this one."}
           </span>
         </p>
-        <div className="track-fields">
+        <div className="track-fields flex flex-col gap-5 rounded-card border border-line bg-card p-4 desktop:gap-6.5 desktop:rounded-b-none desktop:border-b-line-soft desktop:p-6">
           <Field
             id="title"
             label="What are you learning or building?"
@@ -222,6 +235,7 @@ export default function TrackForm() {
           >
             <Input
               id="title"
+              className="h-12 text-base leading-ui font-medium desktop:text-subtitle"
               name="title"
               required
               maxLength={80}
@@ -240,7 +254,7 @@ export default function TrackForm() {
               </span>
             }
           >
-            <div className="track-slug">
+            <div className="track-slug flex h-12 items-center font-mono text-caption leading-ui font-medium text-secondary desktop:text-sm desktop:leading-ui">
               <span>
                 <span className="hidden desktop:inline">kukijar/</span>@
                 {me.handle}/
@@ -268,11 +282,13 @@ export default function TrackForm() {
               </>
             }
             help={
-              <span className="track-count">
+              <span className="flex gap-3">
                 <span className="hidden desktop:inline">
                   Shown under the title on your track and in Explore.
                 </span>
-                <span>{Array.from(description).length}/200</span>
+                <span className="ml-auto">
+                  {Array.from(description).length}/200
+                </span>
               </span>
             }
           >
@@ -295,44 +311,65 @@ export default function TrackForm() {
           <p className="track-state-help">
             <span>
               {track ? "Status: " : "Starts as "}
-              <strong>{status}</strong>.{" "}
+              <strong className="font-semibold text-body capitalize">
+                {status}
+              </strong>
+              .{" "}
               {track
                 ? "Change it from the track page."
                 : "Pause or complete it later from the track page."}
             </span>
           </p>
         </div>
-        <footer>
-          <Link to={back}>Cancel</Link>
-          <Button type="submit" variant="primary" disabled={disabled}>
+        <footer className="hidden items-center justify-end gap-2 rounded-b-card border border-t-0 border-line bg-card px-6 py-4 desktop:flex">
+          <Link className="px-4 text-label font-semibold text-body" to={back}>
+            Cancel
+          </Link>
+          <Button
+            className="h-11 rounded-xl px-5 text-label leading-ui"
+            type="submit"
+            variant="primary"
+            disabled={disabled}
+          >
             {track ? "Save changes" : "Create track"}
           </Button>
         </footer>
       </ApiForm>
-      <aside aria-label="Preview and tips">
+      <aside
+        className="hidden min-w-0 flex-col gap-4 full:flex"
+        aria-label="Preview and tips"
+      >
         <RailSearch />
-        <Stack>
+        <Stack className="gap-2.5">
           <h2 className="rail-label">Preview on your profile</h2>
-          <Card className="track-preview">
-            <div>
+          <Card className="track-preview flex flex-col gap-2.5 p-4.5 pt-6 wrap-anywhere">
+            <div className="flex items-center gap-2 text-caption">
               <Avatar person={me} size="small" />
               <strong>{me.name}</strong>
               <span className="track-status" data-status={status}>
                 {status}
               </span>
             </div>
-            <h3>{title || "Your track name"}</h3>
+            <h3 className="text-subtitle leading-title font-bold tracking-book">
+              {title || "Your track name"}
+            </h3>
             {!!selected.length && (
-              <div className="preview-topics">
+              <div className="flex items-center gap-2 text-caption">
                 {selected.map((t) => (
-                  <span title={t} key={t}>
+                  <span
+                    className="truncate rounded-md bg-soft px-2 text-xs leading-6 font-semibold"
+                    title={t}
+                    key={t}
+                  >
                     {t}
                   </span>
                 ))}
               </div>
             )}
-            {description && <p>{description}</p>}
-            <div className="track-preview-activity">
+            {description && (
+              <p className="text-sm leading-normal text-body">{description}</p>
+            )}
+            <div className="flex items-center gap-2.25 border-t border-line-soft pt-1.5 text-xs leading-ui text-muted">
               <Activity
                 weeks={track?.activity?.weeks ?? Array(12).fill(false)}
               />
@@ -345,9 +382,11 @@ export default function TrackForm() {
             </div>
           </Card>
         </Stack>
-        <Card>
-          <h3>{track ? "Before you change it" : "What makes a good track"}</h3>
-          <ul>
+        <Card className="flex flex-col gap-3 p-4.5 wrap-anywhere">
+          <h3 className="text-label leading-ui font-semibold">
+            {track ? "Before you change it" : "What makes a good track"}
+          </h3>
+          <ul className="grid list-disc gap-2 pl-4.5 text-sm leading-normal text-body">
             {" "}
             <li>
               {track
@@ -366,7 +405,7 @@ export default function TrackForm() {
             </li>
           </ul>{" "}
         </Card>
-        <div className="rail-links">
+        <div className="rail-links gap-2.5">
           <Link to="/rules">House rules</Link> ·{" "}
           <Link to="/privacy">Privacy</Link>
         </div>

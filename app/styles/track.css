@@ -1,38 +1,3 @@
-.track-page {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  line-height: normal;
-  overflow-wrap: anywhere;
-}
-.track-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  padding: 40px 24px;
-  text-align: center;
-  border: 1px dashed var(--border-dashed);
-  border-radius: 16px;
-  background: var(--bg-subtle);
-}
-.track-empty > svg {
-  box-sizing: content-box;
-  padding: 12px;
-  border-radius: 50%;
-  background: var(--bg-soft);
-  color: var(--text-secondary);
-}
-.track-empty h2 {
-  margin-top: 4px;
-  font: 700 18px/1.3 var(--sans);
-  color: var(--ink);
-}
-.track-empty p {
-  max-width: 440px;
-  font: 400 14px/1.5 var(--sans);
-  color: var(--text-body);
-}
 .track-header,
 .roadmap-panel {
   background: var(--bg-card);
@@ -40,19 +5,12 @@
   border-radius: 16px;
   padding: 20px 24px 0;
 }
-.track-mobile-head,
 .followers-panel header button svg:last-child {
   display: none;
 }
-.track-byline,
-.track-byline a,
 .track-status,
-.track-name,
-.track-tools,
 .track-tools a,
 .track-followers,
-.track-header nav,
-.track-header .track-topics,
 .followers-panel header,
 .followers-panel label,
 .follower-list a,
@@ -60,15 +18,6 @@
 .followers-panel footer {
   display: flex;
   align-items: center;
-}
-.track-byline {
-  gap: 22px;
-  font-size: 14px;
-  color: var(--text-body);
-  min-height: 28px;
-}
-.track-byline a {
-  gap: 8px;
 }
 .track-byline .avatar-post {
   width: 22px;
@@ -102,40 +51,8 @@
 .track-rss {
   color: var(--rx-dope-ring);
 }
-.track-name {
-  margin-top: 12px;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 10px;
-}
-.track-name h1 {
-  font: 700 30px/1.15 var(--sans);
-  letter-spacing: -0.03em;
-}
-.track-name p {
-  margin-top: 8px;
-  font: 400 15px/1.5 var(--sans);
-  color: var(--text-secondary);
-}
 .track-name > div + * {
   flex: none;
-}
-.track-header .track-topics {
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-top: 10px;
-}
-.track-header .track-topics span {
-  background: var(--bg-soft);
-  padding: 6px 10px;
-  border-radius: 6px;
-  font: 500 13px var(--sans);
-}
-.track-tools {
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 12px 0;
-  font: 500 14px var(--sans);
 }
 .track-tools a,
 .track-followers {
@@ -151,11 +68,6 @@
 .track-tools :is(a, button):hover {
   text-decoration: underline;
 }
-.track-header nav {
-  margin: 16px -4px 0;
-  gap: 22px;
-  border-top: 1px solid var(--border-soft);
-}
 .track-header nav a {
   display: grid;
   place-items: center;
@@ -169,19 +81,6 @@
   border-color: var(--ink);
   color: var(--text);
 }
-.track-club {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: fit-content;
-  max-width: 100%;
-  border: 1px solid var(--border);
-  padding: 6px 10px 6px 8px;
-  background: var(--bg-subtle);
-  border-radius: 10px;
-  margin-top: 12px;
-  font: 600 14px/1.3 var(--sans);
-}
 .track-club .read-cover {
   width: 26px;
   height: 36px;
@@ -194,22 +93,12 @@
 .track-club img.read-cover {
   padding: 0;
 }
-.track-club > svg {
-  margin-left: auto;
-  flex: none;
-}
 .track-club small,
 .club-managed,
 .post-chapter {
   display: flex;
   align-items: center;
   gap: 5px;
-}
-.track-club small {
-  text-transform: uppercase;
-  color: var(--text-muted);
-  font-size: 12px;
-  letter-spacing: 0.04em;
 }
 .club-managed {
   color: var(--text-secondary);
@@ -229,10 +118,6 @@
   }
   .track-tools:has(.club-managed) {
     column-gap: 8px;
-  }
-  .track-club {
-    width: 100%;
-    padding: 8px;
   }
 }
 .followers-overlay {
@@ -374,36 +259,9 @@
   .app-shell > main:has(.track-page) {
     padding-top: 0;
   }
-  .track-page {
-    gap: 12px;
-  }
-  .track-empty {
-    gap: 8px;
-    padding: 28px 16px;
-  }
-  .track-empty h2 {
-    font-size: 17px;
-  }
-  .track-mobile-head {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 65px;
-    background: var(--bg-subtle);
-    margin: 0 -12px;
-    padding: 10px 8px;
-    border-bottom: 1px solid var(--border);
-  }
   .track-mobile-head > a:first-child {
     justify-content: center;
     width: 44px;
-  }
-  .track-mobile-head strong {
-    font-size: 15px;
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
   .track-mobile-head :is(button, a) {
     display: flex;
@@ -415,34 +273,9 @@
     padding: 14px 16px 0;
     border-radius: 16px;
   }
-  .track-byline {
-    min-height: 22px;
-    font-size: 13px;
-  }
-  .track-name {
-    margin-top: 8px;
-  }
-  .track-name h1 {
-    font-size: 24px;
-  }
-  .track-name p {
-    margin-top: 6px;
-  }
-  .track-header .track-topics span {
-    padding: 7px 10px;
-  }
-  .track-tools {
-    color: var(--text-body);
-    gap: 4px 16px;
-    margin: 10px 0 8px;
-  }
   .track-tools a,
   .track-followers {
     min-height: 44px;
-  }
-  .track-header nav {
-    gap: 0;
-    margin: 10px 0 0;
   }
   .track-header nav a {
     flex: 1;

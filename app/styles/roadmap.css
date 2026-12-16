@@ -22,9 +22,6 @@
 .roadmap-empty a {
   font-size: 13px;
 }
-.roadmap-panel h2 {
-  font: 700 18px var(--sans);
-}
 .roadmap-empty p {
   max-width: 450px;
   font: 400 15px/1.55 var(--sans);
@@ -39,44 +36,14 @@
 .roadmap-panel {
   padding-bottom: 12px;
 }
-.roadmap-panel header,
-.roadmap-panel header div,
-.roadmap-panel header a,
-.roadmap-panel summary,
-.step-check,
-.step-check > span,
-.step-details .step-write {
+.step-check > span {
   display: flex;
   align-items: center;
-}
-.roadmap-panel header {
-  justify-content: space-between;
-}
-.roadmap-panel header div {
-  gap: 12px;
-}
-.roadmap-panel header a,
-.step-details .step-write {
-  font: 500 14px var(--sans);
-  gap: 6px;
-  min-height: 30px;
 }
 .roadmap-panel header a span {
   font: inherit;
   color: inherit;
   margin-left: -3px;
-}
-.roadmap-panel progress {
-  width: 100%;
-  height: 6px;
-  display: block;
-  border: none;
-  border-radius: 6px;
-  overflow: hidden;
-  appearance: none;
-  background: var(--bg-soft);
-  margin: 12px 0 10px;
-  accent-color: var(--ink);
 }
 .roadmap-panel progress::-webkit-progress-bar {
   background: var(--bg-soft);
@@ -85,10 +52,6 @@
   background: var(--ink);
   border-radius: 6px;
   transition: width 0.2s;
-}
-.roadmap-panel li:has(> .step-check) {
-  position: relative;
-  padding-left: 38px;
 }
 .roadmap-panel li:has(> .step-check):not(:last-child):before {
   content: "";
@@ -100,11 +63,6 @@
 }
 .roadmap-panel li[data-checked="true"]:not(:last-child):before {
   border-left: 2px solid var(--ink);
-}
-.step-check {
-  position: absolute;
-  top: 15px;
-  left: 3px;
 }
 .step-check button,
 .step-check > span {
@@ -140,28 +98,11 @@
   color: var(--text-muted);
   border: 1px dashed var(--text-faint);
 }
-.roadmap-panel summary {
-  list-style: none;
-  cursor: pointer;
-  gap: 10px;
-  min-height: 50px;
-  padding: 8px 0;
-  font: 600 15px/1.35 var(--sans);
-}
 .roadmap-panel summary::-webkit-details-marker {
   display: none;
 }
-.roadmap-panel summary div {
-  flex: 1;
-}
 [data-quiet="true"] summary div {
   color: var(--text-secondary);
-}
-.roadmap-panel summary small {
-  color: var(--text-muted);
-  display: block;
-  margin-top: 3px;
-  font: 400 12px var(--sans);
 }
 .roadmap-panel summary span {
   flex: none;
@@ -172,37 +113,18 @@
   padding: 4px 9px;
   font: 600 12px var(--sans);
 }
-.roadmap-panel summary svg {
-  flex: none;
-  color: var(--text-faint);
-}
 .roadmap-panel details[open] summary svg {
   transform: rotate(90deg);
-}
-.step-details {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 4px 0 12px;
-  font: 400 14px/1.5 var(--sans);
 }
 .step-details .prose {
   color: var(--text);
   font: 400 15px/1.55 var(--sans);
 }
+.step-details .prose a {
+  @apply underline underline-offset-2;
+}
 .step-details .prose ul {
   list-style: circle;
-}
-.step-details h3 {
-  font: 700 12px var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-body);
-  margin-top: 12px;
-}
-.step-details a:not(.step-write) {
-  text-decoration: underline;
-  text-underline-offset: 2px;
 }
 @variant max-desktop {
   .roadmap-empty {
@@ -220,31 +142,12 @@
   .roadmap-empty h2 {
     font-size: 16px;
   }
-  .roadmap-panel header a {
-    font: 600 13px var(--sans);
-    color: var(--text-body);
-  }
-  .roadmap-panel header div {
-    display: block;
-  }
   .roadmap-panel header a span,
   .roadmap-empty p span {
     display: none;
   }
-  .roadmap-panel li:has(> .step-check) {
-    padding-left: 38px;
-  }
-  .roadmap-panel summary {
-    min-height: 58px;
-    gap: 8px;
-    padding: 9px 0;
-  }
   .roadmap-panel summary span {
     padding: 4px 8px;
-  }
-  .step-check {
-    top: 18px;
-    left: 1px;
   }
   .step-check button,
   .step-check > span {
@@ -257,30 +160,10 @@
     left: 11px;
   }
 }
-.plan-editor {
-  line-height: normal;
-}
-.plan-editor header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 6px;
-  align-items: center;
-}
-.plan-editor header > a,
 .plan-editor header > button,
-.plan-step button,
-.plan-add button,
-.plan-editor footer,
-.plan-add,
-.plan-step {
+.plan-step button {
   display: flex;
   align-items: center;
-}
-.plan-editor header > a {
-  grid-column: 1/-1;
-  gap: 6px;
-  font-size: 14px;
-  color: var(--text-secondary);
 }
 .plan-editor header > button,
 .plan-step button {
@@ -294,21 +177,8 @@
 .plan-help span + span {
   display: none;
 }
-.plan-editor h1 {
-  color: var(--ink);
-  font: 700 26px var(--sans);
-  letter-spacing: -0.02em;
-}
-.plan-help {
-  font: 400 14px/1.5 var(--sans);
-  margin: 8px 0 18px;
-  color: var(--text-muted);
-}
 .plan-steps {
-  background: var(--bg-card);
-  border-radius: 16px;
-  border: 1px solid var(--border);
-  padding: 8px 12px 0;
+  @apply rounded-card border border-line bg-card pr-1 pl-2 max-desktop:relative desktop:px-3 desktop:pt-2;
 }
 .plan-steps .sortable-entry {
   background: transparent;
@@ -337,25 +207,8 @@
 .plan-steps .sort-handles button + button {
   display: none;
 }
-.plan-step {
-  min-height: 46px;
-  margin-left: 40px;
-}
-.plan-step input {
-  flex: 1;
-  min-width: 0;
-  font: 600 15px var(--sans);
-}
 .plan-step button[aria-expanded="true"] svg {
   transform: rotate(90deg);
-}
-.plan-notes {
-  margin: 0 0 14px 48px;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
 }
 .plan-notes .editor-controls {
   order: -1;
@@ -391,54 +244,12 @@
   height: 0;
   pointer-events: none;
 }
-.plan-add {
-  justify-content: space-between;
-  padding: 0 4px;
-}
-.plan-add button {
-  gap: 6px;
-  font: 600 14px var(--sans);
-  height: 50px;
-}
 .plan-editor small {
   font-size: 13px;
   color: var(--text-muted);
 }
-.plan-editor footer {
-  justify-content: flex-end;
-  margin: 0 -12px;
-  gap: 20px;
-  padding: 12px 16px;
-  background: var(--bg-subtle);
-  border-radius: 0 0 16px 16px;
-  border-top: 1px solid var(--border);
-  font: 500 14px var(--sans);
-}
 .plan-editor button[type="submit"] {
   font-size: 13px;
-}
-.plan-editor footer a {
-  color: var(--text-body);
-  font: 600 13px var(--sans);
-}
-.plan-editor footer small {
-  font-weight: 400;
-  margin-right: auto;
-}
-.plan-tips {
-  padding: 16px 18px;
-}
-.plan-tips h2 {
-  font: 700 14px var(--sans);
-}
-.plan-tips ul {
-  list-style: disc;
-  padding-left: 18px;
-  color: var(--text-secondary);
-  font: 400 13px/1.5 var(--sans);
-  display: grid;
-  gap: 6px;
-  margin-top: 10px;
 }
 @media (hover: hover) and (width >= theme(--breakpoint-desktop)) {
   .plan-steps
@@ -450,29 +261,11 @@
 @variant max-desktop {
   body:has(.plan-editor) .mobile-header,
   .plan-help span:first-child,
-  .plan-editor header > a span,
-  .plan-editor footer {
+  .plan-editor header > a span {
     display: none;
   }
   .app-shell > main:has(.plan-editor) {
     padding-top: 0;
-  }
-  .plan-editor header {
-    display: flex;
-    gap: 8px;
-    background: var(--bg-subtle);
-    border-bottom: 1px solid var(--border);
-    padding: 0 14px;
-    min-height: 65px;
-    margin: 0 -12px;
-  }
-  .plan-editor header > a {
-    width: 34px;
-    justify-content: center;
-  }
-  .plan-editor header > div {
-    flex: 1;
-    min-width: 0;
   }
   .plan-editor header small,
   .plan-help span + span {
@@ -485,57 +278,22 @@
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .plan-editor h1 {
-    color: var(--text);
-    font-size: 16px;
-  }
   .plan-editor header button[type="submit"] {
     display: flex;
     width: auto;
     color: var(--on-ink);
     min-height: 36px;
   }
-  .plan-help {
-    margin: 12px 4px;
-    font-size: 13px;
-  }
-  .plan-steps {
-    padding: 0 4px 0 8px;
-    position: relative;
-  }
   .plan-steps .sort-handles button {
     width: 22px;
     height: 48px;
-  }
-  .plan-step {
-    margin-left: 34px;
-    min-height: 48px;
-  }
-  .plan-step input {
-    font-size: 16px;
   }
   .plan-step button {
     width: 44px;
     height: 44px;
   }
-  .plan-notes {
-    margin-right: 4px;
-    margin-left: 26px;
-  }
   .plan-notes .tiptap {
     font-size: 16px;
-  }
-  .plan-add {
-    padding: 0 6px;
-  }
-  .plan-add button {
-    height: 48px;
-    gap: 8px;
-  }
-  .plan-add small {
-    position: absolute;
-    left: 8px;
-    bottom: -26px;
   }
   body:has(.plan-editor) .confirm-panel {
     box-shadow: none;

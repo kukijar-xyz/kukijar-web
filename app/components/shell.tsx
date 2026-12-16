@@ -262,9 +262,9 @@ export function Shell({
   function renderRailContent() {
     if (planning) {
       return (
-        <Card className="plan-tips">
-          <h2>How roadmaps work</h2>
-          <ul>
+        <Card className="px-4.5 py-4">
+          <h2 className="text-sm leading-ui font-bold">How roadmaps work</h2>
+          <ul className="mt-2.5 grid list-disc gap-1.5 pl-4.5 text-caption leading-normal text-secondary">
             <li>
               Made a plan with AI or in a doc? Paste each part into its step, as
               it is.

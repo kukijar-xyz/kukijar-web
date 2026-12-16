@@ -81,21 +81,25 @@ export default function Roadmap() {
 
     return (
       <section className="roadmap-panel">
-        <header>
-          <div>
-            <h2>Roadmap</h2>
+        <header className="flex items-center justify-between">
+          <div className="desktop:flex desktop:items-center desktop:gap-3">
+            <h2 className="text-lg leading-ui font-bold">Roadmap</h2>
             <span>
               {done} of {steps.length} steps done
             </span>
           </div>
           {editable && (
-            <Link to={edit}>
+            <Link
+              className="flex min-h-7.5 items-center gap-1.5 text-caption font-semibold max-desktop:text-body desktop:text-sm desktop:leading-ui desktop:font-medium"
+              to={edit}
+            >
               <Pencil size={14} />
               Edit<span> roadmap</span>
             </Link>
           )}
         </header>
         <progress
+          className="mt-3 mb-2.5 block h-1.5 w-full appearance-none overflow-hidden rounded-md border-0 bg-soft accent-ink"
           aria-label="Roadmap progress"
           value={done}
           max={steps.length}
@@ -151,18 +155,23 @@ export default function Roadmap() {
 
             return (
               <li
+                className="relative pl-9.5"
                 key={step.id}
                 id={step.id}
                 data-checked={checked}
                 data-quiet={checked && !posts.length}
               >
-                <div className="step-check">{renderStepControl()}</div>
+                <div className="step-check absolute top-4.5 left-0.25 flex items-center desktop:top-3.75 desktop:left-0.75">
+                  {renderStepControl()}
+                </div>
                 <details open={step.id === first?.id}>
-                  <summary>
-                    <div>
+                  <summary className="flex min-h-14.5 cursor-pointer list-none items-center gap-2 py-2.25 text-label leading-summary font-semibold desktop:min-h-12.5 desktop:gap-2.5 desktop:py-2">
+                    <div className="flex-1">
                       {step.title}
                       {checked && !posts.length && (
-                        <small>Checked, no kuki yet</small>
+                        <small className="mt-0.75 block text-xs leading-ui font-normal text-muted">
+                          Checked, no kuki yet
+                        </small>
                       )}
                     </div>
                     {!!posts.length && (
@@ -171,19 +180,28 @@ export default function Roadmap() {
                         {posts.length === 1 ? "kuki" : "kukis"}
                       </span>
                     )}
-                    <ChevronRight size={16} />
+                    <ChevronRight className="flex-none text-faint" size={16} />
                   </summary>
-                  <div className="step-details">
+                  <div className="step-details flex flex-col gap-2 pt-1 pb-3 text-sm leading-normal">
                     {step.body_html && <PostContent html={step.body_html} />}
-                    {!!posts.length && <h3>Kukis on this step</h3>}
+                    {!!posts.length && (
+                      <h3 className="mt-3 text-xs leading-ui font-bold tracking-eyebrow text-body uppercase">
+                        Kukis on this step
+                      </h3>
+                    )}
                     {posts.map((post) => (
-                      <Link key={post.id} prefetch="intent" to={postPath(post)}>
+                      <Link
+                        className="underline underline-offset-2"
+                        key={post.id}
+                        prefetch="intent"
+                        to={postPath(post)}
+                      >
                         {post.title || "Kuki"} · {date(post.created_at)}
                       </Link>
                     ))}
                     {detail.is_owner && (
                       <Link
-                        className="step-write"
+                        className="flex min-h-7.5 items-center gap-1.5 text-sm leading-ui font-medium"
                         to={
                           "/write?" +
                           new URLSearchParams({ track: id, step: step.id! })
@@ -206,7 +224,7 @@ export default function Roadmap() {
   }
 
   return (
-    <div className="track-page">
+    <div className="track-page flex flex-col gap-3 leading-ui wrap-anywhere desktop:gap-4">
       <TrackHeader detail={detail} roadmap />
       {renderSteps()}
     </div>

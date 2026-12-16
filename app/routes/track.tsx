@@ -52,10 +52,17 @@ export default function Track() {
     }
 
     return (
-      <section className="track-empty">
-        <Pencil size={24} strokeWidth={1.8} aria-hidden />
-        <h2>No kukis on {detail.track?.title || "this track"} yet</h2>
-        <p>
+      <section className="track-empty flex flex-col items-center gap-2 rounded-card border border-dashed border-line-dashed bg-subtle px-4 py-7 text-center desktop:gap-2.5 desktop:px-6 desktop:py-10">
+        <Pencil
+          className="box-content rounded-full bg-soft p-3 text-secondary"
+          size={24}
+          strokeWidth={1.8}
+          aria-hidden
+        />
+        <h2 className="mt-1 text-subtitle leading-title font-bold text-ink desktop:text-lg desktop:leading-title">
+          No kukis on {detail.track?.title || "this track"} yet
+        </h2>
+        <p className="max-w-110 text-sm leading-normal text-body">
           Post what you learn as you go: a note, a snippet, a mistake. Each kuki
           shows here and in your followers’ feeds.
         </p>
@@ -64,7 +71,7 @@ export default function Track() {
   }
 
   return (
-    <div className="track-page">
+    <div className="track-page flex flex-col gap-3 leading-ui wrap-anywhere desktop:gap-4">
       <TrackHeader detail={detail} />
       {detail.items?.map((post) => (
         <PostCard key={post.id} post={post} onTrack />
