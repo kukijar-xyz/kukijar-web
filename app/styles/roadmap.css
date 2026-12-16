@@ -370,6 +370,19 @@
   padding: 10px 12px;
   overflow-wrap: anywhere;
 }
+.plan-notes .tiptap ul {
+  list-style: circle;
+  padding-left: 18px;
+}
+.plan-notes .tiptap li + li {
+  margin-top: 4px;
+}
+.plan-notes .tiptap > * + * {
+  margin-top: 8px;
+}
+.plan-notes .tiptap > ul + p {
+  margin-top: 12px;
+}
 .plan-notes[data-empty="true"] .tiptap:before {
   content: "Paste what to learn, read or build, from an AI chat or a doc. Lists and links are kept.";
   color: var(--text-faint);
@@ -465,6 +478,8 @@
     display: block;
   }
   .plan-editor header small {
+    font-size: 12px;
+    color: var(--text-secondary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -484,7 +499,7 @@
     font-size: 13px;
   }
   .plan-steps {
-    padding: 0 8px;
+    padding: 0 4px 0 8px;
     position: relative;
   }
   .plan-steps .sort-handles button {
@@ -503,10 +518,18 @@
     height: 44px;
   }
   .plan-notes {
+    margin-right: 4px;
     margin-left: 26px;
   }
   .plan-notes .tiptap {
     font-size: 16px;
+  }
+  .plan-add {
+    padding: 0 6px;
+  }
+  .plan-add button {
+    height: 48px;
+    gap: 8px;
   }
   .plan-add small {
     position: absolute;

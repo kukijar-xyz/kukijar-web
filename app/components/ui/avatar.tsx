@@ -12,6 +12,7 @@ export function Avatar({
   person,
   size = "default",
   tint = false,
+  initialsColor,
 }: {
   person?: {
     name?: string;
@@ -21,6 +22,7 @@ export function Avatar({
   };
   size?: "small" | "default" | "profile" | "tile";
   tint?: boolean;
+  initialsColor?: string;
 }) {
   const words = (person?.name || person?.handle || "?")
     .trim()
@@ -59,7 +61,10 @@ export function Avatar({
               "--avatar-color": color,
               "--avatar-ink": contrastInk(color!),
             } as React.CSSProperties)
-          : { backgroundColor: color, color: contrastInk(color!) }
+          : {
+              backgroundColor: color,
+              color: initialsColor ?? contrastInk(color!),
+            }
       }
       data-color={color?.toLowerCase()}
       className={cn(

@@ -37,6 +37,18 @@ for (const width of [390, 1280]) {
         }),
       );
       await page.goto("/reads/new");
+      const cover = page.locator("#cover");
+      await cover.setInputFiles({
+        name: "large.png",
+        mimeType: "image/png",
+        buffer: Buffer.alloc(5 * 1024 * 1024 + 1),
+      });
+      await expect(
+        page.locator(".error-toast").getByText("Choose a cover up to 5 MB."),
+      ).toBeVisible();
+      await expect(cover).toHaveValue("");
+      await page.getByRole("button", { name: "Dismiss error" }).click();
+
       await page.getByLabel("Title", { exact: true }).fill("My edition");
       await page.getByLabel("ISBN").fill("978-1603580557");
       await page.getByRole("button", { name: "Look up" }).click();

@@ -102,6 +102,7 @@
   --success-bg: #e3f4e8;
   --warning-text: #7a5300;
   --warning-bg: #fff1cc;
+  --warning-border: #ebd49a;
   --highlight: #f6e3b4;
   --tint-violet: #efecfb;
   --tint-teal: #e2f4f1;
@@ -175,6 +176,7 @@
   --success-bg: #16301f;
   --warning-text: #f0c86a;
   --warning-bg: #352b12;
+  --warning-border: #5a4a1e;
   --highlight: #4a3b12;
   --tint-violet: #24203a;
   --tint-teal: #14302c;

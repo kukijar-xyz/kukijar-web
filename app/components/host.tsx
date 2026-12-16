@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, LockKeyhole } from "lucide-react";
+import { Check, ChevronLeft, CircleAlert, LockKeyhole } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
 import { client } from "../api/client";
@@ -108,7 +108,12 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
         <section className="host-end">
           <div>
             <h3>End the read early</h3>Every chapter opens today and requests
-            close. Tracks, kukis and chapter pages stay. You can’t undo it.
+            close. Tracks
+            <span className="hidden desktop:inline">
+              , kukis and chapter pages
+            </span>
+            <span className="desktop:hidden"> and kukis</span> stay. You can’t
+            undo it.
           </div>
           <Confirm
             title="End the read now?"
@@ -163,10 +168,18 @@ function Requests({ read }: { read: Read }) {
   return (
     <div className="host-list">
       {full && (
-        <p role="status">
-          All {read.cap} places are taken. You can approve again when a member
-          leaves or you remove someone. You can still decline.
-        </p>
+        <div className="host-full" role="status">
+          <CircleAlert size={16} aria-hidden />
+          <span>
+            <strong>All {read.cap} places are taken.</strong> You can approve
+            again when{" "}
+            <span className="hidden desktop:inline">
+              a member leaves or you remove someone.
+            </span>
+            <span className="desktop:hidden">someone leaves.</span> You can
+            still decline.
+          </span>
+        </div>
       )}
       <p>{renderRequestCount()}</p>
       {requests.map((q) => {
@@ -175,7 +188,7 @@ function Requests({ read }: { read: Read }) {
         return (
           <article key={q.user_id}>
             <header>
-              <Avatar person={q} />
+              <Avatar person={q} initialsColor="#fff" />
               <Link to={"/@" + q.handle}>
                 {q.name}
                 <small>
@@ -200,6 +213,7 @@ function Requests({ read }: { read: Read }) {
               <ApiButton
                 variant="primary"
                 disabled={full}
+                className="host-approve"
                 action={() =>
                   client.POST("/api/v1/reads/{slug}/requests/{user}/approve", {
                     params,
@@ -225,9 +239,17 @@ function Requests({ read }: { read: Read }) {
       })}
       {last && !last.open && (
         <small>
-          People can ask to join until chapter {last.n} opens on{" "}
-          {date(last.opens_on)}. Someone you approve late gets every chapter
-          that is already open.
+          <span>
+            People can ask{" "}
+            <span className="hidden desktop:inline">to join </span>until chapter{" "}
+            {last.n} opens on {date(last.opens_on)}.{" "}
+            <span className="hidden desktop:inline">
+              Someone you approve late gets every chapter that is already open.
+            </span>
+            <span className="desktop:hidden">
+              Late members get every open chapter.
+            </span>
+          </span>
         </small>
       )}
     </div>

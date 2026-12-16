@@ -201,6 +201,78 @@ img.read-cover {
   font-weight: 600;
   color: var(--text-body);
 }
+.chapter-page > small {
+  text-align: center;
+}
+.chapter-page .post-handle {
+  display: none;
+}
+@media (min-width: 761px) {
+  .chapter-page .post-body .prose {
+    line-height: 1.5;
+  }
+  .chapter-page
+    .post-actions-row
+    :is(.bookmark-toggle, .share-post)
+    > :is(svg, span) {
+    display: none;
+  }
+  .chapter-page .prose .code-toolbar {
+    margin-top: 0;
+    position: relative;
+    height: 0;
+    border: 0;
+    justify-content: end;
+  }
+  .chapter-page .code-toolbar span {
+    display: none;
+  }
+  .chapter-page .code-toolbar button {
+    position: absolute;
+    top: 0;
+    border-radius: var(--r-code);
+    background: var(--code-bg);
+  }
+  .chapter-page .prose:not(:hover, :focus-within) .code-toolbar button {
+    opacity: 0;
+  }
+  .chapter-page .prose .code-toolbar + pre {
+    padding: 12px 14px;
+    line-height: 1.6;
+    border-radius: var(--r-code);
+  }
+}
+.chapter-page .post-body {
+  padding: 16px 20px 10px;
+  gap: 10px;
+}
+.chapter-page .post-actions {
+  margin: 0 20px;
+  padding: 10px 0 12px;
+}
+.chapter-page .post-actions-row {
+  gap: 10px;
+}
+.chapter-page .reaction-summary {
+  gap: 4px;
+}
+.chapter-page .reaction-top > span {
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+}
+.chapter-page :is(.reaction-empty, .guest-react) svg {
+  display: none;
+}
+.chapter-page
+  .post-actions-row
+  :is(.reaction-toggle:not([data-kind]), .guest-react) {
+  border: 0;
+  padding: 0 10px;
+}
 .chapter-page header > div,
 .chapter-page nav {
   color: var(--text-body);
@@ -348,12 +420,53 @@ img.read-cover {
   .chapter-page header p span {
     display: inline;
   }
+  .chapter-page header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
   .chapter-page h1 {
     font-size: 26px;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .chapter-page header > a {
+    margin-top: 8px;
+  }
+  .chapter-page .prose > .code-toolbar:not(:first-child) + pre {
+    margin-top: 10px;
+  }
+  .chapter-page .post-body {
+    padding: 14px 16px 10px;
+  }
+  .chapter-page .post-author {
+    grid-template-columns: 34px 1fr;
+  }
+  .chapter-page .post-author > .avatar-post {
+    width: 34px;
+    height: 34px;
+  }
+  .chapter-page .post-track {
+    font-size: 12px;
+    font-weight: 400;
+  }
+  .chapter-page .post-actions {
+    margin: 0 16px;
+    padding: 0 0 6px;
+  }
+  .chapter-page .post-actions-row {
+    gap: 4px;
+  }
+  .chapter-page
+    .post-actions-row
+    :is(.reaction-toggle:not([data-kind]), .guest-react) {
+    padding: 0 8px;
+    margin-left: -8px;
+    height: 44px;
   }
   .chapter-page nav {
     position: static;
-    margin-top: 16px;
+    margin-top: 8px;
     font-size: 14px;
   }
   .chapter-page nav a:first-child:has(svg:first-child) {

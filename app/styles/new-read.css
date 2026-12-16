@@ -43,6 +43,16 @@
   color: var(--text-muted);
   margin-top: 6px;
 }
+.new-read section .book-found {
+  display: flex;
+  gap: 6px;
+  color: var(--text-body);
+}
+.book-found svg {
+  color: var(--success-text);
+  flex: none;
+  margin-top: 2px;
+}
 .new-read section p span {
   float: right;
 }
@@ -124,14 +134,14 @@
   .new-read header {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 4px;
     min-height: 65px;
-    padding: 0 16px;
+    padding: 10px 8px;
     border-bottom: 1px solid var(--border);
-    margin: 0 -12px 8px;
+    margin: 0 -16px 8px;
     position: sticky;
     top: 0;
-    background: var(--bg-page);
+    background: var(--bg-subtle);
     z-index: 2;
   }
   .new-read header a,
@@ -150,6 +160,7 @@
     color: var(--text);
   }
   .new-read section {
+    font-size: 14px;
     background: none;
     border: none;
     padding: 0;
@@ -159,9 +170,23 @@
     padding: 0 4px;
     font-size: 14px;
   }
-  .new-read header {
-    margin-inline: -16px;
+  .new-read header a {
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
   }
+  .isbn button {
+    min-height: 48px;
+  }
+  .book-upload label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    border-color: var(--border-strong);
+    background: var(--bg-card);
+  }
+
   .new-read
     section
     input:not(.chapter-field input, .track-topics input, .sr-only) {

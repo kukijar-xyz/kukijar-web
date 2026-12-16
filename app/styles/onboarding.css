@@ -26,7 +26,7 @@
   font: 400 14px/1.45 var(--sans);
 }
 .onboarding header p {
-  font-size: 13px;
+  font: 600 13px var(--sans);
 }
 .onboarding > p {
   text-align: center;
@@ -128,9 +128,7 @@
   .onboarding form {
     padding: 22px 18px;
   }
-  .onboarding form > fieldset {
-    gap: 18px;
-  }
+
   .identity-preview {
     padding: 12px;
     gap: 12px;
@@ -164,7 +162,8 @@
   }
   .shuffle-color button {
     font-size: 14px;
-    padding-right: 4px;
+    padding-inline: 4px;
+    min-height: 44px;
   }
   .onboarding > p {
     padding: 0 16px;

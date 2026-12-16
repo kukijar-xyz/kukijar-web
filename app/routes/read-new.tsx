@@ -39,6 +39,7 @@ export default function NewRead() {
   const [title, setTitle] = useState("");
   const [authors, setAuthors] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
+  const [coverError, setCoverError] = useState(0);
   const [cover, setCover] = useState("");
   const [question, setQuestion] = useState(
     "What do you want to get out of this book?",
@@ -119,9 +120,9 @@ export default function NewRead() {
 
       return (
         lookup.data && (
-          <p role="status">
-            Found on Open Library. Check the details and fill in any missing
-            fields.
+          <p role="status" className="book-found">
+            <Check size={15} aria-hidden /> Found on Open Library. Check the
+            details and fill in any missing fields.
           </p>
         )
       );
@@ -172,6 +173,11 @@ export default function NewRead() {
                   the real one.
                 </p>
               )}
+              {coverError > 0 && (
+                <ErrorToast key={coverError} title="Couldn’t add the cover">
+                  Choose a cover up to 5 MB.
+                </ErrorToast>
+              )}
               <label htmlFor="cover">
                 {cover ? "Change cover" : "Upload a cover"}
               </label>
@@ -183,12 +189,14 @@ export default function NewRead() {
                 accept="image/jpeg,image/png,image/webp,image/gif"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
-                  e.target.setCustomValidity(
-                    file && file.size > 5 * 1024 * 1024
-                      ? "Choose a cover up to 5 MB."
-                      : "",
-                  );
-                  e.target.reportValidity();
+                  if (file && file.size > 5 * 1024 * 1024) {
+                    e.target.value = "";
+                    setCover("");
+                    setCoverError((count) => count + 1);
+                    return;
+                  }
+
+                  setCoverError(0);
                   setCover(file ? URL.createObjectURL(file) : "");
                 }}
               />
