@@ -29,7 +29,9 @@
   color: var(--title-placeholder, var(--text-faint));
 }
 .composer .tiptap {
-  @apply p-0 min-h-32.5 font-sans text-[18px] font-normal leading-intro text-content wrap-anywhere;
+  /* The font shorthand also resets ProseMirror’s disabled ligatures. */
+  font: 400 18px/1.55 var(--sans);
+  @apply min-h-32.5 p-0 wrap-anywhere text-content;
 }
 .composer .tiptap p {
   @apply m-0;

@@ -156,7 +156,8 @@
   @apply hidden;
 }
 .plan-notes .tiptap {
-  @apply min-h-29 font-sans text-label font-normal leading-intro px-3 py-2.5 wrap-anywhere;
+  font: 400 15px/1.55 var(--sans);
+  @apply min-h-29 px-3 py-2.5 wrap-anywhere;
 }
 .plan-notes .tiptap ul {
   list-style: circle;
