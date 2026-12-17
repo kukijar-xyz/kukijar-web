@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { capture } from "../analytics";
 import { authorProperties } from "../api/event-context";
 import { useEffect } from "react";
@@ -14,6 +15,7 @@ import {
   Check,
 } from "lucide-react";
 import {
+  redirect,
   Link,
   useLoaderData,
   useNavigate,
@@ -25,7 +27,7 @@ import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
 import { useViewer } from "./app";
 import { PostContent } from "../components/post-content";
-import { ReactBar, date, relativeDate } from "../components/posts";
+import { ReactBar, date, postPath, relativeDate } from "../components/posts";
 import {
   Avatar,
   Button,
@@ -43,19 +45,43 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
         params: { path: { id: params.id! } },
       }),
     );
+    const path = postPath(post);
+    if (
+      post.share_url &&
+      path !== url.pathname &&
+      /^\/p\/[a-zA-Z0-9_-]+$/.test(path)
+    ) {
+      throw redirect(path + url.search, 301);
+    }
+
     const excerpt = DomUtils.innerText(
       parseDocument(post.chunks?.[0]?.html || "").children,
     )
       .trim()
+      .replace(/\s+/g, " ")
       .slice(0, 260);
 
     const origin = appOrigin(request);
-    const canonical = new URL(post.share_url || url.pathname, origin);
+    const version = createHash("sha256")
+      .update(
+        JSON.stringify([
+          post.updated_at,
+          post.title,
+          excerpt,
+          post.author?.handle,
+          post.author?.color,
+          post.track?.title,
+          post.number,
+        ]),
+      )
+      .digest("hex")
+      .slice(0, 16);
 
     return {
       post,
       excerpt,
-      url: origin + canonical.pathname,
+      version,
+      url: origin + path,
     };
   });
 
@@ -64,7 +90,7 @@ export const meta = ({
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
 }) => {
-  if (!data || data.post.folded) {
+  if (!data) {
     return metadata("Kuki · kukijar");
   }
 
@@ -74,10 +100,7 @@ export const meta = ({
   const author = post.author?.name;
   let image;
   if (post.id) {
-    image = origin + "/og/p/" + post.id + ".png";
-    if (post.updated_at) {
-      image += "?v=" + encodeURIComponent(post.updated_at);
-    }
+    image = origin + "/og/p/" + post.id + ".png?v=" + data.version;
   }
 
   let rss;
@@ -90,7 +113,12 @@ export const meta = ({
     [title, author, "kukijar"].filter(Boolean).join(" · "),
     excerpt.slice(0, 200),
     url,
-    { type: "article", image, rss },
+    {
+      type: "article",
+      image,
+      rss,
+      noindex: post.indexable === false || post.folded,
+    },
   );
 };
 

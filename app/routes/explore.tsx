@@ -1,6 +1,6 @@
 import { Compass } from "lucide-react";
 import type { LoaderFunctionArgs } from "react-router";
-import { Link, useLoaderData, useSearchParams } from "react-router";
+import { Link, redirect, useLoaderData, useSearchParams } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result } from "../api/http.server";
 import { RailSearch } from "../components/shell";
@@ -10,6 +10,10 @@ import { metadata } from "../meta";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
   page(async () => {
+    if (!params.topic && url.searchParams.get("q")) {
+      throw redirect("/search" + url.search, 301);
+    }
+
     const topic = params.topic || url.searchParams.get("topic") || undefined;
 
     return {
@@ -26,12 +30,15 @@ export const meta = ({
   loaderData: data,
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
-}) =>
-  metadata(
-    (data?.explore.topic?.name || "Explore") + " · kukijar",
-    "Find tracks to follow.",
-    data?.url,
-  );
+}) => {
+  const topic = data?.explore.topic?.name;
+  let description = "Follow what people learn, not everything they post.";
+  if (topic) {
+    description = `People learning ${topic} in public on kukijar.`;
+  }
+
+  return metadata((topic || "Explore") + " · kukijar", description, data?.url);
+};
 
 export default function Explore() {
   const { explore } = useLoaderData<typeof loader>();

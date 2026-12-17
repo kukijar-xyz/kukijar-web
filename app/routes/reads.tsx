@@ -19,8 +19,8 @@ export const meta = ({
   loaderData?: Awaited<ReturnType<typeof loader>>;
 }) =>
   metadata(
-    "Reads · kukijar",
-    "Read a book together, one chapter at a time.",
+    "Reads · Book clubs · kukijar",
+    "Read a book together on kukijar, one chapter at a time. Each reader posts to their own track.",
     data?.url,
   );
 

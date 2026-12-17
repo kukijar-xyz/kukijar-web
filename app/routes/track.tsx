@@ -36,10 +36,15 @@ export const meta = ({
   loaderData?: Awaited<ReturnType<typeof loader>>;
 }) =>
   metadata(
-    (data?.detail.track?.title || "Track") + " · kukijar",
+    [data?.detail.track?.title || "Track", data?.detail.owner?.name, "kukijar"]
+      .filter(Boolean)
+      .join(" · "),
     data?.detail.track?.description,
     data?.url,
-    { rss: data && data.url + "/rss.xml" },
+    {
+      noindex: data?.detail.indexable === false,
+      rss: data && data.url + "/rss.xml",
+    },
   );
 
 export default function Track() {

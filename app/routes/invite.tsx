@@ -7,7 +7,7 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { page } from "../api/forms.server";
-import { api, result, viewer } from "../api/http.server";
+import { api, appOrigin, result, viewer } from "../api/http.server";
 import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
 import { AuthLayout } from "../components/auth-layout";
@@ -34,12 +34,67 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 
     return {
       invite,
-      tracks: profile?.data?.tracks?.slice(0, 2),
+      url: appOrigin(request) + "/invite/" + encodeURIComponent(params.code!),
+      tracks: profile?.data?.tracks
+        ?.filter((track) => track.status === "active")
+        .slice(0, 2),
       me: await viewer(request),
     };
   });
 
-export const meta = () => metadata("Invitation · kukijar");
+function expiry(value: string) {
+  return new Date(value).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "long",
+    timeZone: "UTC",
+  });
+}
+
+export const meta = ({
+  loaderData: data,
+}: {
+  loaderData?: Awaited<ReturnType<typeof loader>>;
+}) => {
+  if (!data?.invite.inviter?.name) {
+    return metadata("Invitation · kukijar");
+  }
+
+  const { invite, tracks, url } = data;
+  const { name, photo_url } = data.invite.inviter;
+  const first = name.split(" ")[0];
+  const parts = [];
+  if (invite.note) {
+    parts.push(`“${invite.note}” — ${first}.`);
+  }
+  if (tracks?.length) {
+    const titles = tracks.map((track) => track.title).join(" and ");
+    parts.push(`${first} is learning ${titles}.`);
+  }
+  if (invite.state === "valid") {
+    parts.push(
+      "Accept to start your own tracks and share what you learn as kukis.",
+    );
+    if (invite.expires_at) {
+      parts.push(`Single-use invite, expires on ${expiry(invite.expires_at)}.`);
+    }
+  } else {
+    parts.push(
+      "This invite can no longer be used, but kukijar is open to read.",
+    );
+  }
+
+  let thumbnail;
+  if (photo_url) {
+    thumbnail = new URL(photo_url, url).href;
+  }
+
+  return metadata(
+    `${name} invited you to post on kukijar`,
+    parts.join(" "),
+    url,
+    { noindex: true, thumbnail },
+  );
+};
 
 export default function Invite() {
   const { invite, me, tracks } = useLoaderData<typeof loader>();
@@ -134,12 +189,7 @@ export default function Invite() {
           <small className="text-center text-caption text-muted">
             Single-use invite
             {invite.expires_at &&
-              " · expires on " +
-                new Date(invite.expires_at).toLocaleDateString("en-GB", {
-                  day: "numeric",
-                  month: "long",
-                  timeZone: "UTC",
-                })}{" "}
+              " · expires on " + expiry(invite.expires_at)}{" "}
             · accepting means you agree to the house rules
           </small>
         </>

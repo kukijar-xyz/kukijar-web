@@ -50,12 +50,100 @@ test.describe("server-rendered previews", () => {
     );
     await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
       "content",
-      baseURL + "/og/p/post-1.png",
+      /\/og\/p\/post-1\.png\?v=[a-f0-9]{16}$/,
     );
     await expect(page.locator('link[rel="alternate"]')).toHaveAttribute(
       "href",
       baseURL + "/@tom/learning-topology/rss.xml",
     );
+  });
+
+  test("metadata describes each public page", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('meta[name="msvalidate.01"]')).toHaveAttribute(
+      "content",
+      "07D581470670AB053CA0FD7C8D1763C1",
+    );
+    await expect(
+      page.locator('meta[property="og:image:width"]'),
+    ).toHaveAttribute("content", "1200");
+    await expect(
+      page.locator('meta[property="og:image:height"]'),
+    ).toHaveAttribute("content", "630");
+    await page.goto("/@tom");
+    await expect(page).toHaveTitle("Tomás Ruiz (@tom) · kukijar");
+    await page.goto("/@tom/learning-topology");
+    await expect(page).toHaveTitle("Learning topology · Tomás Ruiz · kukijar");
+    await page.goto("/t/math");
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute(
+      "content",
+      "People learning Mathematics in public on kukijar.",
+    );
+  });
+
+  test("invite previews stay out of search results", async ({
+    page,
+    baseURL,
+  }) => {
+    await page.goto("/invite/example?source=share");
+    await expect(page).toHaveTitle("Tomás Ruiz invited you to post on kukijar");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      baseURL + "/invite/example",
+    );
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+      "content",
+      "noindex",
+    );
+    await expect(
+      page.locator('meta[property="og:description"]'),
+    ).toHaveAttribute(
+      "content",
+      /Come read together.*Learning topology.*2 January/,
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      baseURL + "/static/img/kuki.svg",
+    );
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
+      "content",
+      "summary",
+    );
+  });
+
+  test("public pages respect the API indexing decision without signing in", async ({
+    page,
+  }) => {
+    for (const path of [
+      "/@ada",
+      "/@ada/learning-topology",
+      "/@ada/learning-topology/roadmap",
+      "/p/blocks",
+    ]) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        "noindex",
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+        "href",
+        page.url(),
+      );
+    }
+
+    for (const path of [
+      "/@tom",
+      "/@tom/learning-topology",
+      "/@tom/learning-topology/roadmap",
+      "/p/post-1",
+    ]) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await expect(
+        page.locator('meta[name="robots"][content="noindex"]'),
+      ).toHaveCount(0);
+    }
   });
 
   test("search stays out of the index", async ({ page }) => {
@@ -104,4 +192,22 @@ test("public share cards are PNGs with version-aware caching", async ({
     "public, max-age=31536000, immutable",
   );
   expect((await request.get("/og/p/post-1.jpg")).status()).toBe(404);
+});
+
+test("permanent redirects preserve query strings", async ({ request }) => {
+  for (const [from, to] of [
+    ["/p/legacy-id?src=feed", "/p/post-1?src=feed"],
+    ["/explore?q=topology&sort=new", "/search?q=topology&sort=new"],
+  ]) {
+    const response = await request.get(from, { maxRedirects: 0 });
+    expect(response.status()).toBe(301);
+    expect(response.headers().location).toBe(to);
+  }
+});
+
+test("existing RSS links reach the API feed", async ({ request }) => {
+  const feed = await request.get("/@tom/learning-topology/rss.xml");
+  expect(feed.status()).toBe(200);
+  expect(feed.headers()["content-type"]).toContain("application/rss+xml");
+  expect(await feed.text()).toContain("<title>Learning topology</title>");
 });

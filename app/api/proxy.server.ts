@@ -12,7 +12,12 @@ export async function proxy(request: Request) {
   }
 
   const target = new URL(apiOrigin());
-  target.pathname = url.pathname;
+  const feed = url.pathname.match(/^\/@([^/]+)\/([^/]+)\/rss\.xml$/);
+  if (feed) {
+    target.pathname = `/api/v1/users/${feed[1]}/tracks/${feed[2]}/rss.xml`;
+  } else {
+    target.pathname = url.pathname;
+  }
   target.search = url.search;
   const headers = new Headers(request.headers);
   for (const name of [

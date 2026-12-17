@@ -4,6 +4,7 @@ type Preview = {
   noindex?: boolean;
   rss?: string;
   image?: string;
+  thumbnail?: string;
   type?: "article" | "website";
 };
 
@@ -46,7 +47,7 @@ export function metadata(
       tagName: "link",
       rel: "alternate",
       type: "application/rss+xml",
-      title: "Track RSS",
+      title: label,
       href: preview.rss,
     });
   }
@@ -54,12 +55,21 @@ export function metadata(
   if (preview.image) {
     tags.push(
       { property: "og:image", content: preview.image },
-      { property: "og:image:alt", content: label },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Share card: " + label },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:image", content: preview.image },
     );
   } else {
     tags.push({ name: "twitter:card", content: "summary" });
+    if (preview.thumbnail) {
+      tags.push(
+        { property: "og:image", content: preview.thumbnail },
+        { property: "og:image:alt", content: label },
+        { name: "twitter:image", content: preview.thumbnail },
+      );
+    }
   }
 
   return tags;

@@ -567,6 +567,7 @@ export function createDemo({ person, author, track, post, drafts }) {
   posts.set("replication-note", {
     ...post,
     id: "replication-note",
+    share_url: "/p/replication-note",
     author,
     track: { id: "replication", title: "Reading DDIA", slug: "reading-ddia" },
     step_id: publicBook.chapter_list[5].id,
@@ -961,6 +962,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       if (path === profile) {
         json({
           ...topic.owner,
+          indexable: owned.length > 0,
           is_me: false,
           tracks: owned.map(profileTrack),
           follow: signed
@@ -980,6 +982,7 @@ export function createDemo({ person, author, track, post, drafts }) {
         json({
           track: topic,
           owner: topic.owner,
+          indexable: true,
           is_owner: false,
           following: signed && followed.has(topic.id),
           items: visiblePosts().filter((p) => p.track.id === topic.id),
@@ -1019,6 +1022,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       json({
         ...person,
         bio: person.bio ?? "Learning in public.",
+        indexable: tracks.length > 0,
         is_me: signed,
         invited_by: orkan,
         first_post_at: post.created_at,
@@ -1144,6 +1148,7 @@ export function createDemo({ person, author, track, post, drafts }) {
 
       json({
         ...(signed ? item : publicPost(item)),
+        indexable: !item.folded,
         own: signed && item.own,
         image_urls: signed && item.own ? item.image_urls : undefined,
         step_id: item.step_id || null,
@@ -1473,6 +1478,7 @@ export function createDemo({ person, author, track, post, drafts }) {
             cover_url: book.cover_url,
           },
           owner: person,
+          indexable: true,
           is_owner: signed,
           followers: signed ? 2 : null,
           following: false,

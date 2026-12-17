@@ -42,12 +42,24 @@ export const meta = ({
   loaderData: data,
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
-}) =>
-  metadata(
-    (data?.read.title || "Read") + " · kukijar",
-    "Read together, one chapter at a time.",
-    data?.url,
+}) => {
+  if (!data?.read.title) {
+    return metadata("Book club · kukijar");
+  }
+
+  const { title, authors } = data.read;
+  let description = "A book club reading " + title;
+  if (authors) {
+    description += " by " + authors;
+  }
+
+  return metadata(
+    title + " · Book club · kukijar",
+    description +
+      ", one chapter at a time. Each reader posts to their own track.",
+    data.url,
   );
+};
 
 export default function Read() {
   const { read: r } = useLoaderData<typeof loader>();

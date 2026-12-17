@@ -72,8 +72,8 @@ export const meta = ({
   loaderData?: Awaited<ReturnType<typeof loader>>;
 }) =>
   metadata(
-    "kukijar · Learn and build in public.",
-    "Short notes from people doing the work. Follow the tracks you care about, not everything they post.",
+    "kukijar · Learn and build in public",
+    "Short notes from people doing the work: what they learned, built and got wrong. Follow the tracks you care about, not everything they post.",
     data?.url,
     { image: data && data.url + "static/img/og-home.png" },
   );

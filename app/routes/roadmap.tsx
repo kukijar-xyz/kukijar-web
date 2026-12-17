@@ -50,10 +50,20 @@ export const meta = ({
   loaderData?: Awaited<ReturnType<typeof loader>>;
 }) =>
   metadata(
-    "Roadmap · " + (data?.detail.track?.title || "Track") + " · kukijar",
+    "Roadmap · " +
+      [
+        data?.detail.track?.title || "Track",
+        data?.detail.owner?.name,
+        "kukijar",
+      ]
+        .filter(Boolean)
+        .join(" · "),
     data?.detail.track?.description,
     data?.url,
-    { rss: data?.url.replace(/\/roadmap$/, "/rss.xml") },
+    {
+      noindex: data?.detail.indexable === false,
+      rss: data?.url.replace(/\/roadmap$/, "/rss.xml"),
+    },
   );
 
 export default function Roadmap() {

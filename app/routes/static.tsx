@@ -18,12 +18,18 @@ export const meta = ({
   loaderData: data,
 }: {
   loaderData?: ReturnType<typeof loader>;
-}) =>
-  metadata(
+}) => {
+  let description =
+    "How kukijar works: tracks, probation, reactions, folding, trust and invites.";
+  if (data?.kind === "privacy") {
+    description = "What kukijar collects, what is public, and your choices.";
+  }
+  return metadata(
     (data?.title || "kukijar") + " · kukijar",
-    "How kukijar works.",
+    description,
     data?.url,
   );
+};
 
 export default function Policy() {
   const { kind, title } = useLoaderData<typeof loader>();

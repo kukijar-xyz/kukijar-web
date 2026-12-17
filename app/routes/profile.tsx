@@ -32,13 +32,18 @@ export const meta = ({
   loaderData: data,
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
-}) =>
-  metadata(
-    (data?.profile.name || "Profile") + " · kukijar",
-    data?.profile.bio,
-    data?.url,
-    { noindex: !data?.profile.tracks?.length },
+}) => {
+  if (!data) {
+    return metadata("Profile · kukijar");
+  }
+  const { profile, url } = data;
+  return metadata(
+    `${profile.name} (@${profile.handle}) · kukijar`,
+    profile.bio || profile.name + " is learning in public on kukijar.",
+    url,
+    { noindex: profile.indexable === false || !profile.tracks?.length },
   );
+};
 
 export default function Profile() {
   const { profile: p } = useLoaderData<typeof loader>();

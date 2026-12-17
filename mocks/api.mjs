@@ -237,7 +237,10 @@ async function handleRequest(req, res) {
   if (path === "/api/v1/explore") {
     json({
       sort: u.searchParams.get("sort") || "consistent",
-      topic: null,
+      topic:
+        u.searchParams.get("topic") === "math"
+          ? { name: "Mathematics", slug: "math" }
+          : null,
       tracks: [
         {
           ...track,
@@ -260,6 +263,7 @@ async function handleRequest(req, res) {
     json({
       ...p,
       bio: "Learning in public.",
+      indexable: p === author,
       is_me: p === person && signed,
       tracks: [{ ...track, latest_html: post.html }],
       follow: { all: false, tracks: [] },
@@ -289,6 +293,7 @@ async function handleRequest(req, res) {
     }
 
     json({
+      indexable: !path.includes("/ada/"),
       track: current,
       owner: path.includes("/ada/") ? person : author,
       is_owner: signed && path.includes("/ada/"),
@@ -320,6 +325,8 @@ async function handleRequest(req, res) {
     json({
       ...post,
       id: "blocks",
+      indexable: false,
+      share_url: "/p/blocks",
       chunks: [
         {
           position: 1,
@@ -339,10 +346,19 @@ async function handleRequest(req, res) {
     return;
   }
 
-  if (path === "/api/v1/posts/post-1") {
+  if (path === "/api/v1/users/tom/tracks/learning-topology/rss.xml") {
+    res.setHeader("content-type", "application/rss+xml");
+    res.end(
+      '<rss version="2.0"><channel><title>Learning topology</title></channel></rss>',
+    );
+    return;
+  }
+
+  if (path === "/api/v1/posts/post-1" || path === "/api/v1/posts/legacy-id") {
     json({
       ...post,
       number: 1,
+      indexable: true,
       own: signed,
       reactors: signed
         ? {
@@ -409,7 +425,8 @@ async function handleRequest(req, res) {
   if (path === "/api/v1/invites/example") {
     json({
       code: "example",
-      inviter: author,
+      inviter: { ...author, photo_url: "/static/img/kuki.svg" },
+      expires_at: "2027-01-02T12:00:00Z",
       note: "Come read together.",
       state: "valid",
     });

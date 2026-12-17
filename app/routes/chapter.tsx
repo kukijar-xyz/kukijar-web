@@ -25,14 +25,18 @@ export const meta = ({
   loaderData: data,
 }: {
   loaderData?: Awaited<ReturnType<typeof loader>>;
-}) =>
-  metadata(
-    [data?.chapter?.title || "Book club chapter", data?.read?.title, "kukijar"]
-      .filter(Boolean)
-      .join(" · "),
-    data?.read?.title,
-    data?.url,
+}) => {
+  if (!data?.chapter || !data.read) {
+    return metadata("Book club chapter · kukijar");
+  }
+
+  const { title, n } = data.chapter;
+  return metadata(
+    `${title} · Chapter ${n} of ${data.read.title} · kukijar`,
+    `Kukis on chapter ${n}, ${title}, from the book club reading ${data.read.title}.`,
+    data.url,
   );
+};
 
 export default function Chapter() {
   const {

@@ -47,6 +47,7 @@ function Document({ children }: { children: ReactNode }) {
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <meta name="msvalidate.01" content="07D581470670AB053CA0FD7C8D1763C1" />
         <Meta />
         <Links />
         <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />

@@ -62,15 +62,13 @@ export interface paths {
         };
         /**
          * Start browser OAuth with a client-generated S256 challenge
-         * @description Navigate here; do not fetch. Exactly one challenge is required. Return URLs are configured, never supplied by the caller.
+         * @description Navigate here; do not fetch. The server uses a fixed frontend callback URL.
          */
         get: {
             parameters: {
-                query?: {
+                query: {
                     /** @description Next.js S256 challenge; returns to FRONTEND_URL/auth/callback */
-                    code_challenge?: string;
-                    /** @description Mobile S256 challenge; returns to MOBILE_REDIRECT_URL */
-                    app_challenge?: string;
+                    code_challenge: string;
                 };
                 header?: never;
                 path: {
@@ -126,7 +124,7 @@ export interface paths {
             };
             requestBody?: never;
             responses: {
-                /** @description Frontend or mobile callback */
+                /** @description Frontend callback */
                 303: {
                     headers: {
                         Location?: string;
@@ -202,87 +200,6 @@ export interface paths {
                 };
                 502: components["responses"]["Error"];
                 503: components["responses"]["Error"];
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/og/p/{file}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Render a kuki share card */
-        get: {
-            parameters: {
-                query?: {
-                    /** @description Versioned URL caches for one year; otherwise one hour */
-                    v?: string;
-                };
-                header?: never;
-                path: {
-                    /** @description Post ID followed by .png */
-                    file: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Share card */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "image/png": string;
-                    };
-                };
-                404: components["responses"]["Error"];
-                500: components["responses"]["Error"];
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/sitemap.xml": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Public frontend URLs for search crawlers */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Sitemap with FRONTEND_URL links */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/xml": string;
-                    };
-                };
-                500: components["responses"]["Error"];
             };
         };
         put?: never;
@@ -405,9 +322,9 @@ export interface paths {
             requestBody: {
                 content: {
                     "application/json": {
-                        /** @description From the frontend or mobile callback redirect. Valid for two minutes. */
+                        /** @description From the frontend callback redirect. Valid for two minutes. */
                         code: string;
-                        /** @description The PKCE verifier behind the code_challenge or app_challenge sent at the start. */
+                        /** @description The PKCE verifier behind the code_challenge sent at the start. */
                         code_verifier: string;
                     };
                 };
@@ -416,50 +333,6 @@ export interface paths {
                 200: components["responses"]["Token"];
                 401: components["responses"]["Error"];
                 422: components["responses"]["Error"];
-            };
-        };
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/auth/apple": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /**
-         * Sign in with Apple (iOS)
-         * @description Answers 404 while the server has no APPLE_BUNDLE_ID.
-         */
-        post: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path?: never;
-                cookie?: never;
-            };
-            requestBody: {
-                content: {
-                    "application/json": {
-                        /** @description ASAuthorizationAppleIDCredential.identityToken as a string. */
-                        identity_token: string;
-                        /** @description The raw nonce; the Apple request carried its SHA-256 (hex). */
-                        nonce: string;
-                        /** @description The full name Apple gives the app on the first sign-in only. Prefills onboarding. */
-                        name?: string;
-                    };
-                };
-            };
-            responses: {
-                200: components["responses"]["Token"];
-                401: components["responses"]["Error"];
-                404: components["responses"]["Error"];
             };
         };
         delete?: never;
@@ -532,7 +405,7 @@ export interface paths {
                     content: {
                         "application/json": components["schemas"]["Error"] & {
                             /** @enum {string} */
-                            provider?: "github" | "google" | "apple";
+                            provider?: "github" | "google";
                             /** @description From the provider; absent when it gave none. */
                             suggested_name?: string;
                         };
@@ -1859,6 +1732,8 @@ export interface paths {
                     };
                     content: {
                         "application/json": components["schemas"]["CardPage"] & {
+                            /** @description Whether search engines may index this track and its roadmap. */
+                            indexable: boolean;
                             track?: components["schemas"]["TrackDetail"];
                             owner?: components["schemas"]["Person"];
                             is_owner?: boolean;
@@ -3501,7 +3376,7 @@ export interface components {
             /** @description false until POST /api/v1/me creates the profile. */
             onboarded?: boolean;
             /** @enum {string} */
-            provider?: "github" | "google" | "apple";
+            provider?: "github" | "google";
             /** @description From the provider */
             suggested_name?: string;
         };
@@ -3589,6 +3464,8 @@ export interface components {
             active?: number;
         };
         Profile: components["schemas"]["Person"] & {
+            /** @description Whether search engines may index this profile. */
+            indexable: boolean;
             bio?: string;
             invited_by?: components["schemas"]["Person"] | null;
             /** Format: date-time */
@@ -3653,6 +3530,8 @@ export interface components {
             next?: string;
         };
         Thread: {
+            /** @description Whether search engines may index this post. */
+            indexable: boolean;
             id?: string;
             /** @description Empty when untitled. */
             title?: string;
