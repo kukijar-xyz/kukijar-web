@@ -1,5 +1,6 @@
 import { redirect, type LoaderFunctionArgs } from "react-router";
 import { api, appOrigin, cookie, result, safeNext } from "../api/http.server";
+import { reportServerError } from "../analytics.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -40,7 +41,8 @@ export async function loader({ request }: LoaderFunctionArgs) {
       "Set-Cookie",
       `kk_at=${token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${age}` + secure,
     );
-  } catch {
+  } catch (error) {
+    reportServerError(error, request);
     return redirect("/login?failed=1", { headers });
   }
 

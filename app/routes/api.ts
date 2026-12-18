@@ -1,5 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { apiOrigin, checkOrigin, cookie, timezone } from "../api/http.server";
+import { reportServerError } from "../analytics.server";
 
 export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
   const url = new URL(request.url);
@@ -66,6 +67,7 @@ export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
     if (request.signal.aborted) {
       throw error;
     }
+    reportServerError(error, request);
 
     return Response.json(
       { error: { message: "We couldn’t reach kukijar. Please try again." } },

@@ -1,4 +1,5 @@
 import { apiOrigin, checkOrigin, cookie } from "./http.server";
+import { reportServerError } from "../analytics.server";
 
 // Keep legacy HTML, assets, redirects and every Set-Cookie intact during migration.
 export async function proxy(request: Request) {
@@ -52,6 +53,7 @@ export async function proxy(request: Request) {
     if (request.signal.aborted) {
       throw error;
     }
+    reportServerError(error, request);
 
     return new Response("We couldn't reach kukijar. Please try again.", {
       status: 502,

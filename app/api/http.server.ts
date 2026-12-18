@@ -1,6 +1,7 @@
 import createClient from "openapi-fetch";
 import { redirect } from "react-router";
 import type { paths } from "./schema";
+import { reportServerError } from "../analytics.server";
 
 export function cookie(request: Request, name: string): string {
   const value = request.headers
@@ -38,6 +39,12 @@ export function appOrigin(request: Request) {
 
 export function checkOrigin(request: Request) {
   if (request.headers.get("origin") !== appOrigin(request)) {
+    reportServerError(
+      new Error(
+        `Origin ${request.headers.get("origin")} is not ${appOrigin(request)}.`,
+      ),
+      request,
+    );
     throw new Response(
       "This request did not come from kukijar. Reload the page and try again.",
       { status: 403 },
@@ -75,6 +82,7 @@ export function api(request: Request) {
         if (request.signal.aborted) {
           throw error;
         }
+        reportServerError(error, request);
 
         throw new Response("We couldn't reach kukijar. Please try again.", {
           status: 502,

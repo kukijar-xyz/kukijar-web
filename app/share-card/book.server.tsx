@@ -1,3 +1,4 @@
+import { reportServerError } from "../analytics.server";
 import { apiOrigin } from "../api/http.server";
 import type { Schema } from "../api/types";
 import { JarIcon } from "../components/jar-icon";
@@ -61,7 +62,8 @@ async function loadCover(source: Book["cover_url"]) {
     }
     const bytes = await response.arrayBuffer();
     return "data:" + type + ";base64," + Buffer.from(bytes).toString("base64");
-  } catch {
+  } catch (error) {
+    reportServerError(error);
     return;
   }
 }

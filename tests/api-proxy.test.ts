@@ -1,6 +1,18 @@
 import { afterEach, expect, it, vi } from "vitest";
 import { loader } from "../app/routes/api";
 
+// The PostHog client starts when the module loads, so set the env before the imports.
+const { captureException } = vi.hoisted(() => {
+  vi.stubEnv("PROD", true);
+  vi.stubEnv("VITE_POSTHOG_KEY", "phc_test");
+  return { captureException: vi.fn() };
+});
+vi.mock("posthog-node", () => ({
+  PostHog: vi.fn(function () {
+    return { captureException };
+  }),
+}));
+
 afterEach(() => vi.unstubAllGlobals());
 
 const args = (request: Request) => ({ request, params: {}, context: {} });
@@ -71,4 +83,12 @@ it("preserves validation errors and reports connection failures", async () => {
   expect(
     (await loader(args(new Request("http://localhost/api/v1/me")))).status,
   ).toBe(502);
+});
+
+it("reports an unreachable API to PostHog", async () => {
+  vi.spyOn(console, "error").mockImplementation(() => {});
+  const offline = new Error("offline");
+  vi.stubGlobal("fetch", vi.fn().mockRejectedValue(offline));
+  await loader(args(new Request("http://localhost/api/v1/me")));
+  expect(captureException).toHaveBeenCalledWith(offline, expect.anything());
 });

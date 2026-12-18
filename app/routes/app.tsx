@@ -4,6 +4,7 @@ import type {
 } from "react-router";
 import { Outlet, useLoaderData, useRouteLoaderData } from "react-router";
 import { api, ApiError, result, viewer } from "../api/http.server";
+import { reportServerError } from "../analytics.server";
 import { useAppContext } from "../context";
 import type { loader as postLoader } from "./post";
 import { ReaderRail } from "../components/reader-rail";
@@ -25,6 +26,9 @@ export async function loader({ request }: LoaderFunctionArgs) {
     };
   } catch (e) {
     if (e instanceof ApiError) {
+      if (e.status >= 500) {
+        reportServerError(e, request);
+      }
       throw new Response(e.message, { status: e.status });
     }
 

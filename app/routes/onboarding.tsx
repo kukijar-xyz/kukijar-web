@@ -11,7 +11,8 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { client } from "../api/client";
-import { api, cookie, result, safeNext } from "../api/http.server";
+import { api, ApiError, cookie, result, safeNext } from "../api/http.server";
+import { reportServerError } from "../analytics.server";
 import { ApiForm } from "../components/api-form";
 import { ColorSwatches } from "../components/color-swatches";
 import { AuthLayout } from "../components/auth-layout";
@@ -37,6 +38,12 @@ export async function loader({ request }: LoaderFunctionArgs) {
     (me.response.status !== 403 ||
       me.error.error?.code !== "onboarding_required")
   ) {
+    if (me.response.status >= 500) {
+      reportServerError(
+        new ApiError(me.response.status, me.error.error?.message || ""),
+        request,
+      );
+    }
     throw new Response(me.error.error?.message, { status: me.response.status });
   }
 
