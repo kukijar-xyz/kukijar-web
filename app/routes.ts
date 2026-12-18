@@ -16,6 +16,8 @@ export default [
   route("invite/:code", "routes/invite.tsx"),
   route("onboarding", "routes/onboarding.tsx"),
   route("logout", "routes/logout.ts"),
+  route("auth/callback", "routes/auth-callback.ts"),
+  route("auth/:provider", "routes/auth-start.ts"),
   layout("routes/app.tsx", [
     index("routes/home.tsx"),
     route("notifications", "routes/notifications.tsx"),

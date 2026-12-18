@@ -15,6 +15,7 @@ export async function loader({ request }: LoaderFunctionArgs) {
   return {
     next: safeNext(u.searchParams.get("next")),
     cancelled: u.searchParams.get("cancelled") === "1",
+    failed: u.searchParams.get("failed") === "1",
     signedout: u.searchParams.get("signedout") === "1",
   };
 }
@@ -23,7 +24,7 @@ export const meta = () =>
   metadata("Sign in · kukijar", "Learn and build in public.");
 
 export default function Login() {
-  const { next, cancelled, signedout } = useLoaderData<typeof loader>();
+  const { next, cancelled, failed, signedout } = useLoaderData<typeof loader>();
   useEffect(() => {
     if (signedout) {
       for (const k of Object.keys(localStorage)) {
@@ -54,6 +55,7 @@ export default function Login() {
         </header>
         <Status error>
           {cancelled ? "Sign-in was cancelled. Try again." : null}
+          {failed ? "We couldn’t sign you in. Try again." : null}
         </Status>
         <Providers next={next} />
       </section>
