@@ -2,7 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 // Pinned source snapshot; update deliberately when the backend contract changes.
 const source =
-  "https://raw.githubusercontent.com/kukijar-xyz/kukijar-api/a001acf7e4100d93f9f9a0ed78bdf670a2928a80/api/openapi.yaml";
+  "https://raw.githubusercontent.com/kukijar-xyz/kukijar-api/7cc6d77cb10e52fe4633eb3879ca075ad3200132/api/openapi.yaml";
 
 const response = await fetch(source);
 

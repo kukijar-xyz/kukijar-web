@@ -3403,6 +3403,11 @@ export interface components {
             unread?: boolean;
             standing?: components["schemas"]["Standing"];
             notification_settings?: components["schemas"]["NotificationSettings"];
+            /** @description All of the person's tracks, active first. */
+            tracks?: {
+                id?: string;
+                title?: string;
+            }[];
         };
         /** @description "Your standing": only the person sees it. */
         Standing: {

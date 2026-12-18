@@ -194,7 +194,6 @@ export default function TrackForm() {
     <div className="track-editor full:contents">
       <ApiForm
         submit={submit}
-        refresh={false}
         pending={track ? "Saving…" : "Creating…"}
         onSuccess={({ data }) => {
           if (!track) {

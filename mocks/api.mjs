@@ -188,6 +188,7 @@ async function handleRequest(req, res) {
         follows: true,
         new_tracks: true,
       },
+      tracks: person.tracks ?? [{ id: track.id, title: track.title }],
     });
 
     return;

@@ -52,6 +52,13 @@ test("new track checks its link and submits up to three topics", async ({
   const create = page.waitForRequest(
     (r) => r.method() === "POST" && r.url().endsWith("/api/v1/tracks"),
   );
+  // A new track must reach the layout data, so the composer can offer it.
+  const layout = page.waitForRequest((r) => {
+    const routes = new URL(r.url()).searchParams.get("_routes");
+    return (
+      r.url().includes(".data") && (!routes || routes.includes("routes/app"))
+    );
+  });
   await submit.click();
   expect((await create).postDataJSON()).toEqual({
     slug: "my-track",
@@ -60,6 +67,7 @@ test("new track checks its link and submits up to three topics", async ({
     topics: ["Algorithms", "Geometry", "Math"],
   });
   await expect(page).toHaveURL(/\/@ada\/my-track$/);
+  await layout;
 });
 
 test("renaming keeps the existing track link and updates the preview", async ({

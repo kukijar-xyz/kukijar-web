@@ -856,3 +856,27 @@ test("Diff highlights additions, deletions and hunk headers in the editor and re
     );
   }
 });
+
+test("Post a kuki opens the composer without a server round trip", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const waited: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes(".data") || r.url().includes("/api/v1/drafts")) {
+      waited.push(r.url());
+    }
+  });
+  await page.getByRole("link", { name: "Post a kuki" }).first().click();
+  await expect(
+    page.getByRole("textbox", { name: "Title", exact: true }),
+  ).toBeEnabled();
+  await expect(
+    page
+      .getByRole("combobox", { name: "Track", exact: true })
+      .locator("option"),
+  ).toHaveCount(2);
+  expect(new URL(page.url()).searchParams.get("draft")).toBeTruthy();
+  expect(waited).toEqual([]);
+});

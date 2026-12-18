@@ -815,6 +815,12 @@ export function createDemo({ person, author, track, post, drafts }) {
       return true;
     }
 
+    if (path === "/api/v1/me" && method === "GET") {
+      // The fixture server returns the viewer; the demo adds its current tracks.
+      person.tracks = tracks.map(({ id, title }) => ({ id, title }));
+      return false;
+    }
+
     if (path === "/api/v1/me" && (method === "PATCH" || method === "POST")) {
       if (body.display_name !== undefined && !body.display_name.trim()) {
         json(

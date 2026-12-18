@@ -1,20 +1,23 @@
 import { capture } from "../analytics";
-import type { Schema } from "../api/types";
+import type { Me, Schema } from "../api/types";
 import { WritingTips } from "../components/writing-tips";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Layers, ChevronDown, Route } from "lucide-react";
 import { useEffect, useRef } from "react";
 import {
+  Navigate,
   redirect,
   useBlocker,
   useLoaderData,
+  useLocation,
   useNavigate,
+  type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 import { ulid } from "ulid";
 import { client, RequestError } from "../api/client";
 import { page } from "../api/forms.server";
-import { api, ApiError, requireViewer, result } from "../api/http.server";
+import { api, ApiError, cookie, result } from "../api/http.server";
 import {
   Button,
   Dialog,
@@ -28,6 +31,7 @@ import {
 import { ComposerFields, useUploading } from "../editor/composer-fields";
 import { checkContent, emptyContent } from "../editor/content";
 import { useDraft } from "../editor/use-draft";
+import { useViewer } from "./app";
 
 export const meta = () => [
   { title: "Post a kuki · kukijar" },
@@ -36,68 +40,101 @@ export const meta = () => [
 
 export const loader = ({ request, url }: LoaderFunctionArgs) =>
   page(async () => {
-    const me = await requireViewer(request);
-    const id = url.searchParams.get("draft");
-    if (!id) {
-      const query = new URLSearchParams(url.search);
-      query.set("draft", ulid());
-      throw redirect("/write?" + query);
+    if (!cookie(request, "kk_at")) {
+      throw redirect(
+        "/login?next=" + encodeURIComponent(url.pathname + url.search),
+      );
     }
 
-    const profile = await result(
-      api(request).GET("/api/v1/users/{handle}", {
-        params: { path: { handle: me.handle! } },
-      }),
-    );
+    const id = url.searchParams.get("draft");
     let draft: Schema<"Draft"> | undefined;
-    try {
-      draft = await result(
-        api(request).GET("/api/v1/drafts/{id}", { params: { path: { id } } }),
-      );
-    } catch (error) {
-      if (!(error instanceof ApiError && error.status === 404)) {
-        throw error;
+    if (id) {
+      try {
+        draft = await result(
+          api(request).GET("/api/v1/drafts/{id}", { params: { path: { id } } }),
+        );
+      } catch (error) {
+        if (!(error instanceof ApiError && error.status === 404)) {
+          throw error;
+        }
       }
     }
     if (draft?.status === "posted" && draft.post_id) {
       throw redirect("/p/" + draft.post_id);
     }
 
-    return {
-      id,
-      me,
-      tracks: profile.tracks || [],
-      images: draft?.image_urls,
-      existing: !!draft,
-      revision: draft?.revision || 0,
-      initial: {
-        content: draft?.content || {
-          ...emptyContent(),
-          step_id: url.searchParams.get("step") || "",
-        },
-        track_id: draft?.track_id || url.searchParams.get("track") || null,
-      },
-    };
+    return composerData(url, id || ulid(), draft);
   });
+
+// A new draft opened in the browser needs no server round trip.
+export const clientLoader = ({
+  url,
+  serverLoader,
+}: ClientLoaderFunctionArgs) =>
+  url.searchParams.get("draft")
+    ? serverLoader<typeof loader>()
+    : composerData(url, ulid());
+
+function composerData(url: URL, id: string, draft?: Schema<"Draft">) {
+  return {
+    id,
+    images: draft?.image_urls,
+    existing: !!draft,
+    revision: draft?.revision || 0,
+    initial: {
+      content: draft?.content || {
+        ...emptyContent(),
+        step_id: url.searchParams.get("step") || "",
+      },
+      track_id: draft?.track_id || url.searchParams.get("track") || null,
+    },
+  };
+}
 
 const pickerStyle =
   "h-11 min-h-9 w-64 max-w-full cursor-pointer appearance-none rounded-input border-0 bg-soft py-0 pr-8 pl-8.5 text-sm leading-ui text-ellipsis text-content desktop:h-9 desktop:w-60 dark:pl-3 dark:desktop:w-auto dark:desktop:max-w-80";
 
 export default function Write() {
-  const data = useLoaderData<typeof loader>();
+  const data = useLoaderData<typeof clientLoader>();
 
-  return <Composer key={data.id} data={data} />;
+  const me = useViewer();
+  const location = useLocation();
+  if (!me) {
+    return (
+      <Navigate
+        replace
+        to={
+          "/login?next=" +
+          encodeURIComponent(location.pathname + location.search)
+        }
+      />
+    );
+  }
+
+  return <Composer key={data.id} data={data} me={me} />;
 }
 
-function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
+function Composer({
+  data,
+  me,
+}: {
+  data: ReturnType<typeof composerData>;
+  me: Me;
+}) {
   useEffect(() => {
     capture("composer_opened", { draft: data.existing });
+    // Keep the new draft's id in the URL, so a reload reopens the same draft.
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("draft") !== data.id) {
+      url.searchParams.set("draft", data.id);
+      window.history.replaceState(window.history.state, "", url);
+    }
   }, [data.id]);
 
   const draft = useDraft(
     data.id,
     data.revision,
-    data.me.id || data.me.handle!,
+    me.id || me.handle!,
     data.initial,
     data.images,
   );
@@ -105,6 +142,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
   const content = snapshot.content;
   const navigate = useNavigate();
   const uploading = useUploading(snapshot);
+  const tracks = me.tracks || [];
   const steps = useQuery({
     queryKey: ["track-steps", snapshot.track_id],
     enabled: !!snapshot.track_id,
@@ -151,7 +189,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         })
         .catch((error) => {
           if (error instanceof RequestError && error.status === 429) {
-            capture("rate_limited", { limit: data.me.standing?.posts_limit });
+            capture("rate_limited", { limit: me.standing?.posts_limit });
           }
           throw error;
         });
@@ -269,7 +307,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
                 }}
               >
                 <option value="">Choose a track</option>
-                {data.tracks.map((track) => (
+                {tracks.map((track) => (
                   <option key={track.id} value={track.id}>
                     {track.title}
                   </option>
@@ -339,8 +377,8 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         </fieldset>
         <div className="composer-footer">
           <span className="hidden flex-1 text-caption text-muted desktop:block">
-            {data.me.standing?.posts_left} of {data.me.standing?.posts_limit}{" "}
-            kukis left today
+            {me.standing?.posts_left} of {me.standing?.posts_limit} kukis left
+            today
           </span>
           <Button
             variant="ghost"
@@ -366,8 +404,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
         </div>
       </section>
       <span className="text-center text-caption leading-ui text-muted desktop:hidden">
-        {data.me.standing?.posts_left} of {data.me.standing?.posts_limit} kukis
-        left today
+        {me.standing?.posts_left} of {me.standing?.posts_limit} kukis left today
       </span>
       <WritingTips />
       <Status>{draft.notice}</Status>
@@ -401,7 +438,7 @@ function Composer({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           {draft.session.current.deleted ? "Save a new copy" : "Retry save"}
         </Button>
       )}
-      {!data.tracks.length && (
+      {!tracks.length && (
         <EmptyState icon={Layers} title="No tracks here yet.">
           <TextLink to="/tracks/new">
             Create a track to post your first kuki

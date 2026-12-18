@@ -378,6 +378,7 @@ export function Shell({
           <Navigation />
           <LinkButton
             to={me ? "/write" : "/login"}
+            prefetch="intent"
             variant="primary"
             size="large"
             className="mt-4.5 h-12.5 self-start text-subtitle leading-ui desktop:max-wide:w-12.5 desktop:max-wide:has-[svg]:px-0 wide:mx-3 not-has-[svg]:px-7"
@@ -404,6 +405,7 @@ export function Shell({
               ["/drafts", "/saved"].includes(pathname)) && (
               <LinkButton
                 to="/write"
+                prefetch="intent"
                 variant="primary"
                 size="icon"
                 className="fixed right-4 bottom-25 z-20 size-14 rounded-full desktop:hidden"
