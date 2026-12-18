@@ -634,3 +634,23 @@ for (const width of [390, 1280]) {
     },
   );
 }
+
+test("the home logo lifts its lid and turns the cookie unless motion is reduced", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const brand = page.getByRole("link", { name: "kukijar home" });
+  const lid = brand.locator(".jar-lid");
+  const cookie = brand.locator(".jar-cookie");
+  await brand.hover();
+  await expect(lid).not.toHaveCSS("transform", "none");
+  await expect(cookie).not.toHaveCSS("transform", "none");
+  await page.mouse.move(0, 0);
+  await expect(lid).toHaveCSS("transform", "none");
+  await expect(cookie).toHaveCSS("transform", "none");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await brand.hover();
+  await expect(lid).toHaveCSS("transform", "none");
+  await expect(cookie).toHaveCSS("transform", "none");
+});

@@ -1,3 +1,25 @@
+@media (prefers-reduced-motion: no-preference) {
+  .brand .jar-lid,
+  .brand .jar-cookie {
+    transform-box: view-box;
+    transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .brand .jar-lid {
+    transform-origin: 24px 17px;
+  }
+  .brand .jar-cookie {
+    transform-origin: 50px 60px;
+  }
+  .brand:hover .jar-lid {
+    transform: translateY(-4px) rotate(-10deg);
+    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .brand:hover .jar-cookie {
+    transform: translateY(-4px) rotate(-22deg);
+    transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
+  }
+}
+
 .login-brand .brand-wordmark {
   @apply text-dialog;
 }

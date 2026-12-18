@@ -40,7 +40,7 @@ export function Brand({ className }: { className?: string }) {
   return (
     <Link
       to="/"
-      className={clsx("flex items-center gap-2", className || "text-ink")}
+      className={clsx("brand flex items-center gap-2", className || "text-ink")}
       aria-label="kukijar home"
     >
       <JarMark />
