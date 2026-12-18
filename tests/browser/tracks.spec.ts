@@ -201,6 +201,13 @@ for (const [theme, color] of [
         });
 
         expect(band).toEqual(["6px", color, "0px"]);
+        if (path === "/@tom") {
+          expect(
+            await card.evaluate(
+              (element) => getComputedStyle(element, "::before").content,
+            ),
+          ).toBe("none");
+        }
       }
 
       await checkBand();

@@ -194,14 +194,6 @@
   @apply border-line-dashed bg-soft;
 }
 @variant max-desktop {
-  .profile-tracks article:has(.profile-follow) {
-    @apply pl-4.5;
-  }
-  .profile-tracks article:has(.profile-follow)::before {
-    @apply content-[''] absolute;
-    inset: 18px auto 12px 14px;
-    @apply w-1.5 rounded-[3px] bg-line-dashed;
-  }
   .profile-tracks article:has(.profile-follow) header {
     @apply pr-22;
   }
