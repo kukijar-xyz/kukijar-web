@@ -1,4 +1,7 @@
-import type { LoaderFunctionArgs } from "react-router";
+import type {
+  LoaderFunctionArgs,
+  ShouldRevalidateFunctionArgs,
+} from "react-router";
 import { Outlet, useLoaderData, useRouteLoaderData } from "react-router";
 import { api, ApiError, result, viewer } from "../api/http.server";
 import { useAppContext } from "../context";
@@ -27,6 +30,20 @@ export async function loader({ request }: LoaderFunctionArgs) {
 
     throw e;
   }
+}
+
+// Navigation reuses the layout data. Only actions and revalidate() (same URL) load it again.
+export function shouldRevalidate({
+  currentUrl,
+  nextUrl,
+  formMethod,
+  defaultShouldRevalidate,
+}: ShouldRevalidateFunctionArgs) {
+  if (formMethod || currentUrl.href === nextUrl.href) {
+    return defaultShouldRevalidate;
+  }
+
+  return false;
 }
 
 export function useViewer() {

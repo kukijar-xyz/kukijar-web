@@ -714,3 +714,29 @@ test("the home logo lifts its lid and turns the cookie unless motion is reduced"
   await expect(lid).toHaveCSS("transform", "none");
   await expect(cookie).toHaveCSS("transform", "none");
 });
+
+test("navigation reuses the layout data until a change", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 960 });
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+  ]);
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  const loads: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes(".data")) {
+      loads.push(new URL(r.url()).searchParams.get("_routes") || "all");
+    }
+  });
+  await page.getByRole("link", { name: "Explore" }).first().click();
+  await expect(page).toHaveURL(/\/explore$/);
+  await page.waitForLoadState("networkidle");
+  expect(loads.length).toBeGreaterThan(0);
+  expect(loads.every((routes) => !routes.includes("routes/app"))).toBe(true);
+  expect(loads).not.toContain("all");
+});
