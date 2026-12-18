@@ -86,3 +86,32 @@ test("post links prefetch on intent without opening the post", async ({
   await expect(prefetch.first()).toBeAttached();
   await expect(page).toHaveURL(url + "/");
 });
+
+test("the mobile tab bar stays compact and marks a tapped tab before a slow page loads", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.context().addCookies([
+    { name: "kk_notice", value: "1", url },
+    { name: "kk_at", value: "fixture-session", url },
+  ]);
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+  expect((await nav.boundingBox())!.height).toBeLessThan(64);
+
+  let release!: () => void;
+  const waiting = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route("**/explore.data*", async (route) => {
+    await waiting;
+    await route.continue();
+  });
+  const explore = nav.getByRole("link", { name: "Explore" });
+  await explore.click();
+  await expect(explore).toHaveAttribute("aria-current", "page");
+  await expect(page).not.toHaveURL(/\/explore$/);
+  release();
+  await expect(page).toHaveURL(/\/explore$/);
+});

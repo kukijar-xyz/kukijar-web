@@ -53,7 +53,9 @@ export function Brand({ className }: { className?: string }) {
 
 export function Navigation({ mobile = false }: { mobile?: boolean }) {
   const { viewer: me } = useAppContext();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  // Mark the tapped tab at once, so a slow page load still shows the tap.
+  const { pathname } = useNavigation().location ?? location;
   const editing = useMatch("/p/:id/edit");
   const profile = useMatch("/:handle");
   const track = useMatch("/:handle/:track/*");
@@ -135,7 +137,8 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         className={cn(
           "relative flex h-12.5 items-center gap-3.5 rounded-xl px-3 text-section leading-ui text-content hover:bg-soft",
           active(n.to) ? "font-bold" : "font-medium",
-          mobile && "mobile-tab flex-1 justify-center px-1 text-muted",
+          mobile &&
+            "mobile-tab flex-1 justify-center px-1 text-muted active:bg-soft",
         )}
       >
         {renderNavIcon()}
@@ -157,7 +160,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
     return (
       <nav
         aria-label="Mobile navigation"
-        className="fixed inset-x-0 bottom-0 z-20 flex min-h-21 items-start border-t border-line bg-subtle px-2 pt-2 pb-[env(safe-area-inset-bottom)] desktop:hidden"
+        className="fixed inset-x-0 bottom-0 z-20 flex border-t border-line bg-subtle px-2 pt-1 pb-[max(--spacing(1),env(safe-area-inset-bottom))] desktop:hidden"
       >
         {[nav[0], nav[1], nav[3], nav[2], nav[5]].map(item)}
       </nav>
@@ -408,7 +411,7 @@ export function Shell({
                 prefetch="intent"
                 variant="primary"
                 size="icon"
-                className="fixed right-4 bottom-25 z-20 size-14 rounded-full desktop:hidden"
+                className="fixed right-4 bottom-[calc(--spacing(20)+env(safe-area-inset-bottom))] z-20 size-14 rounded-full desktop:hidden"
                 aria-label="Post a kuki"
               >
                 <PenLine />
