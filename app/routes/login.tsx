@@ -25,6 +25,13 @@ export const meta = () =>
 
 export default function Login() {
   const { next, cancelled, failed, signedout } = useLoaderData<typeof loader>();
+  let error = null;
+  if (cancelled) {
+    error = "Sign-in was cancelled. Try again.";
+  } else if (failed) {
+    error = "We couldn’t sign you in. Try again.";
+  }
+
   useEffect(() => {
     if (signedout) {
       for (const k of Object.keys(localStorage)) {
@@ -53,13 +60,7 @@ export default function Login() {
             save. New here? Signing in creates your account.
           </p>
         </header>
-        <Status error>
-          {cancelled
-            ? "Sign-in was cancelled. Try again."
-            : failed
-              ? "We couldn’t sign you in. Try again."
-              : null}
-        </Status>
+        <Status error>{error}</Status>
         <Providers next={next} />
       </section>
       <aside className="flex w-full max-w-105 items-start gap-3 rounded-tile border border-dashed border-line-strong px-5 py-4">
