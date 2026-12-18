@@ -524,14 +524,14 @@ export function RailSearch() {
       pending="Searching…"
       action="/search"
       role="search"
-      className="rail-search has-[input:focus-visible]:outline-2 has-[input:focus-visible]:outline-offset-2 has-[input:focus-visible]:outline-muted flex h-11.5 items-center gap-2.5 rounded-xl bg-soft px-3.5 text-secondary"
+      className="rail-search flex h-11.5 items-center gap-2.5 rounded-xl bg-soft px-3.5 text-secondary"
     >
       <Search className="flex-none" size={18} aria-hidden="true" />
       <label htmlFor={id} className="sr-only">
         Search
       </label>
       <input
-        className="min-w-0 flex-1 border-0 bg-transparent text-label leading-ui font-normal text-content outline-none"
+        className="min-w-0 flex-1 border-0 bg-transparent text-label leading-ui font-normal text-content"
         id={id}
         type="search"
         name="q"

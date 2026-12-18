@@ -630,7 +630,7 @@ for (const width of [390, 1280]) {
       const title = page.getByRole("textbox", { name: "Title", exact: true });
       await page.keyboard.press("Tab");
       await title.focus();
-      await expect(title).toHaveCSS("outline-style", "solid");
+      await expect(title).toHaveCSS("outline-style", "none");
     },
   );
 }

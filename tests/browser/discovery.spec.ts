@@ -76,7 +76,7 @@ for (const width of [390, 1280]) {
     await expect(field).toBeFocused();
     await expect(field).toHaveValue("");
     await expect(field).toHaveCSS("outline-style", "none");
-    await expect(page.getByRole("search")).toHaveCSS("outline-style", "solid");
+    await expect(page.getByRole("search")).toHaveCSS("outline-style", "none");
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBe(width);
