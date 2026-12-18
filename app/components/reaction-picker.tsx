@@ -131,7 +131,7 @@ export function ReactionPicker({
         </DropdownMenu.Trigger>
         <DropdownMenu.Portal>
           <DropdownMenu.Content
-            className="reaction-tray z-50 flex max-w-[calc(100vw-16px)] items-end gap-0.5 rounded-[22px] border border-line bg-card px-2.5 py-2"
+            className="reaction-tray z-50 flex max-w-[calc(100vw-16px)] items-center gap-0.5 rounded-[22px] border border-line bg-card px-2.5 py-1 desktop:items-end desktop:py-2"
             side="top"
             align="start"
             sideOffset={current ? 8 : 14}
@@ -146,7 +146,7 @@ export function ReactionPicker({
             {reactions.map((kind, index) => (
               <Fragment key={kind.id}>
                 {kind.id === "slop" && (
-                  <DropdownMenu.Separator className="mx-1 mb-1.5 h-11 w-px flex-none bg-line-soft" />
+                  <DropdownMenu.Separator className="mx-1 h-7 w-px flex-none bg-line-soft desktop:mb-1.5 desktop:h-11" />
                 )}
                 <DropdownMenu.Item
                   asChild
@@ -174,7 +174,7 @@ export function ReactionPicker({
                   }}
                 >
                   <m.div
-                    className="flex w-11.5 min-w-0 cursor-pointer flex-col items-center gap-1 rounded-tile px-0 pt-1.5 pb-1 font-sans text-display leading-none font-normal data-highlighted:bg-soft data-highlighted:outline-none desktop:w-16"
+                    className="flex w-11.5 min-w-0 cursor-pointer flex-col items-center gap-1 rounded-tile px-0 max-desktop:h-11 max-desktop:justify-center desktop:pt-1.5 desktop:pb-1 font-sans text-display leading-none font-normal data-highlighted:bg-soft data-highlighted:outline-none desktop:w-16"
                     whileHover={reduced ? undefined : "lift"}
                     whileFocus={reduced ? undefined : "lift"}
                     whileTap={reduced ? undefined : "press"}

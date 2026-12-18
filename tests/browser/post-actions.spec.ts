@@ -139,6 +139,16 @@ for (const width of [390, 1280]) {
     const label = menu.getByText("Learned this", { exact: true });
     if (width === 390) {
       await expect(label).toBeHidden();
+      const tray = (await menu.boundingBox())!;
+      const emoji = (await menu
+        .locator(".reaction-emoji")
+        .first()
+        .boundingBox())!;
+      expect(emoji.y + emoji.height / 2).toBeCloseTo(tray.y + tray.height / 2);
+      await expect(menu.getByRole("menuitem").first()).toHaveCSS(
+        "height",
+        "44px",
+      );
     } else {
       await expect(label).toHaveCSS("white-space", "nowrap");
     }
