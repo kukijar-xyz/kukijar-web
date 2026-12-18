@@ -46,3 +46,19 @@ export function capture(
       // A blocked SDK must never interrupt the action.
     });
 }
+
+export function captureException(error: unknown) {
+  if (!sdk) {
+    return;
+  }
+  void sdk
+    .then((posthog) => {
+      posthog.captureException(
+        error,
+        viewerId ? { distinct_id: viewerId } : undefined,
+      );
+    })
+    .catch(() => {
+      // A blocked SDK must never interrupt the action.
+    });
+}

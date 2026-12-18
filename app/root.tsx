@@ -1,8 +1,8 @@
-import { initAnalytics } from "./analytics";
+import { captureException, initAnalytics } from "./analytics";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toast } from "radix-ui";
 import { LazyMotion, domAnimation, MotionConfig } from "motion/react";
-import { useLayoutEffect, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useState, type ReactNode } from "react";
 import {
   Links,
   Meta,
@@ -25,6 +25,10 @@ export function Layout({ children }: { children: ReactNode }) {
     matches.find((m) => m.id === "routes/app")?.loaderData as
       { me?: Me } | undefined
   )?.me;
+
+  useLayoutEffect(() => {
+    initAnalytics(me?.id);
+  }, [me?.id]);
 
   return (
     <AppProvider viewer={me || null}>
@@ -68,11 +72,6 @@ function Document({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  const { viewer } = useAppContext();
-  useLayoutEffect(() => {
-    initAnalytics(viewer?.id);
-  }, [viewer?.id]);
-
   const [queryClient] = useState(() => new QueryClient());
 
   return (
@@ -98,6 +97,13 @@ export default function App() {
 export function ErrorBoundary() {
   const error = useRouteError();
   const missing = isRouteErrorResponse(error) && error.status === 404;
+  useEffect(() => {
+    captureException(
+      isRouteErrorResponse(error)
+        ? new Error(`${error.status} ${error.statusText}`)
+        : error,
+    );
+  }, [error]);
 
   return (
     <main id="main" className="mx-auto max-w-center p-8">

@@ -3,7 +3,9 @@ import { expect, it, vi } from "vitest";
 import posthog from "posthog-js";
 import { startAnalytics } from "../app/analytics.client";
 
-vi.mock("posthog-js", () => ({ default: { init: vi.fn(), capture: vi.fn() } }));
+vi.mock("posthog-js", () => ({
+  default: { init: vi.fn(), capture: vi.fn(), captureException: vi.fn() },
+}));
 
 it("uses the original PostHog browser settings without extra overrides", () => {
   vi.stubEnv("VITE_POSTHOG_HOST", "");
@@ -67,6 +69,27 @@ it("queues early events and keeps each action attributed to its original user", 
       ["read_joined", { distinct_id: "reader" }],
       ["kuki_opened", { kuki_id: "p2" }],
     ]);
+  } finally {
+    vi.unstubAllEnvs();
+    vi.unstubAllGlobals();
+  }
+});
+
+it("sends an error to PostHog error tracking for the signed-in viewer", async () => {
+  vi.stubGlobal("document", {});
+  try {
+    const { initAnalytics, captureException } =
+      await import("../app/analytics");
+    vi.stubEnv("PROD", true);
+    vi.stubEnv("VITE_POSTHOG_KEY", "phc_test");
+    initAnalytics("ada");
+    const error = new Error("We couldn’t sign you in. Try again.");
+    captureException(error);
+    await vi.waitFor(() =>
+      expect(posthog.captureException).toHaveBeenCalledWith(error, {
+        distinct_id: "ada",
+      }),
+    );
   } finally {
     vi.unstubAllEnvs();
     vi.unstubAllGlobals();
