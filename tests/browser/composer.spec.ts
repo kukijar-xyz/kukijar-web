@@ -824,3 +824,34 @@ test("paste Markdown with fenced code, link selected text and paste a picture", 
   await expect(page.getByLabel("Code", { exact: true })).toHaveText("return x");
   await expect(body.getByRole("link", { name: "Done" })).toBeVisible();
 });
+
+test("Diff highlights additions, deletions and hunk headers in the editor and reader", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Code", exact: true }).click();
+  await page.getByLabel("Code language").selectOption("diff");
+  const input = page.getByLabel("Code", { exact: true });
+  await input.focus();
+  await page.keyboard.insertText("@@ -1 +1 @@\n-return oldName\n+return name");
+  for (const root of [input, page.locator('.code[data-lang="diff"] pre')]) {
+    if (root !== input) {
+      await expect(
+        page.getByText("Draft saved", { exact: true }),
+      ).toBeVisible();
+      await page.goto("/p/blocks");
+    }
+    await expect(root.getByText("-return oldName", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(255, 138, 128)",
+    );
+    await expect(root.getByText("+return name", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(143, 214, 168)",
+    );
+    await expect(root.getByText("@@ -1 +1 @@", { exact: true })).toHaveCSS(
+      "color",
+      "rgb(127, 209, 230)",
+    );
+  }
+});

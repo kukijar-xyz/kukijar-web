@@ -330,7 +330,7 @@ async function handleRequest(req, res) {
       chunks: [
         {
           position: 1,
-          html: '<div class="code" data-lang="python"><pre tabindex="0" class="chroma"><code>value = <span class="mi">42</span></code></pre></div>',
+          html: '<div class="code" data-lang="python"><pre tabindex="0" class="chroma"><code>value = <span class="mi">42</span></code></pre></div><div class="code" data-lang="diff"><pre class="chroma"><code><span class="gu">@@ -1 +1 @@</span>\n<span class="gd">-return oldName</span>\n<span class="gi">+return name</span></code></pre></div>',
         },
         {
           position: 2,

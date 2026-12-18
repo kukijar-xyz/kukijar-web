@@ -134,6 +134,7 @@
   --code-text: #e8e6f0;
   --code-fn: #7fd1e6;
   --code-str: #8fd6a8;
+  --code-deleted: #ff8a80;
   --code-num: #ffb38a;
   --act-0: #ebedf0;
   --act-1: #9be9a8;
@@ -413,9 +414,14 @@
   .prose .code-toolbar:has(+ pre[hidden]) {
     @apply hidden;
   }
+  .chroma .gu,
   .chroma :is(.nf, .nc, .nb, .kt, .k, .kd) {
     color: var(--code-fn);
   }
+  .chroma .gd {
+    color: var(--code-deleted);
+  }
+  .chroma .gi,
   .chroma :is(.s, .s1, .s2, .sa, .sb, .sc, .sh, .si, .sr, .ss) {
     color: var(--code-str);
   }

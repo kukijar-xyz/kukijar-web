@@ -18,7 +18,9 @@ const colors = HighlightStyle.define([
     tag: [tags.keyword, tags.typeName, tags.function(tags.variableName)],
     color: "var(--code-fn)",
   },
-  { tag: tags.string, color: "var(--code-str)" },
+  { tag: [tags.string, tags.inserted], color: "var(--code-str)" },
+  { tag: tags.deleted, color: "var(--code-deleted)" },
+  { tag: tags.meta, color: "var(--code-fn)" },
   { tag: [tags.number, tags.bool], color: "var(--code-num)" },
   { tag: tags.comment, color: "var(--code-head)" },
 ]);
