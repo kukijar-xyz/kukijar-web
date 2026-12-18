@@ -372,7 +372,7 @@ export function Shell({
       </div>
       <div className="app-shell mx-auto grid max-w-shell grid-cols-1 items-start gap-7 px-3 desktop:px-4 desktop:grid-cols-[64px_minmax(0,600px)] desktop:justify-center wide:grid-cols-[220px_minmax(0,600px)] full:grid-cols-[minmax(160px,240px)_minmax(0,600px)_minmax(220px,300px)]">
         <header className="sticky top-0 hidden max-h-dvh flex-col gap-0.5 overflow-auto pt-5 pb-8 desktop:flex">
-          <div className="sidebar-brand overflow-hidden px-3 pb-4.5">
+          <div className="sidebar-brand px-3 pb-4.5">
             <Brand />
           </div>
           <Navigation />

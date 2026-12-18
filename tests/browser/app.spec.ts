@@ -641,6 +641,10 @@ test("the home logo lifts its lid and turns the cookie unless motion is reduced"
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   const brand = page.getByRole("link", { name: "kukijar home" });
+  await expect(page.locator(".sidebar-brand")).toHaveCSS(
+    "overflow-y",
+    "visible",
+  );
   const lid = brand.locator(".jar-lid");
   const cookie = brand.locator(".jar-cookie");
   await brand.hover();
@@ -649,6 +653,8 @@ test("the home logo lifts its lid and turns the cookie unless motion is reduced"
   await page.mouse.move(0, 0);
   await expect(lid).toHaveCSS("transform", "none");
   await expect(cookie).toHaveCSS("transform", "none");
+  await page.setViewportSize({ width: 850, height: 800 });
+  await expect(brand.locator(".brand-wordmark")).toBeHidden();
   await page.emulateMedia({ reducedMotion: "reduce" });
   await brand.hover();
   await expect(lid).toHaveCSS("transform", "none");

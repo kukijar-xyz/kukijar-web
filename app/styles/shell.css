@@ -93,7 +93,7 @@
   .sidebar-brand a {
     @apply w-8;
   }
-  .sidebar-brand svg {
-    @apply flex-none;
+  .sidebar-brand .brand-wordmark {
+    @apply hidden;
   }
 }
