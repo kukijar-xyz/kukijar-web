@@ -634,6 +634,28 @@ test("show older appends the next notifications page without a URL cursor", asyn
   expect(page.url()).toBe(url + "/notifications");
 });
 
+test("the feed appends older kukis on scroll without a URL cursor", async ({
+  page,
+}) => {
+  let fail = true;
+  await page.route("**/api/v1/feed/public?cursor=older", (route) => {
+    if (fail) {
+      fail = false;
+      return route.fulfill({ status: 503, json: { error: { message: "x" } } });
+    }
+    return route.fallback();
+  });
+  await page.goto("/");
+  const cards = page.locator(".post-card");
+  await expect(page.getByRole("alert")).toHaveText("Couldn’t load older kukis");
+  await expect(cards).toHaveCount(1);
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(cards).toHaveCount(2);
+  await expect(cards.last()).toContainText("An older kuki");
+  await expect(page.getByText(/Newest first, from every topic/)).toBeAttached();
+  expect(new URL(page.url()).search).toBe("");
+});
+
 for (const width of [390, 1280]) {
   test(
     "signed-in pages have accessible names, headings and landmarks at " +

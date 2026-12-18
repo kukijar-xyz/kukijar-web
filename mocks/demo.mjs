@@ -1060,8 +1060,12 @@ export function createDemo({ person, author, track, post, drafts }) {
 
           return Date.parse(b.created_at) - Date.parse(a.created_at);
         });
+      // Feeds return pages of 3, so the demo shows loading on scroll.
+      const start = Number(url.searchParams.get("cursor")) || 0;
+      const size = path === "/api/v1/me/saved" ? items.length : 3;
       json({
-        items,
+        items: items.slice(start, start + size),
+        next: start + size < items.length ? String(start + size) : undefined,
         following: signed ? following : [],
         prompts:
           showPrompt && !filter && path === "/api/v1/feed"

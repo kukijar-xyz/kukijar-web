@@ -1,15 +1,23 @@
 import { capture } from "../analytics";
 import { authorProperties } from "../api/event-context";
 import type { LoaderFunctionArgs } from "react-router";
-import { Newspaper, SlidersHorizontal } from "lucide-react";
-import { Link, useLoaderData } from "react-router";
+import { useMutation } from "@tanstack/react-query";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  CircleAlert,
+  LoaderCircle,
+  Newspaper,
+  SlidersHorizontal,
+} from "lucide-react";
+import { Link, useLoaderData, useLocation } from "react-router";
 import { page } from "../api/forms.server";
 import { api, appOrigin, result, viewer } from "../api/http.server";
 import type { Schema, PostCardData } from "../api/types";
 import { client } from "../api/client";
 import { ApiButton } from "../components/api-form";
-import { Pagination, PostCard } from "../components/posts";
+import { PostCard } from "../components/posts";
 import {
+  Button,
   EmptyState,
   TabLink,
   Card,
@@ -40,7 +48,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
           params: {
             query: {
               track: q.get("track") || undefined,
-              cursor: q.get("cursor") || undefined,
             },
           },
         }),
@@ -51,7 +58,6 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
           params: {
             query: {
               topic: q.get("topic") || undefined,
-              cursor: q.get("cursor") || undefined,
             },
           },
         }),
@@ -80,6 +86,7 @@ export const meta = ({
 
 export default function Home() {
   const { feed, me, track } = useLoaderData<typeof loader>();
+  const { search } = useLocation();
   const { following, prompts } = feed;
 
   let emptyTitle = "No kukis here yet.";
@@ -238,14 +245,114 @@ export default function Home() {
           <LinkButton to="/explore">Explore</LinkButton>
         </EmptyState>
       )}
-      <Pagination next={feed.next} />
-      {!!feed.items?.length && !feed.next && !track && (
-        <p className="mx-1 my-1.5 text-caption leading-copy text-muted max-desktop:hidden">
-          {me
-            ? "Newest first, only from tracks you follow. Reactions sort and fold kukis. Counts are never shown."
-            : "Newest first, from every topic. Sign in to follow just the tracks you want."}
-        </p>
-      )}
+      {/* The key starts over when the track or topic changes. */}
+      <OlderPosts key={search} next={feed.next} signedIn={!!me}>
+        {!!feed.items?.length && !track && (
+          <p className="mx-1 my-1.5 text-caption leading-copy text-muted max-desktop:hidden">
+            {me
+              ? "Newest first, only from tracks you follow. Reactions sort and fold kukis. Counts are never shown."
+              : "Newest first, from every topic. Sign in to follow just the tracks you want."}
+          </p>
+        )}
+      </OlderPosts>
     </Stack>
+  );
+}
+
+// Loads the next page when the end of the feed scrolls into view.
+// Shows children after the last page.
+function OlderPosts({
+  next: first,
+  signedIn,
+  children,
+}: {
+  next?: string;
+  signedIn: boolean;
+  children: ReactNode;
+}) {
+  const { search } = useLocation();
+  const [older, setOlder] = useState<{ items: PostCardData[]; next?: string }>({
+    items: [],
+    next: first,
+  });
+  const end = useRef<HTMLDivElement>(null);
+  const { mutate, isPending, isError } = useMutation({
+    mutationFn: async (cursor: string) => {
+      const q = new URLSearchParams(search);
+      let feed: Feed | undefined;
+      if (signedIn) {
+        ({ data: feed } = await client.GET("/api/v1/feed", {
+          params: { query: { track: q.get("track") || undefined, cursor } },
+        }));
+      } else {
+        ({ data: feed } = await client.GET("/api/v1/feed/public", {
+          params: { query: { topic: q.get("topic") || undefined, cursor } },
+        }));
+      }
+
+      return feed!;
+    },
+    onSuccess: (feed) =>
+      setOlder((prev) => ({
+        items: [...prev.items, ...(feed.items ?? [])],
+        next: feed.next,
+      })),
+  });
+
+  useEffect(() => {
+    if (!older.next || isPending || isError) {
+      return;
+    }
+
+    const cursor = older.next;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          mutate(cursor);
+        }
+      },
+      { rootMargin: "600px" },
+    );
+    observer.observe(end.current!);
+
+    return () => observer.disconnect();
+  }, [older.next, isPending, isError, mutate]);
+
+  let status = null;
+  if (isError) {
+    status = (
+      <div className="flex items-center justify-center gap-2 text-sm">
+        <CircleAlert className="flex-none text-danger" size={18} />
+        <span role="alert">Couldn’t load older kukis</span>
+        <Button
+          variant="ghost"
+          className="text-ink underline underline-offset-3"
+          onClick={() => mutate(older.next!)}
+        >
+          Try again
+        </Button>
+      </div>
+    );
+  } else if (isPending) {
+    status = (
+      <p
+        className="flex min-h-11 items-center justify-center gap-2 text-sm text-secondary"
+        role="status"
+      >
+        <LoaderCircle className="motion-safe:animate-spin" size={16} />
+        Loading older kukis…
+      </p>
+    );
+  }
+
+  return (
+    <>
+      {older.items.map((post) => (
+        <PostCard key={post.id} post={post} />
+      ))}
+      {status}
+      {older.next && <div ref={end} />}
+      {!older.next && children}
+    </>
   );
 }

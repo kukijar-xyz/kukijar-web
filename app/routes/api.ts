@@ -7,6 +7,7 @@ export async function loader({ request }: Pick<LoaderFunctionArgs, "request">) {
   if (
     ![
       "me",
+      "feed",
       "users",
       "tracks",
       "posts",

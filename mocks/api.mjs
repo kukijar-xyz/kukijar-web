@@ -216,7 +216,15 @@ async function handleRequest(req, res) {
   if (
     ["/api/v1/feed", "/api/v1/feed/public", "/api/v1/me/saved"].includes(path)
   ) {
+    if (u.searchParams.get("cursor") === "older") {
+      json({ items: [{ ...post, id: "post-older", title: "An older kuki" }] });
+
+      return;
+    }
+
     json({
+      // Only the guest feed has a second page, so signed-in tests see one post.
+      next: path === "/api/v1/feed/public" ? "older" : undefined,
       items: [post],
       following: [{ ...track, owner: author }],
       prompts:
