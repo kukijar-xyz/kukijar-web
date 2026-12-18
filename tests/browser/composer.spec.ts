@@ -730,3 +730,45 @@ test("CodeMirror pairs brackets, indents Go and saves multiline code on mobile",
     390,
   );
 });
+
+test("Escape continues after a middle attachment and removal returns to prose", async ({
+  page,
+}) => {
+  const body = page.getByLabel("Chunk text");
+  await body.pressSequentially("AB");
+  await page.keyboard.press("ArrowLeft");
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Code", exact: true }).click();
+  await expect(page.getByLabel("Code", { exact: true })).toBeFocused();
+  await page.keyboard.type("x");
+  await page.keyboard.press("Escape");
+  await expect(body).toBeFocused();
+  await page.keyboard.type("second");
+  await expect(body.locator("p")).toHaveText(["A", "secondB"]);
+  await page.getByRole("button", { name: "Remove code" }).click();
+  await expect(body).toBeFocused();
+  await page.keyboard.press("ControlOrMeta+z");
+  await expect(page.getByLabel("Code", { exact: true })).toHaveText("x");
+  await page.getByRole("button", { name: "Add another chunk" }).click();
+  await expect(body.last()).toBeFocused();
+});
+
+test("move a formula above prose and return to writing with ArrowDown", async ({
+  page,
+}) => {
+  const editor = page.getByLabel("Chunk text");
+  await editor.pressSequentially("After");
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Formula" }).click();
+  const input = page.getByLabel("Formula", { exact: true });
+  await input.fill("x");
+  await input.press("Alt+ArrowUp");
+  await expect(editor.locator("input,p").first()).toHaveValue("x");
+  await page.keyboard.press("Enter");
+  await expect(input).toBeFocused();
+  await input.press("End");
+  await input.press("ArrowDown");
+  await expect(editor).toBeFocused();
+  await page.keyboard.type("Before");
+  await expect(editor.locator("p").first()).toHaveText("BeforeAfter");
+});

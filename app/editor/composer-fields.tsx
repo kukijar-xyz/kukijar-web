@@ -34,6 +34,7 @@ export function ComposerFields({
 }) {
   const content = snapshot.content;
   const editorArea = useRef<HTMLDivElement>(null);
+  const newChunk = useRef<string | null>(null);
   const [activeChunk, setActiveChunk] = useState(content.chunks[0]?.id);
   const updateChunks = (chunks: Chunk[]) =>
     setSnapshot({ ...snapshot, content: { ...content, chunks } });
@@ -103,6 +104,7 @@ export function ComposerFields({
             >
               <ChunkEditor
                 chunk={chunk}
+                focusOnCreate={chunk.id === newChunk.current}
                 active={activeChunk === chunk.id}
                 disabled={busy}
                 onChange={(blocks) =>
@@ -172,6 +174,7 @@ export function ComposerFields({
           disabled={content.chunks.length >= 10}
           onClick={() => {
             const chunk = { id: crypto.randomUUID(), blocks: [] };
+            newChunk.current = chunk.id;
             updateChunks([...content.chunks, chunk]);
             setActiveChunk(chunk.id);
           }}

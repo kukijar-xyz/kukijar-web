@@ -315,7 +315,6 @@ export function EditorToolbar({
               aria-label="Inline math"
               title="Inline math"
               aria-pressed={active.math}
-              onMouseDown={(event) => event.preventDefault()}
               onClick={() =>
                 editor.chain().focus().toggleMark("inlineFormula").run()
               }
@@ -337,6 +336,14 @@ export function EditorToolbar({
             "max-desktop:mt-0 max-desktop:h-14 max-desktop:gap-1.5 max-[387px]:gap-px",
         )}
         aria-label="Add and format"
+        onMouseDown={(event) => {
+          if (
+            event.target instanceof Element &&
+            event.target.closest(".editor-tool")
+          ) {
+            event.preventDefault();
+          }
+        }}
         onKeyDown={(event) => {
           if (linking && event.key === "Escape") {
             event.preventDefault();

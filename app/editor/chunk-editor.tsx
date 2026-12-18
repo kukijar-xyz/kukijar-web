@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { NodeSelection } from "@tiptap/pm/state";
 import { Markdown } from "@tiptap/markdown";
 import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
 import { useEffect, useRef } from "react";
@@ -25,12 +26,14 @@ const attachment = Attachment.extend({
 
 export function ChunkEditor({
   chunk,
+  focusOnCreate,
   active,
   disabled,
   onChange,
   onImage,
 }: {
   chunk: Chunk;
+  focusOnCreate: boolean;
   active: boolean;
   disabled: boolean;
   onChange: (blocks: Block[]) => void;
@@ -44,6 +47,7 @@ export function ChunkEditor({
     extensions: [...chunkKit, attachment, inlineFormula, Markdown],
     content: blocksToDoc(chunk.blocks),
     immediatelyRender: false,
+    autofocus: focusOnCreate,
     onTransaction: ({ transaction }) => {
       if (picturePosition.current !== null && transaction.docChanged) {
         picturePosition.current = transaction.mapping.map(
@@ -58,6 +62,26 @@ export function ChunkEditor({
         "aria-label": "Chunk text",
         role: "textbox",
         "aria-multiline": "true",
+      },
+      handleKeyDown(view, event) {
+        const { selection } = view.state;
+        if (
+          event.isComposing ||
+          !(selection instanceof NodeSelection) ||
+          selection.node.type.name !== "kukiBlock" ||
+          event.key !== "Enter"
+        ) {
+          return false;
+        }
+        const element = view.nodeDOM(selection.from);
+        if (!(element instanceof HTMLElement)) {
+          return false;
+        }
+        const input = element.querySelector<HTMLElement>(
+          "textarea,input,.cm-content,button[aria-label$='alt text']",
+        );
+        input?.focus();
+        return !!input;
       },
       handlePaste(view, event) {
         const text = event.clipboardData?.getData("text/plain") || "";

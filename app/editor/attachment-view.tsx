@@ -1,5 +1,6 @@
+import { attachmentKeys } from "./attachment-keys";
 import { closeHistory } from "@tiptap/pm/history";
-import { Check, X, Trash2 } from "lucide-react";
+import { Check, X, Trash2, GripVertical } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import {
@@ -24,8 +25,8 @@ const sourceStyle =
 export function AttachmentView({
   node,
   editor,
+  getPos,
   updateAttributes,
-  deleteNode,
 }: NodeViewProps) {
   // Tiptap delivers node props a microtask later. Controlled inputs need the edit immediately.
   const [block, setBlock] = useState<Block>(node.attrs.block);
@@ -40,6 +41,8 @@ export function AttachmentView({
     setBlock(next);
     updateAttributes({ block: next });
   }
+
+  const { handleKey, remove } = attachmentKeys({ editor, getPos, node, block });
 
   function renderPicture() {
     if (url && !failed) {
@@ -100,36 +103,22 @@ export function AttachmentView({
   return (
     <NodeViewWrapper
       data-block-id={block.id}
-      className="editor-attachment mt-2.5"
+      className="editor-attachment group relative mt-2.5"
       contentEditable={false}
       onFocusCapture={() => editor.view.dispatch(closeHistory(editor.state.tr))}
-      onKeyDownCapture={(event: React.KeyboardEvent) => {
-        if (
-          event.nativeEvent.isComposing ||
-          !(event.ctrlKey || event.metaKey)
-        ) {
-          return;
-        }
-        const key = event.key.toLowerCase();
-        if (key !== "z" && key !== "y") {
-          return;
-        }
-        event.preventDefault();
-        event.stopPropagation();
-        if (event.shiftKey || key === "y") {
-          editor.commands.redo();
-        } else {
-          editor.commands.undo();
-        }
-      }}
+      onKeyDownCapture={handleKey}
     >
+      <span
+        data-drag-handle=""
+        title="Drag to move · Alt + ↑ / ↓"
+        aria-hidden="true"
+        className="absolute top-0 right-full hidden h-8 w-4 cursor-grab items-center text-muted opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 desktop:flex"
+      >
+        <GripVertical size={14} />
+      </span>
       <Stack className="gap-2">
         {block.type === "code" && (
-          <CodeAttachment
-            block={block}
-            onChange={change}
-            onRemove={deleteNode}
-          />
+          <CodeAttachment block={block} onChange={change} onRemove={remove} />
         )}
         {block.type === "quote" && (
           <div className="editor-quote border-l-3 border-line-strong pl-4 text-body">
@@ -154,7 +143,7 @@ export function AttachmentView({
                 type="button"
                 className="grid size-11 place-items-center desktop:size-8"
                 aria-label="Remove quote"
-                onClick={deleteNode}
+                onClick={remove}
               >
                 <Trash2 size={14} />
               </button>
@@ -168,7 +157,7 @@ export function AttachmentView({
               type="button"
               className="top-1.5 right-1.5 rounded-full"
               aria-label="Remove picture"
-              onClick={deleteNode}
+              onClick={remove}
             >
               <X size={12} />
             </button>
@@ -223,7 +212,7 @@ export function AttachmentView({
                 type="button"
                 className="grid size-11 flex-none place-items-center max-desktop:-mr-2 desktop:size-7"
                 aria-label={"Remove " + block.type}
-                onClick={deleteNode}
+                onClick={remove}
               >
                 <Trash2 size={14} />
               </button>
