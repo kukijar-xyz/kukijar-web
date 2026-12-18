@@ -740,3 +740,30 @@ test("navigation reuses the layout data until a change", async ({ page }) => {
   expect(loads.every((routes) => !routes.includes("routes/app"))).toBe(true);
   expect(loads).not.toContain("all");
 });
+
+test("sign out posts a document request and clears the session", async ({
+  page,
+}) => {
+  await page.context().addCookies([
+    {
+      name: "kk_at",
+      value: "fixture-session",
+      url: "http://127.0.0.1:5178",
+      httpOnly: true,
+    },
+    { name: "kk_notice", value: "1", url: "http://127.0.0.1:5178" },
+  ]);
+  const posts: string[] = [];
+  page.on("request", (request) => {
+    if (request.method() === "POST") {
+      posts.push(new URL(request.url()).pathname);
+    }
+  });
+  await page.goto("/settings/profile");
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page).toHaveURL(/\/login\?signedout=1$/);
+  // A .data request fails React Router's origin check behind a TLS proxy.
+  expect(posts).toEqual(["/logout"]);
+  const cookies = await page.context().cookies();
+  expect(cookies.find((cookie) => cookie.name === "kk_at")).toBeUndefined();
+});

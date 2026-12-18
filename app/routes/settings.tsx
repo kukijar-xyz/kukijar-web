@@ -495,7 +495,12 @@ export default function Settings() {
         <Text className="text-caption text-secondary max-desktop:text-center desktop:text-sm desktop:leading-excerpt">
           Signed in with {providerLabel(me.provider)}
         </Text>
-        <Form method="post" action="/logout" pending="Signing out…">
+        <Form
+          method="post"
+          action="/logout"
+          pending="Signing out…"
+          reloadDocument
+        >
           <Button
             className="text-action max-desktop:h-12 max-desktop:w-full max-desktop:rounded-xl max-desktop:border-ink max-desktop:text-label max-desktop:leading-5"
             type="submit"
