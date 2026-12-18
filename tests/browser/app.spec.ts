@@ -602,6 +602,38 @@ test("notification switches save immediately and restore the last saved value on
   await expect(page.getByRole("dialog")).toBeHidden();
 });
 
+test("show older appends the next notifications page without a URL cursor", async ({
+  page,
+}) => {
+  const url = "http://127.0.0.1:5178";
+  await page.context().addCookies([
+    { name: "kk_at", value: "fixture-session", url },
+    { name: "kk_notice", value: "1", url },
+  ]);
+  await page.goto("/notifications");
+  const rows = page.locator(".notifications-page li");
+  await expect(rows).toHaveCount(1);
+  let fail = true;
+  await page.route("**/api/v1/notifications?cursor=older", (route) => {
+    if (fail) {
+      fail = false;
+      return route.fulfill({ status: 503, json: { error: { message: "x" } } });
+    }
+    return route.fallback();
+  });
+  await page.getByRole("button", { name: "Show older" }).click();
+  await expect(page.getByRole("alert")).toHaveText(
+    "Couldn’t load older notifications",
+  );
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(rows).toHaveCount(2);
+  await expect(rows.first()).toContainText("You’re now");
+  await expect(rows.last()).toContainText("accepted your invite");
+  await expect(rows.last()).toBeFocused();
+  await expect(page.getByRole("button", { name: "Show older" })).toHaveCount(0);
+  expect(page.url()).toBe(url + "/notifications");
+});
+
 for (const width of [390, 1280]) {
   test(
     "signed-in pages have accessible names, headings and landmarks at " +

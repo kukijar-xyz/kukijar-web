@@ -398,7 +398,23 @@ async function handleRequest(req, res) {
   }
 
   if (path === "/api/v1/notifications") {
+    if (u.searchParams.get("cursor") === "older") {
+      json({
+        items: [
+          {
+            id: "older-invite",
+            kind: "invite_accepted",
+            actors: [author],
+            at: "2026-10-01T12:00:00Z",
+          },
+        ],
+      });
+
+      return;
+    }
+
     json({
+      next: "older",
       items: [
         {
           id: "trust",

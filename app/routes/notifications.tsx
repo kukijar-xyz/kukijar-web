@@ -2,7 +2,15 @@ import { capture } from "../analytics";
 import { authorProperties } from "../api/event-context";
 import { useMutation } from "@tanstack/react-query";
 import { Fragment, useEffect, useId, useState } from "react";
-import { SlidersHorizontal, Bell, CheckCircle2, Trash2 } from "lucide-react";
+import {
+  SlidersHorizontal,
+  Bell,
+  CheckCircle2,
+  ChevronDown,
+  CircleAlert,
+  LoaderCircle,
+  Trash2,
+} from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { client } from "../api/client";
 import { page } from "../api/forms.server";
@@ -10,7 +18,7 @@ import { api, requireViewer, result } from "../api/http.server";
 import type { Schema } from "../api/types";
 import { ApiButton } from "../components/api-form";
 import { DomUtils, parseDocument } from "htmlparser2";
-import { Pagination, relativeDate } from "../components/posts";
+import { relativeDate } from "../components/posts";
 import {
   EmptyState,
   Avatar,
@@ -23,29 +31,23 @@ import {
 } from "../components/ui";
 import { metadata } from "../meta";
 
+// Shared by the loader and "Show older", which loads later pages in the browser.
+function withExcerpts(items: Schema<"Notification">[] = []) {
+  return items.map(({ post_html, ...item }) => ({
+    ...item,
+    excerpt: post_html
+      ? DomUtils.innerText(parseDocument(post_html).children).trim()
+      : undefined,
+  }));
+}
+
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
-    const data = await result(
-      api(request).GET("/api/v1/notifications", {
-        params: {
-          query: {
-            cursor:
-              new URL(request.url).searchParams.get("cursor") || undefined,
-          },
-        },
-      }),
-    );
 
-    return {
-      ...data,
-      items: data.items?.map(({ post_html, ...item }) => ({
-        ...item,
-        excerpt: post_html
-          ? DomUtils.innerText(parseDocument(post_html).children).trim()
-          : undefined,
-      })),
-    };
+    const data = await result(api(request).GET("/api/v1/notifications"));
+
+    return { ...data, items: withExcerpts(data.items) };
   });
 
 type Notice = Schema<"Notification"> & {
@@ -66,6 +68,10 @@ const noticeCopy =
   "notice-copy flex min-w-0 flex-1 flex-col gap-1.5 text-sm leading-copy wrap-anywhere desktop:gap-2 desktop:text-label desktop:leading-normal";
 const excerptStyle =
   "truncate rounded-input border border-line-soft bg-subtle px-3 py-2 text-sm leading-copy text-body";
+const olderButton =
+  "h-13 w-full rounded-none border-t border-line-soft text-ink";
+// Module scope keeps the ref stable, so a re-render does not focus the row again.
+const focusOnMount = (el: HTMLElement | null) => el?.focus();
 const footerNote =
   "text-center text-xs leading-ui text-muted desktop:text-caption";
 
@@ -230,6 +236,72 @@ export default function Notifications() {
     capture("probation_ended", { $set: { probation: false } }, timestamp);
   }, [graduation?.id, graduation?.at, !!graduation]);
 
+  const [older, setOlder] = useState<{
+    items: Notice[];
+    next?: string;
+    first?: string;
+  }>({ items: [], next: n.next });
+  const loadOlder = useMutation({
+    mutationFn: async (cursor: string) => {
+      const { data } = await client.GET("/api/v1/notifications", {
+        params: { query: { cursor } },
+      });
+
+      return data!;
+    },
+    onSuccess: (data) => {
+      const items = withExcerpts(data.items);
+      setOlder((prev) => ({
+        items: [...prev.items, ...items],
+        next: data.next,
+        first: items[0]?.id,
+      }));
+    },
+  });
+  const all = [...(n.items ?? []), ...older.items];
+
+  let showOlder = null;
+  if (loadOlder.isError) {
+    showOlder = (
+      <div className="flex min-h-13 items-center justify-between gap-2 border-t border-line-soft py-1 pr-2 pl-5">
+        <span role="alert" className="flex items-center gap-2 text-sm">
+          <CircleAlert className="flex-none text-danger" size={18} />
+          Couldn’t load older notifications
+        </span>
+        <Button
+          variant="ghost"
+          className="text-ink underline underline-offset-3"
+          autoFocus
+          onClick={() => loadOlder.mutate(older.next!)}
+        >
+          Try again
+        </Button>
+      </div>
+    );
+  } else if (loadOlder.isPending) {
+    showOlder = (
+      <Button
+        variant="ghost"
+        className={olderButton + " text-secondary hover:bg-transparent"}
+        aria-disabled="true"
+      >
+        <LoaderCircle className="motion-safe:animate-spin" size={16} />
+        Loading older…
+      </Button>
+    );
+  } else if (older.next) {
+    showOlder = (
+      <Button
+        variant="ghost"
+        className={olderButton}
+        onClick={() => loadOlder.mutate(older.next!)}
+      >
+        Show older
+        <ChevronDown size={16} />
+      </Button>
+    );
+  }
+
   const [saved, setSaved] = useState(n.settings);
   const save = useMutation({
     mutationFn: async (body: Schema<"NotificationSettings">) => {
@@ -325,8 +397,8 @@ export default function Notifications() {
         </Dialog>
       </header>
       {[true, false].map((isNew) => {
-        const items = n.items?.filter((item) => !!item.new === isNew);
-        if (!items?.length) {
+        const items = all.filter((item) => !!item.new === isNew);
+        if (!items.length) {
           return null;
         }
 
@@ -350,179 +422,189 @@ export default function Notifications() {
             <h2 className="mb-2.5 pl-1 text-xs leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:pl-0 desktop:text-caption">
               {renderGroupTitle()}
             </h2>
-            <ul className="overflow-hidden rounded-card border border-line bg-card">
-              {items.map((x) => {
-                if (x.kind === "trust_level" && x.trust) {
-                  return <TrustNotice key={x.id} item={x} />;
-                }
-
-                const timestamp = (
-                  <time
-                    className="text-caption text-muted desktop:absolute desktop:top-4 desktop:right-5 desktop:leading-ui"
-                    dateTime={x.at}
-                  >
-                    {relativeDate(x.at)}
-                  </time>
-                );
-
-                let path;
-                if (x.read) {
-                  path =
-                    "/reads/" +
-                    x.read.slug +
-                    (x.chapter ? "/" + x.chapter : "");
-                } else if (x.post_id) {
-                  path = "/p/" + x.post_id;
-                } else if (x.track?.handle) {
-                  path = `/@${x.track.handle}/${x.track.slug}`;
-                } else {
-                  path = "/rules";
-                }
-
-                function renderActors() {
-                  if (x.actors?.length) {
-                    return x.actors
-                      .slice(0, 2)
-                      .map((actor) => (
-                        <Avatar
-                          key={actor.handle}
-                          person={actor}
-                          tint
-                          size="small"
-                        />
-                      ));
+            <div className="overflow-hidden rounded-card border border-line bg-card">
+              <ul>
+                {items.map((x) => {
+                  // Moves focus to the first loaded row, so "Show older" can unmount.
+                  const focus = x.id === older.first;
+                  if (x.kind === "trust_level" && x.trust) {
+                    return <TrustNotice key={x.id} item={x} focus={focus} />;
                   }
 
-                  if (x.kind === "slop") {
-                    return <Trash2 size={18} />;
+                  const timestamp = (
+                    <time
+                      className="text-caption text-muted desktop:absolute desktop:top-4 desktop:right-5 desktop:leading-ui"
+                      dateTime={x.at}
+                    >
+                      {relativeDate(x.at)}
+                    </time>
+                  );
+
+                  let path;
+                  if (x.read) {
+                    path =
+                      "/reads/" +
+                      x.read.slug +
+                      (x.chapter ? "/" + x.chapter : "");
+                  } else if (x.post_id) {
+                    path = "/p/" + x.post_id;
+                  } else if (x.track?.handle) {
+                    path = `/@${x.track.handle}/${x.track.slug}`;
+                  } else {
+                    path = "/rules";
                   }
 
-                  if (x.kind === "probation_ended") {
-                    return <CheckCircle2 size={18} />;
+                  function renderActors() {
+                    if (x.actors?.length) {
+                      return x.actors
+                        .slice(0, 2)
+                        .map((actor) => (
+                          <Avatar
+                            key={actor.handle}
+                            person={actor}
+                            tint
+                            size="small"
+                          />
+                        ));
+                    }
+
+                    if (x.kind === "slop") {
+                      return <Trash2 size={18} />;
+                    }
+
+                    if (x.kind === "probation_ended") {
+                      return <CheckCircle2 size={18} />;
+                    }
+
+                    return <Bell size={18} />;
                   }
 
-                  return <Bell size={18} />;
-                }
-
-                function renderDetails() {
-                  if (x.kind === "follow" && x.actors?.[0]?.tracks?.length) {
-                    return (
-                      <small className="max-desktop:hidden">
-                        {x.actors[0].tracks.join(" · ")}
-                      </small>
-                    );
-                  }
-
-                  return null;
-                }
-
-                return (
-                  <li className={noticeRow} key={x.id} data-new={isNew}>
-                    <div className={actorsStyle} aria-hidden="true">
-                      {renderActors()}
-                    </div>
-                    <div className={noticeCopy + " desktop:pr-11"}>
-                      <div>
-                        <TextLink to={path}>{sentence(x)}</TextLink>
-                        {x.kind !== "reaction" &&
-                          x.kind !== "follow" &&
-                          timestamp}
-                      </div>
-                      {renderDetails()}
-                      {x.kind === "folded" && (
-                        <small>
-                          It stays on your track, collapsed in feeds. Open it to
-                          read the reasons and edit.
+                  function renderDetails() {
+                    if (x.kind === "follow" && x.actors?.[0]?.tracks?.length) {
+                      return (
+                        <small className="max-desktop:hidden">
+                          {x.actors[0].tracks.join(" · ")}
                         </small>
-                      )}
-                      {x.kind === "reaction" && x.excerpt && (
-                        <div className={excerptStyle + " max-desktop:hidden"}>
-                          {x.excerpt}
+                      );
+                    }
+
+                    return null;
+                  }
+
+                  return (
+                    <li
+                      className={noticeRow}
+                      key={x.id}
+                      data-new={isNew}
+                      tabIndex={focus ? -1 : undefined}
+                      ref={focus ? focusOnMount : undefined}
+                    >
+                      <div className={actorsStyle} aria-hidden="true">
+                        {renderActors()}
+                      </div>
+                      <div className={noticeCopy + " desktop:pr-11"}>
+                        <div>
+                          <TextLink to={path}>{sentence(x)}</TextLink>
+                          {x.kind !== "reaction" &&
+                            x.kind !== "follow" &&
+                            timestamp}
                         </div>
-                      )}
-                      {x.reason && (
-                        <>
-                          <blockquote className="font-serif text-label leading-help text-body italic desktop:border-l-3 desktop:border-line-strong desktop:px-3 desktop:py-2 desktop:text-base desktop:leading-help">
-                            “{x.reason}”
-                          </blockquote>
+                        {renderDetails()}
+                        {x.kind === "folded" && (
                           <small>
-                            Only you and moderators see this.
-                            <span className="max-desktop:hidden">
-                              {" "}
-                              The reader who sent it stays anonymous to you.
-                            </span>
+                            It stays on your track, collapsed in feeds. Open it
+                            to read the reasons and edit.
                           </small>
-                        </>
-                      )}
-                      {(x.kind === "reaction" || x.kind === "follow") && (
-                        <div className="notice-meta flex items-center text-caption text-muted desktop:gap-2 desktop:text-secondary">
-                          {x.reactions?.top?.map((kind) => (
-                            <span
-                              className="desktop:grid desktop:size-6.5 desktop:place-items-center desktop:rounded-full desktop:bg-card desktop:text-sm desktop:leading-normal desktop:ring-1 desktop:ring-line desktop:not-first:-ml-3.5"
-                              key={kind.id}
+                        )}
+                        {x.kind === "reaction" && x.excerpt && (
+                          <div className={excerptStyle + " max-desktop:hidden"}>
+                            {x.excerpt}
+                          </div>
+                        )}
+                        {x.reason && (
+                          <>
+                            <blockquote className="font-serif text-label leading-help text-body italic desktop:border-l-3 desktop:border-line-strong desktop:px-3 desktop:py-2 desktop:text-base desktop:leading-help">
+                              “{x.reason}”
+                            </blockquote>
+                            <small>
+                              Only you and moderators see this.
+                              <span className="max-desktop:hidden">
+                                {" "}
+                                The reader who sent it stays anonymous to you.
+                              </span>
+                            </small>
+                          </>
+                        )}
+                        {(x.kind === "reaction" || x.kind === "follow") && (
+                          <div className="notice-meta flex items-center text-caption text-muted desktop:gap-2 desktop:text-secondary">
+                            {x.reactions?.top?.map((kind) => (
+                              <span
+                                className="desktop:grid desktop:size-6.5 desktop:place-items-center desktop:rounded-full desktop:bg-card desktop:text-sm desktop:leading-normal desktop:ring-1 desktop:ring-line desktop:not-first:-ml-3.5"
+                                key={kind.id}
+                              >
+                                {kind.emoji}
+                              </span>
+                            ))}
+                            {x.reactions?.summary}
+                            {timestamp}
+                          </div>
+                        )}
+                        {x.kind === "new_track" && x.prompt === "open" && (
+                          <Row className="gap-2">
+                            <ApiButton
+                              action={() =>
+                                client.POST("/api/v1/follow-prompts/{track}", {
+                                  params: { path: { track: x.track!.id! } },
+                                  body: { add: true },
+                                })
+                              }
+                              variant="primary"
+                              className="h-11 rounded-input leading-ui desktop:h-9 desktop:rounded-button desktop:px-3.5 desktop:text-caption"
+                              pending="Adding…"
+                              onSuccess={() =>
+                                capture("follow_changed", {
+                                  ...authorProperties(x.actors?.[0]),
+                                  track_id: x.track?.id,
+                                  mode: "selected",
+                                })
+                              }
+                              success="Added to your feed"
                             >
-                              {kind.emoji}
-                            </span>
-                          ))}
-                          {x.reactions?.summary}
-                          {timestamp}
-                        </div>
-                      )}
-                      {x.kind === "new_track" && x.prompt === "open" && (
-                        <Row className="gap-2">
-                          <ApiButton
-                            action={() =>
-                              client.POST("/api/v1/follow-prompts/{track}", {
-                                params: { path: { track: x.track!.id! } },
-                                body: { add: true },
-                              })
-                            }
-                            variant="primary"
-                            className="h-11 rounded-input leading-ui desktop:h-9 desktop:rounded-button desktop:px-3.5 desktop:text-caption"
-                            pending="Adding…"
-                            onSuccess={() =>
-                              capture("follow_changed", {
-                                ...authorProperties(x.actors?.[0]),
-                                track_id: x.track?.id,
-                                mode: "selected",
-                              })
-                            }
-                            success="Added to your feed"
-                          >
-                            <span className="max-desktop:hidden">
-                              Add to my feed
-                            </span>
-                            <span className="desktop:hidden">Add track</span>
-                          </ApiButton>
-                          <ApiButton
-                            action={() =>
-                              client.POST("/api/v1/follow-prompts/{track}", {
-                                params: { path: { track: x.track!.id! } },
-                                body: { add: false },
-                              })
-                            }
-                            variant="ghost"
-                            className="h-11 rounded-input px-3 leading-ui font-medium desktop:h-9 desktop:rounded-button desktop:text-caption"
-                            pending="Dismissing…"
-                            success="Dismissed"
-                          >
-                            Not now
-                          </ApiButton>
-                        </Row>
-                      )}
-                    </div>
-                  </li>
-                );
-              })}
-            </ul>
+                              <span className="max-desktop:hidden">
+                                Add to my feed
+                              </span>
+                              <span className="desktop:hidden">Add track</span>
+                            </ApiButton>
+                            <ApiButton
+                              action={() =>
+                                client.POST("/api/v1/follow-prompts/{track}", {
+                                  params: { path: { track: x.track!.id! } },
+                                  body: { add: false },
+                                })
+                              }
+                              variant="ghost"
+                              className="h-11 rounded-input px-3 leading-ui font-medium desktop:h-9 desktop:rounded-button desktop:text-caption"
+                              pending="Dismissing…"
+                              success="Dismissed"
+                            >
+                              Not now
+                            </ApiButton>
+                          </Row>
+                        )}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+              {(!isNew || all.every((item) => item.new)) && showOlder}
+            </div>
           </section>
         );
       })}
       {!n.items?.length && (
         <EmptyState icon={Bell} title="No notifications yet." />
       )}
-      <Pagination next={n.next} />
-      {n.items?.some((item) => item.kind === "trust_level") && (
+      {all.some((item) => item.kind === "trust_level") && (
         <p className={footerNote}>
           Only you see your trust level.
           <span className="max-desktop:hidden">
@@ -554,7 +636,7 @@ export default function Notifications() {
   );
 }
 
-function TrustNotice({ item }: { item: Notice }) {
+function TrustNotice({ item, focus }: { item: Notice; focus: boolean }) {
   const { level, why, up, until } = item.trust!;
   const tier = ["", "Rebuilding", "Steady", "Trusted"][level ?? 0];
   const icon = ["", "🌧️", "🌤️", "☀️"][level ?? 0];
@@ -592,7 +674,12 @@ function TrustNotice({ item }: { item: Notice }) {
   }
 
   return (
-    <li className={noticeRow} data-new={!!item.new}>
+    <li
+      className={noticeRow}
+      data-new={!!item.new}
+      tabIndex={focus ? -1 : undefined}
+      ref={focus ? focusOnMount : undefined}
+    >
       <div
         className={actorsStyle + " bg-soft text-lg leading-ui"}
         aria-hidden="true"

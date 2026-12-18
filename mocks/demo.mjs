@@ -1758,7 +1758,23 @@ export function createDemo({ person, author, track, post, drafts }) {
     }
 
     if (path === "/api/v1/notifications" && method === "GET") {
+      if (url.searchParams.get("cursor") === "older") {
+        json({
+          items: [
+            {
+              id: "older-invite",
+              kind: "invite_accepted",
+              actors: [orkan],
+              at: ago(24 * 40),
+            },
+          ],
+        });
+
+        return true;
+      }
+
       json({
+        next: "older",
         items: [
           {
             id: "notice-1",
