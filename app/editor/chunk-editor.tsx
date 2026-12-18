@@ -1,8 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { NodeSelection } from "@tiptap/pm/state";
-import { Markdown } from "@tiptap/markdown";
+import { parseClipboardText } from "./paste";
 import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
-import { useEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
 import { inlineFormula } from "./inline-math";
 import { EditorToolbar } from "./toolbar";
@@ -44,10 +44,9 @@ export function ChunkEditor({
   const upload = useRef<HTMLInputElement>(null);
 
   const editor = useEditor({
-    extensions: [...chunkKit, attachment, inlineFormula, Markdown],
+    extensions: [...chunkKit, attachment, inlineFormula],
     content: blocksToDoc(chunk.blocks),
     immediatelyRender: false,
-    autofocus: focusOnCreate,
     onTransaction: ({ transaction }) => {
       if (picturePosition.current !== null && transaction.docChanged) {
         picturePosition.current = transaction.mapping.map(
@@ -83,29 +82,29 @@ export function ChunkEditor({
         input?.focus();
         return !!input;
       },
+      clipboardTextParser: parseClipboardText,
       handlePaste(view, event) {
-        const text = event.clipboardData?.getData("text/plain") || "";
-        const m = /^\s*```([\w+-]*)\n([\s\S]*?)\n```\s*$/.exec(text);
-        if (!m) {
+        const file = event.clipboardData?.files[0];
+        if (
+          !file?.type.startsWith("image/") ||
+          picturePosition.current !== null
+        ) {
           return false;
         }
 
-        const block: Block = {
-          id: crypto.randomUUID(),
-          type: "code",
-          lang: m[1],
-          text: m[2],
-        };
-        view.dispatch(
-          view.state.tr.replaceSelectionWith(
-            view.state.schema.nodes.kukiBlock.create({ block }),
-          ),
-        );
-
+        picturePosition.current = view.state.selection.head;
+        picture.mutate(file);
         return true;
       },
     },
   });
+  useLayoutEffect(() => {
+    // Tiptap autofocus runs later and can steal focus from the next click.
+    if (editor && focusOnCreate) {
+      editor.view.focus();
+    }
+  }, [editor, focusOnCreate]);
+
   useEffect(() => {
     if (
       editor &&

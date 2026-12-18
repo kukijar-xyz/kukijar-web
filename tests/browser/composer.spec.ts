@@ -772,3 +772,55 @@ test("move a formula above prose and return to writing with ArrowDown", async ({
   await page.keyboard.type("Before");
   await expect(editor.locator("p").first()).toHaveText("BeforeAfter");
 });
+
+test("paste Markdown with fenced code, link selected text and paste a picture", async ({
+  page,
+}) => {
+  const body = page.getByLabel("Chunk text");
+  await body.click();
+  async function paste(text: string) {
+    await body.evaluate((element, text) => {
+      const clipboardData = new DataTransfer();
+      if (text) {
+        clipboardData.setData("text/plain", text);
+      } else {
+        clipboardData.items.add(
+          new File(["example"], "screen.png", { type: "image/png" }),
+        );
+      }
+      element.dispatchEvent(
+        new ClipboardEvent("paste", {
+          clipboardData,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+    }, text);
+  }
+  await paste("**Proof** with `x`\n\n```go\nreturn x\n```\n\nDone");
+  await expect(body.locator("strong")).toHaveText("Proof");
+  await expect(body.locator("code")).toHaveText("x");
+  await expect(page.getByLabel("Code", { exact: true })).toHaveText("return x");
+  await body.getByText("Done", { exact: true }).dblclick();
+  await paste("https://example.org");
+  await expect(body.getByRole("link", { name: "Done" })).toHaveAttribute(
+    "href",
+    "https://example.org",
+  );
+  await page.keyboard.press("ArrowRight");
+  await page.route("**/api/v1/images", (route) =>
+    route.fulfill({ json: { id: "clipboard", url: "/media/clip" } }),
+  );
+  await page.route("**/media/clip", (route) =>
+    route.fulfill({
+      contentType: "image/svg+xml",
+      body: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"/>',
+    }),
+  );
+  await paste("");
+  await expect(body.locator(".editor-picture img")).toBeVisible();
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel("Code", { exact: true })).toHaveText("return x");
+  await expect(body.getByRole("link", { name: "Done" })).toBeVisible();
+});

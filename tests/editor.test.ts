@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { parseClipboardText } from "../app/editor/paste";
 import { getSchema } from "@tiptap/core";
 import {
   blocksToDoc,
@@ -108,5 +109,20 @@ describe("posting limits", () => {
         })),
       }),
     ).toBe("A kuki can have up to 4 pictures.");
+  });
+});
+
+describe("clipboard", () => {
+  const schema = getSchema([...chunkKit, InlineFormula, Attachment]);
+  const caret = schema.nodeFromJSON(blocksToDoc([])).resolve(2);
+  it.each([
+    ["**literal**", true],
+    ["**keep** ![description](https://example.org/p.png)", false],
+    ["[unsafe](javascript:alert(1))", false],
+    ["**keep** <button>raw markup</button>", false],
+  ] as const)("preserves %s as plain text", (text, plain) => {
+    const paste = parseClipboardText(text, caret, plain);
+    expect(paste.content.firstChild?.textContent).toBe(text);
+    expect(paste.content.firstChild?.firstChild?.marks).toEqual([]);
   });
 });
