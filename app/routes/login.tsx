@@ -54,8 +54,11 @@ export default function Login() {
           </p>
         </header>
         <Status error>
-          {cancelled ? "Sign-in was cancelled. Try again." : null}
-          {failed ? "We couldn’t sign you in. Try again." : null}
+          {cancelled
+            ? "Sign-in was cancelled. Try again."
+            : failed
+              ? "We couldn’t sign you in. Try again."
+              : null}
         </Status>
         <Providers next={next} />
       </section>

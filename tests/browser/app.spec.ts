@@ -767,3 +767,17 @@ test("sign out posts a document request and clears the session", async ({
   const cookies = await page.context().cookies();
   expect(cookies.find((cookie) => cookie.name === "kk_at")).toBeUndefined();
 });
+
+test("the login page shows an error toast only after a failed sign-in", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await expect(
+    page.getByRole("heading", { name: "Sign in to kukijar" }),
+  ).toBeVisible();
+  await expect(page.locator(".error-toast")).toHaveCount(0);
+  await page.goto("/login?failed=1");
+  await expect(page.locator(".error-toast")).toContainText(
+    "We couldn’t sign you in. Try again.",
+  );
+});
