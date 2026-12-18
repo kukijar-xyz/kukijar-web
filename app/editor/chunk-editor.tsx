@@ -184,7 +184,7 @@ export function ChunkEditor({
               }
 
               const input = editor.view.dom.querySelector<HTMLElement>(
-                `[data-block-id="${id}"] :is(textarea,input)`,
+                `[data-block-id="${id}"] :is(textarea,input,.cm-content)`,
               );
               if (input) {
                 event.preventDefault();

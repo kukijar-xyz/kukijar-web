@@ -667,11 +667,19 @@ test("typing inside a function keeps the caret before the closing brace", async 
   await page.getByRole("button", { name: /Add a quote/ }).click();
   await page.getByRole("menuitem", { name: "Code", exact: true }).click();
   const code = page.getByLabel("Code", { exact: true });
-  await code.fill("func main() {  }");
+  await expect(code).toBeFocused();
+  await page.keyboard.insertText("func main() {  }");
   await code.press("ArrowLeft");
   await code.press("ArrowLeft");
   await page.keyboard.type("return");
-  await expect(code).toHaveValue("func main() { return }");
+  await expect(code).toHaveText("func main() { return }");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.keyboard.type(" 1");
+  await expect(code).toHaveText("func main() { return 1 }");
+  await code.press("ControlOrMeta+z");
+  await expect(code).toHaveText("func main() { return }");
+  await code.press("ControlOrMeta+Shift+z");
+  await expect(code).toHaveText("func main() { return 1 }");
 });
 
 test("inserts an attachment at the caret and keeps both sides after reload", async ({
@@ -693,4 +701,32 @@ test("inserts an attachment at the caret and keeps both sides after reload", asy
   await expect(parts.first()).toHaveText("Before");
   await expect(parts.nth(1)).toHaveValue("x^2");
   await expect(parts.nth(2)).toHaveText("After");
+});
+
+test("CodeMirror pairs brackets, indents Go and saves multiline code on mobile", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Code", exact: true }).click();
+  await page.getByLabel("Code language").selectOption("go");
+  const code = page.getByLabel("Code", { exact: true });
+  await code.focus();
+  await page.keyboard.type("func main() {");
+  await expect(code).toHaveText("func main() {}");
+  await expect(code.getByText("func", { exact: true })).toHaveCSS(
+    "color",
+    "rgb(127, 209, 230)",
+  );
+  await page.keyboard.press("Enter");
+  await page.keyboard.type("return");
+  const lines = code.locator(".cm-line");
+  await expect(lines).toHaveText(["func main() {", "return", "}"]);
+  expect(await lines.nth(1).textContent()).toMatch(/^\s+return$/);
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(lines).toHaveText(["func main() {", "return", "}"]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(
+    390,
+  );
 });

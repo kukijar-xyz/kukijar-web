@@ -1,3 +1,4 @@
+import { closeHistory } from "@tiptap/pm/history";
 import { Check, X, Trash2 } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
@@ -22,6 +23,7 @@ const sourceStyle =
 
 export function AttachmentView({
   node,
+  editor,
   updateAttributes,
   deleteNode,
 }: NodeViewProps) {
@@ -100,6 +102,26 @@ export function AttachmentView({
       data-block-id={block.id}
       className="editor-attachment mt-2.5"
       contentEditable={false}
+      onFocusCapture={() => editor.view.dispatch(closeHistory(editor.state.tr))}
+      onKeyDownCapture={(event: React.KeyboardEvent) => {
+        if (
+          event.nativeEvent.isComposing ||
+          !(event.ctrlKey || event.metaKey)
+        ) {
+          return;
+        }
+        const key = event.key.toLowerCase();
+        if (key !== "z" && key !== "y") {
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        if (event.shiftKey || key === "y") {
+          editor.commands.redo();
+        } else {
+          editor.commands.undo();
+        }
+      }}
     >
       <Stack className="gap-2">
         {block.type === "code" && (

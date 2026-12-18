@@ -90,6 +90,7 @@ export function EditorToolbar({
     const element = editor.view.dom;
     const shortcut = (event: KeyboardEvent) => {
       if (
+        event.target === element &&
         (event.metaKey || event.ctrlKey) &&
         event.key.toLowerCase() === "k" &&
         !event.isComposing

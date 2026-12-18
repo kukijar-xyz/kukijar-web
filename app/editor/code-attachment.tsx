@@ -1,6 +1,7 @@
 import hljs from "highlight.js/lib/common";
 import { Trash2 } from "lucide-react";
-import { Button, Select, Textarea } from "../components/ui";
+import { Button, Select } from "../components/ui";
+import { CodeInput } from "./code-input";
 import type { Block } from "./content";
 
 const languages = hljs.listLanguages();
@@ -77,17 +78,10 @@ export function CodeAttachment({
           <Trash2 size={14} aria-hidden="true" />
         </Button>
       </div>
-      <Textarea
-        className="block min-h-0 w-full resize-none overflow-x-auto rounded-none rounded-b-xl border-0 bg-transparent px-3.5 pt-1 pb-3 font-mono text-base leading-excerpt font-normal whitespace-pre text-(color:--code-text) desktop:text-caption"
-        aria-label="Code"
-        placeholder="Paste your code"
-        spellCheck={false}
-        autoCapitalize="off"
-        autoCorrect="off"
-        wrap="off"
-        rows={Math.max(2, (block.text || "").split("\n").length)}
-        value={block.text || ""}
-        onChange={(event) => onChange(updateCode(block, event.target.value))}
+      <CodeInput
+        text={block.text || ""}
+        lang={block.lang}
+        onChange={(text) => onChange(updateCode(block, text))}
       />
     </div>
   );
