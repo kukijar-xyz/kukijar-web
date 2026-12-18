@@ -205,7 +205,7 @@ function InviteRow({
     }
 
     if (i.for_name) {
-      return "For " + i.for_name;
+      return i.for_name;
     }
 
     return "No name";
