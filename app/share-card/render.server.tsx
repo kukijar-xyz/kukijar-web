@@ -80,7 +80,7 @@ export async function renderShareCard(post: ThreadData) {
     label += " · #" + post.number;
   }
 
-  const svg = await satori(
+  return renderPng(
     <div
       style={{
         display: "flex",
@@ -153,8 +153,11 @@ export async function renderShareCard(post: ThreadData) {
         </div>
       </div>
     </div>,
-    { width: 1200, height: 630, fonts },
   );
+}
+
+export async function renderPng(card: React.ReactElement) {
+  const svg = await satori(card, { width: 1200, height: 630, fonts });
 
   return new Resvg(svg).render().asPng();
 }

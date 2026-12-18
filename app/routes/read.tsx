@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { capture } from "../analytics";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -29,14 +30,39 @@ import {
 import { metadata } from "../meta";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
-  page(async () => ({
-    read: await result(
+  page(async () => {
+    const read = await result(
       api(request).GET("/api/v1/reads/{slug}", {
         params: { path: { slug: params.slug! } },
       }),
-    ),
-    url: appOrigin(request) + "/reads/" + params.slug,
-  }));
+    );
+    const origin = appOrigin(request);
+    const version = createHash("sha256")
+      .update(
+        JSON.stringify([
+          read.title,
+          read.authors,
+          read.cover_url,
+          read.starts_on,
+          read.pace_days,
+          read.chapters,
+          read.current,
+          read.ended,
+          read.chapter_list?.find((c) => c.n === read.current)?.title,
+          read.host?.name,
+          read.host?.handle,
+          read.host?.color,
+        ]),
+      )
+      .digest("hex")
+      .slice(0, 16);
+
+    return {
+      read,
+      url: origin + "/reads/" + params.slug,
+      image: origin + "/og/reads/" + params.slug + ".png?v=" + version,
+    };
+  });
 
 export const meta = ({
   loaderData: data,
@@ -58,6 +84,7 @@ export const meta = ({
     description +
       ", one chapter at a time. Each reader posts to their own track.",
     data.url,
+    { image: data.image },
   );
 };
 

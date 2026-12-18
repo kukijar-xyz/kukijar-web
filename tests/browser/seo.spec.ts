@@ -58,6 +58,33 @@ test.describe("server-rendered previews", () => {
     );
   });
 
+  test("public book club links share the same PNG on Open Graph and Twitter", async ({
+    page,
+    request,
+    baseURL,
+  }) => {
+    await page.goto("/reads/thinking-in-systems");
+    const image = await page
+      .locator('meta[property="og:image"]')
+      .getAttribute("content");
+    expect(image).toMatch(
+      /\/og\/reads\/thinking-in-systems\.png\?v=[a-f0-9]{16}$/,
+    );
+    expect(new URL(image!).origin).toBe(baseURL);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute(
+      "content",
+      image!,
+    );
+    const response = await request.get(image!);
+    expect(response.headers()["content-type"]).toBe("image/png");
+    const png = await response.body();
+    expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+    expect((await request.get("/og/reads/missing.png")).status()).toBe(404);
+    expect(
+      (await request.get("/og/reads/thinking-in-systems.jpg")).status(),
+    ).toBe(404);
+  });
+
   test("metadata describes each public page", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator('meta[name="msvalidate.01"]')).toHaveAttribute(

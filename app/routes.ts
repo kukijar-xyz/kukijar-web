@@ -9,6 +9,7 @@ export default [
   route("sitemap.xml", "routes/sitemap.ts"),
   route("robots.txt", "routes/robots.ts"),
   route("og/p/:file", "routes/share-card.ts"),
+  route("og/reads/:file", "routes/book-card.ts"),
   route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),
   route("login", "routes/login.tsx"),

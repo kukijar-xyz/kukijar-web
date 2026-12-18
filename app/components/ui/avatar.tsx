@@ -1,3 +1,4 @@
+import { initialsFor } from "./initials";
 import { authorColor, contrastInk } from "./colors";
 import { cn } from "./cn";
 
@@ -25,18 +26,6 @@ export function Avatar({
   tint?: boolean;
   initialsColor?: string;
 }) {
-  const words = (person?.name || person?.handle || "?")
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2);
-
-  let initials: string;
-  if (words.length === 1) {
-    initials = Array.from(words[0]).slice(0, 2).join("");
-  } else {
-    initials = words.map((x) => Array.from(x)[0]).join("");
-  }
-
   const color = authorColor(person?.color);
 
   function renderContent() {
@@ -51,7 +40,7 @@ export function Avatar({
       );
     }
 
-    return initials.toUpperCase();
+    return initialsFor(person?.name || person?.handle || "?");
   }
 
   return (
