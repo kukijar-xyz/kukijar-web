@@ -597,7 +597,9 @@ test("a new chunk cannot enable posting while a picture uploads", async ({
   await page
     .getByRole("combobox", { name: "Track", exact: true })
     .selectOption("track-1");
-  await page.getByRole("textbox", { name: "Chunk text" }).fill("A picture");
+  const editor = page.getByLabel("Chunk text").first();
+  await editor.pressSequentially("A picture!");
+  await page.keyboard.press("ArrowLeft");
   const post = page.getByRole("button", { name: "Post", exact: true });
   await expect(post).toBeEnabled();
   let finish!: () => void;
@@ -614,19 +616,30 @@ test("a new chunk cannot enable posting while a picture uploads", async ({
       body: '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"/>',
     }),
   );
-  await page.getByLabel("Choose picture").setInputFiles({
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  const picker = page.waitForEvent("filechooser");
+  await page.getByRole("menuitem", { name: "Picture" }).click();
+  await (
+    await picker
+  ).setFiles({
     name: "demo.png",
     mimeType: "image/png",
     buffer: Buffer.from("example"),
   });
   await expect(post).toBeDisabled();
+  await editor.press("Home");
+  await page.keyboard.type("Here is ");
   await page.getByRole("button", { name: "Add another chunk" }).click();
   await expect(page.getByRole("textbox", { name: "Chunk text" })).toHaveCount(
     2,
   );
   await expect(post).toBeDisabled();
+  const second = page.getByLabel("Chunk text").last();
+  await second.click();
   finish();
   await expect(page.locator(".editor-picture img")).toBeVisible();
+  await expect(editor.locator("p")).toHaveText(["Here is A picture", "!"]);
+  await expect(second).toBeFocused();
   await expect(post).toBeEnabled();
 });
 
@@ -646,4 +659,38 @@ test("keeping a draft removes the device copy after confirmation", async ({
       id,
     ),
   ).toBeNull();
+});
+
+test("typing inside a function keeps the caret before the closing brace", async ({
+  page,
+}) => {
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Code", exact: true }).click();
+  const code = page.getByLabel("Code", { exact: true });
+  await code.fill("func main() {  }");
+  await code.press("ArrowLeft");
+  await code.press("ArrowLeft");
+  await page.keyboard.type("return");
+  await expect(code).toHaveValue("func main() { return }");
+});
+
+test("inserts an attachment at the caret and keeps both sides after reload", async ({
+  page,
+}) => {
+  const editor = page.getByLabel("Chunk text");
+  await editor.pressSequentially("BeforeAfter");
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press("ArrowLeft");
+  }
+  await page.getByRole("button", { name: /Add a quote/ }).click();
+  await page.getByRole("menuitem", { name: "Formula" }).click();
+  const formula = page.getByLabel("Formula", { exact: true });
+  await formula.fill("x^2");
+  const parts = editor.locator("p, input");
+  await expect(parts.first()).toHaveText("Before");
+  await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
+  await page.reload();
+  await expect(parts.first()).toHaveText("Before");
+  await expect(parts.nth(1)).toHaveValue("x^2");
+  await expect(parts.nth(2)).toHaveText("After");
 });

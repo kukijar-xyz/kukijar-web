@@ -4,9 +4,8 @@ import {
   blocksToDoc,
   docToBlocks,
   visibleLength,
-  textKit,
+  chunkKit,
   InlineFormula,
-  TextBlock,
   Attachment,
 } from "../app/editor/converter";
 import { checkContent } from "../app/editor/content";
@@ -34,7 +33,7 @@ const blocks: Block[] = [
 
 describe("stored content", () => {
   it("round trips every block through the actual ProseMirror schema", () => {
-    const schema = getSchema([textKit, InlineFormula, TextBlock, Attachment]);
+    const schema = getSchema([...chunkKit, InlineFormula, Attachment]);
     const doc = schema.nodeFromJSON(blocksToDoc(blocks)).toJSON();
     expect(docToBlocks(doc)).toEqual(blocks);
   });

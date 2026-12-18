@@ -13,8 +13,7 @@ import {
   Attachment,
   blocksToDoc,
   docToBlocks,
-  TextBlock,
-  textKit,
+  chunkKit,
   visibleLength,
 } from "./converter";
 
@@ -38,12 +37,21 @@ export function ChunkEditor({
   onImage: (id: string, url: string) => void;
 }) {
   const addedBlock = useRef<string | null>(null);
+  const picturePosition = useRef<number | null>(null);
   const upload = useRef<HTMLInputElement>(null);
 
   const editor = useEditor({
-    extensions: [textKit, TextBlock, attachment, inlineFormula, Markdown],
+    extensions: [...chunkKit, attachment, inlineFormula, Markdown],
     content: blocksToDoc(chunk.blocks),
     immediatelyRender: false,
+    onTransaction: ({ transaction }) => {
+      if (picturePosition.current !== null && transaction.docChanged) {
+        picturePosition.current = transaction.mapping.map(
+          picturePosition.current,
+          -1,
+        );
+      }
+    },
     onUpdate: ({ editor }) => onChange(docToBlocks(editor.getJSON())),
     editorProps: {
       attributes: {
@@ -93,24 +101,22 @@ export function ChunkEditor({
       return;
     }
 
-    const { doc } = editor.state;
-    const last = doc.lastChild;
-
-    let position;
-    if (last?.type.name === "paragraph" && !last.content.size) {
-      position = doc.content.size - last.nodeSize;
-    } else {
-      position = doc.content.size;
-    }
-
     const id = crypto.randomUUID();
-    editor.commands.insertContentAt(position, {
-      type: "kukiBlock",
-      attrs: { block: { id, type, ...extra } },
-    });
+    const position = picturePosition.current ?? editor.state.selection.head;
+    const moved = position !== editor.state.selection.head;
+    editor.commands.insertContentAt(
+      position,
+      {
+        type: "kukiBlock",
+        attrs: { block: { id, type, ...extra } },
+      },
+      { updateSelection: !moved },
+    );
 
     if (type === "picture") {
-      editor.commands.focus();
+      if (active && !moved) {
+        editor.commands.focus();
+      }
     } else {
       // The menu focuses the attachment input when it closes.
       addedBlock.current = id;
@@ -153,6 +159,7 @@ export function ChunkEditor({
       add("picture", { image_id: image.id, alt: "" });
     },
     onSettled: () => {
+      picturePosition.current = null;
       if (upload.current) {
         upload.current.value = "";
       }
@@ -221,7 +228,8 @@ export function ChunkEditor({
         aria-label="Choose picture"
         onChange={(event) => {
           const file = event.target.files?.[0];
-          if (file) {
+          if (file && editor) {
+            picturePosition.current = editor.state.selection.head;
             picture.mutate(file);
           }
         }}

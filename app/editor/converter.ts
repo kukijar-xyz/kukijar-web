@@ -38,9 +38,8 @@ export const InlineFormula = Mark.create({
   },
 });
 
-export const TextBlock = Node.create({
+const TextBlock = Node.create({
   name: "kukiText",
-  group: "block",
   content: "block+",
   defining: true,
   addAttributes() {
@@ -56,7 +55,6 @@ export const TextBlock = Node.create({
 
 export const Attachment = Node.create({
   name: "kukiBlock",
-  group: "block",
   atom: true,
   draggable: true,
   addAttributes() {
@@ -70,7 +68,7 @@ export const Attachment = Node.create({
   },
 });
 
-export const textKit = StarterKit.configure({
+const textKit = StarterKit.configure({
   trailingNode: { notAfter: ["kukiText"] },
   heading: false,
   blockquote: false,
@@ -81,6 +79,17 @@ export const textKit = StarterKit.configure({
   underline: false,
   link: { openOnClick: false, protocols: ["http", "https"] },
 });
+
+// Attachments belong between text blocks, never inside serialized Markdown.
+export const chunkKit = [
+  textKit.configure({ document: false }),
+  Node.create({
+    name: "doc",
+    topNode: true,
+    content: "(block | kukiText | kukiBlock)+",
+  }),
+  TextBlock,
+];
 
 export const markdown = new MarkdownManager({
   extensions: [textKit, InlineFormula],

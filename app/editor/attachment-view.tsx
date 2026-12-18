@@ -1,7 +1,13 @@
 import { Check, X, Trash2 } from "lucide-react";
 import { Popover } from "radix-ui";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
-import { createContext, useContext, useEffect, useState } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from "react";
 import { Stack, Status, ErrorToast } from "../components/ui";
 import { loadMermaid } from "../content/diagram";
 import { useAppContext } from "../context";
@@ -19,12 +25,19 @@ export function AttachmentView({
   updateAttributes,
   deleteNode,
 }: NodeViewProps) {
-  const block = node.attrs.block as Block;
+  // Tiptap delivers node props a microtask later. Controlled inputs need the edit immediately.
+  const [block, setBlock] = useState<Block>(node.attrs.block);
+  useLayoutEffect(() => setBlock(node.attrs.block), [node.attrs.block]);
+
   const images = useContext(ImageContext);
   const url = images[block.image_id || ""];
   const [failed, setFailed] = useState(false);
-  const change = (patch: Partial<Block>) =>
-    updateAttributes({ block: { ...block, ...patch } });
+
+  function change(patch: Partial<Block>) {
+    const next = { ...block, ...patch };
+    setBlock(next);
+    updateAttributes({ block: next });
+  }
 
   function renderPicture() {
     if (url && !failed) {
@@ -92,7 +105,7 @@ export function AttachmentView({
         {block.type === "code" && (
           <CodeAttachment
             block={block}
-            onChange={(block) => updateAttributes({ block })}
+            onChange={change}
             onRemove={deleteNode}
           />
         )}
