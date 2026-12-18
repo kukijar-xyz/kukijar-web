@@ -761,6 +761,7 @@ test("move a formula above prose and return to writing with ArrowDown", async ({
   await page.getByRole("button", { name: /Add a quote/ }).click();
   await page.getByRole("menuitem", { name: "Formula" }).click();
   const input = page.getByLabel("Formula", { exact: true });
+  await expect(input).toBeFocused();
   await input.fill("x");
   await input.press("Alt+ArrowUp");
   await expect(editor.locator("input,p").first()).toHaveValue("x");
