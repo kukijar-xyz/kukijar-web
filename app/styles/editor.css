@@ -33,6 +33,14 @@
   font: 400 18px/1.55 var(--sans);
   @apply min-h-32.5 p-0 wrap-anywhere text-content;
 }
+/* Tiptap hides the outer selection, but attachment editors own their own caret. */
+.ProseMirror-hideselection .editor-attachment * {
+  @apply caret-current;
+}
+.ProseMirror-hideselection .editor-attachment *::selection {
+  background: Highlight;
+  color: HighlightText;
+}
 .composer .tiptap p {
   @apply m-0;
 }
