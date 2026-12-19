@@ -1,10 +1,10 @@
 import { LockKeyhole, Smile } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import type { ThreadData } from "../api/types";
-import { relativeDate } from "./posts";
-import { reactions } from "./reaction-picker";
-import { Avatar, Button, Dialog, EmptyState } from "./ui";
+import type { ThreadData } from "../../api/types";
+import { reactions } from "../reaction-picker/reactions";
+import { Button, Dialog, EmptyState } from "../ui";
+import { ReactorRow } from "./reactor-row";
 
 const filterClass =
   "flex min-h-11 items-center gap-1.25 border-b-2 border-transparent px-2.25 font-medium aria-pressed:border-ink aria-pressed:font-semibold desktop:gap-1.5 desktop:px-2.5";
@@ -79,49 +79,13 @@ export function Reactors({ post }: { post: ThreadData }) {
           </span>
         </small>
         <ul className="min-h-0 flex-initial overflow-auto max-desktop:pt-1">
-          {visible.map((person) => {
-            const kind = positive.find(
-              (positiveKind) => positiveKind.id === person.kind,
-            );
-
-            return (
-              <li key={person.handle}>
-                <Link
-                  className="flex items-center gap-3 py-2 desktop:py-2.5"
-                  to={"/@" + person.handle}
-                >
-                  <div className="relative flex-none">
-                    <Avatar person={person} tint />
-                    <span
-                      className="absolute -right-1 -bottom-1 grid size-6.5 place-items-center rounded-full border-2 border-card bg-[var(--reaction,var(--bg-soft))] text-xs leading-none"
-                      data-kind={kind?.id}
-                    >
-                      {kind?.emoji}
-                    </span>
-                  </div>
-                  <div className="min-w-0 wrap-anywhere">
-                    <strong className="text-label leading-ui font-semibold">
-                      {person.name}
-                    </strong>{" "}
-                    <span className="hidden text-label text-muted desktop:inline">
-                      @{person.handle}
-                    </span>
-                    <small className="block truncate text-xs leading-help text-secondary desktop:text-caption">
-                      {kind?.label}
-                      {person.track_title &&
-                        " · learning " + person.track_title}
-                    </small>
-                  </div>
-                  <time
-                    className="ml-auto text-xs leading-help whitespace-nowrap text-muted desktop:text-caption"
-                    dateTime={person.at}
-                  >
-                    {relativeDate(person.at)}
-                  </time>
-                </Link>
-              </li>
-            );
-          })}
+          {visible.map((person) => (
+            <ReactorRow
+              key={person.handle}
+              person={person}
+              kind={positive.find((kind) => kind.id === person.kind)}
+            />
+          ))}
         </ul>
         {!visible.length && (
           <EmptyState

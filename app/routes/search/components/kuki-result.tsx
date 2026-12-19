@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { Avatar } from "../../../components/ui";
-import { relativeDate } from "../../../components/posts";
+import { relativeDate } from "../../../dates";
 import { resultCard, resultDetail } from "../utils/styles";
 import { Match } from "./match";
 import type { loader } from "..";

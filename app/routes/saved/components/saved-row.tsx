@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import { client } from "../../../api/client";
 import type { PostCardData } from "../../../api/types";
 import { ApiButton } from "../../../components/api-form";
-import { relativeDate } from "../../../components/posts";
+import { relativeDate } from "../../../dates";
 import { Avatar } from "../../../components/ui";
 import type { loader } from "..";
 

@@ -11,7 +11,7 @@ import { ProfileHeader } from "../../components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, requireViewer, result } from "../../api/http.server";
-import { Pagination } from "../../components/posts";
+import { Pagination } from "../../components/pagination";
 import { EmptyState } from "../../components/ui";
 import { SavedRow } from "./components/saved-row";
 

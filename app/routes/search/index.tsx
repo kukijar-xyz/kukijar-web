@@ -5,7 +5,7 @@ import { DomUtils, parseDocument } from "htmlparser2";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, requireViewer, result } from "../../api/http.server";
-import { RailSearch } from "../../components/shell";
+import { RailSearch } from "../../components/shell/rail-search";
 import { EmptyState, TabLink, TextLink } from "../../components/ui";
 import { metadata } from "../../meta";
 import { SectionTitle } from "./components/section-title";

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { X } from "lucide-react";
+import { TopicHint } from "./topic-hint";
 import { Button, Input } from "./ui";
 
 export function Topics({
@@ -32,22 +33,6 @@ export function Topics({
     setSelected(chosen);
     setQuery("");
   };
-
-  function renderTopicHint() {
-    if (selected.length === 3) {
-      return (
-        <>
-          That’s 3, the most a track can have.
-          <span className="hidden desktop:inline">
-            {" "}
-            Remove one to pick another.
-          </span>
-        </>
-      );
-    }
-
-    return "Press Enter or comma to add a topic.";
-  }
 
   return (
     <fieldset className="track-topics">
@@ -117,7 +102,7 @@ export function Topics({
         </datalist>
       </div>
       <p id="topic-help" className="mt-2">
-        {help ?? renderTopicHint()}
+        {help ?? <TopicHint full={selected.length === 3} />}
       </p>
     </fieldset>
   );

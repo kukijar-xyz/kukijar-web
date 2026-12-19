@@ -1,4 +1,4 @@
-import { JarMark } from "./shell";
+import { JarMark } from "./shell/jar-mark";
 import { Rss } from "lucide-react";
 import { Link } from "react-router";
 import type { ThreadData } from "../api/types";

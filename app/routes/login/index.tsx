@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { safeNext, viewer } from "../../api/http.server";
 import { AuthLayout } from "../../components/auth-layout";
-import { Status, TextLink } from "../../components/ui";
+import { ErrorToast, TextLink } from "../../components/ui";
 import { metadata } from "../../meta";
 
 export async function loader({ request }: LoaderFunctionArgs) {
@@ -60,7 +60,7 @@ export default function Login() {
             save. New here? Signing in creates your account.
           </p>
         </header>
-        <Status error>{error}</Status>
+        {error && <ErrorToast>{error}</ErrorToast>}
         <Providers next={next} />
       </section>
       <aside className="flex w-full max-w-105 items-start gap-3 rounded-tile border border-dashed border-line-strong px-5 py-4">

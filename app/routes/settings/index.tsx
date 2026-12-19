@@ -17,7 +17,7 @@ import {
   Card,
   Row,
   Stack,
-  Status,
+  ErrorToast,
   Text,
   TextLink,
 } from "../../components/ui";
@@ -61,12 +61,6 @@ export default function Settings() {
       field.focus();
     }
   }, [profile.error]);
-  let saveStatus = null;
-  if (profile.isPending) {
-    saveStatus = "Saving…";
-  } else if (profile.isSuccess && !dirty) {
-    saveStatus = "Changes saved";
-  }
 
   return (
     <Stack className="settings-page gap-5.5 desktop:gap-5">
@@ -159,12 +153,14 @@ export default function Settings() {
               </Row>
             </div>
           </fieldset>
-          <Status
-            error={profile.isError}
-            errorTitle="Couldn’t save your profile"
-          >
-            {profile.error?.message || saveStatus}
-          </Status>
+          {profile.error && (
+            <ErrorToast
+              key={profile.submittedAt}
+              title="Couldn’t save your profile"
+            >
+              {profile.error.message}
+            </ErrorToast>
+          )}
         </form>
       </Card>
       <AppearancePanel me={me} />

@@ -3,7 +3,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { Link, redirect, useLoaderData, useSearchParams } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, appOrigin, result } from "../../api/http.server";
-import { RailSearch } from "../../components/shell";
+import { RailSearch } from "../../components/shell/rail-search";
 import { TrackCard } from "../../components/track-card";
 import { EmptyState } from "../../components/ui";
 import { metadata } from "../../meta";

@@ -13,8 +13,8 @@ import {
 import { client } from "../../api/client";
 import { page } from "../../api/forms.server";
 import { api, requireViewer, result } from "../../api/http.server";
-import { Activity } from "../../components/posts";
-import { RailSearch } from "../../components/shell";
+import { Activity } from "../../components/activity";
+import { RailSearch } from "../../components/shell/rail-search";
 import { ApiForm } from "../../components/api-form";
 import {
   Button,
