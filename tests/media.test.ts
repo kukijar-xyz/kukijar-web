@@ -91,10 +91,13 @@ test("pictures keep their format and lose their metadata", async () => {
   expect((await sharp(body).metadata()).exif).toBeUndefined();
 });
 
-test("a file that is not an image is refused", async () => {
+test("a file that is not an image is refused and its upload is deleted", async () => {
   stored = new TextEncoder().encode("not an image");
   expect(await status(store("u1", key, "cover"))).toBe(422);
-  expect(sent.map((c) => c.name)).toEqual(["GetObjectCommand"]);
+  expect(sent.map((c) => c.name)).toEqual([
+    "GetObjectCommand",
+    "DeleteObjectCommand",
+  ]);
 });
 
 test("media hides uploads and answers 404 for missing files", async () => {
