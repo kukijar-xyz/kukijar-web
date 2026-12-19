@@ -56,7 +56,8 @@ test("new track checks its link and submits up to three topics", async ({
   const layout = page.waitForRequest((r) => {
     const routes = new URL(r.url()).searchParams.get("_routes");
     return (
-      r.url().includes(".data") && (!routes || routes.includes("routes/app"))
+      r.url().includes(".data") &&
+      (!routes || routes.includes("routes/app/index"))
     );
   });
   await submit.click();

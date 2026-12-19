@@ -737,7 +737,9 @@ test("navigation reuses the layout data until a change", async ({ page }) => {
   await expect(page).toHaveURL(/\/explore$/);
   await page.waitForLoadState("networkidle");
   expect(loads.length).toBeGreaterThan(0);
-  expect(loads.every((routes) => !routes.includes("routes/app"))).toBe(true);
+  expect(loads.every((routes) => !routes.includes("routes/app/index"))).toBe(
+    true,
+  );
   expect(loads).not.toContain("all");
 });
 

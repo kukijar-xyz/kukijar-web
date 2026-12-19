@@ -1,4 +1,4 @@
-import { useViewer } from "../routes/app";
+import { useViewer } from "../context";
 import { capture } from "../analytics";
 import type { Schema } from "../api/types";
 import { authorProperties } from "../api/event-context";

@@ -16,7 +16,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { useLocation, useRevalidator } from "react-router";
 import { client } from "../api/client";
 import type { PostCardData } from "../api/types";
-import { useViewer } from "../routes/app";
+import { useViewer } from "../context";
 import { PostContent } from "./post-content";
 import { ReactionPicker } from "./reaction-picker";
 import {

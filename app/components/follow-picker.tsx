@@ -55,8 +55,6 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
             Follow {profile.name}
           </h2>
           <ApiForm
-            success=""
-            pending="Saving…"
             submit={(form) =>
               client.PUT("/api/v1/users/{handle}/follows", {
                 params: { path: { handle: profile.handle! } },
