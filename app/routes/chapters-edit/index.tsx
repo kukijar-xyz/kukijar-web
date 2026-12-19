@@ -20,33 +20,33 @@ import { saveChapters } from "./api/save-chapters";
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
-    const r = await result(
+    const read = await result(
       api(request).GET("/api/v1/reads/{slug}", {
         params: { path: { slug: params.slug! } },
       }),
     );
-    if (r.state !== "host") {
+    if (read.state !== "host") {
       throw new Response("Not allowed", { status: 403 });
     }
 
-    return r;
+    return read;
   });
 
 export const meta = () => metadata("Edit chapters · kukijar");
 
 export default function ChaptersEdit() {
-  const r = useLoaderData<typeof loader>();
+  const read = useLoaderData<typeof loader>();
   const navigate = useNavigate();
   const original =
-    r.chapter_list?.map((c) => ({
-      id: c.id!,
-      title: c.title || "",
-      open: !!c.open,
+    read.chapter_list?.map((chapter) => ({
+      id: chapter.id!,
+      title: chapter.title || "",
+      open: !!chapter.open,
     })) || [];
   const [chapters, setChapters] = useState<ChapterInput[]>(original);
 
   return (
-    <Host read={r}>
+    <Host read={read}>
       <div className="host-list">
         <p>
           <span className="desktop:hidden">
@@ -58,21 +58,25 @@ export default function ChaptersEdit() {
           </span>
         </p>
         <ApiForm
-          submit={() => saveChapters(r.slug!, chapters)}
+          submit={() => saveChapters(read.slug!, chapters)}
           refresh={false}
-          onSuccess={() => navigate("/reads/" + r.slug)}
+          onSuccess={() => navigate("/reads/" + read.slug)}
         >
           <ChapterFields
             chapters={chapters}
             setChapters={setChapters}
-            start={r.starts_on}
-            pace={r.pace_days}
+            start={read.starts_on}
+            pace={read.pace_days}
           />
-          {r.starts_on && r.pace_days && (
+          {read.starts_on && read.pace_days && (
             <p className="chapter-dates">
               Chapter {chapters.length} opens{" "}
-              {dayOfRead(r.starts_on, (chapters.length - 1) * r.pace_days)}. The
-              read ends {dayOfRead(r.starts_on, chapters.length * r.pace_days)}.{" "}
+              {dayOfRead(
+                read.starts_on,
+                (chapters.length - 1) * read.pace_days,
+              )}
+              . The read ends{" "}
+              {dayOfRead(read.starts_on, chapters.length * read.pace_days)}.{" "}
               <span className="hidden desktop:inline">
                 {" "}
                 New chapters go at the end, and the dates move with the order.

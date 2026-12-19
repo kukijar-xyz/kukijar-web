@@ -108,30 +108,30 @@ export const meta = ({
 };
 
 export default function Post() {
-  const { post: p } = useLoaderData<typeof loader>();
+  const { post } = useLoaderData<typeof loader>();
   const me = useViewer();
 
   // A loader also runs on hover and revalidation. Count only a mounted post.
   useEffect(() => {
-    if (p.id) {
-      let author = p.author;
-      if (p.own && me) {
+    if (post.id) {
+      let author = post.author;
+      if (post.own && me) {
         author = me;
       }
       capture("kuki_opened", {
-        kuki_id: p.id,
-        track_id: p.track?.id,
+        kuki_id: post.id,
+        track_id: post.track?.id,
         ...authorProperties(author),
       });
     }
-  }, [p.id]);
+  }, [post.id]);
 
-  if (p.own && p.folded) {
-    return <FoldedPost post={p} />;
+  if (post.own && post.folded) {
+    return <FoldedPost post={post} />;
   }
 
-  const track = "/@" + p.author?.handle + "/" + p.track?.slug;
-  const age = relativeDate(p.created_at);
+  const track = "/@" + post.author?.handle + "/" + post.track?.slug;
+  const age = relativeDate(post.created_at);
 
   return (
     <Stack className="reader">
@@ -152,94 +152,99 @@ export default function Post() {
               prefetch="intent"
               to={track}
             >
-              {p.track?.title}
+              {post.track?.title}
             </Link>
-            {p.number != null && (
+            {post.number != null && (
               <span className="text-xs leading-ui font-medium text-muted">
-                kuki {p.number} on this track
+                kuki {post.number} on this track
               </span>
             )}
-            {p.own ? (
-              <OwnerMenu id={p.id} />
+            {post.own ? (
+              <OwnerMenu id={post.id} />
             ) : (
-              p.track?.id && (
+              post.track?.id && (
                 <div className="reader-follow">
-                  <ReaderFollow post={p} />
+                  <ReaderFollow post={post} />
                 </div>
               )
             )}
           </div>
-          {p.step_title && (
+          {post.step_title && (
             <Link
               className="reader-step flex items-center gap-1.25 text-caption leading-welcome font-medium wrap-anywhere text-body max-desktop:px-3 max-desktop:pt-1.75 max-desktop:pb-0.5 desktop:-mt-1.25 desktop:mb-1.25"
               prefetch="intent"
-              to={track + "/roadmap" + (p.step_id ? "#" + p.step_id : "")}
+              to={track + "/roadmap" + (post.step_id ? "#" + post.step_id : "")}
             >
               <Route size={14} aria-hidden />
               <strong>Roadmap</strong>
               <ChevronRight size={12} aria-hidden />
-              <span>{p.step_title}</span>
+              <span>{post.step_title}</span>
             </Link>
           )}
-          {p.title && (
+          {post.title && (
             <h1 className="text-2xl leading-tight font-bold tracking-heading max-desktop:px-3 desktop:mt-0.5 desktop:text-title">
-              {p.title}
+              {post.title}
             </h1>
           )}
           <div className="reader-author flex items-center gap-2.5 max-desktop:px-3 max-desktop:text-label desktop:gap-3">
-            <Avatar person={p.author} />
+            <Avatar person={post.author} />
             <div>
               <Link
                 className="font-semibold"
                 prefetch="intent"
-                to={"/@" + p.author?.handle}
+                to={"/@" + post.author?.handle}
               >
-                {p.author?.name}
+                {post.author?.name}
               </Link>
               <div className="text-xs leading-ui text-secondary desktop:text-caption">
-                @{p.author?.handle}{" "}
+                @{post.author?.handle}{" "}
                 {age && (
                   <>
                     ·{" "}
-                    <time title={date(p.created_at)} dateTime={p.created_at}>
+                    <time
+                      title={date(post.created_at)}
+                      dateTime={post.created_at}
+                    >
                       <span className="max-desktop:hidden">
-                        {relativeDate(p.created_at, "long")}
+                        {relativeDate(post.created_at, "long")}
                       </span>
                       <span className="desktop:hidden">{age}</span>
                     </time>
                   </>
                 )}{" "}
-                {p.read_minutes != null && <>· {p.read_minutes} min read</>}
+                {post.read_minutes != null && (
+                  <>· {post.read_minutes} min read</>
+                )}
               </div>
             </div>
           </div>
         </header>
         <div className="reader-chunks px-4 py-1 desktop:px-7 desktop:py-2">
-          {p.chunks?.map((ch) => (
+          {post.chunks?.map((chunk) => (
             <section
               className="flex gap-3 py-4 not-first:border-t not-first:border-line-soft before:w-0.75 before:rounded-xs before:bg-band desktop:gap-4.5 desktop:py-5"
-              key={ch.position}
+              key={chunk.position}
             >
-              <PostContent html={ch.html} />
+              <PostContent html={chunk.html} />
             </section>
           ))}
         </div>
-        <ReactBar post={p}>
-          {p.own && p.reactors && <Reactors post={p} />}
+        <ReactBar post={post}>
+          {post.own && post.reactors && <Reactors post={post} />}
         </ReactBar>
       </article>
-      {(p.prev || p.next) && (
+      {(post.prev || post.next) && (
         <nav
           className="flex flex-wrap gap-3 max-desktop:px-4"
           aria-label="More in this track"
         >
-          {p.prev && (
-            <Link prefetch="intent" to={"/p/" + p.prev.id}>
+          {post.prev && (
+            <Link prefetch="intent" to={"/p/" + post.prev.id}>
               <span>← Previous in track</span>
-              {p.prev.excerpt}
+              {post.prev.excerpt}
             </Link>
           )}
-          <NextPost post={p} />
+          <NextPost post={post} />
         </nav>
       )}
     </Stack>

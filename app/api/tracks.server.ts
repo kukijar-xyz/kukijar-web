@@ -7,7 +7,7 @@ export async function ownedTrack(request: Request, id: string) {
       params: { path: { handle: me.handle! } },
     }),
   );
-  const track = profile.tracks?.find((t) => t.id === id);
+  const track = profile.tracks?.find((profileTrack) => profileTrack.id === id);
   if (!track) {
     throw new Response("Not found", { status: 404 });
   }

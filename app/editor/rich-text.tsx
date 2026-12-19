@@ -49,7 +49,7 @@ export function RichText({
         aria-label={label}
         name={name}
         defaultValue={value}
-        onChange={(e) => onChange(e.target.value)}
+        onChange={(event) => onChange(event.target.value)}
       />
     );
   }

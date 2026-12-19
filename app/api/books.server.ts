@@ -65,15 +65,15 @@ export async function lookup(value: unknown): Promise<Book> {
         work + ".json",
         signal,
       ).catch(() => null);
-      authors = found?.authors?.map((a) => a.author) ?? [];
+      authors = found?.authors?.map((entry) => entry.author) ?? [];
     }
 
     const names = await Promise.all(
       authors
         .slice(0, 5)
-        .filter((a) => a.key?.startsWith("/authors/"))
-        .map((a) =>
-          getJSON<{ name?: string }>(a.key + ".json", signal).then(
+        .filter((author) => author.key?.startsWith("/authors/"))
+        .map((author) =>
+          getJSON<{ name?: string }>(author.key + ".json", signal).then(
             (author) => author.name || "",
             () => "",
           ),
@@ -94,8 +94,8 @@ export async function lookup(value: unknown): Promise<Book> {
       title: edition.title?.trim() || "",
       authors: names.filter(Boolean).join(", "),
       chapters: (edition.table_of_contents ?? [])
-        .filter((c) => !c.level && c.title?.trim())
-        .map((c) => c.title!.trim()),
+        .filter((chapter) => !chapter.level && chapter.title?.trim())
+        .map((chapter) => chapter.title!.trim()),
       cover_url: cover,
     };
   } catch (error) {

@@ -150,8 +150,8 @@ export function EditorToolbar({
           text: href,
           marks: [{ type: "link", attrs: { href } }],
         })
-        .command(({ tr }) => {
-          tr.removeStoredMark(editor.schema.marks.link);
+        .command(({ tr: transaction }) => {
+          transaction.removeStoredMark(editor.schema.marks.link);
 
           return true;
         })

@@ -5,7 +5,7 @@ export function initialsFor(name: string) {
   if (words.length === 1) {
     initials = Array.from(words[0]).slice(0, 2).join("");
   } else {
-    initials = words.map((x) => Array.from(x)[0]).join("");
+    initials = words.map((word) => Array.from(word)[0]).join("");
   }
 
   return initials.toUpperCase();

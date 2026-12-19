@@ -43,23 +43,23 @@ export function SortableList<T extends { id: string }>({
           onChange(
             arrayMove(
               items,
-              items.findIndex((i) => i.id === active.id),
-              items.findIndex((i) => i.id === over.id),
+              items.findIndex((item) => item.id === active.id),
+              items.findIndex((item) => item.id === over.id),
             ),
           );
         }
       }}
     >
       <SortableContext items={items} strategy={verticalListSortingStrategy}>
-        {items.map((item, i) => (
+        {items.map((item, index) => (
           <SortableItem
             key={item.id}
             id={item.id}
-            index={i}
-            last={i === items.length - 1}
-            move={(offset) => onChange(arrayMove(items, i, i + offset))}
+            index={index}
+            last={index === items.length - 1}
+            move={(offset) => onChange(arrayMove(items, index, index + offset))}
           >
-            {children(item, i)}
+            {children(item, index)}
           </SortableItem>
         ))}
       </SortableContext>
@@ -80,14 +80,14 @@ function SortableItem({
   move: (offset: number) => void;
   children: ReactNode;
 }) {
-  const s = useSortable({ id });
+  const sortable = useSortable({ id });
 
   return (
     <div
-      ref={s.setNodeRef}
+      ref={sortable.setNodeRef}
       style={{
-        transform: CSS.Transform.toString(s.transform),
-        transition: s.transition,
+        transform: CSS.Transform.toString(sortable.transform),
+        transition: sortable.transition,
       }}
     >
       <Card className="sortable-entry">
@@ -97,8 +97,8 @@ function SortableItem({
             size="icon"
             variant="ghost"
             aria-label={"Move item " + (index + 1)}
-            {...s.attributes}
-            {...s.listeners}
+            {...sortable.attributes}
+            {...sortable.listeners}
           >
             <GripVertical />
           </Button>

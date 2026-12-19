@@ -40,7 +40,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 
     let track;
     if (params.id) {
-      track = profile.tracks?.find((t) => t.id === params.id);
+      track = profile.tracks?.find(
+        (profileTrack) => profileTrack.id === params.id,
+      );
     } else {
       track = null;
     }
@@ -187,7 +189,7 @@ export default function TrackForm() {
               value={title}
               aria-describedby="title-help"
               placeholder="e.g. Learning Ottoman Turkish script"
-              onChange={(e) => setTitle(e.target.value)}
+              onChange={(event) => setTitle(event.target.value)}
             />
           </Field>
           <Field
@@ -222,7 +224,7 @@ export default function TrackForm() {
                 aria-describedby="slug-help"
                 aria-invalid={unavailable || (!valid && !!slug)}
                 value={slug}
-                onChange={(e) => setCustom(e.target.value)}
+                onChange={(event) => setCustom(event.target.value)}
               />
               {track && <LockKeyhole size={14} aria-hidden="true" />}
             </div>
@@ -251,7 +253,7 @@ export default function TrackForm() {
               rows={3}
               maxLength={200}
               value={description}
-              onChange={(e) => setDescription(e.target.value)}
+              onChange={(event) => setDescription(event.target.value)}
               aria-describedby="description-help"
               placeholder="What you’re after, and how you’ll show the work."
             />
@@ -308,13 +310,13 @@ export default function TrackForm() {
             </h3>
             {!!selected.length && (
               <div className="flex items-center gap-2 text-caption">
-                {selected.map((t) => (
+                {selected.map((topic) => (
                   <span
                     className="truncate rounded-md bg-soft px-2 text-xs leading-6 font-semibold"
-                    title={t}
-                    key={t}
+                    title={topic}
+                    key={topic}
                   >
-                    {t}
+                    {topic}
                   </span>
                 ))}
               </div>

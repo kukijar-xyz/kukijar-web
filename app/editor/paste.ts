@@ -85,6 +85,6 @@ export function parseClipboardText(
     return literal();
   }
 
-  const doc = schema.nodeFromJSON(clipboard.parse(text));
-  return Slice.maxOpen(doc.content);
+  const parsed = schema.nodeFromJSON(clipboard.parse(text));
+  return Slice.maxOpen(parsed.content);
 }

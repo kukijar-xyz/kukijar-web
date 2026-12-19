@@ -22,7 +22,7 @@ const themeScript = `(()=>{const h=document.documentElement,m=matchMedia("(prefe
 export function Layout({ children }: { children: ReactNode }) {
   const matches = useMatches();
   const me = (
-    matches.find((m) => m.id === "routes/app/index")?.loaderData as
+    matches.find((match) => match.id === "routes/app/index")?.loaderData as
       { me?: Me } | undefined
   )?.me;
 

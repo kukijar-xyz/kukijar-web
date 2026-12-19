@@ -7,8 +7,8 @@ export function cookie(request: Request, name: string): string {
   const value = request.headers
     .get("cookie")
     ?.split(";")
-    .map((s) => s.trim())
-    .find((s) => s.startsWith(name + "="))
+    .map((pair) => pair.trim())
+    .find((pair) => pair.startsWith(name + "="))
     ?.slice(name.length + 1);
   try {
     return decodeURIComponent(value ?? "");

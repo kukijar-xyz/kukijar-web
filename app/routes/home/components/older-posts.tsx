@@ -26,8 +26,8 @@ export function OlderPosts({
   const { mutate, isPending, isError } = useMutation({
     mutationFn: (cursor: string) => fetchOlder(signedIn, search, cursor),
     onSuccess: (feed) =>
-      setOlder((prev) => ({
-        items: [...prev.items, ...(feed.items ?? [])],
+      setOlder((previous) => ({
+        items: [...previous.items, ...(feed.items ?? [])],
         next: feed.next,
       })),
   });

@@ -24,8 +24,8 @@ export function ChapterFields({
   start?: string;
   pace?: number;
 }) {
-  const locked = chapters.filter((c) => c.open);
-  const upcoming = chapters.filter((c) => !c.open);
+  const locked = chapters.filter((chapter) => chapter.open);
+  const upcoming = chapters.filter((chapter) => !chapter.open);
 
   function row(chapter: ChapterInput, index: number) {
     return (
@@ -45,14 +45,14 @@ export function ChapterFields({
           required
           maxLength={80}
           pattern=".*\S.*"
-          onChange={(e) =>
+          onChange={(event) =>
             setChapters(
-              chapters.map((c) => {
-                if (c.id === chapter.id) {
-                  return { ...c, title: e.target.value };
+              chapters.map((item) => {
+                if (item.id === chapter.id) {
+                  return { ...item, title: event.target.value };
                 }
 
-                return c;
+                return item;
               }),
             )
           }
@@ -71,7 +71,7 @@ export function ChapterFields({
             disabled={chapters.length === 1}
             aria-label={"Remove chapter " + (index + 1)}
             onClick={() =>
-              setChapters(chapters.filter((c) => c.id !== chapter.id))
+              setChapters(chapters.filter((item) => item.id !== chapter.id))
             }
           >
             <Trash2 size={15} />
@@ -83,16 +83,16 @@ export function ChapterFields({
 
   return (
     <div className="plan-steps chapter-fields">
-      {locked.map((chapter, i) => (
+      {locked.map((chapter, index) => (
         <div className="sortable-entry" key={chapter.id}>
-          {row(chapter, i)}
+          {row(chapter, index)}
         </div>
       ))}
       <SortableList
         items={upcoming}
         onChange={(next) => setChapters([...locked, ...next])}
       >
-        {(c, i) => row(c, i + locked.length)}
+        {(chapter, index) => row(chapter, index + locked.length)}
       </SortableList>
       <footer className="flex min-h-12 items-center justify-between gap-2">
         <Button

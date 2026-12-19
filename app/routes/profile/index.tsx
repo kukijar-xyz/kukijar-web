@@ -43,11 +43,11 @@ export const meta = ({
 };
 
 export default function Profile() {
-  const { profile: p } = useLoaderData<typeof loader>();
+  const { profile } = useLoaderData<typeof loader>();
 
   return (
     <div className="profile-page leading-ui text-content">
-      {!p.is_me && (
+      {!profile.is_me && (
         <Link
           className="profile-back -mt-0.5 mb-1 -ml-1 grid size-11 place-items-center desktop:hidden"
           to="/"
@@ -56,20 +56,23 @@ export default function Profile() {
           <ChevronLeft size={22} />
         </Link>
       )}
-      <ProfileHeader profile={p} tab={p.is_me ? "Tracks" : undefined}>
-        {!p.is_me && <FollowAction profile={p} />}
+      <ProfileHeader
+        profile={profile}
+        tab={profile.is_me ? "Tracks" : undefined}
+      >
+        {!profile.is_me && <FollowAction profile={profile} />}
       </ProfileHeader>
-      {!p.is_me && (
+      {!profile.is_me && (
         <div className="other-tracks">
           <h2>Tracks</h2>Follow a whole person or just the tracks you care about
         </div>
       )}
       <div className="profile-tracks grid gap-2.5 desktop:gap-4">
-        {!p.tracks?.length && (
+        {!profile.tracks?.length && (
           <EmptyState icon={Layers} title="No tracks here yet." />
         )}
-        {p.tracks?.map((track) => (
-          <ProfileTrack key={track.id} profile={p} track={track} />
+        {profile.tracks?.map((track) => (
+          <ProfileTrack key={track.id} profile={profile} track={track} />
         ))}
       </div>
     </div>

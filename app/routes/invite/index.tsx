@@ -97,9 +97,9 @@ export default function Invite() {
         {!!tracks?.length && (
           <p className="-mt-2.5 text-center text-sm leading-summary text-secondary">
             {first} is working on{" "}
-            {tracks.map((track, i) => (
+            {tracks.map((track, index) => (
               <span key={track.id}>
-                {i > 0 && " and "}
+                {index > 0 && " and "}
                 <TextLink
                   className="font-semibold text-content"
                   to={`/@${invite.inviter?.handle}/${track.slug}`}

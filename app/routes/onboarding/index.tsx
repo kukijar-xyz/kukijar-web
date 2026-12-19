@@ -154,7 +154,7 @@ export default function Onboarding() {
             name="display_name"
             autoComplete="name"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(event) => setName(event.target.value)}
             required
             maxLength={50}
           />
@@ -168,8 +168,8 @@ export default function Onboarding() {
               className="h-full min-w-0 flex-1 text-content"
               name="handle"
               value={handle}
-              onChange={(e) =>
-                setHandle(e.target.value.replace(/^@/, "").toLowerCase())
+              onChange={(event) =>
+                setHandle(event.target.value.replace(/^@/, "").toLowerCase())
               }
               autoCapitalize="none"
               autoComplete="username"
@@ -209,7 +209,7 @@ export default function Onboarding() {
                 className="min-h-11 px-1 py-2 text-sm leading-copy font-medium text-action underline desktop:min-h-0 desktop:px-3"
                 type="button"
                 onClick={() => {
-                  const others = colors.filter((c) => c !== color);
+                  const others = colors.filter((swatch) => swatch !== color);
                   setColor(others[Math.floor(Math.random() * others.length)]);
                 }}
               >

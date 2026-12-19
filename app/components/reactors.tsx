@@ -61,7 +61,7 @@ export function Reactors({ post }: { post: ThreadData }) {
               </span>
               <span className="text-caption text-secondary">
                 {counts[kind.id] ??
-                  people.filter((p) => p.kind === kind.id).length}
+                  people.filter((person) => person.kind === kind.id).length}
               </span>
             </button>
           ))}
@@ -80,7 +80,9 @@ export function Reactors({ post }: { post: ThreadData }) {
         </small>
         <ul className="min-h-0 flex-initial overflow-auto max-desktop:pt-1">
           {visible.map((person) => {
-            const kind = positive.find((k) => k.id === person.kind);
+            const kind = positive.find(
+              (positiveKind) => positiveKind.id === person.kind,
+            );
 
             return (
               <li key={person.handle}>

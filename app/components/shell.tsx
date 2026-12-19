@@ -84,35 +84,39 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
         ["/drafts", "/saved", "/settings/profile", "/invites"].includes(
           pathname,
         )));
-  const item = (n: (typeof nav)[number]) => {
+  const item = (navItem: (typeof nav)[number]) => {
     function renderNavLabel() {
-      if (!n.icon) {
+      if (!navItem.icon) {
         return undefined;
       }
 
       if (
-        n.label === "Notifications" &&
+        navItem.label === "Notifications" &&
         me?.unread &&
         pathname !== "/notifications"
       ) {
         return "Notifications, new since your last visit";
       }
 
-      if (n.label === "Reads") {
+      if (navItem.label === "Reads") {
         return "Reads (book clubs)";
       }
 
-      return n.label;
+      return navItem.label;
     }
 
     function renderNavIcon() {
-      if (n.icon) {
+      if (navItem.icon) {
         return (
-          <n.icon
+          <navItem.icon
             size={26}
-            strokeWidth={active(n.to) && n.label === "Explore" ? 2.8 : 1.9}
+            strokeWidth={
+              active(navItem.to) && navItem.label === "Explore" ? 2.8 : 1.9
+            }
             fill={
-              active(n.to) && n.label !== "Explore" ? "currentColor" : "none"
+              active(navItem.to) && navItem.label !== "Explore"
+                ? "currentColor"
+                : "none"
             }
             aria-hidden="true"
           />
@@ -128,21 +132,21 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
 
     return (
       <Link
-        key={n.to}
-        to={n.to}
-        prefetch={n.to === "/notifications" ? "none" : "intent"}
+        key={navItem.to}
+        to={navItem.to}
+        prefetch={navItem.to === "/notifications" ? "none" : "intent"}
         viewTransition
         aria-label={renderNavLabel()}
-        aria-current={active(n.to) ? "page" : undefined}
+        aria-current={active(navItem.to) ? "page" : undefined}
         className={cn(
           "relative flex h-12.5 items-center gap-3.5 rounded-xl px-3 text-section leading-ui text-content hover:bg-soft",
-          active(n.to) ? "font-bold" : "font-medium",
+          active(navItem.to) ? "font-bold" : "font-medium",
           mobile &&
             "mobile-tab flex-1 justify-center px-1 text-muted active:bg-soft",
         )}
       >
         {renderNavIcon()}
-        {n.label === "Notifications" &&
+        {navItem.label === "Notifications" &&
           me?.unread &&
           pathname !== "/notifications" && (
             <span
@@ -151,7 +155,7 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
             />
           )}
         <span className={cn("sr-only", !mobile && "wide:not-sr-only")}>
-          {n.label}
+          {navItem.label}
         </span>
       </Link>
     );
@@ -169,7 +173,9 @@ export function Navigation({ mobile = false }: { mobile?: boolean }) {
 
   return (
     <nav className="flex flex-col gap-0.5" aria-label="Main">
-      {(me ? nav : nav.filter((n) => n.to === "/explore")).map(item)}
+      {(me ? nav : nav.filter((navItem) => navItem.to === "/explore")).map(
+        item,
+      )}
     </nav>
   );
 }
@@ -287,20 +293,20 @@ export function Shell({
             <Heading level={2} className="rail-label">
               Tracks you follow
             </Heading>
-            {following.map((t) => (
+            {following.map((track) => (
               <Link
-                key={t.id}
+                key={track.id}
                 prefetch="intent"
-                to={`/@${t.owner?.handle}/${t.slug}`}
+                to={`/@${track.owner?.handle}/${track.slug}`}
                 className="flex items-center gap-3 rounded-xl px-2.5 py-2 leading-ui hover:bg-soft"
               >
-                <Avatar person={t.owner} size="tile" tint />
+                <Avatar person={track.owner} size="tile" tint />
                 <span>
                   <strong className="block text-label font-semibold">
-                    {t.title}
+                    {track.title}
                   </strong>
                   <span className="block text-caption text-muted">
-                    {t.owner?.name} · {t.status}
+                    {track.owner?.name} · {track.status}
                   </span>
                 </span>
               </Link>
@@ -446,7 +452,9 @@ function CookieNotice() {
   const [open, setOpen] = useState(false);
   useEffect(() => {
     setOpen(
-      !document.cookie.split("; ").some((x) => x.startsWith("kk_notice=")),
+      !document.cookie
+        .split("; ")
+        .some((cookie) => cookie.startsWith("kk_notice=")),
     );
     document.cookie =
       "tz=" +

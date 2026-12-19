@@ -189,8 +189,10 @@ function TrackStatus({
             aria-label="Track status"
             value={status}
             disabled={save.isPending}
-            onChange={(e) =>
-              save.mutate(e.target.value as NonNullable<typeof track.status>)
+            onChange={(event) =>
+              save.mutate(
+                event.target.value as NonNullable<typeof track.status>,
+              )
             }
           >
             <option value="active">Active</option>
@@ -274,42 +276,45 @@ function Followers({
             All: total,
             "All your tracks": all,
             "Only this track": total - all,
-          }).map(([name, n]) => (
+          }).map(([name, followerCount]) => (
             <button
               key={name}
               className="flex-none rounded-[24px] border border-line-strong px-3 py-2.25 font-sans text-caption leading-ui font-medium aria-pressed:border-ink aria-pressed:bg-page desktop:py-1.75"
               aria-pressed={name === filter}
               onClick={() => setFilter(name)}
             >
-              {name} <span className="ml-0.75 text-muted">{n}</span>
+              {name} <span className="ml-0.75 text-muted">{followerCount}</span>
             </button>
           ))}
         </div>
         <div className="follower-list overflow-auto px-4 desktop:px-5">
-          {people.slice(0, limit).map((p) => (
+          {people.slice(0, limit).map((person) => (
             <Link
-              key={p.handle}
+              key={person.handle}
               className="group flex min-h-15 items-center gap-2.5 text-label desktop:min-h-16 desktop:gap-3"
-              to={"/@" + p.handle}
+              to={"/@" + person.handle}
               onClick={() => setOpen(false)}
             >
-              <Avatar person={p} tint />
+              <Avatar person={person} tint />
               <div>
                 <strong className="font-semibold group-hover:underline">
-                  {p.name}
+                  {person.name}
                 </strong>{" "}
-                <span className="text-secondary">@{p.handle}</span>
+                <span className="text-secondary">@{person.handle}</span>
                 <small className="mt-0.5 block text-[12px] text-secondary desktop:text-caption">
                   <span>Follows </span>
-                  {p.all_tracks ? "All your tracks" : "Only this track"}
-                  {p.followed_at && (
+                  {person.all_tracks ? "All your tracks" : "Only this track"}
+                  {person.followed_at && (
                     <>
                       {" "}
                       · <span>since </span>
-                      {new Date(p.followed_at).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                      })}
+                      {new Date(person.followed_at).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "short",
+                          day: "numeric",
+                        },
+                      )}
                     </>
                   )}
                 </small>
@@ -386,7 +391,7 @@ function Followers({
               aria-label="Search followers"
               placeholder="Search followers"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(event) => setQuery(event.target.value)}
             />
           </label>
           {renderFollowers()}

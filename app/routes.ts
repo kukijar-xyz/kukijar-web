@@ -53,8 +53,8 @@ export default [
     route("tracks/:id/roadmap/edit", "routes/roadmap-edit/index.tsx"),
     route("tracks/:id/roadmap/delete", "routes/roadmap-delete/index.tsx"),
   ]),
-  ...["auth/*", ":handle/:slug/rss.xml", "api/v1/*"].map((path, i) =>
-    route(path, "routes/proxy.ts", { id: "proxy-" + i }),
+  ...["auth/*", ":handle/:slug/rss.xml", "api/v1/*"].map((path, index) =>
+    route(path, "routes/proxy.ts", { id: "proxy-" + index }),
   ),
   route("*", "routes/not-found/index.tsx"),
 ] satisfies RouteConfig;

@@ -33,35 +33,38 @@ export function attachmentKeys({
   block,
 }: Pick<NodeViewProps, "editor" | "getPos" | "node"> & { block: Block }) {
   function leave(direction = 1, remove = false) {
-    const pos = getPos();
-    if (pos === undefined) {
+    const position = getPos();
+    if (position === undefined) {
       return;
     }
 
-    const tr = closeHistory(editor.state.tr);
+    const transaction = closeHistory(editor.state.tr);
     if (remove) {
-      tr.delete(pos, pos + node.nodeSize);
+      transaction.delete(position, position + node.nodeSize);
     }
 
-    let target = pos;
+    let target = position;
     if (direction > 0 && !remove) {
       target += node.nodeSize;
     }
-    const selection = Selection.near(tr.doc.resolve(target), direction);
-    editor.view.dispatch(tr.setSelection(selection).scrollIntoView());
+    const selection = Selection.near(
+      transaction.doc.resolve(target),
+      direction,
+    );
+    editor.view.dispatch(transaction.setSelection(selection).scrollIntoView());
     editor.view.focus();
   }
 
   function move(direction: number) {
-    const pos = getPos();
-    if (pos === undefined) {
+    const position = getPos();
+    if (position === undefined) {
       return;
     }
 
-    const tr = closeHistory(editor.state.tr);
-    const before = tr.doc.resolve(pos).nodeBefore;
-    const after = tr.doc.resolve(pos + node.nodeSize).nodeAfter;
-    let target = pos;
+    const transaction = closeHistory(editor.state.tr);
+    const before = transaction.doc.resolve(position).nodeBefore;
+    const after = transaction.doc.resolve(position + node.nodeSize).nodeAfter;
+    let target = position;
     if (direction < 0 && before) {
       target -= before.nodeSize;
     } else if (direction > 0 && after) {
@@ -70,9 +73,11 @@ export function attachmentKeys({
       return;
     }
 
-    tr.delete(pos, pos + node.nodeSize).insert(target, node);
+    transaction.delete(position, position + node.nodeSize).insert(target, node);
     editor.view.dispatch(
-      tr.setSelection(NodeSelection.create(tr.doc, target)).scrollIntoView(),
+      transaction
+        .setSelection(NodeSelection.create(transaction.doc, target))
+        .scrollIntoView(),
     );
     editor.view.focus();
   }
@@ -88,9 +93,9 @@ export function attachmentKeys({
     }
 
     const target = event.target;
-    const mod = event.ctrlKey || event.metaKey;
+    const modifierKey = event.ctrlKey || event.metaKey;
     const key = event.key.toLowerCase();
-    if (mod && (key === "z" || key === "y")) {
+    if (modifierKey && (key === "z" || key === "y")) {
       if (event.shiftKey || key === "y") {
         editor.commands.redo();
       } else {
@@ -102,12 +107,13 @@ export function attachmentKeys({
       move(1);
     } else if (
       key === "escape" ||
-      (key === "enter" && (mod || event.target instanceof HTMLInputElement))
+      (key === "enter" &&
+        (modifierKey || event.target instanceof HTMLInputElement))
     ) {
       leave();
     } else if (
       !event.shiftKey &&
-      !mod &&
+      !modifierKey &&
       !event.altKey &&
       ["arrowup", "arrowdown", "backspace"].includes(key)
     ) {

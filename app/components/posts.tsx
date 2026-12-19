@@ -407,7 +407,7 @@ export function ReactBar({
           readOnly
           autoFocus
           value={manualLink}
-          onFocus={(e) => e.currentTarget.select()}
+          onFocus={(event) => event.currentTarget.select()}
           onBlur={() => setManualLink("")}
         />
       )}
@@ -440,9 +440,9 @@ export function Activity({ weeks = [] }: { weeks?: boolean[] }) {
         "Posted in " + weeks.filter(Boolean).length + " of the last 12 weeks"
       }
     >
-      {weeks.map((active, i) => (
+      {weeks.map((active, index) => (
         <span
-          key={i}
+          key={index}
           className={
             active
               ? "size-2 rounded-xs bg-success"
@@ -456,10 +456,10 @@ export function Activity({ weeks = [] }: { weeks?: boolean[] }) {
 
 export function Pagination({ next }: { next?: string }) {
   const { pathname, search } = useLocation();
-  const q = new URLSearchParams(search);
-  q.set("cursor", next || "");
+  const query = new URLSearchParams(search);
+  query.set("cursor", next || "");
   if (next) {
-    return <LinkButton to={pathname + "?" + q}>Older</LinkButton>;
+    return <LinkButton to={pathname + "?" + query}>Older</LinkButton>;
   }
 
   return null;

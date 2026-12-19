@@ -27,10 +27,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       );
     }
 
-    const C = asChild ? Slot.Root : "button";
+    const Component = asChild ? Slot.Root : "button";
 
     return (
-      <C
+      <Component
         ref={ref}
         className={cn(
           buttonStyles({ variant, size }),
@@ -42,7 +42,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={props.disabled || (pending && props.type !== "button")}
       >
         {content}
-      </C>
+      </Component>
     );
   },
 );

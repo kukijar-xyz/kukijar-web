@@ -32,7 +32,9 @@ export function Host({ read, children }: { read: Read; children?: ReactNode }) {
 
   const path = "/reads/" + read.slug;
   const count = read.requests?.length ?? 0;
-  const current = read.chapter_list?.find((c) => c.n === read.current);
+  const current = read.chapter_list?.find(
+    (chapter) => chapter.n === read.current,
+  );
   const full = read.members === read.cap;
 
   function renderPanel() {
@@ -223,23 +225,23 @@ function Requests({ read }: { read: Read }) {
         />
       )}
       {requests.length > 0 && <p>{renderRequestCount()}</p>}
-      {requests.map((q) => {
-        const params = { path: { slug: read.slug!, user: q.user_id! } };
+      {requests.map((request) => {
+        const params = { path: { slug: read.slug!, user: request.user_id! } };
 
         return (
           <article
             className="grid gap-2.5 rounded-tile border border-line bg-card p-3.5 wrap-anywhere desktop:gap-1.5 desktop:rounded-card desktop:border-line-soft desktop:p-4"
-            key={q.user_id}
+            key={request.user_id}
           >
             <header className="flex items-center gap-2.5 text-label leading-title font-semibold text-content desktop:mb-1.5 desktop:gap-4">
-              <Avatar person={q} initialsColor="var(--color-white)" />
-              <Link className="min-w-0 flex-1" to={"/@" + q.handle}>
-                {q.name}
+              <Avatar person={request} initialsColor="var(--color-white)" />
+              <Link className="min-w-0 flex-1" to={"/@" + request.handle}>
+                {request.name}
                 <small>
-                  @{q.handle} · asked {date(q.at)}
+                  @{request.handle} · asked {date(request.at)}
                 </small>
               </Link>
-              {q.again && (
+              {request.again && (
                 <b className="rounded-panel border border-line-strong px-2 py-1 text-xs leading-ui font-semibold whitespace-nowrap text-secondary">
                   Asked again
                 </b>
@@ -250,13 +252,15 @@ function Requests({ read }: { read: Read }) {
               <span className="desktop:hidden">Their answer</span>
             </h3>
             <p className="rounded-input border border-line-soft bg-subtle px-3 py-2.5 whitespace-pre-wrap">
-              {q.answer}
+              {request.answer}
             </p>
-            <small className="desktop:mt-0.5">Track name: {q.track_name}</small>
-            {q.again && (
+            <small className="desktop:mt-0.5">
+              Track name: {request.track_name}
+            </small>
+            {request.again && (
               <small>
-                You declined {q.name} once. Declining again means they can’t ask
-                to join this read any more.
+                You declined {request.name} once. Declining again means they
+                can’t ask to join this read any more.
               </small>
             )}
             <footer className="grid grid-cols-2 items-center gap-2 desktop:flex desktop:flex-wrap desktop:gap-2.5">
@@ -272,7 +276,7 @@ function Requests({ read }: { read: Read }) {
                 pending="Approving…"
                 onSuccess={() =>
                   capture("read_joined", {
-                    distinct_id: q.user_id,
+                    distinct_id: request.user_id,
                     club_id: read.id,
                     club_slug: read.slug,
                   })
@@ -334,15 +338,15 @@ function Members({ read }: { read: Read }) {
         <EmptyState icon={Users} title="No members to show." />
       )}
       <section className="min-w-0 rounded-card bg-card empty:hidden max-desktop:border max-desktop:border-line max-desktop:px-3.5">
-        {visible.map((p) => (
+        {visible.map((person) => (
           <header
             className="flex min-h-20 items-center gap-2.5 py-4.5 text-label font-semibold text-content not-first:border-t not-first:border-line-soft desktop:gap-3"
-            key={p.user_id}
+            key={person.user_id}
           >
-            <Avatar person={p} />
+            <Avatar person={person} />
             <div className="member-info min-w-0 flex-1">
-              <Link to={"/@" + p.handle}>{p.name}</Link>
-              {p.host && (
+              <Link to={"/@" + person.handle}>{person.name}</Link>
+              {person.host && (
                 <>
                   {" "}
                   (you){" "}
@@ -352,30 +356,32 @@ function Members({ read }: { read: Read }) {
                 </>
               )}
               <small>
-                {p.track?.slug && p.handle && (
+                {person.track?.slug && person.handle && (
                   <Link
                     className="desktop:text-secondary desktop:underline"
-                    to={"/@" + p.handle + "/" + p.track.slug}
+                    to={"/@" + person.handle + "/" + person.track.slug}
                   >
-                    {p.track.title}
+                    {person.track.title}
                   </Link>
                 )}
-                {(!p.track?.slug || !p.handle) && p.track?.title}
-                {p.track?.title && " · "}
-                {p.host ? "Started the read" : "Joined " + date(p.joined_at)}
+                {(!person.track?.slug || !person.handle) && person.track?.title}
+                {person.track?.title && " · "}
+                {person.host
+                  ? "Started the read"
+                  : "Joined " + date(person.joined_at)}
               </small>
             </div>
-            {!p.host && (
+            {!person.host && (
               <Confirm
-                title={"Remove " + p.name + " from this read?"}
+                title={"Remove " + person.name + " from this read?"}
                 description={
                   <>
-                    Their track “{p.track?.title}” stays theirs and becomes a
-                    normal track with its own roadmap. Their kukis stay on it
+                    Their track “{person.track?.title}” stays theirs and becomes
+                    a normal track with its own roadmap. Their kukis stay on it
                     but leave the chapter pages.{" "}
                     <small>
-                      {p.name?.split(" ")[0]} gets a notification. One place
-                      opens up.
+                      {person.name?.split(" ")[0]} gets a notification. One
+                      place opens up.
                     </small>
                   </>
                 }
@@ -385,13 +391,15 @@ function Members({ read }: { read: Read }) {
                   variant="danger"
                   action={() =>
                     client.DELETE("/api/v1/reads/{slug}/members/{user}", {
-                      params: { path: { slug: read.slug!, user: p.user_id! } },
+                      params: {
+                        path: { slug: read.slug!, user: person.user_id! },
+                      },
                     })
                   }
                   pending="Removing…"
                   onSuccess={() =>
                     capture("read_left", {
-                      distinct_id: p.user_id,
+                      distinct_id: person.user_id,
                       club_id: read.id,
                       club_slug: read.slug,
                       removed: true,

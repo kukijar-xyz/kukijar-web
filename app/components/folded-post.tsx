@@ -46,8 +46,8 @@ export function FoldedPost({ post }: { post: ThreadData }) {
           <div className="contents desktop:grid desktop:gap-2.5">
             <h2>What readers said</h2>
             <div>
-              {post.slop_reasons.map((reason, i) => (
-                <blockquote className="not-first:mt-2" key={i}>
+              {post.slop_reasons.map((reason, index) => (
+                <blockquote className="not-first:mt-2" key={index}>
                   <q>{reason.text}</q>
                   <small className="max-desktop:hidden">
                     A reader · {relativeDate(reason.at)}

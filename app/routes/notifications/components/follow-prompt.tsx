@@ -5,13 +5,13 @@ import { ApiButton } from "../../../components/api-form";
 import { Row } from "../../../components/ui";
 import type { Notice } from "../utils/excerpts";
 
-export function FollowPrompt({ notice: x }: { notice: Notice }) {
+export function FollowPrompt({ notice }: { notice: Notice }) {
   return (
     <Row className="gap-2">
       <ApiButton
         action={() =>
           client.POST("/api/v1/follow-prompts/{track}", {
-            params: { path: { track: x.track!.id! } },
+            params: { path: { track: notice.track!.id! } },
             body: { add: true },
           })
         }
@@ -20,8 +20,8 @@ export function FollowPrompt({ notice: x }: { notice: Notice }) {
         pending="Adding…"
         onSuccess={() =>
           capture("follow_changed", {
-            ...authorProperties(x.actors?.[0]),
-            track_id: x.track?.id,
+            ...authorProperties(notice.actors?.[0]),
+            track_id: notice.track?.id,
             mode: "selected",
           })
         }
@@ -32,7 +32,7 @@ export function FollowPrompt({ notice: x }: { notice: Notice }) {
       <ApiButton
         action={() =>
           client.POST("/api/v1/follow-prompts/{track}", {
-            params: { path: { track: x.track!.id! } },
+            params: { path: { track: notice.track!.id! } },
             body: { add: false },
           })
         }

@@ -13,7 +13,7 @@ export function chapterLabel(book: Book) {
     return "Finished. Read every chapter’s kukis";
   }
   if (book.current) {
-    const chapter = book.chapter_list?.find((c) => c.n === book.current);
+    const chapter = book.chapter_list?.find((item) => item.n === book.current);
     let label = "Now on chapter " + book.current;
     if (chapter?.title) {
       label += ": " + chapter.title;
@@ -133,15 +133,15 @@ function progress(book: Book) {
   const size = Math.min(30, Math.floor(712 / count) - gap);
   return (
     <div style={{ display: "flex", gap, marginBottom: 16 }}>
-      {Array.from({ length: count }, (_, i) => {
-        const active = !book.ended && i + 1 === book.current;
+      {Array.from({ length: count }, (_, index) => {
+        const active = !book.ended && index + 1 === book.current;
         let background = "transparent";
-        if (book.ended || i < (book.current ?? 0)) {
+        if (book.ended || index < (book.current ?? 0)) {
           background = "white";
         }
         return (
           <div
-            key={i}
+            key={index}
             style={{
               position: "relative",
               boxSizing: "border-box",

@@ -22,16 +22,16 @@ import {
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
-    const p = await result(
+    const post = await result(
       api(request).GET("/api/v1/posts/{id}", {
         params: { path: { id: params.id! } },
       }),
     );
-    if (!p.own) {
+    if (!post.own) {
       throw new Response("Not allowed", { status: 403 });
     }
 
-    return p;
+    return post;
   });
 
 export const meta = () => metadata("Delete kuki · kukijar");

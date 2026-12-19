@@ -23,18 +23,18 @@ export function PostContent({ html }: { html?: string }) {
         }
 
         void import("katex/dist/katex.min.css");
-        root.querySelectorAll<HTMLElement>(".math").forEach((el) => {
-          const text = el.textContent || "";
+        root.querySelectorAll<HTMLElement>(".math").forEach((element) => {
+          const text = element.textContent || "";
           cleanups.push(() => {
-            el.textContent = text;
+            element.textContent = text;
           });
           const tex = text
             .replace(/^\\\(|\\\)$/g, "")
             .replace(/^\\\[|\\\]$/g, "");
-          katex.render(tex, el, {
+          katex.render(tex, element, {
             throwOnError: false,
             trust: false,
-            displayMode: el.classList.contains("display"),
+            displayMode: element.classList.contains("display"),
           });
         });
       });
@@ -74,7 +74,7 @@ export function PostContent({ html }: { html?: string }) {
 
     return () => {
       cancelled = true;
-      cleanups.forEach((f) => f());
+      cleanups.forEach((cleanup) => cleanup());
     };
   }, [html]);
   useEffect(() => {

@@ -10,7 +10,7 @@ type Data = Awaited<ReturnType<typeof loader>>;
 
 export function TrackResult({
   track,
-  query: q,
+  query,
 }: {
   track: NonNullable<Data["tracks"]>[number];
   query: string;
@@ -21,7 +21,7 @@ export function TrackResult({
       <div className="col-start-2">
         <h3 className="mb-0.5 text-base leading-title font-bold desktop:mb-2 desktop:text-subtitle desktop:leading-ui">
           <Link prefetch="intent" to={`/@${track.owner?.handle}/${track.slug}`}>
-            <Match text={track.title} query={q} />
+            <Match text={track.title} query={query} />
           </Link>
         </h3>
         <small className={resultDetail}>

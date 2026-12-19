@@ -9,7 +9,7 @@ type Data = Awaited<ReturnType<typeof loader>>;
 
 export function KukiResult({
   post,
-  query: q,
+  query,
 }: {
   post: NonNullable<Data["kukis"]>[number];
   query: string;
@@ -32,11 +32,11 @@ export function KukiResult({
       </div>
       {post.title && (
         <h3 className="text-lg leading-ui font-bold">
-          <Match text={post.title} query={q} />
+          <Match text={post.title} query={query} />
         </h3>
       )}
       <p className="line-clamp-3 leading-excerpt">
-        <Match text={post.excerpt} query={q} />
+        <Match text={post.excerpt} query={query} />
       </p>
       {(post.position ?? 1) > 1 && (
         <small className={resultDetail}>Match in chunk {post.position}</small>

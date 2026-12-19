@@ -19,7 +19,9 @@ export function Topics({
   let chosen;
   if (
     pendingTopic &&
-    !selected.some((t) => t.toLowerCase() === pendingTopic.toLowerCase())
+    !selected.some(
+      (chosenTopic) => chosenTopic.toLowerCase() === pendingTopic.toLowerCase(),
+    )
   ) {
     chosen = [...selected, pendingTopic];
   } else {
@@ -49,8 +51,8 @@ export function Topics({
 
   return (
     <fieldset className="track-topics">
-      {chosen.map((t) => (
-        <input type="hidden" name="topics" key={t} value={t} />
+      {chosen.map((topic) => (
+        <input type="hidden" name="topics" key={topic} value={topic} />
       ))}
       <legend className="mb-2">
         Topics <span>(up to 3)</span>
@@ -67,7 +69,11 @@ export function Topics({
               className="w-9 min-h-9 shrink-0 p-0 desktop:w-8 desktop:min-h-8"
               type="button"
               aria-label={"Remove " + topic}
-              onClick={() => setSelected(selected.filter((t) => t !== topic))}
+              onClick={() =>
+                setSelected(
+                  selected.filter((selectedTopic) => selectedTopic !== topic),
+                )
+              }
             >
               <X size={14} />
             </Button>
@@ -85,18 +91,18 @@ export function Topics({
             aria-describedby="topic-help"
             list="topic-suggestions"
             autoComplete="off"
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.nativeEvent.isComposing) {
+            onChange={(event) => setQuery(event.target.value)}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) {
                 return;
               }
 
-              if (e.key === "Enter" || e.key === ",") {
-                e.preventDefault();
+              if (event.key === "Enter" || event.key === ",") {
+                event.preventDefault();
                 addTopic();
               }
 
-              if (e.key === "Backspace" && !query) {
+              if (event.key === "Backspace" && !query) {
                 setSelected(selected.slice(0, -1));
               }
             }}
@@ -104,9 +110,9 @@ export function Topics({
         )}
         <datalist id="topic-suggestions">
           {topics
-            ?.filter((t) => t.name && !selected.includes(t.name))
-            .map((t) => (
-              <option key={t.slug} value={t.name} />
+            ?.filter((option) => option.name && !selected.includes(option.name))
+            .map((option) => (
+              <option key={option.slug} value={option.name} />
             ))}
         </datalist>
       </div>

@@ -10,19 +10,19 @@ import type { loader } from "..";
 type Post = Awaited<ReturnType<typeof loader>>["post"];
 
 // The follow button that a reader sees on someone else's kuki.
-export function ReaderFollow({ post: p }: { post: Post }) {
+export function ReaderFollow({ post }: { post: Post }) {
   const me = useViewer();
-  const followParams = { path: { id: p.track?.id || "" } };
+  const followParams = { path: { id: post.track?.id || "" } };
 
   if (!me) {
     return (
-      <LinkButton to={"/login?next=" + encodeURIComponent("/p/" + p.id)}>
+      <LinkButton to={"/login?next=" + encodeURIComponent("/p/" + post.id)}>
         Follow
       </LinkButton>
     );
   }
 
-  if (p.following) {
+  if (post.following) {
     return (
       <ApiButton
         aria-label="Following, unfollow track"
@@ -31,8 +31,8 @@ export function ReaderFollow({ post: p }: { post: Post }) {
         pending="Unfollowing…"
         onSuccess={() =>
           capture("follow_changed", {
-            ...authorProperties(p.author),
-            track_id: p.track?.id,
+            ...authorProperties(post.author),
+            track_id: post.track?.id,
             following: false,
           })
         }
@@ -53,8 +53,8 @@ export function ReaderFollow({ post: p }: { post: Post }) {
       pending="Following…"
       onSuccess={() =>
         capture("follow_created", {
-          ...authorProperties(p.author),
-          track_id: p.track?.id,
+          ...authorProperties(post.author),
+          track_id: post.track?.id,
           mode: "selected",
         })
       }
