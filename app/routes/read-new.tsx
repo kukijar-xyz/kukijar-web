@@ -10,8 +10,9 @@ import {
   useNavigate,
   type LoaderFunctionArgs,
 } from "react-router";
-import { client } from "../api/client";
-import { uploadImage } from "../api/upload";
+import type { Book } from "../api/books.server";
+import { client, fetchJSON } from "../api/client";
+import { storeBookCover, uploadImage } from "../api/upload";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
@@ -59,13 +60,8 @@ export default function NewRead() {
     queryKey: ["book", number],
     enabled: false,
     retry: false,
-    queryFn: async ({ signal }) =>
-      (
-        await client.GET("/api/v1/books/{isbn}", {
-          params: { path: { isbn: number } },
-          signal,
-        })
-      ).data,
+    queryFn: ({ signal }) =>
+      fetchJSON<Book>("/books/" + encodeURIComponent(number), { signal }),
   });
 
   async function findBook() {
@@ -177,14 +173,9 @@ export default function NewRead() {
           </div>
           <div className="book-upload flex items-center gap-3.5">
             <BookCover book={{ title, cover_url: image }} />
-            <div>
+            <div className="flex min-w-0 flex-1 flex-col items-start">
               <strong>Cover</strong>
-              {!image && (
-                <p>
-                  No cover found, so we draw one from the title. You can upload
-                  the real one.
-                </p>
-              )}
+              <p>JPEG, PNG, GIF or WebP, up to 5 MB.</p>
               {coverError > 0 && (
                 <ErrorToast key={coverError} title="Couldn’t add the cover">
                   Choose a cover up to 5 MB.
@@ -338,6 +329,14 @@ export default function NewRead() {
         form.delete("cover");
         if (cover && file instanceof File) {
           form.set("cover_path", (await uploadImage(file, "cover")).path);
+        } else if (lookup.data?.cover_url) {
+          // Without Open Library's cover, the read starts with a drawn one.
+          const stored = await storeBookCover(lookup.data.isbn).catch(
+            () => null,
+          );
+          if (stored) {
+            form.set("cover_path", stored.path);
+          }
         }
 
         return client.POST("/api/v1/reads", { body: form as never });

@@ -96,7 +96,7 @@ export async function store(userId: string, key: unknown, kind: unknown) {
   }
 }
 
-async function save(userId: string, input: Uint8Array, kind: string) {
+export async function save(userId: string, input: Uint8Array, kind: string) {
   if (input.length > maxBytes) {
     throw invalid("Images can be up to 5 MB.");
   }
