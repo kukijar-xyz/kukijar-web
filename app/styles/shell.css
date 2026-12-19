@@ -1,99 +1,99 @@
 @media (prefers-reduced-motion: no-preference) {
-  .brand .jar-lid,
-  .brand .jar-cookie {
-    transform-box: view-box;
-    transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  .brand .jar-lid {
-    transform-origin: 24px 17px;
-  }
-  .brand .jar-cookie {
-    transform-origin: 50px 60px;
-  }
-  .brand:hover .jar-lid {
-    transform: translateY(-4px) rotate(-10deg);
-    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  .brand:hover .jar-cookie {
-    transform: translateY(-4px) rotate(-22deg);
-    transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
-  }
+    .brand .jar-lid,
+    .brand .jar-cookie {
+        transform-box: view-box;
+        transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .brand .jar-lid {
+        transform-origin: 24px 17px;
+    }
+    .brand .jar-cookie {
+        transform-origin: 50px 60px;
+    }
+    .brand:hover .jar-lid {
+        transform: translateY(-4px) rotate(-10deg);
+        transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .brand:hover .jar-cookie {
+        transform: translateY(-4px) rotate(-22deg);
+        transition: transform 380ms cubic-bezier(0.34, 1.56, 0.64, 1) 40ms;
+    }
 }
 
 .login-brand .brand-wordmark {
-  @apply text-dialog;
+    @apply text-dialog;
 }
 .login-brand svg {
-  @apply size-7;
+    @apply size-7;
 }
 .nav-avatar > span {
-  @apply size-6.5 text-[10px] rounded-full;
+    @apply size-6.5 text-[10px] rounded-full;
 }
 .mobile-tab[aria-current="page"] {
-  @apply text-ink;
+    @apply text-ink;
 }
 .mobile-tab .unread-dot {
-  left: calc(50% + 5px);
+    left: calc(50% + 5px);
 }
 .rail-label {
-  @apply mb-1.5 px-2.5 py-0 text-caption font-semibold tracking-eyebrow uppercase text-muted leading-ui;
+    @apply mb-1.5 px-2.5 py-0 text-caption font-semibold tracking-eyebrow uppercase text-muted leading-ui;
 }
 .rail-links {
-  @apply px-2.5 py-0 text-[14px] leading-ui text-secondary gap-1;
+    @apply px-2.5 py-0 text-[14px] leading-ui text-secondary gap-1;
 }
 .feed-welcome p:last-child a {
-  @apply text-content font-semibold;
+    @apply text-content font-semibold;
 }
 .avatar-tint {
-  background: var(--avatar-bg, var(--avatar-color));
-  color: var(--avatar-fg, var(--avatar-ink));
+    background: var(--avatar-bg, var(--avatar-color));
+    color: var(--avatar-fg, var(--avatar-ink));
 }
 .avatar-tint[data-color="#6d5bd0"] {
-  --avatar-bg: #efecfb;
-  --avatar-fg: #4b3bb0;
-  @variant dark {
-    --avatar-bg: #24203a;
-    --avatar-fg: #b9adf5;
-  }
+    --avatar-bg: #efecfb;
+    --avatar-fg: #4b3bb0;
+    @variant dark {
+        --avatar-bg: #24203a;
+        --avatar-fg: #b9adf5;
+    }
 }
 .avatar-tint[data-color="#0e8a7e"] {
-  --avatar-bg: #e2f4f1;
-  --avatar-fg: #0a5f57;
-  @variant dark {
-    --avatar-bg: #14302c;
-    --avatar-fg: #6fd6c9;
-  }
+    --avatar-bg: #e2f4f1;
+    --avatar-fg: #0a5f57;
+    @variant dark {
+        --avatar-bg: #14302c;
+        --avatar-fg: #6fd6c9;
+    }
 }
 .avatar-tint[data-color="#e0662d"] {
-  --avatar-bg: #fcebe1;
-  --avatar-fg: #9a3f14;
-  @variant dark {
-    --avatar-bg: #3a2418;
-    --avatar-fg: #f5a77d;
-  }
+    --avatar-bg: #fcebe1;
+    --avatar-fg: #9a3f14;
+    @variant dark {
+        --avatar-bg: #3a2418;
+        --avatar-fg: #f5a77d;
+    }
 }
 .avatar-tint[data-color="#2f64c9"] {
-  --avatar-bg: #e6eefb;
-  --avatar-fg: #234ea0;
-  @variant dark {
-    --avatar-bg: #1a2538;
-    --avatar-fg: #9dbcf5;
-  }
+    --avatar-bg: #e6eefb;
+    --avatar-fg: #234ea0;
+    @variant dark {
+        --avatar-bg: #1a2538;
+        --avatar-fg: #9dbcf5;
+    }
 }
 .avatar-tint[data-color="#c2417a"] {
-  --avatar-bg: #fae6ef;
-  --avatar-fg: #8c2b59;
-  @variant dark {
-    --avatar-bg: #3a1c29;
-    --avatar-fg: #f19cc2;
-  }
+    --avatar-bg: #fae6ef;
+    --avatar-fg: #8c2b59;
+    @variant dark {
+        --avatar-bg: #3a1c29;
+        --avatar-fg: #f19cc2;
+    }
 }
 
 @variant desktop:max-wide {
-  .sidebar-brand a {
-    @apply w-8;
-  }
-  .sidebar-brand .brand-wordmark {
-    @apply hidden;
-  }
+    .sidebar-brand a {
+        @apply w-8;
+    }
+    .sidebar-brand .brand-wordmark {
+        @apply hidden;
+    }
 }

@@ -1,7 +1,7 @@
 body * {
-  visibility: hidden !important;
+    visibility: hidden !important;
 }
 .cookie-notice,
 .cookie-notice * {
-  visibility: visible !important;
+    visibility: visible !important;
 }

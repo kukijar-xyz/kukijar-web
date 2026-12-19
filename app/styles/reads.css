@@ -1,11 +1,11 @@
 .read-places progress::-webkit-progress-bar {
-  @apply bg-soft;
+    @apply bg-soft;
 }
 .read-places progress::-webkit-progress-value {
-  @apply bg-ink rounded-[4px];
+    @apply bg-ink rounded-[4px];
 }
 @variant max-desktop {
-  body:has(.reads-page) .mobile-header {
-    @apply hidden;
-  }
+    body:has(.reads-page) .mobile-header {
+        @apply hidden;
+    }
 }

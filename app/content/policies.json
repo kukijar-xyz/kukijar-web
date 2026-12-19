@@ -1,132 +1,130 @@
 {
-  "rules": [
-    {
-      "title": "Probation",
-      "paragraphs": [
-        "Everyone new starts here. A small trial run. An invite from a full member skips it.",
-        "👥 Only your followers see you",
-        "✍️ 1 kuki a day",
-        "🔒 No invites yet"
-      ],
-      "icon": "🌱"
-    },
-    {
-      "title": "Leaving probation",
-      "paragraphs": [
-        "You’re in when all four are true:",
-        "👥 3 different members value your kukis: any good reaction, or a save",
-        "🍪 Across at least 2 of your kukis",
-        "📁 Nothing of yours is folded",
-        "📅 A week since your first kuki"
-      ],
-      "icon": "🎓",
-      "note": "Slow and steady works too: 🐢 5 kukis over 30 days, nothing folded. Or skip it: 🎟️ accept an invite from a full member."
-    },
-    {
-      "title": "Reactions",
-      "paragraphs": [
-        "No likes. Pick what the kuki is:",
-        "🍪 Sweet",
-        "💡 Insightful",
-        "🔥 Dope",
-        "👀 Interesting",
-        "🧠 Learned this",
-        "🗑️ Slop"
-      ],
-      "icon": "✨",
-      "note": "The five good ones count the same; pick the one that fits. No counts, ever. A kuki just shows its top 3 and “Mostly insightful”."
-    },
-    {
-      "title": "Reaction weight",
-      "paragraphs": [
-        "Not every reaction weighs the same. Yours counts as much as your trust."
-      ],
-      "icon": "⚖️",
-      "weights": [
-        ["🌧️ Rebuilding", "less than 1×"],
-        ["🌤️ Steady", "1×"],
-        ["☀️ Trusted", "up to 2×"]
-      ]
-    },
-    {
-      "title": "Slop",
-      "paragraphs": [
-        "For low-effort, filler or off-topic kukis. You must say why, in a few words.",
-        "🤫 Only the author and moderators see the reason, and never who sent it."
-      ],
-      "icon": "🗑️"
-    },
-    {
-      "title": "Folding",
-      "paragraphs": [
-        "A kuki folds when Slop accounts for more than half the total reaction weight, comes from at least 2 people, and carries the weight of at least 3 people.",
-        "Not deleted. The author sees the reasons and can fix it. ✏️"
-      ],
-      "icon": "📁"
-    },
-    {
-      "title": "Trust",
-      "paragraphs": [
-        "Your quiet reputation. Everyone starts at 🌤️ Steady.",
-        "⬆️ Post each week, and get good reactions and saves from many people",
-        "⬇️ A fold costs trust. It comes back when the kuki unfolds, or after 90 days",
-        "💤 After 60 days without a kuki, trust drifts back toward 🌤️ Steady",
-        "👁️ Only you can see your level"
-      ],
-      "icon": "🌡️"
-    },
-    {
-      "title": "Invites",
-      "paragraphs": [
-        "You get 2 after probation, and more when readers value your work: good reactions and saves.",
-        "⏳ Each link works once, for 14 days",
-        "🫡 You vouch for them: “Invited by you”",
-        "🎓 They skip probation and start as full members"
-      ],
-      "icon": "🎟️"
-    }
-  ],
-  "privacy": [
-    {
-      "title": "What we collect",
-      "paragraphs": [
-        "Sign-in details. Your email and name from GitHub or Google. We never use your GitHub or Google photo.",
-        "Your profile. Handle, display name, bio, and a photo if you upload one. We remove location data from photos.",
-        "What you do here. Your kukis and tracks, reactions, saves, follows and invites.",
-        "Basic logs. The page, time, result and your user ID for each request, to fix errors and stop abuse.",
-        "Usage and errors. Which pages are visited, what is clicked, and errors in your browser or on our servers, to see what works and fix what breaks. This isn’t linked to your account, and we don’t record your screen."
-      ]
-    },
-    {
-      "title": "Public and private",
-      "paragraphs": [
-        "Your profile, tracks and kukis are public. Your saves, notifications and settings are private. A Slop reason is seen only by the author and moderators, and never shows who sent it."
-      ]
-    },
-    {
-      "title": "Browser cookies",
-      "paragraphs": [
-        "We use cookies to keep you signed in, protect forms and for analytics."
-      ]
-    },
-    {
-      "title": "Who helps us run it",
-      "paragraphs": [
-        "Railway runs our servers and stores our data and images. GitHub and Google handle sign-in if you use them. PostHog (in the EU) counts usage and collects errors. They use your data only to provide that service."
-      ]
-    },
-    {
-      "title": "Your choices",
-      "paragraphs": [
-        "Edit your profile, remove your photo or delete your kukis any time.",
-        "To delete your account or get a copy of your data, email us. We’ll do it within 30 days."
-      ]
-    },
-    {
-      "title": "Questions?",
-      "paragraphs": [
-        "Email orkhan.r.huseyn@gmail.com. If this policy changes, we’ll update the date above and tell you in the app for big changes."
-      ]
-    }
-  ]
+    "rules": [
+        {
+            "title": "Probation",
+            "paragraphs": [
+                "Everyone new starts here. A small trial run. An invite from a full member skips it.",
+                "👥 Only your followers see you",
+                "✍️ 1 kuki a day",
+                "🔒 No invites yet"
+            ],
+            "icon": "🌱"
+        },
+        {
+            "title": "Leaving probation",
+            "paragraphs": [
+                "You’re in when all four are true:",
+                "👥 3 different members value your kukis: any good reaction, or a save",
+                "🍪 Across at least 2 of your kukis",
+                "📁 Nothing of yours is folded",
+                "📅 A week since your first kuki"
+            ],
+            "icon": "🎓",
+            "note": "Slow and steady works too: 🐢 5 kukis over 30 days, nothing folded. Or skip it: 🎟️ accept an invite from a full member."
+        },
+        {
+            "title": "Reactions",
+            "paragraphs": [
+                "No likes. Pick what the kuki is:",
+                "🍪 Sweet",
+                "💡 Insightful",
+                "🔥 Dope",
+                "👀 Interesting",
+                "🧠 Learned this",
+                "🗑️ Slop"
+            ],
+            "icon": "✨",
+            "note": "The five good ones count the same; pick the one that fits. No counts, ever. A kuki just shows its top 3 and “Mostly insightful”."
+        },
+        {
+            "title": "Reaction weight",
+            "paragraphs": [
+                "Not every reaction weighs the same. Yours counts as much as your trust."
+            ],
+            "icon": "⚖️",
+            "weights": [
+                ["🌧️ Rebuilding", "less than 1×"],
+                ["🌤️ Steady", "1×"],
+                ["☀️ Trusted", "up to 2×"]
+            ]
+        },
+        {
+            "title": "Slop",
+            "paragraphs": [
+                "For low-effort, filler or off-topic kukis. You must say why, in a few words.",
+                "🤫 Only the author and moderators see the reason, and never who sent it."
+            ],
+            "icon": "🗑️"
+        },
+        {
+            "title": "Folding",
+            "paragraphs": [
+                "A kuki folds when Slop accounts for more than half the total reaction weight, comes from at least 2 people, and carries the weight of at least 3 people.",
+                "Not deleted. The author sees the reasons and can fix it. ✏️"
+            ],
+            "icon": "📁"
+        },
+        {
+            "title": "Trust",
+            "paragraphs": [
+                "Your quiet reputation. Everyone starts at 🌤️ Steady.",
+                "⬆️ Post each week, and get good reactions and saves from many people",
+                "⬇️ A fold costs trust. It comes back when the kuki unfolds, or after 90 days",
+                "💤 After 60 days without a kuki, trust drifts back toward 🌤️ Steady",
+                "👁️ Only you can see your level"
+            ],
+            "icon": "🌡️"
+        },
+        {
+            "title": "Invites",
+            "paragraphs": [
+                "You get 2 after probation, and more when readers value your work: good reactions and saves.",
+                "⏳ Each link works once, for 14 days",
+                "🫡 You vouch for them: “Invited by you”",
+                "🎓 They skip probation and start as full members"
+            ],
+            "icon": "🎟️"
+        }
+    ],
+    "privacy": [
+        {
+            "title": "What we collect",
+            "paragraphs": [
+                "Sign-in details. Your email and name from GitHub or Google. We never use your GitHub or Google photo.",
+                "Your profile. Handle, display name, bio, and a photo if you upload one. We remove location data from photos.",
+                "What you do here. Your kukis and tracks, reactions, saves, follows and invites.",
+                "Basic logs. The page, time, result and your user ID for each request, to fix errors and stop abuse.",
+                "Usage and errors. Which pages are visited, what is clicked, and errors in your browser or on our servers, to see what works and fix what breaks. This isn’t linked to your account, and we don’t record your screen."
+            ]
+        },
+        {
+            "title": "Public and private",
+            "paragraphs": [
+                "Your profile, tracks and kukis are public. Your saves, notifications and settings are private. A Slop reason is seen only by the author and moderators, and never shows who sent it."
+            ]
+        },
+        {
+            "title": "Browser cookies",
+            "paragraphs": ["We use cookies to keep you signed in, protect forms and for analytics."]
+        },
+        {
+            "title": "Who helps us run it",
+            "paragraphs": [
+                "Railway runs our servers and stores our data and images. GitHub and Google handle sign-in if you use them. PostHog (in the EU) counts usage and collects errors. They use your data only to provide that service."
+            ]
+        },
+        {
+            "title": "Your choices",
+            "paragraphs": [
+                "Edit your profile, remove your photo or delete your kukis any time.",
+                "To delete your account or get a copy of your data, email us. We’ll do it within 30 days."
+            ]
+        },
+        {
+            "title": "Questions?",
+            "paragraphs": [
+                "Email orkhan.r.huseyn@gmail.com. If this policy changes, we’ll update the date above and tell you in the app for big changes."
+            ]
+        }
+    ]
 }

@@ -1,172 +1,169 @@
 .host-page .club-info {
-  @apply min-h-20 py-4.5 pr-3 pl-16 max-desktop:block max-desktop:text-secondary desktop:pr-6 desktop:pl-29;
+    @apply min-h-20 py-4.5 pr-3 pl-16 max-desktop:block max-desktop:text-secondary desktop:pr-6 desktop:pl-29;
 }
 .host-page .read-cover {
-  @apply top-1/2 h-24 w-18 -translate-y-1/2 text-[10px];
+    @apply top-1/2 h-24 w-18 -translate-y-1/2 text-[10px];
 }
 .host-page h1 {
-  @apply m-0 mb-0.5 min-h-0 text-label font-semibold text-content desktop:mt-1 desktop:mb-2 desktop:text-[24px] desktop:font-bold desktop:text-action;
+    @apply m-0 mb-0.5 min-h-0 text-label font-semibold text-content desktop:mt-1 desktop:mb-2 desktop:text-[24px] desktop:font-bold desktop:text-action;
 }
 .host-page small {
-  @apply flex items-center gap-1.5 text-caption leading-help font-normal text-muted;
+    @apply flex items-center gap-1.5 text-caption leading-help font-normal text-muted;
 }
 .host-tools nav a {
-  @apply flex h-10 items-center gap-2 font-medium text-secondary max-desktop:flex-1 max-desktop:justify-center desktop:h-11.75;
+    @apply flex h-10 items-center gap-2 font-medium text-secondary max-desktop:flex-1 max-desktop:justify-center desktop:h-11.75;
 }
 .host-tools nav a[aria-current] {
-  @apply font-semibold text-content max-desktop:rounded-[9px] max-desktop:bg-card max-desktop:ring max-desktop:ring-line;
-  @variant desktop {
-    box-shadow: 0 2px var(--ink);
-  }
+    @apply font-semibold text-content max-desktop:rounded-[9px] max-desktop:bg-card max-desktop:ring max-desktop:ring-line;
+    @variant desktop {
+        box-shadow: 0 2px var(--ink);
+    }
 }
 .host-list {
-  @apply grid gap-2 pt-2.5 max-desktop:grid-cols-1 desktop:gap-3 desktop:px-6 desktop:pt-4.5 desktop:pb-5.5;
+    @apply grid gap-2 pt-2.5 max-desktop:grid-cols-1 desktop:gap-3 desktop:px-6 desktop:pt-4.5 desktop:pb-5.5;
 }
 .host-list:has(article) {
-  @apply gap-3 max-desktop:pt-3 desktop:gap-3.5;
+    @apply gap-3 max-desktop:pt-3 desktop:gap-3.5;
 }
 .host-list:has(.member-note) {
-  @apply desktop:gap-2 desktop:pt-3;
+    @apply desktop:gap-2 desktop:pt-3;
 }
 .host-list:has(.host-full) .host-approve:disabled {
-  @apply border border-dashed border-line-dashed bg-subtle text-secondary opacity-100;
+    @apply border border-dashed border-line-dashed bg-subtle text-secondary opacity-100;
 }
 .host-list header .avatar-post {
-  @apply size-9 text-caption;
+    @apply size-9 text-caption;
 }
 .host-list header small {
-  @apply block truncate;
+    @apply block truncate;
 }
 .host-list article > small:last-of-type {
-  @apply desktop:mb-1.5;
+    @apply desktop:mb-1.5;
 }
 .host-list article footer > div:last-child button {
-  @apply border-ink text-ink;
+    @apply border-ink text-ink;
 }
 .host-list article footer button,
 .host-end button {
-  @apply min-h-12 rounded-xl px-1.5 py-0 max-desktop:w-full max-desktop:text-label desktop:min-h-10 desktop:rounded-input desktop:px-4.5;
+    @apply min-h-12 rounded-xl px-1.5 py-0 max-desktop:w-full max-desktop:text-label desktop:min-h-10 desktop:rounded-input desktop:px-4.5;
 }
 .host-list section header button {
-  @apply min-h-11 px-3 desktop:h-9 desktop:min-h-9 desktop:text-caption;
+    @apply min-h-11 px-3 desktop:h-9 desktop:min-h-9 desktop:text-caption;
 }
 .host-end button {
-  @apply flex-none border-current text-danger;
+    @apply flex-none border-current text-danger;
 }
 @variant max-desktop {
-  .host-page .club-back small {
-    @apply ml-auto text-[12px];
-  }
-  .host-page .club-info .read-cover {
-    @apply left-3 h-13.5 w-10 text-[0px];
-  }
-  .host-page .club-info div span {
-    @apply hidden;
-  }
-  .host-page .club-info div,
-  .host-page .club-info small,
-  .host-page .club-info strong {
-    @apply inline text-caption font-normal;
-  }
-  .host-page .club-info div:has(strong):after {
-    content: " · ";
-  }
-  .host-list > p {
-    @apply px-1;
-  }
-  .host-list article header .avatar-post {
-    @apply size-9.5;
-  }
+    .host-page .club-back small {
+        @apply ml-auto text-[12px];
+    }
+    .host-page .club-info .read-cover {
+        @apply left-3 h-13.5 w-10 text-[0px];
+    }
+    .host-page .club-info div span {
+        @apply hidden;
+    }
+    .host-page .club-info div,
+    .host-page .club-info small,
+    .host-page .club-info strong {
+        @apply inline text-caption font-normal;
+    }
+    .host-page .club-info div:has(strong):after {
+        content: " · ";
+    }
+    .host-list > p {
+        @apply px-1;
+    }
+    .host-list article header .avatar-post {
+        @apply size-9.5;
+    }
 }
 .chapter-buttons {
-  @apply flex min-h-12 items-center justify-end gap-2 border-t border-line-soft pt-3;
+    @apply flex min-h-12 items-center justify-end gap-2 border-t border-line-soft pt-3;
 }
 .chapter-buttons > :first-child {
-  @apply text-ink;
+    @apply text-ink;
 }
 .chapter-dates {
-  @apply text-caption text-muted mx-0 mt-2.5 mb-4;
+    @apply text-caption text-muted mx-0 mt-2.5 mb-4;
 }
 @variant desktop {
-  .host-list .chapter-fields {
-    @apply px-2 pt-1.25 pb-0;
-  }
-  .host-list .chapter-field {
-    @apply pl-7 gap-1;
-  }
-  .host-list .chapter-field span {
-    @apply w-5.5;
-  }
-  .host-list .chapter-field input {
-    @apply h-9 px-2;
-  }
-  .host-list .chapter-field button {
-    @apply w-7.5;
-  }
-  .host-list .chapter-fields .sort-handles button {
-    @apply w-6;
-  }
+    .host-list .chapter-fields {
+        @apply px-2 pt-1.25 pb-0;
+    }
+    .host-list .chapter-field {
+        @apply pl-7 gap-1;
+    }
+    .host-list .chapter-field span {
+        @apply w-5.5;
+    }
+    .host-list .chapter-field input {
+        @apply h-9 px-2;
+    }
+    .host-list .chapter-field button {
+        @apply w-7.5;
+    }
+    .host-list .chapter-fields .sort-handles button {
+        @apply w-6;
+    }
 }
 @media (hover: hover) and (width >= theme(--breakpoint-desktop)) {
-  .chapter-fields
-    .sortable-entry:not(:hover, :focus-within)
-    .chapter-field
-    button {
-    @apply opacity-0;
-  }
+    .chapter-fields .sortable-entry:not(:hover, :focus-within) .chapter-field button {
+        @apply opacity-0;
+    }
 }
 @variant max-desktop {
-  .host-list:has(.chapter-fields) {
-    @apply pt-3 gap-2.5;
-  }
-  .host-list .chapter-fields {
-    @apply px-1.5 pt-1 pb-0 rounded-tile;
-  }
-  .host-list .chapter-field {
-    @apply pl-7.5 pr-0 py-0;
-    grid-template-columns: 20px minmax(0, 1fr) 44px;
-    grid-template-rows: 34px auto;
-    @apply gap-x-0.5 gap-y-0;
-  }
-  .host-list .chapter-field input {
-    @apply h-8.5;
-  }
-  .host-list .chapter-fields small {
-    @apply text-[12px];
-  }
-  .host-list .chapter-field small {
-    @apply pb-1 leading-ui;
-  }
-  .host-list .chapter-field button {
-    @apply w-11;
-  }
-  .host-list .chapter-fields .sort-handles button {
-    @apply w-7;
-  }
-  .host-list .chapter-buttons {
-    @apply border-t-0 pt-0;
-  }
-  .host-list .chapter-dates {
-    @apply mx-1 my-2.5 leading-copy;
-  }
-  .chapter-field input:only-of-type:not(:has(+ small)) {
-    grid-row: 1/3;
-  }
-  .chapter-dates {
-    @apply mx-1;
-  }
-  .chapter-buttons button {
-    @apply min-h-12 text-label rounded-xl flex-1 px-1.5 py-0;
-  }
+    .host-list:has(.chapter-fields) {
+        @apply pt-3 gap-2.5;
+    }
+    .host-list .chapter-fields {
+        @apply px-1.5 pt-1 pb-0 rounded-tile;
+    }
+    .host-list .chapter-field {
+        @apply pl-7.5 pr-0 py-0;
+        grid-template-columns: 20px minmax(0, 1fr) 44px;
+        grid-template-rows: 34px auto;
+        @apply gap-x-0.5 gap-y-0;
+    }
+    .host-list .chapter-field input {
+        @apply h-8.5;
+    }
+    .host-list .chapter-fields small {
+        @apply text-[12px];
+    }
+    .host-list .chapter-field small {
+        @apply pb-1 leading-ui;
+    }
+    .host-list .chapter-field button {
+        @apply w-11;
+    }
+    .host-list .chapter-fields .sort-handles button {
+        @apply w-7;
+    }
+    .host-list .chapter-buttons {
+        @apply border-t-0 pt-0;
+    }
+    .host-list .chapter-dates {
+        @apply mx-1 my-2.5 leading-copy;
+    }
+    .chapter-field input:only-of-type:not(:has(+ small)) {
+        grid-row: 1/3;
+    }
+    .chapter-dates {
+        @apply mx-1;
+    }
+    .chapter-buttons button {
+        @apply min-h-12 text-label rounded-xl flex-1 px-1.5 py-0;
+    }
 }
 
 @variant desktop {
-  body:has(.host-page) .confirm-actions button:last-child {
-    @apply px-5;
-  }
-  body:has(.host-page) .confirm-panel {
-    top: min(200px, 15dvh);
-    max-height: 80dvh;
-    translate: none;
-  }
+    body:has(.host-page) .confirm-actions button:last-child {
+        @apply px-5;
+    }
+    body:has(.host-page) .confirm-panel {
+        top: min(200px, 15dvh);
+        max-height: 80dvh;
+        translate: none;
+    }
 }

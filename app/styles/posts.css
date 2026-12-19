@@ -2,204 +2,204 @@
 .post-body summary,
 .post-body button,
 .post-body details[open] {
-  @apply relative z-1;
+    @apply relative z-1;
 }
 .avatar-post {
-  @apply size-8.5 rounded-full text-[12px];
+    @apply size-8.5 rounded-full text-[12px];
 }
 .post-body .prose {
-  @apply text-[16px];
-  line-height: 1.6;
-  @apply text-content;
+    @apply text-[16px];
+    line-height: 1.6;
+    @apply text-content;
 }
 .post-body .prose strong {
-  font-weight: 650;
+    font-weight: 650;
 }
 .post-body .prose p {
-  @apply m-0;
+    @apply m-0;
 }
 .post-body summary {
-  @apply text-muted text-[14px] cursor-pointer;
+    @apply text-muted text-[14px] cursor-pointer;
 }
 .post-actions-row button,
 .post-actions-row a {
-  @apply min-h-8 h-8 px-2.5 py-0 border-0 rounded-[9px] bg-transparent text-secondary font-sans text-caption font-medium leading-ui gap-1.5;
+    @apply min-h-8 h-8 px-2.5 py-0 border-0 rounded-[9px] bg-transparent text-secondary font-sans text-caption font-medium leading-ui gap-1.5;
 }
 .post-actions-row button:hover,
 .post-actions-row a:hover {
-  @apply bg-soft;
+    @apply bg-soft;
 }
 .welcome-mobile-rules {
-  @apply hidden;
+    @apply hidden;
 }
 @variant max-desktop {
-  .mobile-header .brand-wordmark {
-    @apply text-[22px];
-  }
-  .welcome-mobile-rules {
-    @apply inline;
-    font-weight: 400 !important;
-  }
-  .post-author > .avatar-post {
-    grid-row: span 2;
-    @apply size-9;
-  }
-  .post-body .prose {
-    @apply leading-intro text-label;
-  }
-  .post-actions-row button,
-  .post-actions-row a {
-    @apply min-h-9 h-9 px-1.5 py-0;
-  }
+    .mobile-header .brand-wordmark {
+        @apply text-[22px];
+    }
+    .welcome-mobile-rules {
+        @apply inline;
+        font-weight: 400 !important;
+    }
+    .post-author > .avatar-post {
+        grid-row: span 2;
+        @apply size-9;
+    }
+    .post-body .prose {
+        @apply leading-intro text-label;
+    }
+    .post-actions-row button,
+    .post-actions-row a {
+        @apply min-h-9 h-9 px-1.5 py-0;
+    }
 }
 .feed-welcome p a {
-  text-underline-offset: auto;
+    text-underline-offset: auto;
 }
 
 .reaction-tray {
-  box-shadow: 0 12px 32px rgb(var(--shade) / calc(0.16 * var(--shade-k)));
+    box-shadow: 0 12px 32px rgb(var(--shade) / calc(0.16 * var(--shade-k)));
 }
 .post-actions-row .reaction-toggle {
-  border: 1.5px solid transparent;
-  @apply rounded-full;
+    border: 1.5px solid transparent;
+    @apply rounded-full;
 }
 [data-kind="sweet"] {
-  --reaction: var(--rx-sweet);
-  --ring: var(--rx-sweet-ring);
+    --reaction: var(--rx-sweet);
+    --ring: var(--rx-sweet-ring);
 }
 [data-kind="insight"] {
-  --reaction: var(--rx-insight);
-  --ring: var(--rx-insight-ring);
+    --reaction: var(--rx-insight);
+    --ring: var(--rx-insight-ring);
 }
 [data-kind="dope"] {
-  --reaction: var(--rx-dope);
-  --ring: var(--rx-dope-ring);
+    --reaction: var(--rx-dope);
+    --ring: var(--rx-dope-ring);
 }
 [data-kind="learned"] {
-  --reaction: var(--rx-learned);
-  --ring: var(--rx-learned-ring);
+    --reaction: var(--rx-learned);
+    --ring: var(--rx-learned-ring);
 }
 [data-kind="curious"] {
-  --reaction: var(--rx-curious);
-  --ring: var(--rx-curious-ring);
+    --reaction: var(--rx-curious);
+    --ring: var(--rx-curious-ring);
 }
 .reaction-tray [data-selected="true"],
 .post-actions-row .reaction-toggle[data-kind] {
-  background: var(--reaction, var(--bg-soft));
+    background: var(--reaction, var(--bg-soft));
 }
 .post-actions-row .reaction-toggle[data-kind] {
-  @apply size-9.5;
-  border: 1.5px solid var(--ring, var(--border-strong));
-  @apply rounded-full p-0 text-[20px];
+    @apply size-9.5;
+    border: 1.5px solid var(--ring, var(--border-strong));
+    @apply rounded-full p-0 text-[20px];
 }
 @variant max-desktop {
-  .post-actions-row .bookmark-toggle,
-  .post-actions-row .share-post {
-    @apply size-11;
-    font-size: 0;
-    @apply gap-0;
-  }
+    .post-actions-row .bookmark-toggle,
+    .post-actions-row .share-post {
+        @apply size-11;
+        font-size: 0;
+        @apply gap-0;
+    }
 }
 .app-shell > main:has(.followed-feed) {
-  @apply pt-1;
+    @apply pt-1;
 }
 .feed-filters nav a {
-  @apply flex items-center;
+    @apply flex items-center;
 }
 .feed-filters nav {
-  scrollbar-width: none;
+    scrollbar-width: none;
 }
 .feed-filters nav a {
-  @apply whitespace-nowrap h-13 px-1 py-0;
-  border-bottom: 3px solid transparent;
-  @apply text-secondary font-sans text-label font-semibold leading-ui;
+    @apply whitespace-nowrap h-13 px-1 py-0;
+    border-bottom: 3px solid transparent;
+    @apply text-secondary font-sans text-label font-semibold leading-ui;
 }
 .feed-filters nav [aria-current] {
-  @apply text-ink;
-  border-color: currentColor;
-  @apply font-bold;
+    @apply text-ink;
+    border-color: currentColor;
+    @apply font-bold;
 }
 .feed-prompt strong {
-  @apply font-semibold;
+    @apply font-semibold;
 }
 .feed-prompt button {
-  @apply min-h-8.5 rounded-[9px] font-sans text-caption font-semibold leading-ui px-3.5 py-0;
+    @apply min-h-8.5 rounded-[9px] font-sans text-caption font-semibold leading-ui px-3.5 py-0;
 }
 .feed-prompt > div > div + div button {
-  @apply px-3 py-0 font-medium;
+    @apply px-3 py-0 font-medium;
 }
 @variant max-desktop {
-  body:has(.followed-feed) .mobile-header {
-    @apply border-b-0 pl-4 pr-1.5 pt-2 pb-1;
-  }
-  .mobile-header a[aria-label="kukijar home"] {
-    @apply text-action gap-1.75;
-  }
-  .mobile-header a[aria-label="kukijar home"] svg {
-    @apply size-6.5;
-  }
-  body:has(.followed-feed) .mobile-header a[href="/following"] {
-    @apply w-11 p-0;
-  }
-  .app-shell > main:has(.followed-feed) {
-    @apply pt-0;
-  }
-  body:has(.guest-feed) .mobile-header {
-    @apply pl-4 pr-1.5 pt-2.5 pb-1.5;
-  }
-  body:has(.guest-feed) .mobile-header a:not([aria-label="kukijar home"]) {
-    @apply min-h-10 h-10;
-  }
-  body:has(.guest-feed) .mobile-header a[href="/explore"] {
-    @apply p-0 w-8;
-  }
-  .guest-feed .post-actions-row {
-    @apply grid;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    gap: 6px 2px;
-  }
-  .guest-feed .guest-react {
-    @apply px-2.5;
-    justify-self: start;
-  }
-  .guest-feed .reaction-summary {
-    grid-area: 2 / 1;
-    @apply -ml-2;
-  }
-  .guest-feed .post-actions-spacer {
-    @apply hidden;
-  }
-  .guest-feed .bookmark-toggle {
-    grid-area: 1 / 2 / 3;
-  }
-  .guest-feed .share-post {
-    grid-area: 1 / 3 / 3;
-  }
-  .guest-feed,
-  .followed-feed {
-    @apply gap-3;
-  }
-  .feed-filters nav a {
-    @apply h-11.5 px-0.5 py-0;
-  }
-  .feed-prompt > div > div + div {
-    @apply hidden;
-  }
-  .feed-prompt button {
-    @apply min-h-8 px-3 py-0 text-[12px];
-  }
+    body:has(.followed-feed) .mobile-header {
+        @apply border-b-0 pl-4 pr-1.5 pt-2 pb-1;
+    }
+    .mobile-header a[aria-label="kukijar home"] {
+        @apply text-action gap-1.75;
+    }
+    .mobile-header a[aria-label="kukijar home"] svg {
+        @apply size-6.5;
+    }
+    body:has(.followed-feed) .mobile-header a[href="/following"] {
+        @apply w-11 p-0;
+    }
+    .app-shell > main:has(.followed-feed) {
+        @apply pt-0;
+    }
+    body:has(.guest-feed) .mobile-header {
+        @apply pl-4 pr-1.5 pt-2.5 pb-1.5;
+    }
+    body:has(.guest-feed) .mobile-header a:not([aria-label="kukijar home"]) {
+        @apply min-h-10 h-10;
+    }
+    body:has(.guest-feed) .mobile-header a[href="/explore"] {
+        @apply p-0 w-8;
+    }
+    .guest-feed .post-actions-row {
+        @apply grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 6px 2px;
+    }
+    .guest-feed .guest-react {
+        @apply px-2.5;
+        justify-self: start;
+    }
+    .guest-feed .reaction-summary {
+        grid-area: 2 / 1;
+        @apply -ml-2;
+    }
+    .guest-feed .post-actions-spacer {
+        @apply hidden;
+    }
+    .guest-feed .bookmark-toggle {
+        grid-area: 1 / 2 / 3;
+    }
+    .guest-feed .share-post {
+        grid-area: 1 / 3 / 3;
+    }
+    .guest-feed,
+    .followed-feed {
+        @apply gap-3;
+    }
+    .feed-filters nav a {
+        @apply h-11.5 px-0.5 py-0;
+    }
+    .feed-prompt > div > div + div {
+        @apply hidden;
+    }
+    .feed-prompt button {
+        @apply min-h-8 px-3 py-0 text-[12px];
+    }
 }
 
 .reaction-emoji {
-  @apply block leading-none;
-  transform-origin: center 80%;
+    @apply block leading-none;
+    transform-origin: center 80%;
 }
 .reaction-empty {
-  @apply inline-flex items-center gap-1.5;
+    @apply inline-flex items-center gap-1.5;
 }
 .post-actions-row :is(.bookmark-toggle, .reaction-toggle):disabled {
-  @apply opacity-100;
+    @apply opacity-100;
 }
 .post-actions input[aria-label="Copy post link"] {
-  @apply w-full px-2 py-1.5 text-[14px];
+    @apply w-full px-2 py-1.5 text-[14px];
 }

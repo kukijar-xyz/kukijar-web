@@ -3,13 +3,13 @@ import { TextLink } from "../ui";
 import { Brand } from "./brand";
 
 export function MobileBrand({ home }: { home: boolean }) {
-  if (home) {
-    return <Brand />;
-  }
+    if (home) {
+        return <Brand />;
+    }
 
-  return (
-    <TextLink to="/">
-      <ArrowLeft aria-label="Back to feed" />
-    </TextLink>
-  );
+    return (
+        <TextLink to="/">
+            <ArrowLeft aria-label="Back to feed" />
+        </TextLink>
+    );
 }

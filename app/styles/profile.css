@@ -1,288 +1,288 @@
 .profile-head > span {
-  grid-column: 1/-1;
-  @apply rounded-[26px] text-[34px] mb-1.5;
+    grid-column: 1/-1;
+    @apply rounded-[26px] text-[34px] mb-1.5;
 }
 .profile-action > a,
 .profile-tabs .new-track {
-  @apply inline-flex items-center gap-1.5 border border-solid border-line rounded-full h-8 px-3 py-0 font-sans text-caption font-semibold leading-ui text-body;
+    @apply inline-flex items-center gap-1.5 border border-solid border-line rounded-full h-8 px-3 py-0 font-sans text-caption font-semibold leading-ui text-body;
 }
 .profile-details a {
-  @apply font-medium underline text-content;
+    @apply font-medium underline text-content;
 }
 .profile-standing > *,
 .profile-tabs a {
-  @apply inline-flex items-center gap-1.5;
+    @apply inline-flex items-center gap-1.5;
 }
 .profile-standing > strong,
 .profile-standing > a:last-child {
-  @apply text-muted;
+    @apply text-muted;
 }
 .profile-standing > strong {
-  @apply font-semibold mr-1.5;
+    @apply font-semibold mr-1.5;
 }
 .profile-standing > strong span:last-child {
-  @apply hidden;
+    @apply hidden;
 }
 .profile-standing > span,
 .profile-standing > a:first-of-type {
-  @apply rounded-full px-2 py-0 h-7 bg-page;
+    @apply rounded-full px-2 py-0 h-7 bg-page;
 }
 .profile-standing > .member {
-  @apply bg-success-bg text-success;
+    @apply bg-success-bg text-success;
 }
 .profile-standing > .locked-invites {
-  @apply text-muted;
+    @apply text-muted;
 }
 .profile-standing > a:first-of-type {
-  @apply bg-card border border-solid border-line;
+    @apply bg-card border border-solid border-line;
 }
 .profile-standing > a:last-child {
-  @apply ml-auto;
+    @apply ml-auto;
 }
 .profile-tabs a {
-  @apply h-11 mx-0 mt-0.75 -mb-0.25 font-sans text-label font-semibold leading-ui text-muted px-0.5 py-0;
+    @apply h-11 mx-0 mt-0.75 -mb-0.25 font-sans text-label font-semibold leading-ui text-muted px-0.5 py-0;
 }
 .profile-tabs a[aria-current] {
-  @apply text-content;
-  box-shadow: inset 0 -2px var(--ink);
+    @apply text-content;
+    box-shadow: inset 0 -2px var(--ink);
 }
 .profile-tabs .new-track {
-  @apply ml-auto mr-0 mt-0 mb-2 text-action bg-card h-9.5 rounded-[9px] border-ink text-[14px];
+    @apply ml-auto mr-0 mt-0 mb-2 text-action bg-card h-9.5 rounded-[9px] border-ink text-[14px];
 }
 .profile-latest > div,
 .profile-latest p {
-  font: 400 14px/22px var(--sans);
-  @apply m-0 overflow-hidden whitespace-nowrap text-ellipsis;
+    font: 400 14px/22px var(--sans);
+    @apply m-0 overflow-hidden whitespace-nowrap text-ellipsis;
 }
 .profile-activity [role="img"] {
-  @apply gap-0.75 mr-1.75;
+    @apply gap-0.75 mr-1.75;
 }
 .profile-activity [role="img"] span {
-  @apply size-3;
+    @apply size-3;
 }
 @variant desktop {
-  .profile-tabs:has(.profile-private) {
-    @apply flex-wrap gap-y-3;
-  }
+    .profile-tabs:has(.profile-private) {
+        @apply flex-wrap gap-y-3;
+    }
 }
 @variant max-desktop {
-  body:has(.profile-page) .mobile-header {
-    @apply hidden;
-  }
-  .profile-head > span {
-    grid-column: 1;
-    @apply m-0 rounded-panel text-[24px];
-  }
-  .profile-action > a {
-    @apply h-9;
-  }
-  .profile-back + .profile-head {
-    background: none;
-    @apply mx-2 mt-0 mb-4.5 p-0;
-  }
-  .profile-back + .profile-head .profile-details {
-    @apply gap-1;
-  }
-  .profile-back + .profile-head .profile-details > span + span:before {
-    content: "· ";
-  }
-  .profile-head:first-child .profile-details > span:last-child {
-    @apply hidden;
-  }
-  .profile-standing > strong {
-    @apply h-8 text-[12px];
-  }
-  .profile-standing > strong span:first-of-type {
-    @apply hidden;
-  }
-  .profile-standing > strong span:last-child {
-    @apply inline;
-  }
-  .profile-standing > a:last-child {
-    grid-column: 2;
-    grid-row: 1;
-  }
-  .profile-standing > span,
-  .profile-standing > a:first-of-type {
-    @apply h-8 px-2.5 py-0;
-  }
-  .profile-tabs a {
-    @apply mt-0.25;
-  }
-  .profile-tabs .new-track {
-    @apply hidden;
-  }
-  .profile-activity [role="img"] span {
-    @apply size-2.5;
-  }
-  .profile-tabs:has(.profile-private) {
-    @apply flex-wrap gap-y-3 border-b-0;
-  }
+    body:has(.profile-page) .mobile-header {
+        @apply hidden;
+    }
+    .profile-head > span {
+        grid-column: 1;
+        @apply m-0 rounded-panel text-[24px];
+    }
+    .profile-action > a {
+        @apply h-9;
+    }
+    .profile-back + .profile-head {
+        background: none;
+        @apply mx-2 mt-0 mb-4.5 p-0;
+    }
+    .profile-back + .profile-head .profile-details {
+        @apply gap-1;
+    }
+    .profile-back + .profile-head .profile-details > span + span:before {
+        content: "· ";
+    }
+    .profile-head:first-child .profile-details > span:last-child {
+        @apply hidden;
+    }
+    .profile-standing > strong {
+        @apply h-8 text-[12px];
+    }
+    .profile-standing > strong span:first-of-type {
+        @apply hidden;
+    }
+    .profile-standing > strong span:last-child {
+        @apply inline;
+    }
+    .profile-standing > a:last-child {
+        grid-column: 2;
+        grid-row: 1;
+    }
+    .profile-standing > span,
+    .profile-standing > a:first-of-type {
+        @apply h-8 px-2.5 py-0;
+    }
+    .profile-tabs a {
+        @apply mt-0.25;
+    }
+    .profile-tabs .new-track {
+        @apply hidden;
+    }
+    .profile-activity [role="img"] span {
+        @apply size-2.5;
+    }
+    .profile-tabs:has(.profile-private) {
+        @apply flex-wrap gap-y-3 border-b-0;
+    }
 }
 .profile-library {
-  @apply grid grid-cols-1 gap-2.5 desktop:grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] desktop:gap-4;
+    @apply grid grid-cols-1 gap-2.5 desktop:grid-cols-[repeat(auto-fill,minmax(min(320px,100%),1fr))] desktop:gap-4;
 }
 .profile-library article {
-  @apply relative min-w-0 desktop:flex desktop:h-45 desktop:flex-col desktop:gap-1 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card desktop:px-4.5 desktop:pt-2.5 desktop:pb-4;
+    @apply relative min-w-0 desktop:flex desktop:h-45 desktop:flex-col desktop:gap-1 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card desktop:px-4.5 desktop:pt-2.5 desktop:pb-4;
 }
 .profile-library article > a::after {
-  @apply absolute inset-0 content-[''];
+    @apply absolute inset-0 content-[''];
 }
 .profile-library small {
-  @apply truncate text-caption text-secondary desktop:mr-8.5 desktop:mb-1 desktop:leading-9 desktop:font-medium max-desktop:text-muted;
+    @apply truncate text-caption text-secondary desktop:mr-8.5 desktop:mb-1 desktop:leading-9 desktop:font-medium max-desktop:text-muted;
 }
 .profile-library footer {
-  @apply flex items-center text-xs leading-ui text-muted desktop:mt-auto desktop:h-6.5 desktop:text-caption;
+    @apply flex items-center text-xs leading-ui text-muted desktop:mt-auto desktop:h-6.5 desktop:text-caption;
 }
 .profile-library footer > div {
-  @apply relative items-end desktop:absolute desktop:top-2.5 desktop:right-2;
+    @apply relative items-end desktop:absolute desktop:top-2.5 desktop:right-2;
 }
 .profile-library button {
-  @apply size-11 min-h-9 p-0 max-desktop:-mr-3 desktop:size-9;
+    @apply size-11 min-h-9 p-0 max-desktop:-mr-3 desktop:size-9;
 }
 .saved-list button {
-  @apply text-content;
+    @apply text-content;
 }
 .saved-list footer a span {
-  @apply size-6.5 text-[10px];
+    @apply size-6.5 text-[10px];
 }
 .saved-list h2 + p {
-  @apply line-clamp-2;
+    @apply line-clamp-2;
 }
 .draft-list h2:has(+ p) {
-  @apply desktop:line-clamp-1 desktop:font-semibold;
+    @apply desktop:line-clamp-1 desktop:font-semibold;
 }
 @variant max-desktop {
-  .draft-list:not(:empty) {
-    @apply gap-0 rounded-card border border-line bg-card;
-  }
-  .draft-list article {
-    grid-template-columns: minmax(0, 1fr) auto;
-  }
+    .draft-list:not(:empty) {
+        @apply gap-0 rounded-card border border-line bg-card;
+    }
+    .draft-list article {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
 }
 .profile-head:has(.profile-action > button) > span {
-  grid-column: 1;
+    grid-column: 1;
 }
 .profile-action:has(> button) {
-  grid-column: 2;
-  grid-row: 1;
-  @apply self-end;
+    grid-column: 2;
+    grid-row: 1;
+    @apply self-end;
 }
 .profile-action > button {
-  @apply h-11 px-5 text-label rounded-xl;
+    @apply h-11 px-5 text-label rounded-xl;
 }
 .profile-head:has(.profile-action > button) .profile-name {
-  grid-column: 1/-1;
+    grid-column: 1/-1;
 }
 .other-tracks {
-  @apply flex items-center justify-between gap-3 mb-3.5 text-caption text-muted;
+    @apply flex items-center justify-between gap-3 mb-3.5 text-caption text-muted;
 }
 .other-tracks h2 {
-  @apply font-sans text-[22px] font-bold leading-ui text-content;
+    @apply font-sans text-[22px] font-bold leading-ui text-content;
 }
 .profile-follow,
 .profile-follow > div,
 .profile-follow button,
 .profile-follow a {
-  @apply w-full;
+    @apply w-full;
 }
 .profile-follow button,
 .profile-follow a {
-  @apply rounded-[9px] min-h-9 h-9 text-caption;
+    @apply rounded-[9px] min-h-9 h-9 text-caption;
 }
 .profile-follow [aria-pressed="true"] {
-  @apply border-line-dashed bg-soft;
+    @apply border-line-dashed bg-soft;
 }
 @variant max-desktop {
-  .profile-tracks article:has(.profile-follow) header {
-    @apply pr-22;
-  }
-  .profile-tracks article:has(.profile-follow) .profile-activity [role="img"] {
-    @apply hidden;
-  }
-  .profile-follow {
-    @apply absolute right-3.5;
-    top: calc(50% + 3px);
-    transform: translateY(-50%);
-    @apply w-auto;
-  }
-  .profile-follow button {
-    @apply border-0 p-0;
-    background: none;
-    @apply text-[12px] text-secondary;
-  }
-  .profile-follow [aria-pressed="true"] {
-    background: none;
-  }
-  .profile-follow svg {
-    @apply hidden;
-  }
+    .profile-tracks article:has(.profile-follow) header {
+        @apply pr-22;
+    }
+    .profile-tracks article:has(.profile-follow) .profile-activity [role="img"] {
+        @apply hidden;
+    }
+    .profile-follow {
+        @apply absolute right-3.5;
+        top: calc(50% + 3px);
+        transform: translateY(-50%);
+        @apply w-auto;
+    }
+    .profile-follow button {
+        @apply border-0 p-0;
+        background: none;
+        @apply text-[12px] text-secondary;
+    }
+    .profile-follow [aria-pressed="true"] {
+        background: none;
+    }
+    .profile-follow svg {
+        @apply hidden;
+    }
 }
 
 .follow-picker,
 .probation-progress {
-  @apply rounded-2xl bg-card;
-  box-shadow: 0 14px 48px var(--bg-overlay);
-  @apply border border-solid border-line p-4;
-  width: min(374px, calc(100vw - 24px));
-  @apply z-60 font-sans text-[14px] font-normal leading-help;
-  max-height: min(85dvh, var(--radix-popover-content-available-height));
-  @apply overflow-auto;
+    @apply rounded-2xl bg-card;
+    box-shadow: 0 14px 48px var(--bg-overlay);
+    @apply border border-solid border-line p-4;
+    width: min(374px, calc(100vw - 24px));
+    @apply z-60 font-sans text-[14px] font-normal leading-help;
+    max-height: min(85dvh, var(--radix-popover-content-available-height));
+    @apply overflow-auto;
 }
 .follow-picker small {
-  @apply font-sans text-caption font-normal leading-help text-secondary desktop:block;
+    @apply font-sans text-caption font-normal leading-help text-secondary desktop:block;
 }
 .follow-picker label > span small {
-  @apply block;
+    @apply block;
 }
 .follow-picker input {
-  @apply size-4.5 flex-none accent-ink desktop:size-4;
+    @apply size-4.5 flex-none accent-ink desktop:size-4;
 }
 .profile-standing .probation {
-  @apply flex gap-1.5 items-center rounded-full px-2 py-0 h-7 bg-page text-body;
+    @apply flex gap-1.5 items-center rounded-full px-2 py-0 h-7 bg-page text-body;
 }
 .probation-progress {
-  width: min(300px, calc(100vw - 24px));
-  @apply text-caption;
+    width: min(300px, calc(100vw - 24px));
+    @apply text-caption;
 }
 @variant max-desktop {
-  .other-tracks,
-  .profile-action > button svg {
-    @apply hidden;
-  }
-  .profile-action > button {
-    @apply px-5 text-label min-h-10 h-auto;
-  }
-  .profile-head:has(.profile-action > button) > span {
-    max-width: min(72px, 20vw);
-    max-height: min(72px, 20vw);
-  }
-  [data-radix-popper-content-wrapper]:has(.follow-picker) {
-    inset: auto 0 0 !important;
-    transform: none !important;
-  }
-  .follow-picker {
-    @apply border-0;
-    max-height: 85dvh;
-    width: 100vw;
-    @apply px-4 pt-2.5 pb-8;
-    border-radius: 22px 22px 0 0;
-    box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
-    @apply text-label;
-  }
-  .follow-picker:before {
-    @apply content-[''] block w-10 h-1 bg-strong rounded-[4px] mx-auto mt-0 mb-3;
-  }
+    .other-tracks,
+    .profile-action > button svg {
+        @apply hidden;
+    }
+    .profile-action > button {
+        @apply px-5 text-label min-h-10 h-auto;
+    }
+    .profile-head:has(.profile-action > button) > span {
+        max-width: min(72px, 20vw);
+        max-height: min(72px, 20vw);
+    }
+    [data-radix-popper-content-wrapper]:has(.follow-picker) {
+        inset: auto 0 0 !important;
+        transform: none !important;
+    }
+    .follow-picker {
+        @apply border-0;
+        max-height: 85dvh;
+        width: 100vw;
+        @apply px-4 pt-2.5 pb-8;
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
+        @apply text-label;
+    }
+    .follow-picker:before {
+        @apply content-[''] block w-10 h-1 bg-strong rounded-[4px] mx-auto mt-0 mb-3;
+    }
 }
 .profile-tracks header:has(.profile-club) {
-  @apply relative;
+    @apply relative;
 }
 
 @variant max-desktop {
-  .profile-tracks h2:has(.profile-club) {
-    @apply flex flex-wrap gap-2 items-center;
-  }
-  .profile-head:first-child .profile-details:not(:has(a)) {
-    @apply hidden;
-  }
+    .profile-tracks h2:has(.profile-club) {
+        @apply flex flex-wrap gap-2 items-center;
+    }
+    .profile-head:first-child .profile-details:not(:has(a)) {
+        @apply hidden;
+    }
 }

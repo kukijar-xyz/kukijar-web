@@ -1,213 +1,206 @@
 .club-back {
-  @apply min-h-8 items-center gap-1.5 text-sm leading-ui text-secondary;
+    @apply min-h-8 items-center gap-1.5 text-sm leading-ui text-secondary;
 }
 .club-info {
-  @apply relative rounded-card border border-line bg-card p-4 max-desktop:flex max-desktop:flex-col max-desktop:gap-2.5 desktop:py-5.5 desktop:pr-6 desktop:pl-35.5;
+    @apply relative rounded-card border border-line bg-card p-4 max-desktop:flex max-desktop:flex-col max-desktop:gap-2.5 desktop:py-5.5 desktop:pr-6 desktop:pl-35.5;
 }
 .club-info .read-cover {
-  @apply absolute top-4 left-4 h-22 w-16 pb-2 pl-3 text-[10px] desktop:top-5.5 desktop:left-6 desktop:h-32 desktop:w-24 desktop:pb-3 desktop:pl-4 desktop:text-[12px];
-  box-shadow: inset 6px 0 var(--border-strong);
+    @apply absolute top-4 left-4 h-22 w-16 pb-2 pl-3 text-[10px] desktop:top-5.5 desktop:left-6 desktop:h-32 desktop:w-24 desktop:pb-3 desktop:pl-4 desktop:text-[12px];
+    box-shadow: inset 6px 0 var(--border-strong);
 }
 .club-info img.read-cover {
-  @apply p-0;
+    @apply p-0;
 }
 .club-info > span,
 .join-form small {
-  @apply text-[11px] leading-ui font-semibold tracking-section text-muted uppercase desktop:text-xs desktop:leading-ui;
+    @apply text-[11px] leading-ui font-semibold tracking-section text-muted uppercase desktop:text-xs desktop:leading-ui;
 }
 .club-info > span {
-  @apply max-desktop:ml-19.5;
+    @apply max-desktop:ml-19.5;
 }
 .club-host:before {
-  @apply ml-2 content-['·'] max-desktop:hidden;
+    @apply ml-2 content-['·'] max-desktop:hidden;
 }
 .club-host > span {
-  @apply size-5 text-[9px];
+    @apply size-5 text-[9px];
 }
 .club-info h1,
 .chapter-page h1 {
-  @apply font-bold tracking-tight wrap-anywhere text-ink desktop:my-2 desktop:text-title desktop:leading-[1.14];
+    @apply font-bold tracking-tight wrap-anywhere text-ink desktop:my-2 desktop:text-title desktop:leading-[1.14];
 }
 .club-info h1 {
-  @apply max-desktop:-mt-1 max-desktop:ml-19.5 max-desktop:min-h-17 max-desktop:text-[21px] max-desktop:leading-[1.14];
+    @apply max-desktop:-mt-1 max-desktop:ml-19.5 max-desktop:min-h-17 max-desktop:text-[21px] max-desktop:leading-[1.14];
 }
 .chapter-page h1 {
-  @apply max-desktop:text-display max-desktop:leading-[1.15];
+    @apply max-desktop:text-display max-desktop:leading-[1.15];
 }
 .club-info p {
-  @apply text-sm leading-ui text-secondary desktop:text-label;
+    @apply text-sm leading-ui text-secondary desktop:text-label;
 }
 .club-info p + p {
-  @apply text-sm leading-normal text-body max-desktop:order-2 desktop:mt-3;
+    @apply text-sm leading-normal text-body max-desktop:order-2 desktop:mt-3;
 }
 .club-actions button,
 .club-actions a,
 .chapter-page header > a,
 .join-form button {
-  @apply min-h-12 rounded-input px-4.5 py-0 text-label max-desktop:w-full desktop:min-h-10 desktop:text-[14px];
+    @apply min-h-12 rounded-input px-4.5 py-0 text-label max-desktop:w-full desktop:min-h-10 desktop:text-[14px];
 }
 .club-chapters a[aria-current] {
-  @apply bg-subtle font-semibold;
+    @apply bg-subtle font-semibold;
 }
 .club-chapters strong {
-  background: var(--rx-sweet);
-  color: var(--rx-sweet-text);
-  border-color: var(--rx-sweet-ring);
+    background: var(--rx-sweet);
+    color: var(--rx-sweet-text);
+    border-color: var(--rx-sweet-ring);
 }
 .chapter-page .post-actions-row :is(button, a) {
-  @apply font-semibold text-body;
+    @apply font-semibold text-body;
 }
 .chapter-page .post-handle {
-  @apply hidden;
+    @apply hidden;
 }
 @variant desktop {
-  .chapter-page .post-body .prose {
-    @apply leading-normal;
-  }
-  .chapter-page
-    .post-actions-row
-    :is(.bookmark-toggle, .share-post)
-    > :is(svg, span) {
-    @apply hidden;
-  }
-  .chapter-page .prose .code-toolbar {
-    @apply mt-0 relative h-0 border-0 justify-end;
-  }
-  .chapter-page .code-toolbar span {
-    @apply hidden;
-  }
-  .chapter-page .code-toolbar button {
-    @apply absolute top-0;
-    border-radius: var(--r-code);
-    background: var(--code-bg);
-  }
-  .chapter-page .prose:not(:hover, :focus-within) .code-toolbar button {
-    @apply opacity-0;
-  }
-  .chapter-page .prose .code-toolbar + pre {
-    @apply px-3.5 py-3;
-    line-height: 1.6;
-    border-radius: var(--r-code);
-  }
+    .chapter-page .post-body .prose {
+        @apply leading-normal;
+    }
+    .chapter-page .post-actions-row :is(.bookmark-toggle, .share-post) > :is(svg, span) {
+        @apply hidden;
+    }
+    .chapter-page .prose .code-toolbar {
+        @apply mt-0 relative h-0 border-0 justify-end;
+    }
+    .chapter-page .code-toolbar span {
+        @apply hidden;
+    }
+    .chapter-page .code-toolbar button {
+        @apply absolute top-0;
+        border-radius: var(--r-code);
+        background: var(--code-bg);
+    }
+    .chapter-page .prose:not(:hover, :focus-within) .code-toolbar button {
+        @apply opacity-0;
+    }
+    .chapter-page .prose .code-toolbar + pre {
+        @apply px-3.5 py-3;
+        line-height: 1.6;
+        border-radius: var(--r-code);
+    }
 }
 .chapter-page .post-body {
-  @apply px-5 pt-4 pb-2.5 gap-2.5;
+    @apply px-5 pt-4 pb-2.5 gap-2.5;
 }
 .chapter-page .post-actions {
-  @apply mx-5 my-0 px-0 pt-2.5 pb-3;
+    @apply mx-5 my-0 px-0 pt-2.5 pb-3;
 }
 .chapter-page .post-actions-row {
-  @apply gap-2.5;
+    @apply gap-2.5;
 }
 .chapter-page .reaction-summary {
-  @apply gap-1;
+    @apply gap-1;
 }
 .chapter-page .reaction-top > span {
-  @apply w-auto h-auto m-0 border-0 bg-transparent text-caption;
+    @apply w-auto h-auto m-0 border-0 bg-transparent text-caption;
 }
 .chapter-page :is(.reaction-empty, .guest-react) svg {
-  @apply hidden;
+    @apply hidden;
 }
-.chapter-page
-  .post-actions-row
-  :is(.reaction-toggle:not([data-kind]), .guest-react) {
-  @apply border-0 px-2.5 py-0;
+.chapter-page .post-actions-row :is(.reaction-toggle:not([data-kind]), .guest-react) {
+    @apply border-0 px-2.5 py-0;
 }
 
 @variant max-desktop {
-  body:has(.club-page, .chapter-page) .mobile-header {
-    @apply hidden;
-  }
-  .app-shell > main:has(.club-page, .chapter-page) {
-    @apply pt-0;
-  }
-  .club-page > .club-back,
-  .chapter-page > .club-back {
-    @apply -mx-3 min-h-16.25 gap-3.5 border-b border-line bg-subtle px-5 text-base leading-ui font-semibold text-content;
-  }
-  .club-back > svg {
-    @apply size-5.5 flex-none;
-  }
-  .chapter-page .prose > .code-toolbar:not(:first-child) + pre {
-    @apply mt-2.5;
-  }
-  .chapter-page .post-body {
-    @apply px-4 pt-3.5 pb-2.5;
-  }
-  .chapter-page .post-author {
-    grid-template-columns: 34px 1fr;
-  }
-  .chapter-page .post-author > .avatar-post {
-    @apply size-8.5;
-  }
-  .chapter-page .post-track {
-    @apply text-[12px] font-normal;
-  }
-  .chapter-page .post-actions {
-    @apply mx-4 my-0 px-0 pt-0 pb-1.5;
-  }
-  .chapter-page .post-actions-row {
-    @apply gap-1;
-  }
-  .chapter-page
-    .post-actions-row
-    :is(.reaction-toggle:not([data-kind]), .guest-react) {
-    @apply px-2 py-0 -ml-2 h-11;
-  }
-  .chapter-page nav a:first-child:has(svg:first-child) {
-    @apply mr-auto;
-  }
+    body:has(.club-page, .chapter-page) .mobile-header {
+        @apply hidden;
+    }
+    .app-shell > main:has(.club-page, .chapter-page) {
+        @apply pt-0;
+    }
+    .club-page > .club-back,
+    .chapter-page > .club-back {
+        @apply -mx-3 min-h-16.25 gap-3.5 border-b border-line bg-subtle px-5 text-base leading-ui font-semibold text-content;
+    }
+    .club-back > svg {
+        @apply size-5.5 flex-none;
+    }
+    .chapter-page .prose > .code-toolbar:not(:first-child) + pre {
+        @apply mt-2.5;
+    }
+    .chapter-page .post-body {
+        @apply px-4 pt-3.5 pb-2.5;
+    }
+    .chapter-page .post-author {
+        grid-template-columns: 34px 1fr;
+    }
+    .chapter-page .post-author > .avatar-post {
+        @apply size-8.5;
+    }
+    .chapter-page .post-track {
+        @apply text-[12px] font-normal;
+    }
+    .chapter-page .post-actions {
+        @apply mx-4 my-0 px-0 pt-0 pb-1.5;
+    }
+    .chapter-page .post-actions-row {
+        @apply gap-1;
+    }
+    .chapter-page .post-actions-row :is(.reaction-toggle:not([data-kind]), .guest-react) {
+        @apply px-2 py-0 -ml-2 h-11;
+    }
+    .chapter-page nav a:first-child:has(svg:first-child) {
+        @apply mr-auto;
+    }
 }
 .join-read {
-  @apply top-auto max-w-none translate-none max-desktop:rounded-t-panel max-desktop:border-0 px-4.5 pt-2.5 pb-7 leading-ui desktop:top-[min(120px,10dvh)] desktop:max-w-120 desktop:px-6 desktop:py-5.5;
+    @apply top-auto max-w-none translate-none max-desktop:rounded-t-panel max-desktop:border-0 px-4.5 pt-2.5 pb-7 leading-ui desktop:top-[min(120px,10dvh)] desktop:max-w-120 desktop:px-6 desktop:py-5.5;
 }
 .join-read > div:first-child {
-  @apply mb-1.5;
+    @apply mb-1.5;
 }
 .join-read h2 {
-  @apply text-xl leading-ui font-bold tracking-normal desktop:tracking-book;
+    @apply text-xl leading-ui font-bold tracking-normal desktop:tracking-book;
 }
 .join-read [aria-label="Close"] {
-  @apply absolute top-5.5 right-6 size-9 max-desktop:hidden;
+    @apply absolute top-5.5 right-6 size-9 max-desktop:hidden;
 }
 .join-read > p {
-  @apply text-sm leading-normal text-body desktop:mr-12;
+    @apply text-sm leading-normal text-body desktop:mr-12;
 }
 .join-form fieldset {
-  @apply grid gap-4;
+    @apply grid gap-4;
 }
 .join-form small {
-  @apply -mb-2.5;
+    @apply -mb-2.5;
 }
 .join-form label {
-  @apply text-caption leading-ui font-semibold;
+    @apply text-caption leading-ui font-semibold;
 }
 .join-form label[for="answer"] {
-  @apply text-label leading-help;
+    @apply text-label leading-help;
 }
 .join-form #answer-help {
-  @apply text-xs leading-ui font-normal;
+    @apply text-xs leading-ui font-normal;
 }
 .join-form textarea {
-  @apply min-h-0 resize-none px-3 py-2.5 text-base leading-copy font-normal max-desktop:rounded-xl desktop:text-label;
+    @apply min-h-0 resize-none px-3 py-2.5 text-base leading-copy font-normal max-desktop:rounded-xl desktop:text-label;
 }
 .join-form input {
-  @apply h-11 text-base leading-ui font-normal max-desktop:rounded-xl desktop:h-10.5 desktop:text-label;
+    @apply h-11 text-base leading-ui font-normal max-desktop:rounded-xl desktop:h-10.5 desktop:text-label;
 }
 .join-form fieldset > div:last-child {
-  @apply flex items-center justify-end gap-1.5 max-desktop:flex-col-reverse desktop:gap-2.5;
+    @apply flex items-center justify-end gap-1.5 max-desktop:flex-col-reverse desktop:gap-2.5;
 }
 .join-form button {
-  @apply max-desktop:h-12 max-desktop:rounded-xl;
+    @apply max-desktop:h-12 max-desktop:rounded-xl;
 }
 .join-form button:first-child {
-  @apply border-0 text-secondary desktop:border desktop:border-ink desktop:text-ink;
+    @apply border-0 text-secondary desktop:border desktop:border-ink desktop:text-ink;
 }
 .join-form button[type="submit"] {
-  @apply px-5;
+    @apply px-5;
 }
 @variant max-desktop {
-  .join-read::before {
-    @apply mx-auto mb-4 block h-1 w-10 rounded-sm bg-line-strong content-[''];
-  }
+    .join-read::before {
+        @apply mx-auto mb-4 block h-1 w-10 rounded-sm bg-line-strong content-[''];
+    }
 }

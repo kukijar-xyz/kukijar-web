@@ -4,10 +4,11 @@ import { LinkButton } from "../../../components/ui";
 import { useViewer } from "../../../context";
 
 export function FollowAction({ profile }: { profile: Schema<"Profile"> }) {
-  const me = useViewer();
-  if (me) {
-    return <FollowPicker profile={profile} />;
-  }
+    const me = useViewer();
 
-  return <LinkButton to="/login">Follow</LinkButton>;
+    if (me) {
+        return <FollowPicker profile={profile} />;
+    }
+
+    return <LinkButton to="/login">Follow</LinkButton>;
 }
