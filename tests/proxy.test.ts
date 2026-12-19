@@ -37,16 +37,16 @@ it("forwards the exact API method, path and body with the session token", async 
   expect(await response.text()).toBe('{"saved":true}');
 });
 
-it("sends the owner's token with picture requests so drafts can load", async () => {
-  const upstream = vi.fn().mockResolvedValue(new Response("image"));
+it("sends the session token with reads too", async () => {
+  const upstream = vi.fn().mockResolvedValue(new Response("{}"));
   vi.stubGlobal("fetch", upstream);
   await proxy(
-    new Request("http://localhost/media/user-1/picture.png", {
+    new Request("http://localhost/api/v1/drafts", {
       headers: { cookie: "kk_at=secret" },
     }),
   );
   const [url, options] = upstream.mock.calls[0];
-  expect(String(url)).toBe("http://127.0.0.1:8080/media/user-1/picture.png");
+  expect(String(url)).toBe("http://127.0.0.1:8080/api/v1/drafts");
   expect(options.headers.get("authorization")).toBe("Bearer secret");
 });
 
