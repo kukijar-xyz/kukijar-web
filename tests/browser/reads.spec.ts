@@ -27,13 +27,21 @@ for (const width of [390, 1280]) {
         { name: "kk_notice", value: "1", url },
       ]);
       await page.setViewportSize({ width, height: 844 });
-      await page.route("**/api/v1/books/9781603580557", (route) =>
+      await page.route("**/books/9781603580557", (route) =>
         route.fulfill({
           json: {
+            isbn: "9781603580557",
             title: "Thinking in Systems",
             authors: "Donella Meadows",
             chapters: ["The Basics", "Leverage Points"],
+            cover_url: "/static/img/og-home.png",
           },
+        }),
+      );
+      const coverCopy = page.waitForRequest("**/uploads");
+      await page.route("**/uploads", (route) =>
+        route.fulfill({
+          json: { path: "covers/u1/book.jpg", width: 400, height: 600 },
         }),
       );
       await page.goto("/reads/new");
@@ -97,6 +105,11 @@ for (const width of [390, 1280]) {
       ]);
       expect(form.getAll("topics")).toEqual(["Systems"]);
       expect(form.get("pace_days")).toBe("14");
+      expect((await coverCopy).postDataJSON()).toEqual({
+        isbn: "9781603580557",
+      });
+      expect(form.get("cover_path")).toBe("covers/u1/book.jpg");
+      expect(form.get("cover")).toBeNull();
       await expect(
         page
           .locator(".error-toast")

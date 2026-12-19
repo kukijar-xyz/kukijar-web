@@ -1,28 +1,23 @@
-import { RequestError } from "./client";
+import { fetchJSON, RequestError } from "./client";
 
-async function post(body: object) {
-  const response = await fetch("/uploads", {
+const post = <T>(body: object) =>
+  fetchJSON<T>("/uploads", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const data = await response.json().catch(() => null);
-  if (!response.ok) {
-    throw new RequestError(
-      response.status,
-      data?.error?.message || "The upload failed. Please try again.",
-    );
-  }
 
-  return data;
-}
+type Stored = { path: string; width: number; height: number };
 
 // The file goes straight to the bucket. Then this server cleans it and returns the path for the API.
 export async function uploadImage(
   file: File,
   kind: "picture" | "avatar" | "cover",
-): Promise<{ path: string; width: number; height: number }> {
-  const { key, url } = await post({ type: file.type, size: file.size });
+) {
+  const { key, url } = await post<{ key: string; url: string }>({
+    type: file.type,
+    size: file.size,
+  });
   const response = await fetch(url, {
     method: "PUT",
     headers: { "Content-Type": file.type },
@@ -35,5 +30,8 @@ export async function uploadImage(
     );
   }
 
-  return post({ key, kind });
+  return post<Stored>({ key, kind });
 }
+
+// The server copies Open Library's cover for the ISBN into the bucket.
+export const storeBookCover = (isbn: string) => post<Stored>({ isbn });

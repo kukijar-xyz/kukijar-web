@@ -1465,30 +1465,6 @@ export function createDemo({ person, author, track, post, drafts }) {
       }
     }
 
-    if (path.startsWith("/api/v1/books/")) {
-      const isbn = path.split("/").pop().replace(/[ -]/g, "");
-      if (isbn === "9781603580557") {
-        json({
-          isbn,
-          title: read.title,
-          authors: read.authors,
-          chapters: read.chapter_list.map((c) => c.title),
-        });
-      } else {
-        json(
-          {
-            error: {
-              message:
-                "Book not found. Try 9781603580557 in the demo or enter the details below.",
-            },
-          },
-          404,
-        );
-      }
-
-      return true;
-    }
-
     if (path === "/api/v1/reads") {
       if (method === "GET") {
         const list = reads
