@@ -12,6 +12,7 @@ export default [
   route("og/reads/:file", "routes/book-card.ts"),
   route("__demo", "routes/demo.ts"),
   route("uploads", "routes/upload.ts"),
+  route("books/:isbn", "routes/book.ts"),
   route("media/*", "routes/media.ts"),
   route("login", "routes/login.tsx"),
   route("invite/:code", "routes/invite.tsx"),

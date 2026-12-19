@@ -43,3 +43,21 @@ client.use({
     );
   },
 });
+
+// For this app's own routes, which are not in the API schema.
+export async function fetchJSON<T>(
+  url: string,
+  init?: RequestInit,
+): Promise<T> {
+  const response = await fetch(url, init);
+  const body = await response.json().catch(() => null);
+  if (!response.ok) {
+    throw new RequestError(
+      response.status,
+      body?.error?.message || "The request failed. Please try again.",
+      body?.error?.field,
+    );
+  }
+
+  return body;
+}
