@@ -4,7 +4,7 @@ import { useRevalidator } from "react-router";
 import { client } from "../../../api/client";
 import type { Me } from "../../../api/types";
 import { ApiButton } from "../../../components/api-form";
-import { Avatar, Row, Status, Text } from "../../../components/ui";
+import { Avatar, Row, ErrorToast, Text } from "../../../components/ui";
 import { uploadAvatar } from "../api/upload-avatar";
 import { PhotoHelp } from "./photo-help";
 
@@ -20,13 +20,6 @@ export function PhotoSection({ me, preview }: { me: Me; preview: Me }) {
     photoLabel = "Uploading…";
   } else if (me.photo_url) {
     photoLabel = "Change photo";
-  }
-
-  let photoStatus = null;
-  if (photo.isPending) {
-    photoStatus = "Uploading photo…";
-  } else if (photo.isSuccess) {
-    photoStatus = "Photo updated";
   }
 
   return (
@@ -79,9 +72,14 @@ export function PhotoSection({ me, preview }: { me: Me; preview: Me }) {
             </ApiButton>
           )}
         </Row>
-        <Status error={photo.isError} errorTitle="Couldn’t upload your photo">
-          {photo.error?.message || photoStatus}
-        </Status>
+        {photo.error && (
+          <ErrorToast
+            key={photo.submittedAt}
+            title="Couldn’t upload your photo"
+          >
+            {photo.error.message}
+          </ErrorToast>
+        )}
         <Text id="photo-help">
           <PhotoHelp hasPhoto={!!me.photo_url} />
         </Text>

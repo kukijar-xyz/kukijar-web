@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Brand } from "./shell";
+import { Brand } from "./shell/brand";
 import { cn } from "./ui";
 
 export function AuthLayout({

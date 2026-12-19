@@ -1,4 +1,4 @@
-import { relativeDate } from "../../../components/posts";
+import { relativeDate } from "../../../dates";
 import { TextLink } from "../../../components/ui";
 import type { Notice } from "../utils/excerpts";
 import { recovery } from "../utils/recovery";

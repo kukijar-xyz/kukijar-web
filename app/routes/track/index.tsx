@@ -2,7 +2,8 @@ import { useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, appOrigin, result } from "../../api/http.server";
 import { TrackHeader } from "../../components/track-header";
-import { Pagination, PostCard } from "../../components/posts";
+import { Pagination } from "../../components/pagination";
+import { PostCard } from "../../components/post-card";
 import { metadata } from "../../meta";
 import { EmptyTrack } from "./components/empty-track";
 

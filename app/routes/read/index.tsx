@@ -5,7 +5,7 @@ import * as m from "motion/react-m";
 import { useState } from "react";
 import { BookOpen, ChevronLeft } from "lucide-react";
 import { BookCover } from "../../components/book-cover";
-import { date } from "../../components/posts";
+import { date } from "../../dates";
 import { Host } from "../../components/host";
 import {
   Link,

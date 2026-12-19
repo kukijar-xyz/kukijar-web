@@ -2,9 +2,9 @@ import { useMutation } from "@tanstack/react-query";
 import { useRevalidator } from "react-router";
 import { client } from "../../../api/client";
 import type { Me } from "../../../api/types";
-import { ThemePreview } from "../../../components/theme-preview";
-import { Card, Heading, Status, Text } from "../../../components/ui";
+import { Card, Heading, ErrorToast, Text } from "../../../components/ui";
 import { useAppContext } from "../../../context";
+import { AppearanceOption } from "./appearance-option";
 
 export function AppearancePanel({ me }: { me: Me }) {
   const revalidator = useRevalidator();
@@ -25,16 +25,6 @@ export function AppearancePanel({ me }: { me: Me }) {
     onSuccess: () => revalidator.revalidate(),
   });
 
-  let appearanceStatus = null;
-  if (appearance.isPending) {
-    appearanceStatus = "Saving appearance…";
-  } else if (appearance.isSuccess) {
-    appearanceStatus =
-      mode === "system"
-        ? "Saved. Following your device."
-        : `Saved. ${mode === "dark" ? "Dark" : "Light"} on all your devices.`;
-  }
-
   return (
     <Card className="appearance-panel flex flex-col gap-3.5 p-4 desktop:p-6">
       <Heading
@@ -54,34 +44,13 @@ export function AppearancePanel({ me }: { me: Me }) {
         aria-busy={appearance.isPending}
       >
         {(["light", "dark", "system"] as const).map((theme) => (
-          <label
-            className="appearance-option group relative flex min-w-0 cursor-pointer flex-col gap-2 rounded-tile border border-line bg-card p-2 has-checked:border-ink has-checked:ring-1 has-checked:ring-ink desktop:gap-2.5 desktop:p-2.5"
+          <AppearanceOption
             key={theme}
-          >
-            <input
-              type="radio"
-              className="absolute inset-0 z-1 size-full cursor-pointer opacity-0"
-              name="appearance"
-              value={theme}
-              checked={mode === theme}
-              disabled={appearance.isPending}
-              onChange={() => appearance.mutate(theme)}
-            />
-            <ThemePreview theme={theme} />
-            <span className="appearance-label flex items-center gap-2 text-sm leading-ui font-semibold desktop:text-label">
-              <i className="flex size-4.5 flex-none items-center justify-center rounded-full border-2 border-muted group-has-checked:border-ink group-has-checked:after:size-2 group-has-checked:after:rounded-full group-has-checked:after:bg-ink" />
-              {theme[0].toUpperCase() + theme.slice(1)}
-            </span>
-            <span className="-mt-2 pl-6.5 text-caption leading-ui text-muted max-desktop:hidden">
-              {
-                {
-                  light: "Warm off-white",
-                  dark: "Easier at night",
-                  system: "Matches your device",
-                }[theme]
-              }
-            </span>
-          </label>
+            theme={theme}
+            checked={mode === theme}
+            disabled={appearance.isPending}
+            onSelect={() => appearance.mutate(theme)}
+          />
         ))}
       </div>
 
@@ -92,12 +61,14 @@ export function AppearancePanel({ me }: { me: Me }) {
       </Text>
       <div className="appearance-status min-h-4.5 text-caption leading-ui text-success">
         {" "}
-        <Status
-          error={appearance.isError}
-          errorTitle="Couldn’t save your appearance"
-        >
-          {appearance.error?.message || appearanceStatus}
-        </Status>
+        {appearance.error && (
+          <ErrorToast
+            key={appearance.submittedAt}
+            title="Couldn’t save your appearance"
+          >
+            {appearance.error.message}
+          </ErrorToast>
+        )}
       </div>
     </Card>
   );

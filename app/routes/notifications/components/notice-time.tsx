@@ -1,4 +1,4 @@
-import { relativeDate } from "../../../components/posts";
+import { relativeDate } from "../../../dates";
 
 export function NoticeTime({ at }: { at?: string }) {
   return (

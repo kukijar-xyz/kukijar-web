@@ -3,7 +3,7 @@ import { Link } from "react-router";
 import type { Schema } from "../../../api/types";
 import { FollowButton } from "../../../components/follow-button";
 import { PostContent } from "../../../components/post-content";
-import { Activity } from "../../../components/posts";
+import { Activity } from "../../../components/activity";
 
 type Profile = Schema<"Profile">;
 

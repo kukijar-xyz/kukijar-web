@@ -3,7 +3,7 @@ import { Newspaper } from "lucide-react";
 import { useLoaderData, useLocation } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, appOrigin, result, viewer } from "../../api/http.server";
-import { PostCard } from "../../components/posts";
+import { PostCard } from "../../components/post-card";
 import { EmptyState, LinkButton, Stack } from "../../components/ui";
 import { metadata } from "../../meta";
 import type { Feed } from "./api/feed";

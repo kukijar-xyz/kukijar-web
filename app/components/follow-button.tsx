@@ -1,10 +1,11 @@
 import { capture } from "../analytics";
 import type { Schema } from "../api/types";
 import { authorProperties } from "../api/event-context";
-import { Check, Plus } from "lucide-react";
+import { Check } from "lucide-react";
 import { client } from "../api/client";
 import { useViewer } from "../context";
 import { ApiButton } from "./api-form";
+import { FollowLabel } from "./follow-label";
 import { LinkButton } from "./ui";
 
 export function FollowButton({
@@ -17,14 +18,13 @@ export function FollowButton({
   author?: Schema<"Person">;
 }) {
   const me = useViewer();
-  const label = (
-    <>
-      <Plus size={14} aria-hidden="true" />
-      Follow
-    </>
-  );
+
   if (!me) {
-    return <LinkButton to="/login">{label}</LinkButton>;
+    return (
+      <LinkButton to="/login">
+        <FollowLabel />
+      </LinkButton>
+    );
   }
 
   if (following) {
@@ -71,7 +71,7 @@ export function FollowButton({
       errorTitle="Couldn’t follow this track"
       aria-pressed={false}
     >
-      {label}
+      <FollowLabel />
     </ApiButton>
   );
 }

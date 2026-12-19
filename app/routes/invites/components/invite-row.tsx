@@ -3,12 +3,12 @@ import { Ellipsis } from "lucide-react";
 import { Link, useRevalidator } from "react-router";
 import { client } from "../../../api/client";
 import type { Schema } from "../../../api/types";
-import { date } from "../../../components/posts";
+import { date } from "../../../dates";
 import {
   Avatar,
   Menu,
   MenuItem,
-  Status,
+  ErrorToast,
   TextLink,
 } from "../../../components/ui";
 
@@ -130,10 +130,14 @@ export function InviteRow({
           </TextLink>
         </div>
       )}
-      {copy.isError && <Status error>Couldn’t copy the invite link</Status>}
-      <Status error={cancel.isError}>
-        {cancel.error?.message || (cancel.isPending ? "Cancelling…" : null)}
-      </Status>
+      {copy.isError && (
+        <ErrorToast key={copy.submittedAt}>
+          Couldn’t copy the invite link
+        </ErrorToast>
+      )}
+      {cancel.error && (
+        <ErrorToast key={cancel.submittedAt}>{cancel.error.message}</ErrorToast>
+      )}
     </article>
   );
 }

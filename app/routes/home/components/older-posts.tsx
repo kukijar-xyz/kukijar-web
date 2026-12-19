@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useLocation } from "react-router";
 import type { PostCardData } from "../../../api/types";
-import { PostCard } from "../../../components/posts";
+import { PostCard } from "../../../components/post-card";
 import { fetchOlder } from "../api/feed";
 import { OlderStatus } from "./older-status";
 

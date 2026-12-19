@@ -10,7 +10,13 @@ import {
 } from "react-router";
 import { page } from "../../api/forms.server";
 import { api, requireViewer, result } from "../../api/http.server";
-import { Button, Dialog, Heading, Stack, Status } from "../../components/ui";
+import {
+  Button,
+  Dialog,
+  Heading,
+  Stack,
+  ErrorToast,
+} from "../../components/ui";
 import { ComposerFields, useUploading } from "../../editor/composer-fields";
 import type { Content } from "../../editor/content";
 import type { DraftSnapshot } from "../../editor/use-draft";
@@ -143,9 +149,11 @@ function PostEditor({ data }: { data: Awaited<ReturnType<typeof loader>> }) {
           </Button>
         </div>
       </section>
-      <Status error errorTitle="Couldn’t save your changes">
-        {change.error?.message}
-      </Status>
+      {change.error && (
+        <ErrorToast key={change.submittedAt} title="Couldn’t save your changes">
+          {change.error.message}
+        </ErrorToast>
+      )}
       <Dialog
         title="Discard your changes?"
         description="The published kuki will stay as it is."

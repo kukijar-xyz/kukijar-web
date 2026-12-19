@@ -2,7 +2,7 @@ import { useIsMutating } from "@tanstack/react-query";
 import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { Button, cn } from "../components/ui";
-import { ImageContext } from "./attachment-view";
+import { ImageContext } from "./attachment-view/image-context";
 import { ChunkEditor } from "./chunk-editor";
 import type { Chunk } from "./content";
 import type { DraftSnapshot } from "./use-draft";

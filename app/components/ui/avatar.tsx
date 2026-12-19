@@ -28,21 +28,6 @@ export function Avatar({
 }) {
   const color = authorColor(person?.color);
 
-  function renderContent() {
-    if (person?.photo_url) {
-      return (
-        <img
-          loading="lazy"
-          src={person.photo_url}
-          alt=""
-          className="size-full object-cover"
-        />
-      );
-    }
-
-    return initialsFor(person?.name || person?.handle || "?");
-  }
-
   return (
     <span
       style={
@@ -63,7 +48,16 @@ export function Avatar({
         sizes[size],
       )}
     >
-      {renderContent()}
+      {person?.photo_url ? (
+        <img
+          loading="lazy"
+          src={person.photo_url}
+          alt=""
+          className="size-full object-cover"
+        />
+      ) : (
+        initialsFor(person?.name || person?.handle || "?")
+      )}
     </span>
   );
 }

@@ -1,4 +1,4 @@
-import { date } from "../../../components/posts";
+import { date } from "../../../dates";
 import type { Read } from "../components/read-card";
 
 export function schedule(read: Read, group: "soon" | "underway") {
