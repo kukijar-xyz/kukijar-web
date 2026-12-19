@@ -7,4 +7,4 @@ export const noticeCopy =
 export const excerptStyle =
   "truncate rounded-input border border-line-soft bg-subtle px-3 py-2 text-sm leading-copy text-body";
 // Module scope keeps the ref stable, so a re-render does not focus the row again.
-export const focusOnMount = (el: HTMLElement | null) => el?.focus();
+export const focusOnMount = (element: HTMLElement | null) => element?.focus();

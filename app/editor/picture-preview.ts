@@ -5,14 +5,14 @@ import { Decoration, DecorationSet } from "@tiptap/pm/view";
 // Set { pos, src } to show a picture while it uploads, or null to hide it.
 export const pendingPicture = new PluginKey<DecorationSet>("pendingPicture");
 
-function preview(src: string) {
+function preview(source: string) {
   const wrapper = document.createElement("span");
   wrapper.className =
     "relative mt-2.5 flex min-h-11 w-fit min-w-11 items-center justify-center";
   wrapper.setAttribute("role", "status");
   wrapper.setAttribute("aria-label", "Uploading picture");
   const image = document.createElement("img");
-  image.src = src;
+  image.src = source;
   image.alt = "";
   image.className =
     "max-h-45 w-auto max-w-full rounded-lg opacity-50 desktop:max-h-50";
@@ -33,19 +33,19 @@ export const picturePreview = Extension.create({
         key: pendingPicture,
         state: {
           init: () => DecorationSet.empty,
-          apply(tr, set) {
-            const meta = tr.getMeta(pendingPicture);
+          apply(transaction, set) {
+            const meta = transaction.getMeta(pendingPicture);
             if (meta === null) {
               return DecorationSet.empty;
             }
 
             if (meta) {
-              return DecorationSet.create(tr.doc, [
+              return DecorationSet.create(transaction.doc, [
                 Decoration.widget(meta.pos, () => preview(meta.src)),
               ]);
             }
 
-            return set.map(tr.mapping, tr.doc);
+            return set.map(transaction.mapping, transaction.doc);
           },
         },
         props: {

@@ -39,10 +39,10 @@ export function CoverField({
           className="sr-only"
           name="cover"
           accept="image/jpeg,image/png,image/webp,image/gif"
-          onChange={(e) => {
-            const file = e.target.files?.[0];
+          onChange={(event) => {
+            const file = event.target.files?.[0];
             if (file && file.size > 5 * 1024 * 1024) {
-              e.target.value = "";
+              event.target.value = "";
               setCover("");
               setCoverError((count) => count + 1);
               return;

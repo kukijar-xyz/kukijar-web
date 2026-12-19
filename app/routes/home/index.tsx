@@ -15,7 +15,7 @@ import { Welcome } from "./components/welcome";
 export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     const me = await viewer(request);
-    const q = new URL(request.url).searchParams;
+    const query = new URL(request.url).searchParams;
 
     let feed: Feed;
     if (me) {
@@ -23,7 +23,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         api(request).GET("/api/v1/feed", {
           params: {
             query: {
-              track: q.get("track") || undefined,
+              track: query.get("track") || undefined,
             },
           },
         }),
@@ -33,7 +33,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
         api(request).GET("/api/v1/feed/public", {
           params: {
             query: {
-              topic: q.get("topic") || undefined,
+              topic: query.get("topic") || undefined,
             },
           },
         }),
@@ -43,7 +43,7 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
     return {
       feed,
       me,
-      track: q.get("track") || "",
+      track: query.get("track") || "",
       url: appOrigin(request) + "/",
     };
   });

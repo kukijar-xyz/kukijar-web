@@ -38,9 +38,9 @@ const footerNote =
   "text-center text-xs leading-ui text-muted desktop:text-caption";
 
 export default function Notifications() {
-  const n = useLoaderData<typeof loader>();
+  const data = useLoaderData<typeof loader>();
   const [open, setOpen] = useState(false);
-  const graduation = n.items?.find(
+  const graduation = data.items?.find(
     (item) => item.new && item.kind === "probation_ended",
   );
   useEffect(() => {
@@ -58,21 +58,21 @@ export default function Notifications() {
     items: Notice[];
     next?: string;
     first?: string;
-  }>({ items: [], next: n.next });
+  }>({ items: [], next: data.next });
   const loadOlder = useMutation({
     mutationFn: fetchOlder,
     onSuccess: (data) => {
       const items = withExcerpts(data.items);
-      setOlder((prev) => ({
-        items: [...prev.items, ...items],
+      setOlder((previous) => ({
+        items: [...previous.items, ...items],
         next: data.next,
         first: items[0]?.id,
       }));
     },
   });
-  const all = [...(n.items ?? []), ...older.items];
+  const all = [...(data.items ?? []), ...older.items];
 
-  const [saved, setSaved] = useState(n.settings);
+  const [saved, setSaved] = useState(data.settings);
   const save = useMutation({
     mutationFn: saveSettings,
     onSuccess: setSaved,
@@ -155,7 +155,7 @@ export default function Notifications() {
           </NoticeGroup>
         );
       })}
-      {!n.items?.length && (
+      {!data.items?.length && (
         <EmptyState icon={Bell} title="No notifications yet." />
       )}
       {all.some((item) => item.kind === "trust_level") && (

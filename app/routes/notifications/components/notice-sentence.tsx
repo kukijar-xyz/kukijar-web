@@ -1,38 +1,38 @@
 import type { Notice } from "../utils/excerpts";
 import { ActorNames } from "./actor-names";
 
-export function NoticeSentence({ notice: n }: { notice: Notice }) {
-  switch (n.kind) {
+export function NoticeSentence({ notice }: { notice: Notice }) {
+  switch (notice.kind) {
     case "reaction":
-      if (!n.post_title) {
+      if (!notice.post_title) {
         return (
           <>
-            <ActorNames notice={n} /> reacted to your kuki
+            <ActorNames notice={notice} /> reacted to your kuki
           </>
         );
       }
 
       return (
         <>
-          <ActorNames notice={n} /> reacted to{" "}
+          <ActorNames notice={notice} /> reacted to{" "}
           <span className="max-desktop:hidden">your kuki</span>
-          <strong className="desktop:hidden">{n.post_title}</strong>
+          <strong className="desktop:hidden">{notice.post_title}</strong>
         </>
       );
     case "follow":
       return (
         <>
-          <ActorNames notice={n} /> started following{" "}
-          <strong>{n.track?.title}</strong>
+          <ActorNames notice={notice} /> started following{" "}
+          <strong>{notice.track?.title}</strong>
         </>
       );
     case "new_track":
       return (
         <>
-          <ActorNames notice={n} /> started{" "}
+          <ActorNames notice={notice} /> started{" "}
           <span className="max-desktop:hidden">a new track: </span>
-          <strong>{n.track?.title}</strong>
-          {n.prompt === "open" && (
+          <strong>{notice.track?.title}</strong>
+          {notice.prompt === "open" && (
             <>
               <span className="max-desktop:hidden">
                 . You follow only some of their tracks, so it isn’t in your feed
@@ -46,25 +46,29 @@ export function NoticeSentence({ notice: n }: { notice: Notice }) {
     case "invite_accepted":
       return (
         <>
-          <ActorNames notice={n} /> accepted your invite and joined kukijar
+          <ActorNames notice={notice} /> accepted your invite and joined kukijar
         </>
       );
     case "slop":
-      if (!n.post_title) {
+      if (!notice.post_title) {
         return "A reader marked your kuki as slop";
       }
 
       return (
         <>
           A reader marked <span className="max-desktop:hidden">your kuki </span>
-          <strong>“{n.post_title}”</strong> as slop
+          <strong>“{notice.post_title}”</strong> as slop
         </>
       );
     case "folded":
       return (
         <>
           Readers folded{" "}
-          {n.post_title ? <strong>“{n.post_title}”</strong> : "your kuki"}
+          {notice.post_title ? (
+            <strong>“{notice.post_title}”</strong>
+          ) : (
+            "your kuki"
+          )}
         </>
       );
     case "probation_ended":
@@ -84,15 +88,15 @@ export function NoticeSentence({ notice: n }: { notice: Notice }) {
     case "club_request":
       return (
         <>
-          <ActorNames notice={n} /> asked to join {n.read?.title}
+          <ActorNames notice={notice} /> asked to join {notice.read?.title}
         </>
       );
     case "club_approved":
-      return "You joined " + n.read?.title;
+      return "You joined " + notice.read?.title;
     case "club_removed":
-      return "You left " + n.read?.title;
+      return "You left " + notice.read?.title;
     case "chapter_open":
-      return "A new chapter is open in " + n.read?.title;
+      return "A new chapter is open in " + notice.read?.title;
     default:
       return "Your account has an update";
   }

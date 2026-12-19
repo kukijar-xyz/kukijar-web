@@ -8,7 +8,7 @@ type Data = Awaited<ReturnType<typeof loader>>;
 
 export function PersonResult({
   person,
-  query: q,
+  query,
 }: {
   person: NonNullable<Data["people"]>[number];
   query: string;
@@ -22,12 +22,12 @@ export function PersonResult({
       <Avatar person={person} />
       <div>
         <strong>
-          <Match text={person.name} query={q} />
+          <Match text={person.name} query={query} />
         </strong>{" "}
         <span className="text-muted">@{person.handle}</span>
         {person.bio && (
           <p className="my-1 text-sm leading-copy text-body">
-            <Match text={person.bio} query={q} />
+            <Match text={person.bio} query={query} />
           </p>
         )}
         <small className="hidden text-caption text-muted desktop:block">

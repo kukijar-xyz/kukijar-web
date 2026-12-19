@@ -14,7 +14,7 @@ import { NoticeSentence } from "./notice-sentence";
 import { NoticeTime } from "./notice-time";
 
 export function NoticeRow({
-  notice: x,
+  notice,
   isNew,
   focus,
 }: {
@@ -22,7 +22,7 @@ export function NoticeRow({
   isNew: boolean;
   focus: boolean;
 }) {
-  const grouped = x.kind === "reaction" || x.kind === "follow";
+  const grouped = notice.kind === "reaction" || notice.kind === "follow";
 
   return (
     <li
@@ -32,35 +32,35 @@ export function NoticeRow({
       ref={focus ? focusOnMount : undefined}
     >
       <div className={actorsStyle} aria-hidden="true">
-        <NoticeActors notice={x} />
+        <NoticeActors notice={notice} />
       </div>
       <div className={noticeCopy + " desktop:pr-11"}>
         <div>
-          <TextLink to={noticePath(x)}>
-            <NoticeSentence notice={x} />
+          <TextLink to={noticePath(notice)}>
+            <NoticeSentence notice={notice} />
           </TextLink>
-          {!grouped && <NoticeTime at={x.at} />}
+          {!grouped && <NoticeTime at={notice.at} />}
         </div>
-        {x.kind === "follow" && !!x.actors?.[0]?.tracks?.length && (
+        {notice.kind === "follow" && !!notice.actors?.[0]?.tracks?.length && (
           <small className="max-desktop:hidden">
-            {x.actors[0].tracks.join(" · ")}
+            {notice.actors[0].tracks.join(" · ")}
           </small>
         )}
-        {x.kind === "folded" && (
+        {notice.kind === "folded" && (
           <small>
             It stays on your track, collapsed in feeds. Open it to read the
             reasons and edit.
           </small>
         )}
-        {x.kind === "reaction" && x.excerpt && (
+        {notice.kind === "reaction" && notice.excerpt && (
           <div className={excerptStyle + " max-desktop:hidden"}>
-            {x.excerpt}
+            {notice.excerpt}
           </div>
         )}
-        {x.reason && (
+        {notice.reason && (
           <>
             <blockquote className="font-serif text-label leading-help text-body italic desktop:border-l-3 desktop:border-line-strong desktop:px-3 desktop:py-2 desktop:text-base desktop:leading-help">
-              “{x.reason}”
+              “{notice.reason}”
             </blockquote>
             <small>
               Only you and moderators see this.
@@ -73,7 +73,7 @@ export function NoticeRow({
         )}
         {grouped && (
           <div className="notice-meta flex items-center text-caption text-muted desktop:gap-2 desktop:text-secondary">
-            {x.reactions?.top?.map((kind) => (
+            {notice.reactions?.top?.map((kind) => (
               <span
                 className="desktop:grid desktop:size-6.5 desktop:place-items-center desktop:rounded-full desktop:bg-card desktop:text-sm desktop:leading-normal desktop:ring-1 desktop:ring-line desktop:not-first:-ml-3.5"
                 key={kind.id}
@@ -81,12 +81,12 @@ export function NoticeRow({
                 {kind.emoji}
               </span>
             ))}
-            {x.reactions?.summary}
-            <NoticeTime at={x.at} />
+            {notice.reactions?.summary}
+            <NoticeTime at={notice.at} />
           </div>
         )}
-        {x.kind === "new_track" && x.prompt === "open" && (
-          <FollowPrompt notice={x} />
+        {notice.kind === "new_track" && notice.prompt === "open" && (
+          <FollowPrompt notice={notice} />
         )}
       </div>
     </li>

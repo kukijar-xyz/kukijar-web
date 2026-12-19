@@ -3,12 +3,12 @@ import type { loader } from "..";
 
 type Post = Awaited<ReturnType<typeof loader>>["post"];
 
-export function NextPost({ post: p }: { post: Post }) {
-  if (p.next) {
+export function NextPost({ post }: { post: Post }) {
+  if (post.next) {
     return (
-      <Link prefetch="intent" to={"/p/" + p.next.id}>
+      <Link prefetch="intent" to={"/p/" + post.next.id}>
         <span>Next in track →</span>
-        {p.next.excerpt}
+        {post.next.excerpt}
       </Link>
     );
   }
@@ -16,7 +16,9 @@ export function NextPost({ post: p }: { post: Post }) {
   return (
     <div className="no-next text-right">
       <span>Next in track →</span>
-      {p.following || p.own ? "Nothing yet" : "Nothing yet · follow to get it"}
+      {post.following || post.own
+        ? "Nothing yet"
+        : "Nothing yet · follow to get it"}
     </div>
   );
 }

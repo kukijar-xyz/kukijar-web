@@ -28,9 +28,9 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
           params: { path: { handle: me.handle!, slug: track.slug! } },
         }),
       );
-    } catch (e) {
-      if (!(e instanceof ApiError && e.status === 404)) {
-        throw e;
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) {
+        throw error;
       }
     }
     if (roadmap?.club) {
@@ -50,15 +50,16 @@ export default function RoadmapEdit() {
   const back = `/@${me.handle}/${track.slug}/roadmap`;
   const [steps, setSteps] = useState(
     () =>
-      roadmap?.steps?.map((s) => ({
-        id: s.id!,
-        title: s.title || "",
-        body_md: s.body_md || "",
-      })) ?? [1, 2].map((n) => ({ id: "new-" + n, title: "", body_md: "" })),
+      roadmap?.steps?.map((step) => ({
+        id: step.id!,
+        title: step.title || "",
+        body_md: step.body_md || "",
+      })) ??
+      [1, 2].map((number) => ({ id: "new-" + number, title: "", body_md: "" })),
   );
   const reduced = useReducedMotion();
   const [active, setActive] = useState<string | undefined>(
-    roadmap?.steps?.find((s) => !s.checked_at)?.id ?? steps[0]?.id,
+    roadmap?.steps?.find((step) => !step.checked_at)?.id ?? steps[0]?.id,
   );
 
   function update(id: string, patch: { title?: string; body_md?: string }) {
@@ -162,25 +163,29 @@ export default function RoadmapEdit() {
         </p>
         <div className="plan-steps">
           <SortableList items={steps} onChange={setSteps}>
-            {(step, i) => (
+            {(step, index) => (
               <>
                 <div className="plan-step ml-8.5 flex min-h-12 items-center desktop:ml-10 desktop:min-h-11.5">
                   <input
                     className="min-w-0 flex-1 text-base leading-ui font-semibold desktop:text-label"
                     id={step.id}
-                    aria-label={"Step " + (i + 1)}
+                    aria-label={"Step " + (index + 1)}
                     placeholder="Step title"
                     value={step.title}
                     maxLength={80}
                     pattern=".*\S.*"
                     required={
-                      i === 0 || !!step.body_md || !step.id.startsWith("new-")
+                      index === 0 ||
+                      !!step.body_md ||
+                      !step.id.startsWith("new-")
                     }
-                    onChange={(e) => update(step.id, { title: e.target.value })}
+                    onChange={(event) =>
+                      update(step.id, { title: event.target.value })
+                    }
                   />
                   <button
                     type="button"
-                    aria-label={"Step " + (i + 1) + " notes"}
+                    aria-label={"Step " + (index + 1) + " notes"}
                     aria-expanded={active === step.id}
                     onClick={() =>
                       setActive(active === step.id ? undefined : step.id)
@@ -190,11 +195,11 @@ export default function RoadmapEdit() {
                   </button>
                   <Confirm
                     title="Delete this step?"
-                    description={`“${step.title || "Step " + (i + 1)}” and its text are removed. Its kukis stay in the track.`}
+                    description={`“${step.title || "Step " + (index + 1)}” and its text are removed. Its kukis stay in the track.`}
                     trigger={
                       <button
                         type="button"
-                        aria-label={"Delete step " + (i + 1)}
+                        aria-label={"Delete step " + (index + 1)}
                       >
                         <Trash2 size={15} />
                       </button>
@@ -204,7 +209,7 @@ export default function RoadmapEdit() {
                       type="button"
                       variant="danger"
                       onClick={() =>
-                        setSteps(steps.filter((s) => s.id !== step.id))
+                        setSteps(steps.filter((other) => other.id !== step.id))
                       }
                     >
                       Delete step

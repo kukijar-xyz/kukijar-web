@@ -31,15 +31,22 @@ export function NoticeGroup({
       </h2>
       <div className="overflow-hidden rounded-card border border-line bg-card">
         <ul>
-          {items.map((x) => {
+          {items.map((notice) => {
             // Moves focus to the first loaded row, so "Show older" can unmount.
-            const focus = x.id === firstLoaded;
-            if (x.kind === "trust_level" && x.trust) {
-              return <TrustNotice key={x.id} item={x} focus={focus} />;
+            const focus = notice.id === firstLoaded;
+            if (notice.kind === "trust_level" && notice.trust) {
+              return (
+                <TrustNotice key={notice.id} item={notice} focus={focus} />
+              );
             }
 
             return (
-              <NoticeRow key={x.id} notice={x} isNew={isNew} focus={focus} />
+              <NoticeRow
+                key={notice.id}
+                notice={notice}
+                isNew={isNew}
+                focus={focus}
+              />
             );
           })}
         </ul>

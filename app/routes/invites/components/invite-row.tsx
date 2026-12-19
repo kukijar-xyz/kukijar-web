@@ -13,7 +13,7 @@ import {
 } from "../../../components/ui";
 
 export function InviteRow({
-  invite: i,
+  invite,
   created,
 }: {
   invite: Schema<"Invite">;
@@ -23,48 +23,50 @@ export function InviteRow({
   const cancel = useMutation({
     mutationFn: () =>
       client.DELETE("/api/v1/invites/{code}", {
-        params: { path: { code: i.code! } },
+        params: { path: { code: invite.code! } },
       }),
     onSuccess: () => revalidator.revalidate(),
   });
   const copy = useMutation({
-    mutationFn: async () => navigator.clipboard.writeText(i.url!),
+    mutationFn: async () => navigator.clipboard.writeText(invite.url!),
   });
-  const pending = i.state === "valid";
+  const pending = invite.state === "valid";
   const copyLabel = copy.isSuccess ? "Copied" : "Copy link";
 
-  let state: string | undefined = i.state;
+  let state: string | undefined = invite.state;
   if (pending) {
     state = "Pending";
-  } else if (i.state === "used") {
+  } else if (invite.state === "used") {
     state = "Accepted";
   }
 
   return (
     <article className="border-t border-transparent px-3.5 py-3 text-sm leading-ui not-first:border-line-soft desktop:px-5 desktop:py-3.5">
       <div className="flex items-center gap-3 desktop:gap-3.5">
-        {i.joined ? (
-          <Avatar person={i.joined} tint />
+        {invite.joined ? (
+          <Avatar person={invite.joined} tint />
         ) : (
           <span className="invite-avatar">{pending ? "?" : "–"}</span>
         )}
         <div className="flex-1 wrap-anywhere">
           <strong className="text-label font-semibold">
-            {i.joined ? (
-              <Link to={"/@" + i.joined.handle}>{i.joined.name}</Link>
+            {invite.joined ? (
+              <Link to={"/@" + invite.joined.handle}>{invite.joined.name}</Link>
             ) : (
-              i.for_name || "No name"
+              invite.for_name || "No name"
             )}
           </strong>
           <small className="mt-0.5 max-desktop:text-xs max-desktop:leading-ui">
-            {i.used_at ? "Joined " + date(i.used_at) : date(i.created_at)}
-            {pending && " · expires " + date(i.expires_at)}
-            {i.state === "expired" && " · not used, returned"}
+            {invite.used_at
+              ? "Joined " + date(invite.used_at)
+              : date(invite.created_at)}
+            {pending && " · expires " + date(invite.expires_at)}
+            {invite.state === "expired" && " · not used, returned"}
           </small>
         </div>
         <span
           className="invite-state bg-soft px-2 py-0.75 text-xs leading-ui font-semibold text-body capitalize desktop:px-2.25"
-          data-state={i.state}
+          data-state={invite.state}
         >
           {state}
         </span>
@@ -103,10 +105,10 @@ export function InviteRow({
             </Menu>
           </>
         )}
-        {i.joined && (
+        {invite.joined && (
           <TextLink
             className="text-caption font-semibold max-desktop:hidden"
-            to={"/@" + i.joined.handle}
+            to={"/@" + invite.joined.handle}
           >
             View profile
           </TextLink>
@@ -117,12 +119,12 @@ export function InviteRow({
           <input
             aria-label="Invite link"
             readOnly
-            value={i.url}
-            onFocus={(e) => e.currentTarget.select()}
+            value={invite.url}
+            onFocus={(event) => event.currentTarget.select()}
           />
           <TextLink
             className="text-caption font-semibold"
-            to={"/invite/" + i.code}
+            to={"/invite/" + invite.code}
           >
             Preview
           </TextLink>

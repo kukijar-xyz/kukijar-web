@@ -16,16 +16,16 @@ export const InlineFormula = Mark.create({
   markdownTokenizer: {
     name: "inlineFormula",
     level: "inline",
-    start(src) {
-      return src.indexOf("$");
+    start(source) {
+      return source.indexOf("$");
     },
-    tokenize(src) {
-      const m = /^\$([^$\n]+)\$/.exec(src);
-      if (!m) {
+    tokenize(source) {
+      const match = /^\$([^$\n]+)\$/.exec(source);
+      if (!match) {
         return;
       }
 
-      return { type: "inlineFormula", raw: m[0], tex: m[1] };
+      return { type: "inlineFormula", raw: match[0], tex: match[1] };
     },
   },
   parseMarkdown(token, helpers) {
@@ -96,32 +96,33 @@ export const markdown = new MarkdownManager({
 });
 
 function fingerprint(value: unknown): string {
-  function normalize(v: unknown): unknown {
-    if (Array.isArray(v)) {
-      return v.map(normalize);
+  function normalize(node: unknown): unknown {
+    if (Array.isArray(node)) {
+      return node.map(normalize);
     }
 
-    if (v && typeof v === "object") {
+    if (node && typeof node === "object") {
       return Object.fromEntries(
-        Object.entries(v)
-          .sort(([a], [b]) => a.localeCompare(b))
+        Object.entries(node)
+          .sort(([left], [right]) => left.localeCompare(right))
           .filter(
-            ([k, x]) => x !== null && !["target", "rel", "class"].includes(k),
+            ([key, child]) =>
+              child !== null && !["target", "rel", "class"].includes(key),
           )
-          .map(([k, x]) => [k, normalize(x)])
+          .map(([key, child]) => [key, normalize(child)])
           .filter(
-            ([k, x]) =>
+            ([key, child]) =>
               !(
-                k === "attrs" &&
-                x &&
-                typeof x === "object" &&
-                Object.keys(x).length === 0
+                key === "attrs" &&
+                child &&
+                typeof child === "object" &&
+                Object.keys(child).length === 0
               ),
           ),
       );
     }
 
-    return v;
+    return node;
   }
 
   return JSON.stringify(normalize(value));
@@ -150,9 +151,9 @@ export function blocksToDoc(blocks: Block[]): JSONContent {
   };
 }
 
-export function docToBlocks(doc: JSONContent): Block[] {
+export function docToBlocks(content: JSONContent): Block[] {
   const blocks: Block[] = [];
-  for (const node of doc.content || []) {
+  for (const node of content.content || []) {
     if (node.type === "kukiBlock") {
       blocks.push(structuredClone(node.attrs!.block));
       continue;
@@ -165,9 +166,11 @@ export function docToBlocks(doc: JSONContent): Block[] {
       continue;
     }
 
-    const md = markdown.serialize({ type: "doc", content: nodes }).trim();
-    if (md) {
-      blocks.push({ ...original, type: "text", md });
+    const serialized = markdown
+      .serialize({ type: "doc", content: nodes })
+      .trim();
+    if (serialized) {
+      blocks.push({ ...original, type: "text", md: serialized });
     }
   }
 
@@ -184,12 +187,12 @@ export function visibleLength(blocks: Block[]) {
 
     node.content?.forEach(visit);
   }
-  for (const b of blocks) {
-    if (b.type === "text") {
-      visit(markdown.parse(b.md || ""));
+  for (const block of blocks) {
+    if (block.type === "text") {
+      visit(markdown.parse(block.md || ""));
     } else {
       count += Array.from(
-        ((b.text || "") + (b.source || "") + (b.tex || "")).replace(
+        ((block.text || "") + (block.source || "") + (block.tex || "")).replace(
           /[\r\n]/g,
           "",
         ),

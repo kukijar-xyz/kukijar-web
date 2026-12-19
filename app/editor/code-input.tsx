@@ -76,7 +76,9 @@ export function CodeInput({
         EditorView.updateListener.of((update) => {
           if (
             update.docChanged &&
-            !update.transactions.some((tr) => tr.isUserEvent("sync"))
+            !update.transactions.some((transaction) =>
+              transaction.isUserEvent("sync"),
+            )
           ) {
             change.current(update.state.doc.toString());
           }

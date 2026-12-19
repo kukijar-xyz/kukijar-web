@@ -8,7 +8,7 @@ import { Activity } from "../../../components/posts";
 type Profile = Schema<"Profile">;
 
 export function ProfileTrack({
-  profile: p,
+  profile,
   track,
 }: {
   profile: Profile;
@@ -22,7 +22,7 @@ export function ProfileTrack({
             {track.status}
           </span>
           <a
-            href={`/@${p.handle}/${track.slug}/rss.xml`}
+            href={`/@${profile.handle}/${track.slug}/rss.xml`}
             aria-label={`RSS for ${track.title}`}
           >
             <Rss size={13} />
@@ -35,7 +35,7 @@ export function ProfileTrack({
               Book club
             </span>
           )}
-          <Link prefetch="intent" to={`/@${p.handle}/${track.slug}`}>
+          <Link prefetch="intent" to={`/@${profile.handle}/${track.slug}`}>
             {track.title}
           </Link>
         </h2>
@@ -68,12 +68,15 @@ export function ProfileTrack({
             on this track · last 12 weeks
           </span>
         </div>
-        {!p.is_me && track.id && (
+        {!profile.is_me && track.id && (
           <div className="profile-follow">
             <FollowButton
-              author={p}
+              author={profile}
               id={track.id}
-              following={p.follow?.all || p.follow?.tracks?.includes(track.id)}
+              following={
+                profile.follow?.all ||
+                profile.follow?.tracks?.includes(track.id)
+              }
             />
           </div>
         )}

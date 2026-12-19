@@ -13,7 +13,7 @@ export function QuestionField() {
           id="question"
           name="question"
           value={question}
-          onChange={(e) => setQuestion(e.target.value)}
+          onChange={(event) => setQuestion(event.target.value)}
           required
           maxLength={200}
         />

@@ -17,8 +17,8 @@ export function RoadmapPanel({
   edit: string;
   own?: boolean;
 }) {
-  const done = steps.filter((s) => s.checked_at).length;
-  const first = steps.find((s) => !s.checked_at);
+  const done = steps.filter((step) => step.checked_at).length;
+  const first = steps.find((step) => !step.checked_at);
 
   return (
     <section className="roadmap-panel">

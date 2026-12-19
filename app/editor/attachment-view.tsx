@@ -73,7 +73,7 @@ export function AttachmentView({
           placeholder="Type a formula, like x^2"
           spellCheck={false}
           value={block.tex || ""}
-          onChange={(e) => change({ tex: e.target.value })}
+          onChange={(event) => change({ tex: event.target.value })}
         />
       );
     }
@@ -87,7 +87,7 @@ export function AttachmentView({
         spellCheck={false}
         placeholder="Type a diagram, like A --> B"
         value={block.text || ""}
-        onChange={(e) => change({ text: e.target.value })}
+        onChange={(event) => change({ text: event.target.value })}
       />
     );
   }
@@ -128,7 +128,7 @@ export function AttachmentView({
               placeholder="Quote"
               aria-label="Quote"
               value={block.text || ""}
-              onChange={(e) => change({ text: e.target.value })}
+              onChange={(event) => change({ text: event.target.value })}
             />
             <div className="flex items-center gap-1.5 text-base leading-ui text-secondary desktop:text-sm desktop:leading-ui">
               <span aria-hidden="true">—</span>
@@ -137,7 +137,7 @@ export function AttachmentView({
                 aria-label="Quote source"
                 placeholder="Source"
                 value={block.source || ""}
-                onChange={(e) => change({ source: e.target.value })}
+                onChange={(event) => change({ source: event.target.value })}
               />
               <button
                 type="button"
@@ -190,7 +190,7 @@ export function AttachmentView({
                       placeholder="Describe the picture"
                       maxLength={300}
                       value={block.alt || ""}
-                      onChange={(e) => change({ alt: e.target.value })}
+                      onChange={(event) => change({ alt: event.target.value })}
                     />
                     <Popover.Close
                       className="h-11 px-2.5 text-sm leading-ui font-semibold desktop:h-7 desktop:px-2 desktop:text-caption"

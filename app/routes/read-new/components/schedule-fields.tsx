@@ -23,7 +23,7 @@ export function ScheduleFields({
           name="starts_on"
           required
           value={start}
-          onChange={(e) => setStart(e.target.value)}
+          onChange={(event) => setStart(event.target.value)}
         />
       </Field>
       <fieldset className="flex min-w-0 gap-2">

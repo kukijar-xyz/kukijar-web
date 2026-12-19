@@ -7,16 +7,16 @@ import { Status, TextLink } from "../../components/ui";
 import { metadata } from "../../meta";
 
 export async function loader({ request }: LoaderFunctionArgs) {
-  const u = new URL(request.url);
+  const url = new URL(request.url);
   if (await viewer(request)) {
-    throw redirect(safeNext(u.searchParams.get("next")));
+    throw redirect(safeNext(url.searchParams.get("next")));
   }
 
   return {
-    next: safeNext(u.searchParams.get("next")),
-    cancelled: u.searchParams.get("cancelled") === "1",
-    failed: u.searchParams.get("failed") === "1",
-    signedout: u.searchParams.get("signedout") === "1",
+    next: safeNext(url.searchParams.get("next")),
+    cancelled: url.searchParams.get("cancelled") === "1",
+    failed: url.searchParams.get("failed") === "1",
+    signedout: url.searchParams.get("signedout") === "1",
   };
 }
 
@@ -34,9 +34,9 @@ export default function Login() {
 
   useEffect(() => {
     if (signedout) {
-      for (const k of Object.keys(localStorage)) {
-        if (k.startsWith("kk-draft:")) {
-          localStorage.removeItem(k);
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("kk-draft:")) {
+          localStorage.removeItem(key);
         }
       }
     }

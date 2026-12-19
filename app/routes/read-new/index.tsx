@@ -75,7 +75,7 @@ export default function NewRead() {
         .slice(0, 40)
         .map((title, index) => ({ id: String(index), title }));
       setChapters((current) => {
-        if (current.some((c) => c.title.trim())) {
+        if (current.some((chapter) => chapter.title.trim())) {
           return current;
         }
 
@@ -160,7 +160,7 @@ export default function NewRead() {
                 id="title"
                 name="title"
                 value={title}
-                onChange={(e) => setTitle(e.target.value)}
+                onChange={(event) => setTitle(event.target.value)}
                 required
                 maxLength={200}
               />
@@ -170,7 +170,7 @@ export default function NewRead() {
                 id="authors"
                 name="authors"
                 value={authors}
-                onChange={(e) => setAuthors(e.target.value)}
+                onChange={(event) => setAuthors(event.target.value)}
                 maxLength={200}
               />
             </Field>

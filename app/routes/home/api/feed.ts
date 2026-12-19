@@ -13,15 +13,15 @@ export async function fetchOlder(
   search: string,
   cursor: string,
 ) {
-  const q = new URLSearchParams(search);
+  const query = new URLSearchParams(search);
   let feed: Feed | undefined;
   if (signedIn) {
     ({ data: feed } = await client.GET("/api/v1/feed", {
-      params: { query: { track: q.get("track") || undefined, cursor } },
+      params: { query: { track: query.get("track") || undefined, cursor } },
     }));
   } else {
     ({ data: feed } = await client.GET("/api/v1/feed/public", {
-      params: { query: { topic: q.get("topic") || undefined, cursor } },
+      params: { query: { topic: query.get("topic") || undefined, cursor } },
     }));
   }
 

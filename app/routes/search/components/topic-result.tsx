@@ -7,7 +7,7 @@ type Data = Awaited<ReturnType<typeof loader>>;
 
 export function TopicResult({
   topic,
-  query: q,
+  query,
 }: {
   topic: NonNullable<Data["topics"]>[number];
   query: string;
@@ -25,7 +25,7 @@ export function TopicResult({
       </span>
       <div>
         <strong className="font-semibold">
-          <Match text={topic.name} query={q} />
+          <Match text={topic.name} query={query} />
         </strong>
         <small className={resultDetail}>{topic.learners} learning this</small>
       </div>

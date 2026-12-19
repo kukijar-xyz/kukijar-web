@@ -23,15 +23,15 @@ export async function loader({ request }: LoaderFunctionArgs) {
       following: followed?.tracks || [],
       topics: topics?.topics || [],
     };
-  } catch (e) {
-    if (e instanceof ApiError) {
-      if (e.status >= 500) {
-        reportServerError(e, request);
+  } catch (error) {
+    if (error instanceof ApiError) {
+      if (error.status >= 500) {
+        reportServerError(error, request);
       }
-      throw new Response(e.message, { status: e.status });
+      throw new Response(error.message, { status: error.status });
     }
 
-    throw e;
+    throw error;
   }
 }
 

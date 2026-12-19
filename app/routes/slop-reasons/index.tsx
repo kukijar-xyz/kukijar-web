@@ -30,7 +30,7 @@ export default function Reasons() {
     { label: "Still open", value: false, count: posts.length - folded },
   ];
   const visible = posts.filter(
-    (p) => filter === null || Boolean(p.folded) === filter,
+    (post) => filter === null || Boolean(post.folded) === filter,
   );
 
   return (
@@ -66,14 +66,14 @@ export default function Reasons() {
         role="group"
         aria-label="Filter kukis"
       >
-        {filters.map((f) => (
+        {filters.map((option) => (
           <button
             className="min-h-11 rounded-full border border-line bg-card px-3.25 text-caption leading-ui font-semibold aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-on-ink desktop:min-h-9 desktop:px-3.5"
-            key={f.label}
-            aria-pressed={filter === f.value}
-            onClick={() => setFilter(f.value)}
+            key={option.label}
+            aria-pressed={filter === option.value}
+            onClick={() => setFilter(option.value)}
           >
-            {f.label} <span className="opacity-75">{f.count}</span>
+            {option.label} <span className="opacity-75">{option.count}</span>
           </button>
         ))}
       </div>
@@ -116,10 +116,10 @@ export default function Reasons() {
               slop
             </p>
             <section className="mt-2.5 grid gap-2 desktop:-mx-5.5 desktop:mt-4.5 desktop:border-t desktop:border-line-soft desktop:px-5.5 desktop:pt-3.5">
-              {post.reasons?.map((r, i) => (
-                <blockquote key={i}>
-                  <q>{r.text}</q>
-                  <small>A reader · {relativeDate(r.at)}</small>
+              {post.reasons?.map((reason, index) => (
+                <blockquote key={index}>
+                  <q>{reason.text}</q>
+                  <small>A reader · {relativeDate(reason.at)}</small>
                 </blockquote>
               ))}
             </section>

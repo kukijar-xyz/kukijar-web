@@ -27,10 +27,10 @@ export function IsbnField({
           name="isbn"
           value={isbn}
           readOnly={lookup.isFetching}
-          onChange={(e) => onChange(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter") {
-              e.preventDefault();
+          onChange={(event) => onChange(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter") {
+              event.preventDefault();
               if (number) {
                 void onFind();
               }

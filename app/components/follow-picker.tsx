@@ -15,8 +15,8 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
   const [open, setOpen] = useState(false);
   const [all, setAll] = useState(!!profile.follow?.all);
   const tracks = profile.tracks ?? [];
-  const selected = tracks.filter((t) =>
-    profile.follow?.tracks?.includes(t.id!),
+  const selected = tracks.filter((track) =>
+    profile.follow?.tracks?.includes(track.id!),
   );
 
   let label;
@@ -110,24 +110,24 @@ export function FollowPicker({ profile }: { profile: Schema<"Profile"> }) {
               </span>
             </label>
             <div hidden={all}>
-              {tracks.map((t) => (
+              {tracks.map((track) => (
                 <label
-                  key={t.id}
+                  key={track.id}
                   className="flex min-h-11 cursor-pointer items-center gap-3 px-3 desktop:min-h-9.5 desktop:px-4"
                 >
                   <input
                     type="checkbox"
                     name="tracks"
-                    value={t.id}
+                    value={track.id}
                     defaultChecked={
-                      !!profile.follow?.all || selected.includes(t)
+                      !!profile.follow?.all || selected.includes(track)
                     }
                   />
                   <span className="wrap-anywhere before:mr-2.5 before:inline-block before:size-2.5 before:rounded-[3px] before:bg-line-strong before:align-middle">
-                    {t.title}
+                    {track.title}
                   </span>
                   <small className="ml-auto capitalize max-desktop:hidden">
-                    {t.status}
+                    {track.status}
                   </small>
                 </label>
               ))}

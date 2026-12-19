@@ -25,9 +25,9 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
           params: { path },
         }),
       );
-    } catch (e) {
-      if (!(e instanceof ApiError && e.status === 404)) {
-        throw e;
+    } catch (error) {
+      if (!(error instanceof ApiError && error.status === 404)) {
+        throw error;
       }
     }
 

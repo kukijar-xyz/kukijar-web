@@ -7,9 +7,9 @@ import type { loader } from "..";
 
 type Read = Awaited<ReturnType<typeof loader>>["read"];
 
-export function JoinDialog({ read: r }: { read: Read }) {
+export function JoinDialog({ read }: { read: Read }) {
   const [join, setJoin] = useState(false);
-  const first = r.host?.name?.split(" ")[0] || "The host";
+  const first = read.host?.name?.split(" ")[0] || "The host";
 
   return (
     <Dialog
@@ -25,7 +25,7 @@ export function JoinDialog({ read: r }: { read: Read }) {
           {first} reads your answer and approves members.{" "}
           <span className="max-desktop:hidden">As a member you</span>
           <span className="desktop:hidden">You</span> get your own track with
-          the {r.chapters} chapters as its roadmap.
+          the {read.chapters} chapters as its roadmap.
           <span className="max-desktop:hidden">
             {" "}
             Kukis you post to a chapter also show on that chapter's page.
@@ -35,11 +35,11 @@ export function JoinDialog({ read: r }: { read: Read }) {
     >
       <ApiForm
         className="join-form"
-        submit={(form) => requestJoin(r.slug!, form)}
+        submit={(form) => requestJoin(read.slug!, form)}
         onSuccess={() => {
           capture("read_join_requested", {
-            club_id: r.id,
-            club_slug: r.slug,
+            club_id: read.id,
+            club_slug: read.slug,
           });
           setJoin(false);
         }}
@@ -47,7 +47,7 @@ export function JoinDialog({ read: r }: { read: Read }) {
         <small>{first} asks</small>
         <Field
           id="answer"
-          label={r.question || "Why would you like to join?"}
+          label={read.question || "Why would you like to join?"}
           help={
             <>
               Only {first} sees your answer.
@@ -70,7 +70,7 @@ export function JoinDialog({ read: r }: { read: Read }) {
           <Input
             id="track"
             name="track_name"
-            defaultValue={"Reading " + r.title?.slice(0, 72)}
+            defaultValue={"Reading " + read.title?.slice(0, 72)}
             required
             maxLength={80}
           />

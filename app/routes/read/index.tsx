@@ -41,7 +41,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
           read.chapters,
           read.current,
           read.ended,
-          read.chapter_list?.find((c) => c.n === read.current)?.title,
+          read.chapter_list?.find((chapter) => chapter.n === read.current)
+            ?.title,
           read.host?.name,
           read.host?.handle,
           read.host?.color,
@@ -82,18 +83,18 @@ export const meta = ({
 };
 
 export default function Read() {
-  const { read: r } = useLoaderData<typeof loader>();
+  const { read } = useLoaderData<typeof loader>();
   const [search] = useSearchParams();
   const reduced = useReducedMotion();
   const [showAllHeight, setShowAllHeight] = useState<number>();
-  const chapters = r.chapter_list ?? [];
-  const current = chapters.find((c) => c.n === r.current);
-  const path = "/reads/" + r.slug;
-  if (r.state === "host" && search.has("host")) {
-    return <Host read={r} />;
+  const chapters = read.chapter_list ?? [];
+  const current = chapters.find((chapter) => chapter.n === read.current);
+  const path = "/reads/" + read.slug;
+  if (read.state === "host" && search.has("host")) {
+    return <Host read={read} />;
   }
 
-  const visibleCount = Math.max(8, r.current ?? 0);
+  const visibleCount = Math.max(8, read.current ?? 0);
 
   return (
     <div className="club-page grid gap-3 leading-ui desktop:gap-4">
@@ -102,39 +103,39 @@ export default function Read() {
         Book club
       </Link>
       <header className="club-info">
-        <BookCover book={r} />
+        <BookCover book={read} />
         <span>Book club</span>
-        {r.host && (
+        {read.host && (
           <Link
             className="club-host my-1 inline-flex items-center gap-2.5 text-sm leading-ui text-body max-desktop:order-1 desktop:my-0 desktop:gap-1.5 desktop:text-caption"
             prefetch="intent"
-            to={"/@" + r.host.handle}
+            to={"/@" + read.host.handle}
           >
-            <Avatar size="small" person={r.host} tint />
-            Hosted by {r.host.name}
+            <Avatar size="small" person={read.host} tint />
+            Hosted by {read.host.name}
           </Link>
         )}
-        <h1>{r.title}</h1>
-        <p>{r.authors}</p>
+        <h1>{read.title}</h1>
+        <p>{read.authors}</p>
         <p>
-          A chapter every {r.pace_days === 14 ? "2 weeks" : "week"},{" "}
-          {date(r.starts_on)} to {date(r.ends_on)}.{" "}
+          A chapter every {read.pace_days === 14 ? "2 weeks" : "week"},{" "}
+          {date(read.starts_on)} to {date(read.ends_on)}.{" "}
           {current && <strong>Now: {current.title}.</strong>}
         </p>
         <div className="club-actions mt-1 flex flex-col items-center gap-2.5 text-caption text-secondary max-desktop:order-2 desktop:mt-4 desktop:flex-row desktop:gap-3.5">
-          {r.state === "host" && (
+          {read.state === "host" && (
             <LinkButton variant="primary" to="?host=requests">
               Host tools
             </LinkButton>
           )}
-          {r.state === "none" && !r.ended && <JoinDialog read={r} />}
-          {r.state === "pending" && (
+          {read.state === "none" && !read.ended && <JoinDialog read={read} />}
+          {read.state === "pending" && (
             <strong>Your request is with the host.</strong>
           )}
-          {r.state === "full" && <strong>This read is full.</strong>}
-          {r.ended && <strong>This read has ended.</strong>}
+          {read.state === "full" && <strong>This read is full.</strong>}
+          {read.ended && <strong>This read has ended.</strong>}
           <span>
-            {r.members} reading · {r.cap} places
+            {read.members} reading · {read.cap} places
           </span>
         </div>
       </header>
@@ -149,12 +150,12 @@ export default function Read() {
               {chapters.length}
             </span>
           </h2>
-          {chapters.slice(0, visibleCount).map((c) => (
+          {chapters.slice(0, visibleCount).map((chapter) => (
             <ChapterRow
-              key={c.id}
-              chapter={c}
+              key={chapter.id}
+              chapter={chapter}
               path={path}
-              current={r.current}
+              current={read.current}
             />
           ))}
           {showAllHeight != null && (
@@ -164,12 +165,12 @@ export default function Read() {
               transition={{ duration: reduced ? 0 : 0.25 }}
               style={{ overflow: "clip" }}
             >
-              {chapters.slice(visibleCount).map((c) => (
+              {chapters.slice(visibleCount).map((chapter) => (
                 <ChapterRow
-                  key={c.id}
-                  chapter={c}
+                  key={chapter.id}
+                  chapter={chapter}
                   path={path}
-                  current={r.current}
+                  current={read.current}
                 />
               ))}
             </m.div>
@@ -190,19 +191,19 @@ export default function Read() {
           </p>
         </section>
       )}
-      {r.state === "member" && (
+      {read.state === "member" && (
         <ApiButton
           pending="Leaving…"
           onSuccess={() =>
             capture("read_left", {
-              club_id: r.id,
-              club_slug: r.slug,
+              club_id: read.id,
+              club_slug: read.slug,
               removed: false,
             })
           }
           action={() =>
             client.POST("/api/v1/reads/{slug}/leave", {
-              params: { path: { slug: r.slug! } },
+              params: { path: { slug: read.slug! } },
             })
           }
         >

@@ -13,19 +13,19 @@ export function Tabs({
       aria-label="Page sections"
       className="flex min-h-13 gap-5 overflow-x-auto border-b border-line"
     >
-      {items.map((x) => (
+      {items.map((item) => (
         <TabLink
-          key={x.value}
-          to={x.to}
-          aria-current={x.value === value ? "page" : undefined}
+          key={item.value}
+          to={item.to}
+          aria-current={item.value === value ? "page" : undefined}
           className={cn(
             "flex shrink-0 items-center border-b-3 px-1 text-sm font-semibold",
-            x.value === value
+            item.value === value
               ? "border-ink text-ink"
               : "border-transparent text-secondary",
           )}
         >
-          {x.label}
+          {item.label}
         </TabLink>
       ))}
     </nav>

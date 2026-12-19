@@ -27,16 +27,16 @@ export const loader = ({ request }: LoaderFunctionArgs) =>
   page(async () => {
     await requireViewer(request);
     const params = new URL(request.url).searchParams;
-    const q = (params.get("q") || "").trim();
+    const query = (params.get("q") || "").trim();
     const type = (params.get("type") || "") as keyof typeof filters;
     const { kukis, ...results } = await result(
       api(request).GET("/api/v1/search", {
-        params: { query: { q, type: type || undefined } },
+        params: { query: { q: query, type: type || undefined } },
       }),
     );
 
     return {
-      q,
+      query,
       type,
       ...results,
       kukis: kukis?.map(({ html, ...post }) => ({
@@ -51,7 +51,7 @@ export const meta = () =>
 
 export default function Search() {
   const {
-    q,
+    query,
     type,
     tracks = [],
     people = [],
@@ -62,25 +62,25 @@ export default function Search() {
   const resultCount =
     kukis.length + people.length + topics.length + tracks.length;
   useEffect(() => {
-    if (q && Object.hasOwn(filters, type)) {
+    if (query && Object.hasOwn(filters, type)) {
       capture("search_performed", { kind: type, result_count: resultCount });
     }
-  }, [q, type]);
+  }, [query, type]);
 
   const url = (value: string) =>
-    "?" + new URLSearchParams(value ? { q, type: value } : { q });
+    "?" + new URLSearchParams(value ? { q: query, type: value } : { q: query });
   const empty =
     !tracks.length && !topics.length && !kukis.length && !people.length;
 
   let searchTitle = "Search tracks, topics, people and kukis";
-  if (q) {
-    searchTitle = `Nothing matches “${q}”`;
+  if (query) {
+    searchTitle = `Nothing matches “${query}”`;
   }
 
   return (
     <section className="search-page flex flex-col gap-4.5 leading-ui wrap-anywhere desktop:gap-5">
       <h1 className="text-display font-bold tracking-heading max-desktop:sr-only">
-        {q ? `Results for “${q}”` : "Search"}
+        {query ? `Results for “${query}”` : "Search"}
       </h1>
       <header className="border-b border-line max-desktop:-mx-3 max-desktop:-mb-1 max-desktop:bg-subtle">
         <div className="discovery-search flex items-center gap-1 full:hidden max-desktop:pt-2.5 max-desktop:pr-2 max-desktop:pb-1 max-desktop:pl-3 desktop:mb-3.5">
@@ -110,7 +110,7 @@ export default function Search() {
       </header>
       {empty && (
         <EmptyState icon={SearchIcon} role="status" title={searchTitle}>
-          {q && <p>Try a shorter word or the broader subject.</p>}
+          {query && <p>Try a shorter word or the broader subject.</p>}
           {suggest.map((topic) => (
             <Link
               key={topic.slug}
@@ -127,7 +127,7 @@ export default function Search() {
           <h2 className={resultHeading}>Topics</h2>
           <div className="flex flex-wrap gap-2 max-desktop:flex-col desktop:gap-2.5">
             {topics.map((topic) => (
-              <TopicResult key={topic.slug} topic={topic} query={q} />
+              <TopicResult key={topic.slug} topic={topic} query={query} />
             ))}
           </div>
         </section>
@@ -141,7 +141,7 @@ export default function Search() {
           />
           <div className="result-tracks flex flex-col text-label max-desktop:gap-2 desktop:rounded-card desktop:border desktop:border-line desktop:bg-card">
             {tracks.map((track) => (
-              <TrackResult key={track.id} track={track} query={q} />
+              <TrackResult key={track.id} track={track} query={query} />
             ))}
           </div>
         </section>
@@ -154,7 +154,7 @@ export default function Search() {
             to={type ? undefined : url("people")}
           />
           {people.map((person) => (
-            <PersonResult key={person.handle} person={person} query={q} />
+            <PersonResult key={person.handle} person={person} query={query} />
           ))}
         </section>
       )}
@@ -166,7 +166,7 @@ export default function Search() {
             to={type ? undefined : url("kukis")}
           />
           {kukis.map((post) => (
-            <KukiResult key={post.id} post={post} query={q} />
+            <KukiResult key={post.id} post={post} query={query} />
           ))}
         </section>
       )}

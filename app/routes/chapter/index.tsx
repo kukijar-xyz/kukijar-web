@@ -31,10 +31,10 @@ export const meta = ({
     return metadata("Book club chapter · kukijar");
   }
 
-  const { title, n } = data.chapter;
+  const { title, n: number } = data.chapter;
   return metadata(
-    `${title} · Chapter ${n} of ${data.read.title} · kukijar`,
-    `Kukis on chapter ${n}, ${title}, from the book club reading ${data.read.title}.`,
+    `${title} · Chapter ${number} of ${data.read.title} · kukijar`,
+    `Kukis on chapter ${number}, ${title}, from the book club reading ${data.read.title}.`,
     data.url,
   );
 };
@@ -45,7 +45,7 @@ export default function Chapter() {
     chapter,
     step_id,
     items,
-    prev_chapter: prev,
+    prev_chapter: previous,
     next_chapter: next,
     next: cursor,
   } = useLoaderData<typeof loader>();
@@ -63,7 +63,7 @@ export default function Chapter() {
 
   const total = chapter?.kukis ?? items?.length ?? 0;
   const readers =
-    chapter?.readers ?? new Set(items?.map((p) => p.author?.handle)).size;
+    chapter?.readers ?? new Set(items?.map((post) => post.author?.handle)).size;
   const range = start + (end ? " to " + date(new Date(end).toISOString()) : "");
 
   return (
@@ -106,14 +106,14 @@ export default function Chapter() {
           </LinkButton>
         )}
         <nav className="mt-2 flex items-center justify-end gap-6 text-sm leading-7 text-body desktop:absolute desktop:top-5.5 desktop:right-6 desktop:mt-0 desktop:text-caption">
-          {prev && (
+          {previous && (
             <Link
               className="flex items-center gap-1"
               prefetch="intent"
-              to={path + "/" + prev.n}
+              to={path + "/" + previous.n}
             >
               <ChevronLeft size={15} />
-              Chapter {prev.n}
+              Chapter {previous.n}
             </Link>
           )}
           {next && (

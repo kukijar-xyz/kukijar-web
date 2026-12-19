@@ -24,15 +24,16 @@ export function checkContent(content: Content) {
   }
 
   if (
-    content.chunks.flatMap((c) => c.blocks).filter((b) => b.type === "picture")
-      .length > 4
+    content.chunks
+      .flatMap((chunk) => chunk.blocks)
+      .filter((block) => block.type === "picture").length > 4
   ) {
     return "A kuki can have up to 4 pictures.";
   }
 
   if (
-    content.chunks.some((c) =>
-      c.blocks.some((b) => Array.from(b.alt || "").length > 300),
+    content.chunks.some((chunk) =>
+      chunk.blocks.some((block) => Array.from(block.alt || "").length > 300),
     )
   ) {
     return "A picture description can be up to 300 characters.";
