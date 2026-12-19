@@ -38,7 +38,7 @@ Product events use the signed-in user ID or the browser’s anonymous ID for gue
 
 Page loaders render the initial HTML. Interactive controls call their exact API method and URL using the typed `client` in `app/api/client.ts`. TanStack Query tracks pending, success, and failure states. `ApiForm` and `ApiButton` provide consistent feedback and refresh loader data after a successful write; they do not choose endpoints or dispatch action names.
 
-The browser calls `/api/v1/...` on this frontend. `app/routes/api.ts` forwards that same method, path, and body to Go, adding the HttpOnly session token on the server and checking Origin on writes. Auth token endpoints are not exposed by this proxy.
+The browser calls `/api/v1/...` on this frontend. `app/api/proxy.server.ts` forwards that same request to Go, adding the HttpOnly session token on the server and checking Origin on writes. Auth token endpoints are not exposed by this proxy.
 
 Run `npm run format` before committing. ESLint requires separate variable declarations and braces around control-flow blocks.
 

@@ -10,7 +10,6 @@ export default [
   route("robots.txt", "routes/robots.ts"),
   route("og/p/:file", "routes/share-card.ts"),
   route("og/reads/:file", "routes/book-card.ts"),
-  route("api/v1/*", "routes/api.ts"),
   route("__demo", "routes/demo.ts"),
   route("login", "routes/login.tsx"),
   route("invite/:code", "routes/invite.tsx"),
@@ -49,7 +48,7 @@ export default [
     route("tracks/:id/roadmap/edit", "routes/roadmap-edit.tsx"),
     route("tracks/:id/roadmap/delete", "routes/roadmap-delete.tsx"),
   ]),
-  ...["auth/*", "media/*", ":handle/:slug/rss.xml"].map((path, i) =>
+  ...["auth/*", "media/*", ":handle/:slug/rss.xml", "api/v1/*"].map((path, i) =>
     route(path, "routes/proxy.ts", { id: "proxy-" + i }),
   ),
   route("*", "routes/not-found.tsx"),

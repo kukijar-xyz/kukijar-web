@@ -1,10 +1,11 @@
-import { apiOrigin, checkOrigin, cookie } from "./http.server";
+import { apiOrigin, checkOrigin, cookie, timezone } from "./http.server";
 import { reportServerError } from "../analytics.server";
 
-// Keep legacy HTML, assets, redirects and every Set-Cookie intact during migration.
+// Pass every request through to the API with the session token.
 export async function proxy(request: Request) {
   const url = new URL(request.url);
-  if (/^\/(?:api|internal)(?:\/|$)/.test(url.pathname)) {
+  // Token endpoints and cron jobs stay server-only.
+  if (/^\/(?:internal|api\/v1\/auth)(?:\/|$)/.test(url.pathname)) {
     return new Response("Not found", { status: 404 });
   }
 
@@ -32,11 +33,11 @@ export async function proxy(request: Request) {
   ]) {
     headers.delete(name);
   }
-  // Signed-in legacy mutations may use Bearer authentication after our Origin check.
   const token = cookie(request, "kk_at");
-  if (token && !["GET", "HEAD", "OPTIONS"].includes(request.method)) {
+  if (token) {
     headers.set("authorization", "Bearer " + token);
   }
+  headers.set("x-timezone", timezone(request));
 
   headers.set("accept-encoding", "identity");
   let upstream: Response;
