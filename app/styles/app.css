@@ -302,6 +302,13 @@
   textarea {
     -webkit-tap-highlight-color: transparent;
   }
+  /* Chrome and Safari draw a dropdown arrow on inputs with suggestions. One rule each: a browser drops a rule with a pseudo-element it does not know. */
+  input[list]::-webkit-calendar-picker-indicator {
+    display: none !important;
+  }
+  input[list]::-webkit-list-button {
+    display: none !important;
+  }
   button {
     cursor: pointer;
   }
