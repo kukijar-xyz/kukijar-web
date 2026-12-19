@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import { TextLink } from "@components/ui";
-import { expiry } from "@routes/invite/utils/expiry";
+import { date } from "@app/dates";
 import { JoinAction } from "./join-action";
 import type { loader } from "..";
 
@@ -50,8 +50,8 @@ export function InviteOffer({ invite, me }: { invite: Data["invite"]; me: Data["
             <JoinAction invite={invite} me={me} />
             <small className="text-center text-caption text-muted">
                 Single-use invite
-                {invite.expires_at && " · expires on " + expiry(invite.expires_at)} · accepting
-                means you agree to the house rules
+                {invite.expires_at && " · expires on " + date(invite.expires_at, "d MMMM")} ·
+                accepting means you agree to the house rules
             </small>
         </>
     );

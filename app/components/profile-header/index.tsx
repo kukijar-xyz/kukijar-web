@@ -1,3 +1,4 @@
+import { date } from "@app/dates";
 import { Pencil } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
@@ -58,11 +59,7 @@ export function ProfileHeader({
                             {profile.tracks.length}{" "}
                             {profile.tracks.length === 1 ? "track" : "tracks"}
                             {profile.first_post_at &&
-                                " · posting since " +
-                                    new Date(profile.first_post_at).toLocaleDateString("en", {
-                                        month: "short",
-                                        timeZone: "UTC",
-                                    })}
+                                " · posting since " + date(profile.first_post_at, "MMM")}
                         </span>
                     )}
                 </div>

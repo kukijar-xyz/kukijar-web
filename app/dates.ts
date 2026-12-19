@@ -1,55 +1,39 @@
-const longTime = new Intl.RelativeTimeFormat("en");
+import { UTCDate } from "@date-fns/utc";
+import { format } from "date-fns";
+import TimeAgo, { type Step } from "javascript-time-ago";
+import en from "javascript-time-ago/locale/en";
 
+TimeAgo.addDefaultLocale(en);
+
+const timeAgo = new TimeAgo("en");
+
+// Minutes, hours and days for the last week, then the date. Round down, so 59 minutes stays "59m".
+const steps: Step[] = [
+    { formatAs: "now" },
+    { minTime: 60, formatAs: "minute" },
+    { minTime: 60 * 60, formatAs: "hour" },
+    { minTime: 24 * 60 * 60, formatAs: "day" },
+    { minTime: 7 * 24 * 60 * 60, format: (value) => date(new Date(value).toISOString()) },
+];
+
+// "short" gives "5m", "3h", "2d". "long" gives "5 minutes ago".
 export function relativeDate(value?: string, style: "short" | "long" = "short") {
     if (!value) {
         return "";
     }
 
-    const minutes = Math.max(0, Math.floor((Date.now() - Date.parse(value)) / 60000));
-
-    if (minutes < 1) {
-        return "now";
-    }
-
-    if (minutes < 60) {
-        if (style === "long") {
-            return longTime.format(-minutes, "minute");
-        }
-
-        return `${minutes}m`;
-    }
-
-    if (minutes < 1440) {
-        const count = Math.floor(minutes / 60);
-
-        if (style === "long") {
-            return longTime.format(-count, "hour");
-        }
-
-        return `${count}h`;
-    }
-
-    if (minutes < 10080) {
-        const count = Math.floor(minutes / 1440);
-
-        if (style === "long") {
-            return longTime.format(-count, "day");
-        }
-
-        return `${count}d`;
-    }
-
-    return date(value);
+    return timeAgo.format(new Date(value), {
+        steps,
+        labels: style === "short" ? "mini" : "long",
+        round: "floor",
+    });
 }
 
-export function date(value?: string) {
-    if (value) {
-        return new Date(value).toLocaleDateString("en", {
-            day: "numeric",
-            month: "short",
-            timeZone: "UTC",
-        });
+// Format in UTC, so the server and the browser show the same day.
+export function date(value?: string, pattern = "MMM d") {
+    if (!value) {
+        return "";
     }
 
-    return "";
+    return format(new UTCDate(value), pattern);
 }
