@@ -20,6 +20,8 @@
     "dev:mock": "node scripts/dev-mock.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1194.0",
+    "@aws-sdk/s3-request-presigner": "^3.1194.0",
     "@codemirror/autocomplete": "^6.20.4",
     "@codemirror/commands": "^6.11.2",
     "@codemirror/language": "^6.13.1",
@@ -55,6 +57,7 @@
     "react-dom": "latest",
     "react-router": "8.5.4",
     "satori": "^0.66.1",
+    "sharp": "^0.35.6",
     "tailwind-merge": "latest",
     "ulid": "^3.0.2"
   },

@@ -7,7 +7,16 @@ import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
 import { inlineFormula } from "./inline-math";
 import { EditorToolbar } from "./toolbar";
 import { client } from "../api/client";
-import { Button, Input, Menu, MenuItem, Stack, Status } from "../components/ui";
+import { uploadImage } from "../api/upload";
+import {
+  Button,
+  ErrorToast,
+  Input,
+  Menu,
+  MenuItem,
+  Stack,
+} from "../components/ui";
+import { pendingPicture, picturePreview } from "./picture-preview";
 import { AttachmentView } from "./attachment-view";
 import type { Block, Chunk } from "./content";
 import {
@@ -42,9 +51,10 @@ export function ChunkEditor({
   const addedBlock = useRef<string | null>(null);
   const picturePosition = useRef<number | null>(null);
   const upload = useRef<HTMLInputElement>(null);
+  const preview = useRef("");
 
   const editor = useEditor({
-    extensions: [...chunkKit, attachment, inlineFormula],
+    extensions: [...chunkKit, attachment, inlineFormula, picturePreview],
     content: blocksToDoc(chunk.blocks),
     immediatelyRender: false,
     onTransaction: ({ transaction }) => {
@@ -160,10 +170,18 @@ export function ChunkEditor({
         throw new Error("Choose a picture smaller than 5 MB.");
       }
 
-      const form = new FormData();
-      form.set("image", file);
+      if (editor && picturePosition.current !== null) {
+        preview.current = URL.createObjectURL(file);
+        editor.view.dispatch(
+          editor.state.tr.setMeta(pendingPicture, {
+            pos: picturePosition.current,
+            src: preview.current,
+          }),
+        );
+      }
+
       const { data } = await client.POST("/api/v1/images", {
-        body: form as never,
+        body: await uploadImage(file, "picture"),
       });
       if (!data?.id || !data.url) {
         throw new Error(
@@ -182,6 +200,10 @@ export function ChunkEditor({
       add("picture", { image_id: image.id, alt: "" });
     },
     onSettled: () => {
+      if (editor && !editor.isDestroyed) {
+        editor.view.dispatch(editor.state.tr.setMeta(pendingPicture, null));
+      }
+      URL.revokeObjectURL(preview.current);
       picturePosition.current = null;
       if (upload.current) {
         upload.current.value = "";
@@ -257,10 +279,14 @@ export function ChunkEditor({
           }
         }}
       />
-      <Status error={picture.isError} errorTitle="Couldn’t upload the picture">
-        {picture.error?.message ||
-          (picture.isPending ? "Uploading picture…" : null)}
-      </Status>
+      {picture.isError && (
+        <ErrorToast
+          key={picture.submittedAt}
+          title="Couldn’t upload the picture"
+        >
+          {picture.error.message}
+        </ErrorToast>
+      )}
       {visibleLength(chunk.blocks) >= 850 && (
         <span
           role="status"

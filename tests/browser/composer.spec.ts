@@ -1,4 +1,14 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+// The server presigns and stores uploads in the bucket; the fixtures have no bucket.
+async function routeUploads(page: Page) {
+  await page.route("**/uploads", (route) =>
+    route.fulfill({
+      json: { key: "k", url: "/bucket", path: "u1/p.png", width: 1, height: 1 },
+    }),
+  );
+  await page.route("**/bucket", (route) => route.fulfill({ status: 200 }));
+}
 
 test.beforeEach(async ({ page }) => {
   await page.context().addCookies([
@@ -231,6 +241,7 @@ test("reload recovers the unsaved device copy into the actual editor", async ({
   await page
     .getByRole("textbox", { name: "Chunk text" })
     .fill("The text that never reached the server.");
+  await routeUploads(page);
   await page.route("**/api/v1/images", (route) =>
     route.fulfill({ json: { id: "offline", url: "/media/offline" } }),
   );
@@ -325,6 +336,7 @@ for (const width of [390, 1280]) {
     page,
   }) => {
     await page.setViewportSize({ width, height: 844 });
+    await routeUploads(page);
     await page.route("**/api/v1/images", (route) =>
       route.fulfill({ json: { id: "test-image", url: "/media/test-image" } }),
     );
@@ -606,6 +618,7 @@ test("a new chunk cannot enable posting while a picture uploads", async ({
   const pending = new Promise<void>((resolve) => {
     finish = resolve;
   });
+  await routeUploads(page);
   await page.route("**/api/v1/images", async (route) => {
     await pending;
     await route.fulfill({ json: { id: "demo", url: "/media/demo" } });
@@ -627,6 +640,8 @@ test("a new chunk cannot enable posting while a picture uploads", async ({
     buffer: Buffer.from("example"),
   });
   await expect(post).toBeDisabled();
+  const uploading = page.getByRole("status", { name: "Uploading picture" });
+  await expect(uploading).toBeVisible();
   await editor.press("Home");
   await page.keyboard.type("Here is ");
   await page.getByRole("button", { name: "Add another chunk" }).click();
@@ -641,6 +656,31 @@ test("a new chunk cannot enable posting while a picture uploads", async ({
   await expect(editor.locator("p")).toHaveText(["Here is A picture", "!"]);
   await expect(second).toBeFocused();
   await expect(post).toBeEnabled();
+  await expect(uploading).toHaveCount(0);
+});
+
+test("a failed picture upload shows a toast and adds no picture", async ({
+  page,
+}) => {
+  await page.route("**/uploads", (route) =>
+    route.fulfill({
+      status: 422,
+      json: { error: { message: "Images can be up to 5 MB." } },
+    }),
+  );
+  await page.getByLabel("Chunk text").first().fill("Text");
+  await page.getByLabel("Choose picture").setInputFiles({
+    name: "picture.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("example"),
+  });
+  await expect(page.locator(".error-toast")).toContainText(
+    "Images can be up to 5 MB.",
+  );
+  await expect(
+    page.getByRole("status", { name: "Uploading picture" }),
+  ).toHaveCount(0);
+  await expect(page.locator(".editor-picture")).toHaveCount(0);
 });
 
 test("keeping a draft removes the device copy after confirmation", async ({
@@ -809,6 +849,7 @@ test("paste Markdown with fenced code, link selected text and paste a picture", 
     "https://example.org",
   );
   await page.keyboard.press("ArrowRight");
+  await routeUploads(page);
   await page.route("**/api/v1/images", (route) =>
     route.fulfill({ json: { id: "clipboard", url: "/media/clip" } }),
   );

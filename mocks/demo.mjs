@@ -1,4 +1,3 @@
-import { Buffer } from "node:buffer";
 import { Marked } from "marked";
 import { ulid } from "ulid";
 
@@ -648,7 +647,6 @@ export function createDemo({ person, author, track, post, drafts }) {
     { code: "old", state: "expired", created_at: "2026-10-02T12:00:00Z" },
   ];
   const images = new Map();
-  let avatarId;
   const handleTaken = (handle) =>
     handle === person.handle ||
     otherTracks.some((t) => t.owner.handle === handle);
@@ -658,7 +656,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       chunks
         .flatMap((chunk) => chunk.blocks)
         .filter((b) => images.has(b.image_id))
-        .map((b) => [b.image_id, "/media/demo/" + b.image_id]),
+        .map((b) => [b.image_id, "/media/" + images.get(b.image_id)]),
     );
 
   const escape = (text = "") =>
@@ -710,7 +708,7 @@ export function createDemo({ person, author, track, post, drafts }) {
       html: chunk.blocks
         .map((block) => {
           if (block.type === "picture" && images.has(block.image_id)) {
-            return `<img src="/media/demo/${block.image_id}" alt="${escape(block.alt)}">`;
+            return `<img src="/media/${images.get(block.image_id)}" alt="${escape(block.alt)}">`;
           }
 
           if (block.type === "formula") {
@@ -789,23 +787,6 @@ export function createDemo({ person, author, track, post, drafts }) {
       body = {};
     }
 
-    if (path.startsWith("/media/demo/")) {
-      const image = images.get(path.split("/").pop());
-      if (!image) {
-        json({ error: { message: "Picture not found" } }, 404);
-
-        return true;
-      }
-
-      res.writeHead(200, {
-        "content-type": image.type,
-        "cache-control": "no-store",
-      });
-      res.end(image.bytes);
-
-      return true;
-    }
-
     const privatePage =
       ["/api/v1/feed", "/api/v1/invites", "/api/v1/notifications"].includes(
         path,
@@ -857,7 +838,6 @@ export function createDemo({ person, author, track, post, drafts }) {
     }
 
     if (path === "/api/v1/me/avatar" && method === "DELETE") {
-      images.delete(avatarId);
       person.photo_url = null;
       res.writeHead(204);
       res.end();
@@ -866,38 +846,19 @@ export function createDemo({ person, author, track, post, drafts }) {
 
     const avatar = path === "/api/v1/me/avatar" && method === "PUT";
     if (avatar || (path === "/api/v1/images" && method === "POST")) {
-      const form = await new Request("http://127.0.0.1/upload", {
-        method: "POST",
-        headers: { "content-type": req.headers["content-type"] },
-        body: bytes,
-      }).formData();
-      const file = form.get(avatar ? "photo" : "image");
-      if (
-        !file ||
-        typeof file === "string" ||
-        !file.size ||
-        file.size > 5 * 1024 * 1024 ||
-        !["image/jpeg", "image/png", "image/gif", "image/webp"].includes(
-          file.type,
-        )
-      ) {
-        json({ error: { message: "Choose a picture." } }, 422);
+      if (typeof body.path !== "string" || !body.path) {
+        json({ error: { message: "Add a path.", field: "path" } }, 422);
 
         return true;
       }
 
-      const id = ulid();
-      images.set(id, {
-        type: file.type,
-        bytes: Buffer.from(await file.arrayBuffer()),
-      });
       if (avatar) {
-        images.delete(avatarId);
-        avatarId = id;
-        person.photo_url = "/media/demo/" + id;
+        person.photo_url = "/media/" + body.path;
         json({ photo_url: person.photo_url });
       } else {
-        json({ id, url: `/media/demo/${id}` }, 201);
+        const id = ulid();
+        images.set(id, body.path);
+        json({ id, url: "/media/" + body.path }, 201);
       }
 
       return true;
@@ -1556,16 +1517,8 @@ export function createDemo({ person, author, track, post, drafts }) {
         return true;
       }
 
-      const cover = form.get("cover");
-      let cover_url = null;
-      if (cover?.size) {
-        const id = ulid();
-        images.set(id, {
-          type: cover.type,
-          bytes: Buffer.from(await cover.arrayBuffer()),
-        });
-        cover_url = "/media/demo/" + id;
-      }
+      const cover = form.get("cover_path");
+      const cover_url = cover ? "/media/" + cover : null;
 
       const starts_on = form.get("starts_on");
       json(

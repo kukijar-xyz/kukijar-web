@@ -10,6 +10,7 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { client, RequestError } from "../api/client";
+import { uploadImage } from "../api/upload";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import type { Me } from "../api/types";
@@ -70,7 +71,7 @@ export default function Settings() {
     }
   }, [profile.error]);
   const photo = useMutation({
-    mutationFn: (file: File) => {
+    mutationFn: async (file: File) => {
       if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
         throw new Error(
           "That file type isn’t supported. Use a JPEG, PNG or WebP image.",
@@ -81,10 +82,9 @@ export default function Settings() {
         throw new Error("That image is over 5 MB. Try a smaller one.");
       }
 
-      const form = new FormData();
-      form.set("photo", file);
+      const { path } = await uploadImage(file, "avatar");
 
-      return client.PUT("/api/v1/me/avatar", { body: form as never });
+      return client.PUT("/api/v1/me/avatar", { body: { path } });
     },
     onSuccess: () => revalidator.revalidate(),
   });
