@@ -174,7 +174,9 @@ export async function storedPNG(path: string, render: () => Promise<Uint8Array>)
 
     const png = await render();
     try {
-        await s3.send(new PutObjectCommand({ Bucket, Key: path, Body: png, ContentType: "image/png" }));
+        await s3.send(
+            new PutObjectCommand({ Bucket, Key: path, Body: png, ContentType: "image/png" }),
+        );
     } catch (error) {
         reportServerError(error);
     }
