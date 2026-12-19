@@ -206,9 +206,14 @@ test("public share cards are PNGs with version-aware caching", async ({ request 
     expect(png.readUInt32BE(16)).toBe(1200);
     expect(png.readUInt32BE(20)).toBe(630);
 
-    const versioned = await request.get("/og/p/post-1.png?v=1");
+    const html = await (await request.get("/p/post-1")).text();
+    const image = html.match(/property="og:image" content="[^"]*(\/og\/p\/[^"]+)"/)![1];
+    const versioned = await request.get(image.replaceAll("&amp;", "&"));
 
     expect(versioned.headers()["cache-control"]).toBe("public, max-age=31536000, immutable");
+    const stale = await request.get("/og/p/post-1.png?v=old");
+
+    expect(stale.headers()["cache-control"]).toBe("public, max-age=3600");
     expect((await request.get("/og/p/post-1.jpg")).status()).toBe(404);
 });
 

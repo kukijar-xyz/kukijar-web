@@ -8,6 +8,7 @@ import {
 import { getSignedUrl } from "@aws-sdk/s3-request-presigner";
 import sharp from "sharp";
 import { ulid } from "ulid";
+import { reportServerError } from "@app/analytics.server";
 
 const types = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 const maxBytes = 5 * 1024 * 1024;
@@ -152,6 +153,38 @@ export async function save(userId: string, input: Uint8Array, kind: string) {
         width: output.info.width,
         height: output.info.pageHeight ?? output.info.height,
     };
+}
+
+// Return the PNG stored at path, or render, store and return it.
+// Without a bucket, or when the bucket fails, it still returns the rendered PNG.
+export async function storedPNG(path: string, render: () => Promise<Uint8Array>) {
+    if (!process.env.BUCKET_ENDPOINT) {
+        return render();
+    }
+
+    const { s3, Bucket } = bucket();
+
+    try {
+        const object = await s3.send(new GetObjectCommand({ Bucket, Key: path }));
+
+        return await object.Body!.transformToByteArray();
+    } catch (error) {
+        if (!(error instanceof NoSuchKey)) {
+            reportServerError(error);
+        }
+    }
+
+    const png = await render();
+
+    try {
+        await s3.send(
+            new PutObjectCommand({ Bucket, Key: path, Body: png, ContentType: "image/png" }),
+        );
+    } catch (error) {
+        reportServerError(error);
+    }
+
+    return png;
 }
 
 // Stored files never change, so browsers and CDNs keep them for a year.

@@ -1,6 +1,8 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { page } from "@api/forms.server";
 import { api, result } from "@api/http.server";
+import { cardResponse } from "@share-card/response.server";
+import { bookCardVersion } from "@share-card/version.server";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {
@@ -19,12 +21,8 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
         );
 
         const { renderBookCard } = await import("@share-card/book.server");
-        const png = await renderBookCard(read);
 
-        return new Response(new Uint8Array(png), {
-            headers: {
-                "Content-Type": "image/png",
-                "Cache-Control": "public, max-age=3600",
-            },
-        });
+        return cardResponse(request, "reads/" + slug, bookCardVersion(read), () =>
+            renderBookCard(read),
+        );
     });

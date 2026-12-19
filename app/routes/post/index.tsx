@@ -1,8 +1,6 @@
-import { createHash } from "node:crypto";
 import { capture } from "@app/analytics";
 import { authorProperties } from "@api/event-context";
 import { useEffect } from "react";
-import { DomUtils, parseDocument } from "htmlparser2";
 import { Reactors } from "@components/reactors";
 import { FoldedPost } from "@components/folded-post";
 import { ChevronLeft, ChevronRight, Route } from "lucide-react";
@@ -16,6 +14,7 @@ import { date, relativeDate } from "@app/dates";
 import { postPath } from "@app/post-path";
 import { Avatar, Stack } from "@components/ui";
 import { metadata } from "@app/meta";
+import { postCardVersion, postExcerpt } from "@share-card/version.server";
 import { NextPost } from "./components/next-post";
 import { OwnerMenu } from "./components/owner-menu";
 import { ReaderFollow } from "./components/reader-follow";
@@ -34,27 +33,11 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
             throw redirect(path + url.search, 301);
         }
 
-        const excerpt = DomUtils.innerText(parseDocument(post.chunks?.[0]?.html || "").children)
-            .trim()
-            .replace(/\s+/g, " ")
-            .slice(0, 260);
+        const excerpt = postExcerpt(post);
 
         const origin = appOrigin(request);
 
-        const version = createHash("sha256")
-            .update(
-                JSON.stringify([
-                    post.updated_at,
-                    post.title,
-                    excerpt,
-                    post.author?.handle,
-                    post.author?.color,
-                    post.track?.title,
-                    post.number,
-                ]),
-            )
-            .digest("hex")
-            .slice(0, 16);
+        const version = postCardVersion(post);
 
         return {
             post,

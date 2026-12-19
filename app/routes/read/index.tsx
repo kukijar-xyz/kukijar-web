@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { capture } from "@app/analytics";
 import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
@@ -14,6 +13,7 @@ import { api, appOrigin, result } from "@api/http.server";
 import { ApiButton } from "@components/api-form";
 import { Avatar, EmptyState, LinkButton } from "@components/ui";
 import { metadata } from "@app/meta";
+import { bookCardVersion } from "@share-card/version.server";
 import { ChapterRow } from "./components/chapter-row";
 import { JoinDialog } from "./components/join-dialog";
 
@@ -27,25 +27,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
 
         const origin = appOrigin(request);
 
-        const version = createHash("sha256")
-            .update(
-                JSON.stringify([
-                    read.title,
-                    read.authors,
-                    read.cover_url,
-                    read.starts_on,
-                    read.pace_days,
-                    read.chapters,
-                    read.current,
-                    read.ended,
-                    read.chapter_list?.find((chapter) => chapter.n === read.current)?.title,
-                    read.host?.name,
-                    read.host?.handle,
-                    read.host?.color,
-                ]),
-            )
-            .digest("hex")
-            .slice(0, 16);
+        const version = bookCardVersion(read);
 
         return {
             read,
