@@ -1,255 +1,250 @@
 .composer-card {
-  @apply bg-card max-desktop:-mx-3 max-desktop:pt-16.25 desktop:overflow-hidden desktop:rounded-card desktop:border desktop:border-line;
+    @apply bg-card max-desktop:-mx-3 max-desktop:pt-16.25 desktop:overflow-hidden desktop:rounded-card desktop:border desktop:border-line;
 }
 .composer > h1 {
-  @apply text-3xl leading-welcome font-bold tracking-heading max-desktop:sr-only;
+    @apply text-3xl leading-welcome font-bold tracking-heading max-desktop:sr-only;
 }
 .composer-track {
-  @apply flex flex-wrap items-center gap-2.5 px-4 py-2.5 desktop:border-b desktop:border-line-soft desktop:px-5 desktop:py-3.5;
+    @apply flex flex-wrap items-center gap-2.5 px-4 py-2.5 desktop:border-b desktop:border-line-soft desktop:px-5 desktop:py-3.5;
 }
 .composer-footer {
-  @apply flex items-center gap-2 border-line-soft leading-ui max-desktop:fixed max-desktop:inset-x-0 max-desktop:top-0 max-desktop:z-10 max-desktop:justify-between max-desktop:border-b max-desktop:bg-card max-desktop:px-3 max-desktop:py-2.5 desktop:justify-end desktop:border-t desktop:px-5 desktop:py-3.5;
+    @apply flex items-center gap-2 border-line-soft leading-ui max-desktop:fixed max-desktop:inset-x-0 max-desktop:top-0 max-desktop:z-10 max-desktop:justify-between max-desktop:border-b max-desktop:bg-card max-desktop:px-3 max-desktop:py-2.5 desktop:justify-end desktop:border-t desktop:px-5 desktop:py-3.5;
 }
 .composer-footer button {
-  @apply h-11 rounded-xl px-4 text-label leading-ui font-semibold;
+    @apply h-11 rounded-xl px-4 text-label leading-ui font-semibold;
 }
 .composer-footer button:first-of-type {
-  @apply text-body max-desktop:px-2 max-desktop:font-medium max-desktop:text-content;
+    @apply text-body max-desktop:px-2 max-desktop:font-medium max-desktop:text-content;
 }
 .composer-footer button:last-child {
-  @apply px-5.5 disabled:bg-line disabled:text-secondary disabled:opacity-100;
+    @apply px-5.5 disabled:bg-line disabled:text-secondary disabled:opacity-100;
 }
 .composer > .writing-tips {
-  @apply max-desktop:mx-1 full:hidden;
+    @apply max-desktop:mx-1 full:hidden;
 }
 .composer-chunk-controls button {
-  @apply size-6.5 min-h-6.5 p-0 max-desktop:-my-1 max-desktop:size-11;
+    @apply size-6.5 min-h-6.5 p-0 max-desktop:-my-1 max-desktop:size-11;
 }
 .composer-title::placeholder {
-  color: var(--title-placeholder, var(--text-faint));
+    color: var(--title-placeholder, var(--text-faint));
 }
 .composer .tiptap {
-  /* The font shorthand also resets ProseMirror’s disabled ligatures. */
-  font: 400 18px/1.55 var(--sans);
-  @apply min-h-32.5 p-0 wrap-anywhere text-content;
+    /* The font shorthand also resets ProseMirror’s disabled ligatures. */
+    font: 400 18px/1.55 var(--sans);
+    @apply min-h-32.5 p-0 wrap-anywhere text-content;
 }
 /* Tiptap hides the outer selection, but attachment editors own their own caret. */
 .ProseMirror-hideselection .editor-attachment * {
-  @apply caret-current;
+    @apply caret-current;
 }
 .ProseMirror-hideselection .editor-attachment *::selection {
-  background: Highlight;
-  color: HighlightText;
+    background: Highlight;
+    color: HighlightText;
 }
 .composer .tiptap p {
-  @apply m-0;
+    @apply m-0;
 }
 .composer .tiptap p + p {
-  @apply mt-2;
+    @apply mt-2;
 }
 .composer .tiptap ul {
-  @apply pl-5;
+    @apply pl-5;
 }
 .composer .tiptap strong {
-  font-weight: 650;
+    font-weight: 650;
 }
 .composer .tiptap code {
-  font-family: var(--mono);
-  font-size: 0.86em;
-  @apply bg-line-soft rounded-[5px] px-1.5 py-0.25;
+    font-family: var(--mono);
+    font-size: 0.86em;
+    @apply bg-line-soft rounded-[5px] px-1.5 py-0.25;
 }
 .composer-multiple .tiptap {
-  @apply min-h-6.5 text-[16px];
+    @apply min-h-6.5 text-[16px];
 }
 .composer-multiple .composer-chunk {
-  border-left: 3px solid var(--border);
-  @apply pl-3.5 pr-0 py-0;
+    border-left: 3px solid var(--border);
+    @apply pl-3.5 pr-0 py-0;
 }
 .composer-multiple .composer-chunk[data-active="true"] {
-  @apply border-faint;
+    @apply border-faint;
 }
 .composer-multiple > button {
-  @apply -mt-1;
+    @apply -mt-1;
 }
 @variant desktop {
-  .composer-multiple .composer-chunk[data-active="true"] {
-    @apply grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    @apply items-center gap-y-2.5;
-  }
-  .composer-multiple .chunk-content {
-    @apply contents;
-  }
-  .composer-multiple .chunk-content > :not(.editor-controls),
-  .composer-multiple .editor-controls:has(.editor-link-address) {
-    grid-column: 1/-1;
-  }
-  .composer-chunk:has(.editor-link-address) .composer-chunk-controls {
-    grid-row: auto;
-  }
+    .composer-multiple .composer-chunk[data-active="true"] {
+        @apply grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        @apply items-center gap-y-2.5;
+    }
+    .composer-multiple .chunk-content {
+        @apply contents;
+    }
+    .composer-multiple .chunk-content > :not(.editor-controls),
+    .composer-multiple .editor-controls:has(.editor-link-address) {
+        grid-column: 1/-1;
+    }
+    .composer-chunk:has(.editor-link-address) .composer-chunk-controls {
+        grid-row: auto;
+    }
 }
 @variant desktop {
-  .composer-track:has(.composer-picker + .composer-picker) {
-    @apply grid;
-    grid-template-columns: minmax(0, 240px) minmax(0, 240px) minmax(48px, 1fr);
-  }
-  .composer-track:has(.composer-picker + .composer-picker)
-    .composer-track-label {
-    @apply hidden;
-  }
-  .composer-track:has(.composer-picker + .composer-picker) .composer-save {
-    @apply text-center;
-    line-height: 1.15;
-  }
-  .composer-track:has(.composer-picker + .composer-picker)
-    .composer-picker
-    select {
-    @apply w-full max-w-full;
-  }
+    .composer-track:has(.composer-picker + .composer-picker) {
+        @apply grid;
+        grid-template-columns: minmax(0, 240px) minmax(0, 240px) minmax(48px, 1fr);
+    }
+    .composer-track:has(.composer-picker + .composer-picker) .composer-track-label {
+        @apply hidden;
+    }
+    .composer-track:has(.composer-picker + .composer-picker) .composer-save {
+        @apply text-center;
+        line-height: 1.15;
+    }
+    .composer-track:has(.composer-picker + .composer-picker) .composer-picker select {
+        @apply w-full max-w-full;
+    }
 }
 .composer-chunk[data-empty="true"] .tiptap::before {
-  content: var(--placeholder);
-  float: left;
-  @apply h-0;
-  pointer-events: none;
-  @apply text-muted;
+    content: var(--placeholder);
+    float: left;
+    @apply h-0;
+    pointer-events: none;
+    @apply text-muted;
 }
 .composer-chunk:first-child {
-  --placeholder: "What did you learn or build today?";
+    --placeholder: "What did you learn or build today?";
 }
 .composer-chunk:not(:first-child) {
-  --placeholder: "The detail, the source, or the mistake";
+    --placeholder: "The detail, the source, or the mistake";
 }
 .composer .chunk-content {
-  @apply gap-2.5;
+    @apply gap-2.5;
 }
 .writing-tips strong {
-  @apply font-semibold text-content;
+    @apply font-semibold text-content;
 }
 
 @variant max-desktop {
-  body:has(.composer) {
-    @apply bg-card;
-  }
-  body:has(.composer) .mobile-header {
-    @apply hidden;
-  }
-  body:has(.composer) .app-shell > main {
-    @apply pt-0;
-  }
-  .composer-track:has(.composer-picker + .composer-picker)
-    .composer-picker
-    select {
-    @apply w-auto max-w-full;
-    field-sizing: content;
-  }
-  .composer-track:has(.composer-picker + .composer-picker) {
-    @apply flex-col items-start;
-  }
-  .composer-multiple .composer-chunk {
-    @apply pl-3;
-  }
-  .composer .editor-controls {
-    @apply fixed;
-    inset: auto 0 0;
-    @apply z-9 bg-subtle border-t border-solid border-t-line;
-    padding: 8px 12px max(30px, env(safe-area-inset-bottom));
-  }
+    body:has(.composer) {
+        @apply bg-card;
+    }
+    body:has(.composer) .mobile-header {
+        @apply hidden;
+    }
+    body:has(.composer) .app-shell > main {
+        @apply pt-0;
+    }
+    .composer-track:has(.composer-picker + .composer-picker) .composer-picker select {
+        @apply w-auto max-w-full;
+        field-sizing: content;
+    }
+    .composer-track:has(.composer-picker + .composer-picker) {
+        @apply flex-col items-start;
+    }
+    .composer-multiple .composer-chunk {
+        @apply pl-3;
+    }
+    .composer .editor-controls {
+        @apply fixed;
+        inset: auto 0 0;
+        @apply z-9 bg-subtle border-t border-solid border-t-line;
+        padding: 8px 12px max(30px, env(safe-area-inset-bottom));
+    }
 }
 
 .editor-picture:has([role="status"]) {
-  @apply px-0 pt-7.5 pb-9;
+    @apply px-0 pt-7.5 pb-9;
 }
 .editor-picture button {
-  @apply absolute flex items-center justify-center gap-1 h-6 min-w-6;
-  background: rgb(22 22 26 / 78%);
-  color: var(--color-white);
-  @apply font-sans text-[11px] font-bold leading-ui;
+    @apply absolute flex items-center justify-center gap-1 h-6 min-w-6;
+    background: rgb(22 22 26 / 78%);
+    color: var(--color-white);
+    @apply font-sans text-[11px] font-bold leading-ui;
 }
 .editor-notation .katex-display {
-  @apply m-0 overflow-auto;
+    @apply m-0 overflow-auto;
 }
 .editor-notation .katex-display > .katex {
-  @apply text-left text-[20px];
+    @apply text-left text-[20px];
 }
 .diagram-preview svg {
-  @apply w-auto max-w-full max-h-60;
+    @apply w-auto max-w-full max-h-60;
 }
 .diagram-preview[data-stale="true"] {
-  @apply opacity-45;
+    @apply opacity-45;
 }
 .composer-chunk[data-active="false"]
-  :is(.editor-picture button, .notation-source:not(:has(:placeholder-shown))) {
-  @apply hidden;
+    :is(.editor-picture button, .notation-source:not(:has(:placeholder-shown))) {
+    @apply hidden;
 }
 @variant max-desktop {
-  .editor-picture button:after {
-    @apply content-[''] absolute -inset-2.5;
-  }
+    .editor-picture button:after {
+        @apply content-[''] absolute -inset-2.5;
+    }
 }
 .attachment-menu [role="menuitem"] {
-  @apply min-h-10.5 gap-3 font-sans text-label font-medium leading-ui;
+    @apply min-h-10.5 gap-3 font-sans text-label font-medium leading-ui;
 }
 .attachment-menu svg {
-  @apply size-4.5;
+    @apply size-4.5;
 }
 @variant max-desktop {
-  .attachment-menu [role="menuitem"] {
-    @apply min-h-12;
-  }
+    .attachment-menu [role="menuitem"] {
+        @apply min-h-12;
+    }
 }
 
 .composer .tiptap > .node-kukiBlock + p:last-child:has(> br:only-child) {
-  /* Keep the trailing caret in the toolbar gap without shifting controls on blur. */
-  @apply h-0;
-  line-height: 10px;
-  @apply m-0;
+    /* Keep the trailing caret in the toolbar gap without shifting controls on blur. */
+    @apply h-0;
+    line-height: 10px;
+    @apply m-0;
 }
 
 .draft-confirm {
-  @apply flex flex-col gap-2.5 max-w-100 p-6 border-0 rounded-panel;
-  box-shadow: 0 24px 64px rgb(var(--shade) / calc(0.24 * var(--shade-k)));
+    @apply flex flex-col gap-2.5 max-w-100 p-6 border-0 rounded-panel;
+    box-shadow: 0 24px 64px rgb(var(--shade) / calc(0.24 * var(--shade-k)));
 }
 .draft-confirm > div:first-child {
-  @apply m-0;
+    @apply m-0;
 }
 .draft-confirm h2 {
-  @apply font-sans text-[20px] font-bold leading-ui;
-  letter-spacing: -0.01em;
+    @apply font-sans text-[20px] font-bold leading-ui;
+    letter-spacing: -0.01em;
 }
 .draft-confirm [aria-label="Close"] {
-  @apply hidden;
+    @apply hidden;
 }
 .draft-confirm > p[id] {
-  @apply mx-0 mt-0 mb-2.5 font-sans text-label font-normal leading-normal text-secondary;
+    @apply mx-0 mt-0 mb-2.5 font-sans text-label font-normal leading-normal text-secondary;
 }
 .draft-confirm > button {
-  @apply h-12 flex-none rounded-xl font-sans text-label font-semibold leading-ui;
+    @apply h-12 flex-none rounded-xl font-sans text-label font-semibold leading-ui;
 }
 .draft-confirm > button:nth-of-type(2) {
-  @apply text-danger border-line-strong;
+    @apply text-danger border-line-strong;
 }
 .draft-confirm > button:last-of-type {
-  @apply text-body;
+    @apply text-body;
 }
 @variant max-desktop {
-  .draft-confirm {
-    max-width: none;
-    border-radius: 20px 20px 0 0;
-    @apply px-5 pt-6 pb-8.5;
-    box-shadow: none;
-  }
+    .draft-confirm {
+        max-width: none;
+        border-radius: 20px 20px 0 0;
+        @apply px-5 pt-6 pb-8.5;
+        box-shadow: none;
+    }
 }
 
 .inline-expression {
-  cursor: text;
-  font-family: var(--serif);
+    cursor: text;
+    font-family: var(--serif);
 }
 .composer .math-source {
-  font-size: 0;
+    font-size: 0;
 }
 .composer .tiptap var {
-  font-style: normal;
-  font-family: var(--mono);
-  @apply bg-soft rounded-[4px];
+    font-style: normal;
+    font-family: var(--mono);
+    @apply bg-soft rounded-[4px];
 }

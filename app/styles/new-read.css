@@ -1,31 +1,29 @@
 .new-read > fieldset {
-  @apply grid grid-cols-1 gap-4 text-sm leading-normal font-normal max-desktop:px-1 desktop:text-label;
+    @apply grid grid-cols-1 gap-4 text-sm leading-normal font-normal max-desktop:px-1 desktop:text-label;
 }
 .new-read :is(label, legend, strong, h2) {
-  @apply text-sm leading-help font-semibold;
+    @apply text-sm leading-help font-semibold;
 }
 .new-read section p {
-  @apply mt-1.5 text-caption leading-copy font-normal text-muted;
+    @apply mt-1.5 text-caption leading-copy font-normal text-muted;
 }
 .new-read section .book-found {
-  @apply text-body;
+    @apply text-body;
 }
 .book-upload .read-cover {
-  @apply h-22 w-16 flex-none desktop:h-24 desktop:w-18;
+    @apply h-22 w-16 flex-none desktop:h-24 desktop:w-18;
 }
 @variant max-desktop {
-  body:has(.new-read) .mobile-header {
-    @apply hidden;
-  }
-  .app-shell > main:has(.new-read) {
-    @apply pt-0;
-  }
-  .new-read
-    section
-    input:not(.chapter-field input, .track-topics input, .sr-only) {
-    @apply min-h-12;
-  }
-  .new-read .track-topics > div {
-    @apply bg-card;
-  }
+    body:has(.new-read) .mobile-header {
+        @apply hidden;
+    }
+    .app-shell > main:has(.new-read) {
+        @apply pt-0;
+    }
+    .new-read section input:not(.chapter-field input, .track-topics input, .sr-only) {
+        @apply min-h-12;
+    }
+    .new-read .track-topics > div {
+        @apply bg-card;
+    }
 }

@@ -1,57 +1,57 @@
 .reason-page,
 .fold-page {
-  @apply grid grid-cols-1 gap-3 text-sm leading-normal wrap-anywhere desktop:gap-4 desktop:text-label;
+    @apply grid grid-cols-1 gap-3 text-sm leading-normal wrap-anywhere desktop:gap-4 desktop:text-label;
 }
 .reason-page header small,
 .fold-heading small {
-  @apply ml-auto flex items-center gap-1.5 text-xs leading-ui whitespace-nowrap text-secondary desktop:font-medium;
+    @apply ml-auto flex items-center gap-1.5 text-xs leading-ui whitespace-nowrap text-secondary desktop:font-medium;
 }
 .reason-page b[data-folded="false"] {
-  background: var(--open-bg);
-  border-color: var(--open-border);
-  color: var(--open-text);
+    background: var(--open-bg);
+    border-color: var(--open-border);
+    color: var(--open-text);
 }
 .reason-page article > a * {
-  @apply m-0 text-label leading-help font-semibold text-content desktop:text-subtitle;
+    @apply m-0 text-label leading-help font-semibold text-content desktop:text-subtitle;
 }
 .reason-page article > a > div {
-  @apply line-clamp-2;
+    @apply line-clamp-2;
 }
 .reason-page blockquote,
 .fold-info blockquote {
-  @apply flex flex-col rounded-input border border-line-soft bg-subtle px-3 py-2.5 font-serif text-label leading-normal text-content italic desktop:rounded-xl desktop:px-3.5 desktop:py-3 desktop:text-base desktop:leading-normal;
+    @apply flex flex-col rounded-input border border-line-soft bg-subtle px-3 py-2.5 font-serif text-label leading-normal text-content italic desktop:rounded-xl desktop:px-3.5 desktop:py-3 desktop:text-base desktop:leading-normal;
 }
 .reason-page blockquote small,
 .fold-info blockquote small {
-  @apply mt-0.5 font-sans text-[11px] leading-ui font-normal text-muted not-italic desktop:mt-1 desktop:text-xs desktop:leading-ui;
+    @apply mt-0.5 font-sans text-[11px] leading-ui font-normal text-muted not-italic desktop:mt-1 desktop:text-xs desktop:leading-ui;
 }
 .fold-info h2 {
-  @apply text-[11px] leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:text-xs desktop:leading-ui;
+    @apply text-[11px] leading-ui font-semibold tracking-eyebrow text-muted uppercase desktop:text-xs desktop:leading-ui;
 }
 .fold-info p {
-  @apply leading-intro text-body desktop:leading-excerpt;
+    @apply leading-intro text-body desktop:leading-excerpt;
 }
 @variant max-desktop {
-  body:has(.reason-page, .fold-page) .mobile-header {
-    @apply hidden;
-  }
-  .app-shell > main:has(.reason-page, .fold-page) {
-    @apply pt-0;
-  }
-  .reason-page header,
-  .fold-page > a {
-    @apply -mx-3 min-h-14.25 border-b border-line bg-card px-4.5;
-  }
-  .fold-info blockquote {
-    line-height: 1.56;
-  }
-  .reason-page h1 {
-    font-weight: 650;
-  }
-  .reason-page article b {
-    @apply text-[11px];
-  }
-  .fold-page article .avatar-post {
-    @apply size-7.5;
-  }
+    body:has(.reason-page, .fold-page) .mobile-header {
+        @apply hidden;
+    }
+    .app-shell > main:has(.reason-page, .fold-page) {
+        @apply pt-0;
+    }
+    .reason-page header,
+    .fold-page > a {
+        @apply -mx-3 min-h-14.25 border-b border-line bg-card px-4.5;
+    }
+    .fold-info blockquote {
+        line-height: 1.56;
+    }
+    .reason-page h1 {
+        font-weight: 650;
+    }
+    .reason-page article b {
+        @apply text-[11px];
+    }
+    .fold-page article .avatar-post {
+        @apply size-7.5;
+    }
 }

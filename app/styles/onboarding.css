@@ -1,23 +1,23 @@
 .onboarding form > fieldset {
-  @apply grid grid-cols-1 gap-5;
+    @apply grid grid-cols-1 gap-5;
 }
 .identity-preview > span {
-  @apply size-12 flex-none text-lg leading-ui desktop:size-13;
+    @apply size-12 flex-none text-lg leading-ui desktop:size-13;
 }
 .onboarding legend span {
-  @apply leading-copy font-normal text-muted max-desktop:hidden;
+    @apply leading-copy font-normal text-muted max-desktop:hidden;
 }
 .onboarding label {
-  @apply text-sm leading-ui font-semibold text-provider;
+    @apply text-sm leading-ui font-semibold text-provider;
 }
 .onboarding div:has(> #name) {
-  @apply gap-2;
+    @apply gap-2;
 }
 @variant max-desktop {
-  .onboarding .color-swatches {
-    @apply justify-between gap-0;
-  }
-  .onboarding .color-swatch {
-    @apply size-[min(44px,13vw)];
-  }
+    .onboarding .color-swatches {
+        @apply justify-between gap-0;
+    }
+    .onboarding .color-swatch {
+        @apply size-[min(44px,13vw)];
+    }
 }

@@ -4,18 +4,16 @@ import { Link, type LinkProps } from "react-router";
 
 const MotionLink = m.create(Link);
 
-export function TabLink(
-  props: Pick<LinkProps, "to" | "className" | "aria-current" | "children">,
-) {
-  const reduced = useReducedMotion();
+export function TabLink(props: Pick<LinkProps, "to" | "className" | "aria-current" | "children">) {
+    const reduced = useReducedMotion();
 
-  return (
-    <MotionLink
-      {...props}
-      prefetch="intent"
-      viewTransition={!reduced}
-      whileTap={{ opacity: 0.7 }}
-      transition={{ duration: 0.12 }}
-    />
-  );
+    return (
+        <MotionLink
+            {...props}
+            prefetch="intent"
+            viewTransition={!reduced}
+            whileTap={{ opacity: 0.7 }}
+            transition={{ duration: 0.12 }}
+        />
+    );
 }

@@ -2,7 +2,7 @@ import type { LoaderFunctionArgs } from "react-router";
 import { appOrigin } from "../api/http.server";
 
 export function loader({ request }: LoaderFunctionArgs) {
-  return new Response(`User-agent: *
+    return new Response(`User-agent: *
 Disallow: /api/
 Disallow: /auth/
 Disallow: /internal/

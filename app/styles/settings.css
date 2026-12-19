@@ -1,108 +1,108 @@
 .profile-photo-avatar > span {
-  @apply size-24 rounded-[28px] text-[34px];
+    @apply size-24 rounded-[28px] text-[34px];
 }
 .profile-photo-controls > p {
-  @apply text-caption leading-copy text-muted;
+    @apply text-caption leading-copy text-muted;
 }
 .profile-fields > div {
-  @apply gap-2;
+    @apply gap-2;
 }
 .profile-fields label {
-  @apply text-label font-semibold leading-ui;
+    @apply text-label font-semibold leading-ui;
 }
 .profile-fields input:not([type="radio"]),
 .profile-fields textarea {
-  @apply rounded-xl px-3.5 py-0 font-sans text-[16px] font-normal leading-ui;
+    @apply rounded-xl px-3.5 py-0 font-sans text-[16px] font-normal leading-ui;
 }
 .profile-fields input:not([type="radio"]) {
-  @apply h-12;
+    @apply h-12;
 }
 .profile-fields #name,
 .profile-fields textarea {
-  background: field;
+    background: field;
 }
 .profile-fields textarea {
-  @apply min-h-0 px-3.5 py-3 leading-normal;
+    @apply min-h-0 px-3.5 py-3 leading-normal;
 }
 .profile-fields p {
-  @apply text-caption leading-copy text-muted;
+    @apply text-caption leading-copy text-muted;
 }
 .profile-username input {
-  @apply flex-1 min-w-0;
-  height: 44px !important;
-  padding: 0 !important;
-  @apply border-0 bg-transparent text-body;
+    @apply flex-1 min-w-0;
+    height: 44px !important;
+    padding: 0 !important;
+    @apply border-0 bg-transparent text-body;
 }
 .profile-photo-avatar > span,
 .profile-preview .avatar-post,
 .onboarding .avatar-post {
-  transition:
-    background-color 220ms ease,
-    color 220ms ease;
+    transition:
+        background-color 220ms ease,
+        color 220ms ease;
 }
 .profile-save button {
-  @apply h-11 rounded-xl px-5 py-0 text-label;
+    @apply h-11 rounded-xl px-5 py-0 text-label;
 }
 .profile-save button:disabled {
-  @apply bg-line text-secondary opacity-100;
+    @apply bg-line text-secondary opacity-100;
 }
 .profile-form > p:not(:empty) {
-  @apply px-6 pt-0 pb-4;
+    @apply px-6 pt-0 pb-4;
 }
 .theme-preview {
-  background: #f7f5f0;
-  border: 1px solid #d9d4c9;
+    background: #f7f5f0;
+    border: 1px solid #d9d4c9;
 }
 .theme-miniature {
-  background: var(--mini-page);
-  --mini-avatar: #6d5bd0;
-  --mini-page: #f7f5f0;
-  --mini-card: #fefefe;
-  --mini-border: #e7e2d7;
-  --mini-ink: #17171b;
-  --mini-line: #c8c2b6;
-  --mini-text: #3e3b36;
+    background: var(--mini-page);
+    --mini-avatar: #6d5bd0;
+    --mini-page: #f7f5f0;
+    --mini-card: #fefefe;
+    --mini-border: #e7e2d7;
+    --mini-ink: #17171b;
+    --mini-line: #c8c2b6;
+    --mini-text: #3e3b36;
 }
 .theme-miniature-dark {
-  --mini-page: #121214;
-  --mini-card: #1c1c20;
-  --mini-border: #2e2e35;
-  --mini-ink: #f2efe8;
-  --mini-line: #55555d;
-  --mini-text: #d9d5cc;
+    --mini-page: #121214;
+    --mini-card: #1c1c20;
+    --mini-border: #2e2e35;
+    --mini-ink: #f2efe8;
+    --mini-line: #55555d;
+    --mini-text: #d9d5cc;
 }
 .theme-preview-system .theme-half-light {
-  clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
+    clip-path: polygon(0 0, 50% 0, 50% 100%, 0 100%);
 }
 .theme-preview-system .theme-half-dark {
-  clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 50% 100%);
 }
 
 @variant max-desktop {
-  body:has(.settings-page) .mobile-header {
-    @apply hidden;
-  }
-  body:has(.settings-page) .app-shell {
-    @apply pl-4 pr-4;
-  }
-  body:has(.settings-page) .app-shell > main {
-    @apply pt-0;
-  }
-  .profile-photo-avatar > span {
-    @apply size-22 rounded-[26px] text-[30px];
-  }
-  .profile-photo-controls > p {
-    @apply max-w-75 text-center;
-  }
+    body:has(.settings-page) .mobile-header {
+        @apply hidden;
+    }
+    body:has(.settings-page) .app-shell {
+        @apply pl-4 pr-4;
+    }
+    body:has(.settings-page) .app-shell > main {
+        @apply pt-0;
+    }
+    .profile-photo-avatar > span {
+        @apply size-22 rounded-[26px] text-[30px];
+    }
+    .profile-photo-controls > p {
+        @apply max-w-75 text-center;
+    }
 }
 
 .appearance-status p {
-  font-size: inherit;
-  line-height: inherit;
+    font-size: inherit;
+    line-height: inherit;
 }
 .theme-half-light {
-  background: #f7f5f0;
+    background: #f7f5f0;
 }
 .theme-half-dark {
-  background: #121214;
+    background: #121214;
 }

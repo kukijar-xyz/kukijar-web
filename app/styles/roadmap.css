@@ -1,242 +1,242 @@
 .roadmap-panel header span,
 .step-details small {
-  @apply text-muted font-sans text-caption font-normal leading-ui;
+    @apply text-muted font-sans text-caption font-normal leading-ui;
 }
 .roadmap-panel {
-  @apply pb-3;
+    @apply pb-3;
 }
 .step-check > span {
-  @apply flex items-center;
+    @apply flex items-center;
 }
 .roadmap-panel header a span {
-  font: inherit;
-  @apply text-inherit -ml-0.75;
+    font: inherit;
+    @apply text-inherit -ml-0.75;
 }
 .roadmap-panel progress::-webkit-progress-bar {
-  @apply bg-soft;
+    @apply bg-soft;
 }
 .roadmap-panel progress::-webkit-progress-value {
-  @apply bg-ink rounded-md;
-  transition: width 0.2s;
+    @apply bg-ink rounded-md;
+    transition: width 0.2s;
 }
 .roadmap-panel li:has(> .step-check):not(:last-child):before {
-  @apply content-[''] absolute left-3 top-10 -bottom-2.75 border-l-2 border-dashed border-l-line-dashed;
+    @apply content-[''] absolute left-3 top-10 -bottom-2.75 border-l-2 border-dashed border-l-line-dashed;
 }
 .roadmap-panel li[data-checked="true"]:not(:last-child):before {
-  @apply border-l-2 border-solid border-l-ink;
+    @apply border-l-2 border-solid border-l-ink;
 }
 .step-check button,
 .step-check > span {
-  @apply relative justify-center p-0 size-5 min-h-0 border border-solid border-line-heavy rounded-[5px];
+    @apply relative justify-center p-0 size-5 min-h-0 border border-solid border-line-heavy rounded-[5px];
 }
 .step-check button:after {
-  @apply content-[''] absolute -inset-2.5;
+    @apply content-[''] absolute -inset-2.5;
 }
 .step-check [role="status"] {
-  @apply absolute z-1 bg-card p-2 w-50 top-6;
+    @apply absolute z-1 bg-card p-2 w-50 top-6;
 }
 [data-checked="true"] .step-check :is(button, span) {
-  @apply bg-ink text-on-ink border-ink;
+    @apply bg-ink text-on-ink border-ink;
 }
 [data-quiet="true"] .step-check :is(button, span) {
-  @apply bg-transparent text-muted border border-dashed border-faint;
+    @apply bg-transparent text-muted border border-dashed border-faint;
 }
 .roadmap-panel summary::-webkit-details-marker {
-  @apply hidden;
+    @apply hidden;
 }
 [data-quiet="true"] summary div {
-  @apply text-secondary;
+    @apply text-secondary;
 }
 .roadmap-panel summary span {
-  @apply flex-none;
-  background: var(--rx-sweet);
-  border: 1px solid var(--rx-sweet-ring);
-  @apply rounded-[24px];
-  color: var(--rx-sweet-text);
-  @apply px-2.25 py-1 font-sans text-[12px] font-semibold leading-ui;
+    @apply flex-none;
+    background: var(--rx-sweet);
+    border: 1px solid var(--rx-sweet-ring);
+    @apply rounded-[24px];
+    color: var(--rx-sweet-text);
+    @apply px-2.25 py-1 font-sans text-[12px] font-semibold leading-ui;
 }
 .roadmap-panel details[open] summary svg {
-  transform: rotate(90deg);
+    transform: rotate(90deg);
 }
 .step-details .prose {
-  @apply text-content font-sans text-label font-normal leading-intro;
+    @apply text-content font-sans text-label font-normal leading-intro;
 }
 .step-details .prose a {
-  @apply underline underline-offset-2;
+    @apply underline underline-offset-2;
 }
 .step-details .prose ul {
-  list-style: circle;
+    list-style: circle;
 }
 @variant max-desktop {
-  .roadmap-panel header a span {
-    @apply hidden;
-  }
-  .roadmap-panel summary span {
-    @apply px-2 py-1;
-  }
-  .step-check button,
-  .step-check > span {
-    @apply size-5.5;
-  }
-  .roadmap-panel li:has(> .step-check):not(:last-child):before {
-    @apply top-11 -bottom-3.5 left-2.75;
-  }
+    .roadmap-panel header a span {
+        @apply hidden;
+    }
+    .roadmap-panel summary span {
+        @apply px-2 py-1;
+    }
+    .step-check button,
+    .step-check > span {
+        @apply size-5.5;
+    }
+    .roadmap-panel li:has(> .step-check):not(:last-child):before {
+        @apply top-11 -bottom-3.5 left-2.75;
+    }
 }
 .plan-editor header > button,
 .plan-step button {
-  @apply flex items-center;
+    @apply flex items-center;
 }
 .plan-editor header > button,
 .plan-step button {
-  @apply size-9 justify-center text-muted;
+    @apply size-9 justify-center text-muted;
 }
 .plan-editor header button[type="submit"],
 .plan-editor header small,
 .plan-help span + span {
-  @apply hidden;
+    @apply hidden;
 }
 .plan-steps {
-  @apply rounded-card border border-line bg-card pr-1 pl-2 max-desktop:relative desktop:px-3 desktop:pt-2;
+    @apply rounded-card border border-line bg-card pr-1 pl-2 max-desktop:relative desktop:px-3 desktop:pt-2;
 }
 .plan-steps .sortable-entry {
-  @apply bg-transparent p-0 relative border-0 rounded-none border-b border-solid border-b-line-soft;
+    @apply bg-transparent p-0 relative border-0 rounded-none border-b border-solid border-b-line-soft;
 }
 .plan-steps .sort-handles {
-  @apply absolute left-0 top-0.25 m-0;
+    @apply absolute left-0 top-0.25 m-0;
 }
 .plan-steps .sort-handles button {
-  @apply w-9 min-h-11;
-  touch-action: none;
-  cursor: grab;
-  @apply p-0;
+    @apply w-9 min-h-11;
+    touch-action: none;
+    cursor: grab;
+    @apply p-0;
 }
 .plan-steps .sort-handles svg {
-  @apply w-4;
+    @apply w-4;
 }
 .plan-steps .sort-handles button + button {
-  @apply hidden;
+    @apply hidden;
 }
 .plan-step button[aria-expanded="true"] svg {
-  transform: rotate(90deg);
+    transform: rotate(90deg);
 }
 .plan-notes .editor-controls {
-  order: -1;
-  @apply border-b border-solid border-b-line-soft px-1 py-0;
+    order: -1;
+    @apply border-b border-solid border-b-line-soft px-1 py-0;
 }
 .plan-notes .editor-tool[aria-label="Code in a sentence"] {
-  @apply hidden;
+    @apply hidden;
 }
 .plan-notes .tiptap {
-  font: 400 15px/1.55 var(--sans);
-  @apply min-h-29 px-3 py-2.5 wrap-anywhere;
+    font: 400 15px/1.55 var(--sans);
+    @apply min-h-29 px-3 py-2.5 wrap-anywhere;
 }
 .plan-notes .tiptap ul {
-  list-style: circle;
-  @apply pl-4.5;
+    list-style: circle;
+    @apply pl-4.5;
 }
 .plan-notes .tiptap li + li {
-  @apply mt-1;
+    @apply mt-1;
 }
 .plan-notes .tiptap > * + * {
-  @apply mt-2;
+    @apply mt-2;
 }
 .plan-notes .tiptap > ul + p {
-  @apply mt-3;
+    @apply mt-3;
 }
 .plan-notes[data-empty="true"] .tiptap:before {
-  content: "Paste what to learn, read or build, from an AI chat or a doc. Lists and links are kept.";
-  @apply text-faint;
-  float: left;
-  @apply h-0;
-  pointer-events: none;
+    content: "Paste what to learn, read or build, from an AI chat or a doc. Lists and links are kept.";
+    @apply text-faint;
+    float: left;
+    @apply h-0;
+    pointer-events: none;
 }
 .plan-editor small {
-  @apply text-caption text-muted;
+    @apply text-caption text-muted;
 }
 .plan-editor button[type="submit"] {
-  @apply text-caption;
+    @apply text-caption;
 }
 @media (hover: hover) and (width >= theme(--breakpoint-desktop)) {
-  .plan-steps
-    .sortable-entry:not(:hover, :focus-within)
-    :is(.sort-handles, .plan-step button:last-child) {
-    @apply opacity-0;
-  }
+    .plan-steps
+        .sortable-entry:not(:hover, :focus-within)
+        :is(.sort-handles, .plan-step button:last-child) {
+        @apply opacity-0;
+    }
 }
 @variant max-desktop {
-  body:has(.plan-editor) .mobile-header,
-  .plan-help span:first-child,
-  .plan-editor header > a span {
-    @apply hidden;
-  }
-  .app-shell > main:has(.plan-editor) {
-    @apply pt-0;
-  }
-  .plan-editor header small,
-  .plan-help span + span {
-    @apply block;
-  }
-  .plan-editor header small {
-    @apply text-[12px] text-secondary overflow-hidden text-ellipsis whitespace-nowrap;
-  }
-  .plan-editor header button[type="submit"] {
-    @apply flex w-auto text-on-ink min-h-9;
-  }
-  .plan-steps .sort-handles button {
-    @apply w-5.5 h-12;
-  }
-  .plan-step button {
-    @apply size-11;
-  }
-  .plan-notes .tiptap {
-    @apply text-[16px];
-  }
-  body:has(.plan-editor) .confirm-panel {
-    box-shadow: none;
-    @apply gap-2.5 pb-8;
-    border-radius: 22px 22px 0 0;
-  }
-  body:has(.plan-editor) .confirm-actions {
-    @apply gap-2.5 mt-1.5;
-  }
-  body:has(.plan-editor) .confirm-panel h2 {
-    @apply text-[18px];
-  }
-  body:has(.plan-editor) .confirm-panel p {
-    @apply text-label;
-  }
-  body:has(.plan-editor) .confirm-actions > button:first-child {
-    @apply text-content bg-soft border-transparent;
-  }
+    body:has(.plan-editor) .mobile-header,
+    .plan-help span:first-child,
+    .plan-editor header > a span {
+        @apply hidden;
+    }
+    .app-shell > main:has(.plan-editor) {
+        @apply pt-0;
+    }
+    .plan-editor header small,
+    .plan-help span + span {
+        @apply block;
+    }
+    .plan-editor header small {
+        @apply text-[12px] text-secondary overflow-hidden text-ellipsis whitespace-nowrap;
+    }
+    .plan-editor header button[type="submit"] {
+        @apply flex w-auto text-on-ink min-h-9;
+    }
+    .plan-steps .sort-handles button {
+        @apply w-5.5 h-12;
+    }
+    .plan-step button {
+        @apply size-11;
+    }
+    .plan-notes .tiptap {
+        @apply text-[16px];
+    }
+    body:has(.plan-editor) .confirm-panel {
+        box-shadow: none;
+        @apply gap-2.5 pb-8;
+        border-radius: 22px 22px 0 0;
+    }
+    body:has(.plan-editor) .confirm-actions {
+        @apply gap-2.5 mt-1.5;
+    }
+    body:has(.plan-editor) .confirm-panel h2 {
+        @apply text-[18px];
+    }
+    body:has(.plan-editor) .confirm-panel p {
+        @apply text-label;
+    }
+    body:has(.plan-editor) .confirm-actions > button:first-child {
+        @apply text-content bg-soft border-transparent;
+    }
 }
 
 @variant desktop {
-  body:has(.plan-editor) .confirm-panel {
-    top: min(180px, 20dvh);
-    max-height: 75dvh;
-    translate: none;
-    @apply border-0 px-5.5 pt-5.5 pb-4.5 gap-2.5;
-  }
-  body:has(.plan-editor) .confirm-panel h2 {
-    @apply text-section tracking-normal;
-  }
-  body:has(.plan-editor) .confirm-panel p {
-    @apply text-label;
-  }
-  body:has(.plan-editor) .confirm-actions {
-    @apply mt-2 gap-2;
-  }
-  body:has(.plan-editor) .confirm-actions > button:first-child {
-    @apply px-3.5 py-0 border-0 text-body;
-  }
+    body:has(.plan-editor) .confirm-panel {
+        top: min(180px, 20dvh);
+        max-height: 75dvh;
+        translate: none;
+        @apply border-0 px-5.5 pt-5.5 pb-4.5 gap-2.5;
+    }
+    body:has(.plan-editor) .confirm-panel h2 {
+        @apply text-section tracking-normal;
+    }
+    body:has(.plan-editor) .confirm-panel p {
+        @apply text-label;
+    }
+    body:has(.plan-editor) .confirm-actions {
+        @apply mt-2 gap-2;
+    }
+    body:has(.plan-editor) .confirm-actions > button:first-child {
+        @apply px-3.5 py-0 border-0 text-body;
+    }
 }
 
 body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
-  background: var(--bg-list-overlay);
+    background: var(--bg-list-overlay);
 }
 
 @variant max-desktop {
-  body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
-    background: var(--bg-sheet-overlay);
-  }
+    body:has(.plan-editor) [data-state]:has(+ .confirm-panel) {
+        background: var(--bg-sheet-overlay);
+    }
 }

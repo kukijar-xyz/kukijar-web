@@ -2,40 +2,40 @@ name: Deploy
 on: workflow_dispatch
 
 permissions:
-  contents: read
+    contents: read
 
 concurrency:
-  group: deploy-kukijar-web
-  cancel-in-progress: false
+    group: deploy-kukijar-web
+    cancel-in-progress: false
 
 jobs:
-  check:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
-    uses: ./.github/workflows/ci.yml
+    check:
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
+        uses: ./.github/workflows/ci.yml
 
-  deploy:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    container: ghcr.io/railwayapp/cli:latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Configure and deploy kukijar-web
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
-          APP_URL: ${{ vars.APP_URL }}
-          API_URL: ${{ vars.API_URL }}
-          POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
-          POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
-        run: |
-          : "${RAILWAY_TOKEN:?Set the RAILWAY_TOKEN repository secret}"
-          : "${APP_URL:?Set the APP_URL repository variable}"
-          : "${API_URL:?Set the API_URL repository variable}"
+    deploy:
+        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.actor == 'orkhan-huseyn' && github.triggering_actor == 'orkhan-huseyn'
+        needs: check
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        container: ghcr.io/railwayapp/cli:latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  persist-credentials: false
+            - name: Configure and deploy kukijar-web
+              env:
+                  RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+                  APP_URL: ${{ vars.APP_URL }}
+                  API_URL: ${{ vars.API_URL }}
+                  POSTHOG_KEY: ${{ vars.POSTHOG_KEY }}
+                  POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+              run: |
+                  : "${RAILWAY_TOKEN:?Set the RAILWAY_TOKEN repository secret}"
+                  : "${APP_URL:?Set the APP_URL repository variable}"
+                  : "${API_URL:?Set the API_URL repository variable}"
 
-          railway variable set --service kukijar-web --skip-deploys \
-            "APP_URL=$APP_URL" "API_URL=$API_URL" \
-            "VITE_POSTHOG_KEY=$POSTHOG_KEY" "VITE_POSTHOG_HOST=$POSTHOG_HOST"
-          railway up --website --service kukijar-web
+                  railway variable set --service kukijar-web --skip-deploys \
+                    "APP_URL=$APP_URL" "API_URL=$API_URL" \
+                    "VITE_POSTHOG_KEY=$POSTHOG_KEY" "VITE_POSTHOG_HOST=$POSTHOG_HOST"
+                  railway up --website --service kukijar-web

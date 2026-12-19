@@ -1,58 +1,58 @@
 [role="dialog"]:has(.notice-settings) {
-  @apply px-4.5 pt-2.5 pb-8 border-0;
-  border-radius: 22px 22px 0 0;
-  @apply leading-ui;
+    @apply px-4.5 pt-2.5 pb-8 border-0;
+    border-radius: 22px 22px 0 0;
+    @apply leading-ui;
 }
 [role="dialog"]:has(.notice-settings) > div:first-child {
-  @apply hidden;
+    @apply hidden;
 }
 [role="dialog"] .notice-settings::before {
-  @apply content-[''] self-center w-10 h-1 rounded-xs bg-line-strong mb-2;
+    @apply content-[''] self-center w-10 h-1 rounded-xs bg-line-strong mb-2;
 }
 .notifications-page li[data-new="true"]::before {
-  @apply content-[''] absolute left-2 top-7.5 size-1.5 rounded-full bg-ink;
+    @apply content-[''] absolute left-2 top-7.5 size-1.5 rounded-full bg-ink;
 }
 .notice-actors span:only-child {
-  @apply size-full;
+    @apply size-full;
 }
 .notice-actors span:not(:only-child) {
-  @apply absolute top-0 left-0 text-[10px];
-  box-shadow: 0 0 0 2px var(--bg-card);
+    @apply absolute top-0 left-0 text-[10px];
+    box-shadow: 0 0 0 2px var(--bg-card);
 }
 .notice-actors span + span:not(:only-child) {
-  @apply top-auto left-auto bottom-0 right-0;
+    @apply top-auto left-auto bottom-0 right-0;
 }
 .notice-copy > a,
 .notice-copy > div > a {
-  @apply no-underline;
+    @apply no-underline;
 }
 .notice-copy > a:hover,
 .notice-copy > div > a:hover {
-  @apply underline;
+    @apply underline;
 }
 .notice-copy small {
-  @apply text-xs leading-help text-muted desktop:text-caption;
+    @apply text-xs leading-help text-muted desktop:text-caption;
 }
 .notice-copy strong {
-  @apply font-semibold;
+    @apply font-semibold;
 }
 @variant desktop {
-  .notice-meta:not(:has(span)) {
-    @apply h-0 -mt-2;
-  }
+    .notice-meta:not(:has(span)) {
+        @apply h-0 -mt-2;
+    }
 }
 @variant max-desktop {
-  body:has(.notifications-page) .mobile-header {
-    @apply hidden;
-  }
-  .notifications-page li[data-new="true"]::before {
-    @apply left-1.5 top-6.5;
-  }
-  .notice-meta span:last-of-type {
-    @apply mr-1;
-  }
-  .notice-copy > div:not(.notice-meta) time:before,
-  .notice-meta:has(span) time:before {
-    content: " · ";
-  }
+    body:has(.notifications-page) .mobile-header {
+        @apply hidden;
+    }
+    .notifications-page li[data-new="true"]::before {
+        @apply left-1.5 top-6.5;
+    }
+    .notice-meta span:last-of-type {
+        @apply mr-1;
+    }
+    .notice-copy > div:not(.notice-meta) time:before,
+    .notice-meta:has(span) time:before {
+        content: " · ";
+    }
 }

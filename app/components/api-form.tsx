@@ -6,120 +6,122 @@ import { PendingContext } from "./form";
 import { Button, ErrorToast } from "./ui";
 
 export function ApiForm<T>({
-  submit,
-  onSuccess,
-  children,
-  refresh = true,
-  ...props
+    submit,
+    onSuccess,
+    children,
+    refresh = true,
+    ...props
 }: Omit<ComponentProps<"form">, "onSubmit" | "onSuccess"> & {
-  submit: (form: FormData) => Promise<T>;
-  onSuccess?: (result: T) => void | Promise<void>;
-  refresh?: boolean;
+    submit: (form: FormData) => Promise<T>;
+    onSuccess?: (result: T) => void | Promise<void>;
+    refresh?: boolean;
 }) {
-  const revalidator = useRevalidator();
-  const form = useRef<HTMLFormElement>(null);
-  const mutation = useMutation({
-    mutationFn: submit,
-    retry: false,
-    onSuccess: async (result) => {
-      await onSuccess?.(result);
-      if (refresh) {
-        await revalidator.revalidate();
-      }
-    },
-  });
-  useEffect(() => {
-    const error = mutation.error;
+    const revalidator = useRevalidator();
+    const form = useRef<HTMLFormElement>(null);
 
-    let field;
-    if (error instanceof RequestError && error.field) {
-      field = form.current?.elements.namedItem(error.field);
-    } else {
-      field = null;
-    }
+    const mutation = useMutation({
+        mutationFn: submit,
+        retry: false,
+        onSuccess: async (result) => {
+            await onSuccess?.(result);
 
-    if (field instanceof HTMLElement) {
-      field.focus();
-    }
-  }, [mutation.error]);
+            if (refresh) {
+                await revalidator.revalidate();
+            }
+        },
+    });
 
-  return (
-    <PendingContext.Provider value={mutation.isPending}>
-      <form
-        {...props}
-        ref={form}
-        aria-busy={mutation.isPending}
-        onSubmit={(event) => {
-          event.preventDefault();
-          if (mutation.isPending) {
-            return;
-          }
+    useEffect(() => {
+        const error = mutation.error;
 
-          mutation.mutate(new FormData(event.currentTarget));
-        }}
-      >
-        <fieldset
-          disabled={mutation.isPending}
-          className="min-w-0 border-0 p-0"
-        >
-          {children}
-        </fieldset>
-        {mutation.error && (
-          <ErrorToast key={mutation.submittedAt}>
-            {mutation.error.message}
-          </ErrorToast>
-        )}
-        <noscript>
-          Enable JavaScript to make changes. Reading still works without it.
-        </noscript>
-      </form>
-    </PendingContext.Provider>
-  );
+        let field;
+
+        if (error instanceof RequestError && error.field) {
+            field = form.current?.elements.namedItem(error.field);
+        } else {
+            field = null;
+        }
+
+        if (field instanceof HTMLElement) {
+            field.focus();
+        }
+    }, [mutation.error]);
+
+    return (
+        <PendingContext.Provider value={mutation.isPending}>
+            <form
+                {...props}
+                ref={form}
+                aria-busy={mutation.isPending}
+                onSubmit={(event) => {
+                    event.preventDefault();
+
+                    if (mutation.isPending) {
+                        return;
+                    }
+
+                    mutation.mutate(new FormData(event.currentTarget));
+                }}
+            >
+                <fieldset disabled={mutation.isPending} className="min-w-0 border-0 p-0">
+                    {children}
+                </fieldset>
+                {mutation.error && (
+                    <ErrorToast key={mutation.submittedAt}>{mutation.error.message}</ErrorToast>
+                )}
+                <noscript>
+                    Enable JavaScript to make changes. Reading still works without it.
+                </noscript>
+            </form>
+        </PendingContext.Provider>
+    );
 }
 
 export function ApiButton<T>({
-  action,
-  onSuccess,
-  pending = "Saving…",
-  errorTitle,
-  refresh = true,
-  children,
-  ...props
+    action,
+    onSuccess,
+    pending = "Saving…",
+    errorTitle,
+    refresh = true,
+    children,
+    ...props
 }: Omit<ComponentProps<typeof Button>, "onClick" | "onSuccess"> & {
-  action: () => Promise<T>;
-  onSuccess?: (result: T) => void | Promise<void>;
-  pending?: string;
-  errorTitle?: string;
-  refresh?: boolean;
+    action: () => Promise<T>;
+    onSuccess?: (result: T) => void | Promise<void>;
+    pending?: string;
+    errorTitle?: string;
+    refresh?: boolean;
 }) {
-  const revalidator = useRevalidator();
-  const mutation = useMutation({
-    mutationFn: action,
-    retry: false,
-    onSuccess: async (result) => {
-      await onSuccess?.(result);
-      if (refresh) {
-        await revalidator.revalidate();
-      }
-    },
-  });
+    const revalidator = useRevalidator();
 
-  return (
-    <div className="inline-flex flex-col items-start">
-      <Button
-        {...props}
-        type="button"
-        disabled={props.disabled || mutation.isPending}
-        aria-busy={mutation.isPending}
-        onClick={() => mutation.mutate()}
-      >
-        {mutation.isPending ? pending : children}
-      </Button>
-      {mutation.error && (
-        <ErrorToast key={mutation.submittedAt} title={errorTitle}>
-          {mutation.error.message}
-        </ErrorToast>
-      )}
-    </div>
-  );
+    const mutation = useMutation({
+        mutationFn: action,
+        retry: false,
+        onSuccess: async (result) => {
+            await onSuccess?.(result);
+
+            if (refresh) {
+                await revalidator.revalidate();
+            }
+        },
+    });
+
+    return (
+        <div className="inline-flex flex-col items-start">
+            <Button
+                {...props}
+                type="button"
+                disabled={props.disabled || mutation.isPending}
+                aria-busy={mutation.isPending}
+                onClick={() => mutation.mutate()}
+            >
+                {mutation.isPending ? pending : children}
+            </Button>
+            {mutation.error && (
+                <ErrorToast key={mutation.submittedAt} title={errorTitle}>
+                    {mutation.error.message}
+                </ErrorToast>
+            )}
+        </div>
+    );
 }

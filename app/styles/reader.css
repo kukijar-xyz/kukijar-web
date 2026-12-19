@@ -1,244 +1,241 @@
 .reader-track > a:first-child,
 .reader-follow {
-  @apply hidden;
+    @apply hidden;
 }
 .reader-track > button {
-  @apply p-0 w-9;
+    @apply p-0 w-9;
 }
 .reader-author .avatar-post {
-  @apply size-11 text-label;
+    @apply size-11 text-label;
 }
 .reader-chunks .prose {
-  @apply flex-1 min-w-0 font-sans text-subtitle font-normal leading-[1.65] text-content;
+    @apply flex-1 min-w-0 font-sans text-subtitle font-normal leading-[1.65] text-content;
 }
 .reader-chunks .prose :not(pre) > code {
-  @apply text-[14px];
+    @apply text-[14px];
 }
 .reader-chunks .prose strong {
-  font-weight: 650;
+    font-weight: 650;
 }
 .reader-chunks .prose ul {
-  @apply pl-4.5 mt-1.5;
+    @apply pl-4.5 mt-1.5;
 }
 .reader-chunks li + li {
-  @apply mt-1;
+    @apply mt-1;
 }
 .reader .post-actions {
-  @apply px-5 py-3 bg-subtle;
+    @apply px-5 py-3 bg-subtle;
 }
 .reader .post-actions-row .share-post {
-  @apply h-9 bg-ink text-on-ink px-3.5 py-0;
+    @apply h-9 bg-ink text-on-ink px-3.5 py-0;
 }
 .reader nav a,
 .reader nav .no-next {
-  flex: 1 1 240px;
-  @apply grid gap-1.5 px-4 py-3.5 border border-solid border-line rounded-tile font-semibold;
+    flex: 1 1 240px;
+    @apply grid gap-1.5 px-4 py-3.5 border border-solid border-line rounded-tile font-semibold;
 }
 .reader nav a {
-  @apply bg-card;
+    @apply bg-card;
 }
 .reader nav .no-next {
-  @apply bg-subtle;
+    @apply bg-subtle;
 }
 .reader nav span {
-  @apply font-sans text-caption font-medium leading-ui text-secondary;
+    @apply font-sans text-caption font-medium leading-ui text-secondary;
 }
 @variant max-desktop {
-  body:has(.reader)
-    :is(
-      .mobile-header,
-      nav[aria-label="Mobile navigation"],
-      .reader-back,
-      .reader-track > span,
-      .reader-about
-    ) {
-    @apply hidden;
-  }
-  body:has(.reader) .app-shell {
-    @apply p-0 gap-0;
-  }
-  body:has(.reader) .app-shell > main {
-    @apply px-0 pt-0 pb-27.5;
-  }
-  body:has(.reader) {
-    @apply bg-card;
-  }
-  .reader-track > a:first-child,
-  .reader-track > button {
-    @apply grid;
-    place-items: center;
-    @apply size-11 shrink-0;
-  }
-  .reader-follow {
-    @apply flex mr-2;
-  }
-  .reader-follow :is(a, button) {
-    @apply min-h-8 px-3 py-0 gap-1.5 font-sans text-[12px] font-semibold leading-ui rounded-[9px];
-  }
-  .reader-follow button[aria-pressed="true"] {
-    @apply bg-soft border-ink;
-  }
-  .reader-author .avatar-post {
-    @apply size-10 text-[14px];
-  }
-  .reader-chunks .prose :not(pre) > code {
-    @apply text-caption;
-  }
-  .reader-chunks .prose {
-    @apply font-sans text-[16px] font-normal leading-[1.6];
-  }
-  .reader .post-actions {
-    @apply fixed;
-    inset: auto 0 0;
-    @apply z-20 rounded-none border-line;
-    padding: 10px 12px max(30px, env(safe-area-inset-bottom));
-  }
-  .reader .post-actions-row .share-post {
-    @apply h-11 rounded-full p-0;
-  }
+    body:has(.reader)
+        :is(
+            .mobile-header,
+            nav[aria-label="Mobile navigation"],
+            .reader-back,
+            .reader-track > span,
+            .reader-about
+        ) {
+        @apply hidden;
+    }
+    body:has(.reader) .app-shell {
+        @apply p-0 gap-0;
+    }
+    body:has(.reader) .app-shell > main {
+        @apply px-0 pt-0 pb-27.5;
+    }
+    body:has(.reader) {
+        @apply bg-card;
+    }
+    .reader-track > a:first-child,
+    .reader-track > button {
+        @apply grid;
+        place-items: center;
+        @apply size-11 shrink-0;
+    }
+    .reader-follow {
+        @apply flex mr-2;
+    }
+    .reader-follow :is(a, button) {
+        @apply min-h-8 px-3 py-0 gap-1.5 font-sans text-[12px] font-semibold leading-ui rounded-[9px];
+    }
+    .reader-follow button[aria-pressed="true"] {
+        @apply bg-soft border-ink;
+    }
+    .reader-author .avatar-post {
+        @apply size-10 text-[14px];
+    }
+    .reader-chunks .prose :not(pre) > code {
+        @apply text-caption;
+    }
+    .reader-chunks .prose {
+        @apply font-sans text-[16px] font-normal leading-[1.6];
+    }
+    .reader .post-actions {
+        @apply fixed;
+        inset: auto 0 0;
+        @apply z-20 rounded-none border-line;
+        padding: 10px 12px max(30px, env(safe-area-inset-bottom));
+    }
+    .reader .post-actions-row .share-post {
+        @apply h-11 rounded-full p-0;
+    }
 }
 @variant desktop {
-  .reader-track:has(+ .reader-step) > span {
-    @apply relative top-3;
-  }
+    .reader-track:has(+ .reader-step) > span {
+        @apply relative top-3;
+    }
 }
 .reader-step svg {
-  @apply flex-none text-secondary;
+    @apply flex-none text-secondary;
 }
 .reader-step span,
 .reader-step strong {
-  @apply underline;
-  text-underline-offset: 3px;
+    @apply underline;
+    text-underline-offset: 3px;
 }
 
 .reader-step strong {
-  @apply whitespace-nowrap text-secondary font-medium;
+    @apply whitespace-nowrap text-secondary font-medium;
 }
 .reader .post-actions-row .show-reactors {
-  @apply text-content font-sans text-caption font-semibold leading-ui underline p-0 whitespace-nowrap;
+    @apply text-content font-sans text-caption font-semibold leading-ui underline p-0 whitespace-nowrap;
 }
 .reader-track button[data-state="open"] {
-  @apply bg-soft rounded-full;
+    @apply bg-soft rounded-full;
 }
 .kuki-menu {
-  @apply min-w-53.5 rounded-xl p-1.5;
+    @apply min-w-53.5 rounded-xl p-1.5;
 }
 .kuki-menu [role="menuitem"] {
-  @apply font-medium gap-3 min-h-10;
+    @apply font-medium gap-3 min-h-10;
 }
 .kuki-menu [role="menuitem"]:nth-child(2) {
-  @apply text-danger;
+    @apply text-danger;
 }
 .kuki-menu [role="menuitem"]:last-child {
-  @apply hidden;
+    @apply hidden;
 }
 [role="dialog"]:has(.reactors) {
-  @apply max-w-135 px-5 pt-3.5 pb-4.5 border-0;
-  box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
-  @apply flex flex-col;
+    @apply max-w-135 px-5 pt-3.5 pb-4.5 border-0;
+    box-shadow: 0 16px 48px rgb(var(--overlay-ink) / calc(0.18 * var(--shade-k)));
+    @apply flex flex-col;
 }
 [role="dialog"]:has(.reactors) > div:first-child {
-  @apply m-0 flex-none;
+    @apply m-0 flex-none;
 }
 [role="dialog"]:has(.reactors) h2 {
-  @apply font-sans text-[18px] font-bold leading-ui;
+    @apply font-sans text-[18px] font-bold leading-ui;
 }
 @variant desktop {
-  [role="dialog"]:has(.reactors) {
-    top: min(96px, 10dvh);
-    translate: none;
-    max-height: min(760px, 85dvh);
-    @apply pt-1.25;
-  }
+    [role="dialog"]:has(.reactors) {
+        top: min(96px, 10dvh);
+        translate: none;
+        max-height: min(760px, 85dvh);
+        @apply pt-1.25;
+    }
 }
 .reactors li .avatar-post {
-  @apply size-11 text-[14px];
+    @apply size-11 text-[14px];
 }
 @variant max-desktop {
-  [data-radix-popper-content-wrapper]:has(.kuki-menu) {
-    inset: auto 0 0 !important;
-    transform: none !important;
-  }
-  .kuki-menu {
-    @apply px-4 pt-2.5 pb-8;
-    border-radius: 22px 22px 0 0;
-    box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
-  }
-  .kuki-menu:before,
-  [role="dialog"]:has(.reactors):before {
-    @apply block content-[''] w-10 h-1 rounded-[5px] bg-strong mx-auto mt-0 mb-2.5;
-  }
-  .kuki-menu [role="menuitem"] {
-    @apply font-sans text-[16px] font-medium leading-ui min-h-14;
-  }
-  .kuki-menu [role="menuitem"]:nth-child(2) {
-    @apply border-t border-solid border-t-line rounded-none;
-  }
-  .kuki-menu [role="menuitem"]:last-child {
-    @apply flex justify-center font-sans text-label font-semibold leading-ui bg-soft min-h-12 mt-2;
-  }
-  [role="dialog"]:has(.reactors) {
-    @apply px-4 pt-2.5 pb-7;
-    height: calc(100dvh - 96px);
-    max-height: calc(100dvh - 96px);
-    border-radius: 22px 22px 0 0;
-    @apply border-0;
-  }
-  [role="dialog"]:has(.reactors) > div:first-child {
-    @apply h-9 mb-1;
-  }
-  [role="dialog"]:has(.reactors) h2 {
-    @apply text-section;
-  }
-  [role="dialog"]:has(.reactors) [aria-label="Close"] {
-    @apply -mr-2;
-  }
-  .reader .post-actions-row .show-reactors {
-    @apply text-[12px] min-w-0 w-auto;
-  }
-  .reader
-    .post-actions-row:has(.show-reactors)
-    .reaction-summary
-    > span:last-child {
-    @apply hidden;
-  }
+    [data-radix-popper-content-wrapper]:has(.kuki-menu) {
+        inset: auto 0 0 !important;
+        transform: none !important;
+    }
+    .kuki-menu {
+        @apply px-4 pt-2.5 pb-8;
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
+    }
+    .kuki-menu:before,
+    [role="dialog"]:has(.reactors):before {
+        @apply block content-[''] w-10 h-1 rounded-[5px] bg-strong mx-auto mt-0 mb-2.5;
+    }
+    .kuki-menu [role="menuitem"] {
+        @apply font-sans text-[16px] font-medium leading-ui min-h-14;
+    }
+    .kuki-menu [role="menuitem"]:nth-child(2) {
+        @apply border-t border-solid border-t-line rounded-none;
+    }
+    .kuki-menu [role="menuitem"]:last-child {
+        @apply flex justify-center font-sans text-label font-semibold leading-ui bg-soft min-h-12 mt-2;
+    }
+    [role="dialog"]:has(.reactors) {
+        @apply px-4 pt-2.5 pb-7;
+        height: calc(100dvh - 96px);
+        max-height: calc(100dvh - 96px);
+        border-radius: 22px 22px 0 0;
+        @apply border-0;
+    }
+    [role="dialog"]:has(.reactors) > div:first-child {
+        @apply h-9 mb-1;
+    }
+    [role="dialog"]:has(.reactors) h2 {
+        @apply text-section;
+    }
+    [role="dialog"]:has(.reactors) [aria-label="Close"] {
+        @apply -mr-2;
+    }
+    .reader .post-actions-row .show-reactors {
+        @apply text-[12px] min-w-0 w-auto;
+    }
+    .reader .post-actions-row:has(.show-reactors) .reaction-summary > span:last-child {
+        @apply hidden;
+    }
 }
 .reader-about > div span {
-  @apply font-sans text-[12px] font-medium leading-ui px-2 py-1 rounded-md bg-soft;
+    @apply font-sans text-[12px] font-medium leading-ui px-2 py-1 rounded-md bg-soft;
 }
 .reader-about > div span[data-status="active"] {
-  @apply bg-success-bg text-success;
+    @apply bg-success-bg text-success;
 }
 .reader-about footer > :first-child:not(:only-child) {
-  @apply flex-1 min-w-0;
+    @apply flex-1 min-w-0;
 }
 .reader-about footer button,
 .reader-about footer > a:first-child:not(:only-child) {
-  @apply w-full bg-ink text-on-ink font-semibold min-h-9.5;
+    @apply w-full bg-ink text-on-ink font-semibold min-h-9.5;
 }
 
 @variant desktop {
-  .reader-chunks pre {
-    @apply text-[13.5px];
-  }
-  .reader .post-actions-row .share-post {
-    @apply font-semibold;
-  }
+    .reader-chunks pre {
+        @apply text-[13.5px];
+    }
+    .reader .post-actions-row .share-post {
+        @apply font-semibold;
+    }
 }
 
 @variant desktop {
-  .reader-chunks .code {
-    @apply relative;
-  }
-  .reader-chunks .code .code-toolbar:not(:has(+ pre[hidden])) {
-    @apply absolute right-0 top-0 z-1 opacity-0;
-    transition: opacity 0.15s;
-    border-radius: 0 10px 0 10px;
-  }
-  .reader-chunks .code:is(:hover, :focus-within) .code-toolbar {
-    @apply opacity-100;
-  }
-  .reader-chunks .code .code-toolbar + pre {
-    border-radius: var(--r-code);
-  }
+    .reader-chunks .code {
+        @apply relative;
+    }
+    .reader-chunks .code .code-toolbar:not(:has(+ pre[hidden])) {
+        @apply absolute right-0 top-0 z-1 opacity-0;
+        transition: opacity 0.15s;
+        border-radius: 0 10px 0 10px;
+    }
+    .reader-chunks .code:is(:hover, :focus-within) .code-toolbar {
+        @apply opacity-100;
+    }
+    .reader-chunks .code .code-toolbar + pre {
+        border-radius: var(--r-code);
+    }
 }

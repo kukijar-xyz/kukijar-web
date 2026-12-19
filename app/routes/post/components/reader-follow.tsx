@@ -11,60 +11,60 @@ type Post = Awaited<ReturnType<typeof loader>>["post"];
 
 // The follow button that a reader sees on someone else's kuki.
 export function ReaderFollow({ post }: { post: Post }) {
-  const me = useViewer();
-  const followParams = { path: { id: post.track?.id || "" } };
+    const me = useViewer();
+    const followParams = { path: { id: post.track?.id || "" } };
 
-  if (!me) {
+    if (!me) {
+        return (
+            <LinkButton to={"/login?next=" + encodeURIComponent("/p/" + post.id)}>
+                Follow
+            </LinkButton>
+        );
+    }
+
+    if (post.following) {
+        return (
+            <ApiButton
+                aria-label="Following, unfollow track"
+                aria-pressed
+                variant="secondary"
+                pending="Unfollowing…"
+                onSuccess={() =>
+                    capture("follow_changed", {
+                        ...authorProperties(post.author),
+                        track_id: post.track?.id,
+                        following: false,
+                    })
+                }
+                action={() =>
+                    client.DELETE("/api/v1/tracks/{id}/follow", {
+                        params: followParams,
+                    })
+                }
+            >
+                <Check size={14} /> Following
+            </ApiButton>
+        );
+    }
+
     return (
-      <LinkButton to={"/login?next=" + encodeURIComponent("/p/" + post.id)}>
-        Follow
-      </LinkButton>
+        <ApiButton
+            variant="primary"
+            pending="Following…"
+            onSuccess={() =>
+                capture("follow_created", {
+                    ...authorProperties(post.author),
+                    track_id: post.track?.id,
+                    mode: "selected",
+                })
+            }
+            action={() =>
+                client.PUT("/api/v1/tracks/{id}/follow", {
+                    params: followParams,
+                })
+            }
+        >
+            Follow
+        </ApiButton>
     );
-  }
-
-  if (post.following) {
-    return (
-      <ApiButton
-        aria-label="Following, unfollow track"
-        aria-pressed
-        variant="secondary"
-        pending="Unfollowing…"
-        onSuccess={() =>
-          capture("follow_changed", {
-            ...authorProperties(post.author),
-            track_id: post.track?.id,
-            following: false,
-          })
-        }
-        action={() =>
-          client.DELETE("/api/v1/tracks/{id}/follow", {
-            params: followParams,
-          })
-        }
-      >
-        <Check size={14} /> Following
-      </ApiButton>
-    );
-  }
-
-  return (
-    <ApiButton
-      variant="primary"
-      pending="Following…"
-      onSuccess={() =>
-        capture("follow_created", {
-          ...authorProperties(post.author),
-          track_id: post.track?.id,
-          mode: "selected",
-        })
-      }
-      action={() =>
-        client.PUT("/api/v1/tracks/{id}/follow", {
-          params: followParams,
-        })
-      }
-    >
-      Follow
-    </ApiButton>
-  );
 }

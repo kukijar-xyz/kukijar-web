@@ -1,60 +1,60 @@
 .invite-page > p {
-  @apply mx-1 my-4 text-sm leading-ui text-body desktop:m-0 desktop:mb-5 desktop:text-label;
+    @apply mx-1 my-4 text-sm leading-ui text-body desktop:m-0 desktop:mb-5 desktop:text-label;
 }
 .invite-page :is(input, textarea) {
-  @apply my-1.5 block w-full min-w-0 rounded-input border border-line-strong bg-card px-3.5 py-2.75 text-base leading-normal font-normal desktop:py-3 desktop:text-label;
+    @apply my-1.5 block w-full min-w-0 rounded-input border border-line-strong bg-card px-3.5 py-2.75 text-base leading-normal font-normal desktop:py-3 desktop:text-label;
 }
 .invite-page label > span {
-  @apply font-normal text-secondary;
+    @apply font-normal text-secondary;
 }
 .invite-page small {
-  @apply block font-normal text-secondary;
+    @apply block font-normal text-secondary;
 }
 .invite-page form button {
-  @apply text-label;
+    @apply text-label;
 }
 .invite-page form small {
-  @apply text-caption;
+    @apply text-caption;
 }
 .invite-page article small {
-  @apply desktop:text-caption;
+    @apply desktop:text-caption;
 }
 .invite-avatar,
 .invite-page .avatar-post {
-  @apply grid size-8.5 place-items-center rounded-full bg-soft text-xs leading-ui font-semibold desktop:size-9;
+    @apply grid size-8.5 place-items-center rounded-full bg-soft text-xs leading-ui font-semibold desktop:size-9;
 }
 .invite-state {
-  @apply rounded-[7px] data-[state=used]:bg-success-bg data-[state=used]:text-success data-[state=expired]:bg-card data-[state=expired]:text-muted max-desktop:data-[state=valid]:hidden max-desktop:data-[state=expired]:border max-desktop:data-[state=expired]:border-line;
+    @apply rounded-[7px] data-[state=used]:bg-success-bg data-[state=used]:text-success data-[state=expired]:bg-card data-[state=expired]:text-muted max-desktop:data-[state=valid]:hidden max-desktop:data-[state=expired]:border max-desktop:data-[state=expired]:border-line;
 }
 .invite-page li {
-  @apply max-desktop:mr-1 max-desktop:inline max-desktop:last:hidden desktop:not-first:mt-1.5;
+    @apply max-desktop:mr-1 max-desktop:inline max-desktop:last:hidden desktop:not-first:mt-1.5;
 }
 .invitation section {
-  @apply max-w-130;
+    @apply max-w-130;
 }
 .invitation .avatar-post {
-  @apply size-16 self-center text-[22px];
+    @apply size-16 self-center text-[22px];
 }
 .invitation h1 {
-  @apply text-[22px] desktop:text-[25px];
+    @apply text-[22px] desktop:text-[25px];
 }
 .invite-benefits > div {
-  @apply mt-3 flex gap-3 text-sm leading-normal text-secondary;
+    @apply mt-3 flex gap-3 text-sm leading-normal text-secondary;
 }
 .invite-benefits strong {
-  @apply block text-label font-semibold text-provider;
+    @apply block text-label font-semibold text-provider;
 }
 .invite-benefits span {
-  @apply grid size-8 flex-none place-items-center rounded-input bg-soft text-base leading-normal text-provider;
+    @apply grid size-8 flex-none place-items-center rounded-input bg-soft text-base leading-normal text-provider;
 }
 .invitation section button {
-  @apply min-h-12 w-full;
+    @apply min-h-12 w-full;
 }
 @variant max-desktop {
-  body:has(.invite-page) .mobile-header {
-    @apply hidden;
-  }
-  .app-shell > main:has(.invite-page) {
-    @apply pt-0;
-  }
+    body:has(.invite-page) .mobile-header {
+        @apply hidden;
+    }
+    .app-shell > main:has(.invite-page) {
+        @apply pt-0;
+    }
 }

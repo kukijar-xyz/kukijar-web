@@ -1,75 +1,75 @@
 .policy h1 {
-  @apply text-[34px] leading-[1.15] tracking-[-0.035em] desktop:text-[44px];
+    @apply text-[34px] leading-[1.15] tracking-[-0.035em] desktop:text-[44px];
 }
 .policy h2 {
-  @apply mb-2.5 flex items-center gap-3 text-section font-bold tracking-heading text-content;
+    @apply mb-2.5 flex items-center gap-3 text-section font-bold tracking-heading text-content;
 }
 .policy strong {
-  @apply font-[650] text-content;
+    @apply font-[650] text-content;
 }
 .privacy {
-  @apply desktop:gap-6;
+    @apply desktop:gap-6;
 }
 .privacy header p {
-  @apply mt-1.5 text-sm leading-copy text-muted;
+    @apply mt-1.5 text-sm leading-copy text-muted;
 }
 .privacy section:last-child h2 {
-  @apply text-subtitle;
+    @apply text-subtitle;
 }
 .rules {
-  @apply desktop:gap-3.5;
+    @apply desktop:gap-3.5;
 }
 .rules header {
-  @apply grid gap-2.5 text-center;
+    @apply grid gap-2.5 text-center;
 }
 .rules header > span {
-  @apply text-[40px];
+    @apply text-[40px];
 }
 .rules header p {
-  @apply text-base leading-normal desktop:text-lg desktop:leading-normal;
+    @apply text-base leading-normal desktop:text-lg desktop:leading-normal;
 }
 .rules aside {
-  color: var(--on-ink-muted);
+    color: var(--on-ink-muted);
 }
 .rules aside strong {
-  @apply text-on-ink;
+    @apply text-on-ink;
 }
 .rules h2 span {
-  @apply text-[22px];
+    @apply text-[22px];
 }
 .rules section:first-of-type h2 span {
-  @apply bg-success-bg;
+    @apply bg-success-bg;
 }
 .rules section:nth-of-type(2) h2 span {
-  background: var(--rx-insight);
+    background: var(--rx-insight);
 }
 .rules section:nth-of-type(3) h2 span {
-  background: var(--tint-violet);
+    background: var(--tint-violet);
 }
 .rules section:nth-of-type(4) h2 span {
-  background: var(--tint-teal);
+    background: var(--tint-teal);
 }
 .rules #slop ul,
 .rules #folding ul {
-  @apply text-secondary;
+    @apply text-secondary;
 }
 .rules section:first-of-type ul {
-  @apply flex flex-wrap;
+    @apply flex flex-wrap;
 }
 .rules section:first-of-type li {
-  @apply rounded-card bg-soft px-2.5 py-1.5 text-caption leading-ui font-medium;
+    @apply rounded-card bg-soft px-2.5 py-1.5 text-caption leading-ui font-medium;
 }
 .rules section:nth-of-type(3) ul {
-  @apply grid-cols-2 gap-2;
+    @apply grid-cols-2 gap-2;
 }
 .rules dl div:nth-child(2) dd:before {
-  @apply w-12.5 bg-secondary desktop:w-25;
+    @apply w-12.5 bg-secondary desktop:w-25;
 }
 .rules dl div:last-child dd:before {
-  @apply w-18 bg-ink desktop:w-[min(180px,26vw)];
+    @apply w-18 bg-ink desktop:w-[min(180px,26vw)];
 }
 @variant max-desktop {
-  body:has(.policy) .mobile-header {
-    @apply py-2;
-  }
+    body:has(.policy) .mobile-header {
+        @apply py-2;
+    }
 }
