@@ -445,7 +445,8 @@ export default function Notifications() {
                     path =
                       "/reads/" +
                       x.read.slug +
-                      (x.chapter ? "/" + x.chapter : "");
+                      (x.chapter ? "/" + x.chapter : "") +
+                      (x.kind === "club_request" ? "?host=requests" : "");
                   } else if (x.post_id) {
                     path = "/p/" + x.post_id;
                   } else if (x.track?.handle) {
