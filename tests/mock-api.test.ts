@@ -251,29 +251,13 @@ describe("local demo state", () => {
 
   it("shows uploaded photos on the profile and clears them when removed", async () => {
     const { handler, call } = demo();
-    const form = new FormData();
-    form.set(
-      "photo",
-      new Blob(["picture"], { type: "image/png" }),
-      "photo.png",
-    );
-    const upload = new Request("http://localhost/api/v1/me/avatar", {
-      method: "PUT",
-      body: form,
-    });
-    const request = {
-      path: "/api/v1/me/avatar",
-      signed: true,
-      req: { method: "PUT", headers: Object.fromEntries(upload.headers) },
-      bytes: await upload.arrayBuffer(),
-      json: () => {},
-    };
-    await handler(request);
-    expect((await call("GET", "/api/v1/users/ada")).body!.photo_url).toMatch(
-      /^\/media\/demo\//,
+    await call("PUT", "/api/v1/me/avatar", { path: "avatars/ada/photo.jpg" });
+    expect((await call("GET", "/api/v1/users/ada")).body!.photo_url).toBe(
+      "/media/avatars/ada/photo.jpg",
     );
     await handler({
-      ...request,
+      path: "/api/v1/me/avatar",
+      signed: true,
       req: { method: "DELETE" },
       res: {
         writeHead: (status: number) => expect(status).toBe(204),

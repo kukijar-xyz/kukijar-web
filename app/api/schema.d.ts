@@ -500,7 +500,10 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        /** Upload a profile picture */
+        /**
+         * Set the profile picture
+         * @description kukijar-web stores the cropped photo in the bucket first. At most 10 changes a day; more gives 422 on field photo. The old photo is deleted.
+         */
         put: {
             parameters: {
                 query?: never;
@@ -510,12 +513,9 @@ export interface paths {
             };
             requestBody: {
                 content: {
-                    "multipart/form-data": {
-                        /**
-                         * Format: binary
-                         * @description JPEG, PNG, GIF or WebP, up to 5 MB.
-                         */
-                        photo: string;
+                    "application/json": {
+                        /** @description Bucket path of the stored photo. Must start with avatars/{userID}/, else 422 on field path. */
+                        path: string;
                     };
                 };
             };
@@ -1235,8 +1235,8 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Upload an image for a kuki
-         * @description Put the returned id in a picture attachment's image_id. JPEG and PNG are re-encoded, which drops EXIF data.
+         * Add an image for a kuki
+         * @description kukijar-web stores the cleaned image in the bucket first. Put the returned id in a picture attachment's image_id.
          */
         post: {
             parameters: {
@@ -1247,12 +1247,12 @@ export interface paths {
             };
             requestBody: {
                 content: {
-                    "multipart/form-data": {
-                        /**
-                         * Format: binary
-                         * @description JPEG, PNG, GIF or WebP, up to 5 MB.
-                         */
-                        image: string;
+                    "application/json": {
+                        /** @description Bucket path of the stored image. Must start with {userID}/, else 422 on field path. */
+                        path: string;
+                        /** @description Pixels. Width × height is at most 40 million, else 422 on field width. */
+                        width: number;
+                        height: number;
                     };
                 };
             };
@@ -2817,11 +2817,8 @@ export interface paths {
                         topics?: string[];
                         /** @description The host's own track. */
                         track_name: string;
-                        /**
-                         * Format: binary
-                         * @description Optional. JPEG, PNG, GIF or WebP, up to 5 MB.
-                         */
-                        cover?: string;
+                        /** @description Optional. Bucket path of a cover kukijar-web stored. Must start with covers/{userID}/, else 422 on field cover_path. */
+                        cover_path?: string;
                     };
                 };
             };

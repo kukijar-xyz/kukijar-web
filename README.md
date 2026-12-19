@@ -40,6 +40,12 @@ Page loaders render the initial HTML. Interactive controls call their exact API 
 
 The browser calls `/api/v1/...` on this frontend. `app/api/proxy.server.ts` forwards that same request to Go, adding the HttpOnly session token on the server and checking Origin on writes. Auth token endpoints are not exposed by this proxy.
 
+## Images
+
+Images live in the Railway bucket. The browser asks `POST /uploads` for a presigned URL and PUTs the file straight to the bucket. Then `POST /uploads` with the returned key re-encodes it with `sharp`, which drops metadata, and stores the final file. The browser sends that path to the API. `/media/*` streams files from the bucket.
+
+Set `BUCKET_ENDPOINT`, `BUCKET_NAME`, `BUCKET_REGION`, `BUCKET_ACCESS_KEY_ID` and `BUCKET_SECRET_ACCESS_KEY` on the Railway website from the bucket's variables. The bucket needs a CORS rule that allows `PUT` from `APP_URL`. Without a bucket, as in the local demo, uploads and images fail.
+
 Run `npm run format` before committing. ESLint requires separate variable declarations and braces around control-flow blocks.
 
 ## Local demo: no Go, database or OAuth

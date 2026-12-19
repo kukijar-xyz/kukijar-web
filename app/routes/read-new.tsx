@@ -11,6 +11,7 @@ import {
   type LoaderFunctionArgs,
 } from "react-router";
 import { client } from "../api/client";
+import { uploadImage } from "../api/upload";
 import { page } from "../api/forms.server";
 import { api, requireViewer, result } from "../api/http.server";
 import { ApiForm } from "../components/api-form";
@@ -332,9 +333,11 @@ export default function NewRead() {
       className="new-read"
       refresh={false}
       pending="Starting read…"
-      submit={(form) => {
-        if (!cover) {
-          form.delete("cover");
+      submit={async (form) => {
+        const file = form.get("cover");
+        form.delete("cover");
+        if (cover && file instanceof File) {
+          form.set("cover_path", (await uploadImage(file, "cover")).path);
         }
 
         return client.POST("/api/v1/reads", { body: form as never });

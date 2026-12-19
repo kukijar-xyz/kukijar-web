@@ -1,5 +1,5 @@
 import { reportServerError } from "../analytics.server";
-import { apiOrigin } from "../api/http.server";
+import { mediaFile } from "../api/media.server";
 import type { Schema } from "../api/types";
 import { JarIcon } from "../components/jar-icon";
 import { authorColor } from "../components/ui/colors";
@@ -42,16 +42,14 @@ async function loadCover(source: Book["cover_url"]) {
     return;
   }
 
-  try {
-    const url = new URL(source, apiOrigin());
-    if (url.origin !== apiOrigin() || !url.pathname.startsWith("/media/")) {
-      return;
-    }
+  // The API returns stored covers as APP_URL/media/{path}.
+  const prefix = process.env.APP_URL + "/media/";
+  if (!source.startsWith(prefix)) {
+    return;
+  }
 
-    const response = await fetch(url, {
-      redirect: "error",
-      signal: AbortSignal.timeout(3000),
-    });
+  try {
+    const response = await mediaFile(source.slice(prefix.length));
     const type = response.headers.get("content-type")?.split(";")[0];
     if (
       !response.ok ||

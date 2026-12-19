@@ -1,6 +1,9 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
+import { mediaFile } from "../app/api/media.server";
 import { chapterLabel, renderBookCard } from "../app/share-card/book.server";
+
+vi.mock("../app/api/media.server", () => ({ mediaFile: vi.fn() }));
 
 const book = {
   id: "book",
@@ -33,28 +36,27 @@ test("book cards show the current chapter, upcoming pace or finished state", () 
 });
 
 afterEach(() => {
-  vi.unstubAllGlobals();
   vi.unstubAllEnvs();
 });
 
-test("only public API media can replace the illustrated cover", async () => {
-  const fetchCover = vi.fn();
-  vi.stubGlobal("fetch", fetchCover);
-  vi.stubEnv("API_URL", "https://api.kukijar.xyz");
+test("only this app's media can replace the illustrated cover", async () => {
+  const readCover = vi.mocked(mediaFile);
+  vi.stubEnv("APP_URL", "https://kukijar.xyz");
   const illustrated = await renderBookCard(book);
   const foreign = await renderBookCard({
     ...book,
     cover_url: "https://example.org/media/book.jpg",
   });
-  expect(fetchCover).not.toHaveBeenCalled();
+  expect(readCover).not.toHaveBeenCalled();
   expect(foreign.equals(illustrated)).toBe(true);
 
-  const cover_url = "https://api.kukijar.xyz/media/covers/book.png";
-  fetchCover.mockResolvedValueOnce(new Response(null, { status: 404 }));
+  const cover_url = "https://kukijar.xyz/media/covers/u1/book.png";
+  readCover.mockResolvedValueOnce(new Response(null, { status: 404 }));
   expect(
     (await renderBookCard({ ...book, cover_url })).equals(illustrated),
   ).toBe(true);
-  fetchCover.mockResolvedValueOnce(
+  expect(readCover).toHaveBeenCalledWith("covers/u1/book.png");
+  readCover.mockResolvedValueOnce(
     new Response(readFileSync("public/static/img/og-home.png"), {
       headers: { "content-type": "image/png" },
     }),
