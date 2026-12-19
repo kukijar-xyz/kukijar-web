@@ -12,6 +12,16 @@
         "skipLibCheck": true,
         "noEmit": true,
         "esModuleInterop": true,
-        "resolveJsonModule": true
+        "resolveJsonModule": true,
+        "paths": {
+            "@api/*": ["./app/api/*"],
+            "@components/*": ["./app/components/*"],
+            "@content/*": ["./app/content/*"],
+            "@editor/*": ["./app/editor/*"],
+            "@routes/*": ["./app/routes/*"],
+            "@share-card/*": ["./app/share-card/*"],
+            "@styles/*": ["./app/styles/*"],
+            "@app/*": ["./app/*"]
+        }
     }
 }

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { JarIcon } from "../jar-icon";
+import { JarIcon } from "@components/jar-icon";
 
 export function JarMark({ size = 32 }: { size?: number }) {
     const mask = useId();

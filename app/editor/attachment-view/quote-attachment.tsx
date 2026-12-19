@@ -1,5 +1,5 @@
 import { Trash2 } from "lucide-react";
-import type { Block } from "../content";
+import type { Block } from "@editor/content";
 
 export function QuoteAttachment({
     block,

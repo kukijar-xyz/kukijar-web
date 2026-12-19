@@ -1,8 +1,8 @@
 import { Smile } from "lucide-react";
-import type { PostCardData } from "../../api/types";
-import { useViewer } from "../../context";
-import { ReactionPicker } from "../reaction-picker";
-import { LinkButton } from "../ui";
+import type { PostCardData } from "@api/types";
+import { useViewer } from "@app/context";
+import { ReactionPicker } from "@components/reaction-picker";
+import { LinkButton } from "@components/ui";
 
 export function ReactButton({ post }: { post: Pick<PostCardData, "author" | "id" | "reactions"> }) {
     const me = useViewer();

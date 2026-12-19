@@ -1,9 +1,9 @@
 import { BookOpen, ChevronLeft, ChevronRight, Pencil } from "lucide-react";
 import { Link } from "react-router";
-import type { TrackInfo } from "../../api/types";
-import { BookCover } from "../book-cover";
-import { FollowButton } from "../follow-button";
-import { TabLink, Avatar } from "../ui";
+import type { TrackInfo } from "@api/types";
+import { BookCover } from "@components/book-cover";
+import { FollowButton } from "@components/follow-button";
+import { TabLink, Avatar } from "@components/ui";
 import { Followers } from "./followers";
 import { TrackControls } from "./track-controls";
 import { TrackRss } from "./track-rss";

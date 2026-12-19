@@ -1,8 +1,8 @@
 import * as m from "motion/react-m";
 import { Check, Share } from "lucide-react";
 import { useEffect, useState } from "react";
-import { postPath } from "../../post-path";
-import { Button, ErrorToast } from "../ui";
+import { postPath } from "@app/post-path";
+import { Button, ErrorToast } from "@components/ui";
 
 export function ShareButton({ post }: { post: { id?: string; share_url?: string } }) {
     const [copied, setCopied] = useState(false);

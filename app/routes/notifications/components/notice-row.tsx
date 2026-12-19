@@ -1,7 +1,13 @@
-import { TextLink } from "../../../components/ui";
-import type { Notice } from "../utils/excerpts";
-import { noticePath } from "../utils/notice-path";
-import { actorsStyle, excerptStyle, focusOnMount, noticeCopy, noticeRow } from "../utils/styles";
+import { TextLink } from "@components/ui";
+import type { Notice } from "@routes/notifications/utils/excerpts";
+import { noticePath } from "@routes/notifications/utils/notice-path";
+import {
+    actorsStyle,
+    excerptStyle,
+    focusOnMount,
+    noticeCopy,
+    noticeRow,
+} from "@routes/notifications/utils/styles";
 import { FollowPrompt } from "./follow-prompt";
 import { NoticeActors } from "./notice-actors";
 import { NoticeSentence } from "./notice-sentence";

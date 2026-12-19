@@ -1,5 +1,5 @@
 import { Pencil } from "lucide-react";
-import { EmptyState } from "../../../components/ui";
+import { EmptyState } from "@components/ui";
 
 export function EmptyTrack({ title, own }: { title?: string; own?: boolean }) {
     return (

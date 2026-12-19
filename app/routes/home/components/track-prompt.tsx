@@ -1,9 +1,9 @@
-import { capture } from "../../../analytics";
-import { client } from "../../../api/client";
-import { authorProperties } from "../../../api/event-context";
-import type { Schema } from "../../../api/types";
-import { ApiButton } from "../../../components/api-form";
-import { Row } from "../../../components/ui";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { authorProperties } from "@api/event-context";
+import type { Schema } from "@api/types";
+import { ApiButton } from "@components/api-form";
+import { Row } from "@components/ui";
 
 export function TrackPrompt({
     track,

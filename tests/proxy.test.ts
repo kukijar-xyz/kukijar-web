@@ -1,5 +1,5 @@
 import { afterEach, expect, it, vi } from "vitest";
-import { proxy } from "../app/api/proxy.server";
+import { proxy } from "@api/proxy.server";
 
 // The PostHog client starts when the module loads, so set the env before the imports.
 const { captureException } = vi.hoisted(() => {

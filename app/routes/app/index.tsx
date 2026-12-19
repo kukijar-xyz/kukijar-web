@@ -1,11 +1,11 @@
 import type { LoaderFunctionArgs, ShouldRevalidateFunctionArgs } from "react-router";
 import { Outlet, useLoaderData, useRouteLoaderData } from "react-router";
-import { api, ApiError, result, viewer } from "../../api/http.server";
-import { reportServerError } from "../../analytics.server";
-import type { loader as postLoader } from "../post";
-import { ReaderRail } from "../../components/reader-rail";
+import { api, ApiError, result, viewer } from "@api/http.server";
+import { reportServerError } from "@app/analytics.server";
+import type { loader as postLoader } from "@routes/post";
+import { ReaderRail } from "@components/reader-rail";
 
-import { Shell } from "../../components/shell";
+import { Shell } from "@components/shell";
 
 export async function loader({ request }: LoaderFunctionArgs) {
     try {

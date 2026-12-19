@@ -1,5 +1,5 @@
 import { describe, it, expect, afterEach } from "vitest";
-import { checkOrigin, cookie, safeNext, timezone, apiOrigin } from "../app/api/http.server";
+import { checkOrigin, cookie, safeNext, timezone, apiOrigin } from "@api/http.server";
 
 afterEach(() => {
     delete process.env.APP_URL;

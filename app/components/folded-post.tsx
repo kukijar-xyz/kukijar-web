@@ -1,8 +1,8 @@
 import { ChevronLeft, FoldVertical, LockKeyhole, Pencil } from "lucide-react";
 import { Link } from "react-router";
-import type { ThreadData } from "../api/types";
+import type { ThreadData } from "@api/types";
 import { PostContent } from "./post-content";
-import { relativeDate } from "../dates";
+import { relativeDate } from "@app/dates";
 import { Avatar, LinkButton } from "./ui";
 
 export function FoldedPost({ post }: { post: ThreadData }) {

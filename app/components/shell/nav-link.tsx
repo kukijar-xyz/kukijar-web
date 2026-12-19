@@ -1,7 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router";
-import type { Me } from "../../api/types";
-import { cn } from "../ui";
+import type { Me } from "@api/types";
+import { cn } from "@components/ui";
 import { NavIcon } from "./nav-icon";
 
 export type NavItem = { to: string; label: string; icon: LucideIcon | null };

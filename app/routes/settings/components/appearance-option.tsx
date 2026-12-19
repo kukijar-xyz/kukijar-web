@@ -1,4 +1,4 @@
-import { ThemePreview } from "../../../components/theme-preview";
+import { ThemePreview } from "@components/theme-preview";
 
 export function AppearanceOption({
     theme,

@@ -1,4 +1,4 @@
-import { LinkButton } from "../../../components/ui";
+import { LinkButton } from "@components/ui";
 
 export function ClosedInvite({ state }: { state?: string }) {
     return (

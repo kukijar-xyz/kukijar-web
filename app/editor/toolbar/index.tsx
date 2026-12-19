@@ -1,8 +1,8 @@
-import { ErrorToast } from "../../components/ui/error-toast";
+import { ErrorToast } from "@components/ui/error-toast";
 import type { Editor } from "@tiptap/react";
 import { Toolbar } from "radix-ui";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { cn } from "../../components/ui/cn";
+import { cn } from "@components/ui/cn";
 import { FormatTools } from "./format-tools";
 import { linkAddress } from "./link-address";
 import { LinkTools } from "./link-tools";

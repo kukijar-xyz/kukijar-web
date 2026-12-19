@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { PostCardData } from "../../api/types";
+import type { PostCardData } from "@api/types";
 import { ReactButton } from "./react-button";
 import { ReactionSummary } from "./reaction-summary";
 import { SaveButton } from "./save-button";

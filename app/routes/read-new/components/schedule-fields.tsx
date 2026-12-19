@@ -1,5 +1,5 @@
-import { dayOfRead } from "../../../components/chapter-fields";
-import { Field, Input } from "../../../components/ui";
+import { dayOfRead } from "@components/chapter-fields";
+import { Field, Input } from "@components/ui";
 
 export function ScheduleFields({
     start,

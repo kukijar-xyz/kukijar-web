@@ -1,12 +1,12 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { useState } from "react";
 import { useLoaderData, useNavigate, type LoaderFunctionArgs } from "react-router";
-import type { DeletedPost } from "../../api/types";
-import { client } from "../../api/client";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { ApiButton } from "../../components/api-form";
-import { Card, Heading, LinkButton, Row, Stack, Text } from "../../components/ui";
+import type { DeletedPost } from "@api/types";
+import { client } from "@api/client";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { ApiButton } from "@components/api-form";
+import { Card, Heading, LinkButton, Row, Stack, Text } from "@components/ui";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {

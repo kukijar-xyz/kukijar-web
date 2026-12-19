@@ -1,5 +1,5 @@
 import { expect, it } from "vitest";
-import { authorColor } from "../app/components/ui/colors";
+import { authorColor } from "@components/ui/colors";
 
 it("renders the named colors returned by the Go API", () => {
     expect(authorColor("teal")).toBe("#0e8a7e");

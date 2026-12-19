@@ -1,5 +1,5 @@
-import { TextLink } from "../../../components/ui";
-import { resultHeading } from "../utils/styles";
+import { TextLink } from "@components/ui";
+import { resultHeading } from "@routes/search/utils/styles";
 
 export function SectionTitle({
     title,

@@ -1,4 +1,4 @@
-import { TabLink } from "../ui";
+import { TabLink } from "@components/ui";
 
 export function HostTabs({
     path,

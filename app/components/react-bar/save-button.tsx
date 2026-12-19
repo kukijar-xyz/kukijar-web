@@ -3,12 +3,12 @@ import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
 import { Bookmark } from "lucide-react";
 import { useRevalidator } from "react-router";
-import { capture } from "../../analytics";
-import { client } from "../../api/client";
-import { authorProperties } from "../../api/event-context";
-import type { PostCardData } from "../../api/types";
-import { useViewer } from "../../context";
-import { Button, ErrorToast, LinkButton } from "../ui";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { authorProperties } from "@api/event-context";
+import type { PostCardData } from "@api/types";
+import { useViewer } from "@app/context";
+import { Button, ErrorToast, LinkButton } from "@components/ui";
 
 export function SaveButton({ post }: { post: Pick<PostCardData, "author" | "id" | "saved"> }) {
     const me = useViewer();

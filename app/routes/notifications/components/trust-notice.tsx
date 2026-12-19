@@ -1,8 +1,14 @@
-import { relativeDate } from "../../../dates";
-import { TextLink } from "../../../components/ui";
-import type { Notice } from "../utils/excerpts";
-import { recovery } from "../utils/recovery";
-import { actorsStyle, excerptStyle, focusOnMount, noticeCopy, noticeRow } from "../utils/styles";
+import { relativeDate } from "@app/dates";
+import { TextLink } from "@components/ui";
+import type { Notice } from "@routes/notifications/utils/excerpts";
+import { recovery } from "@routes/notifications/utils/recovery";
+import {
+    actorsStyle,
+    excerptStyle,
+    focusOnMount,
+    noticeCopy,
+    noticeRow,
+} from "@routes/notifications/utils/styles";
 
 export function TrustNotice({ item, focus }: { item: Notice; focus: boolean }) {
     const { level, why, up, until } = item.trust!;

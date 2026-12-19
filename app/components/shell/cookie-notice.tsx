@@ -1,6 +1,6 @@
 import { clsx } from "clsx";
 import { useEffect, useState } from "react";
-import { Button, TextLink } from "../ui";
+import { Button, TextLink } from "@components/ui";
 
 export function CookieNotice() {
     const [open, setOpen] = useState(false);

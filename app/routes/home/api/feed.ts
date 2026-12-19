@@ -1,5 +1,5 @@
-import { client } from "../../../api/client";
-import type { PostCardData, Schema } from "../../../api/types";
+import { client } from "@api/client";
+import type { PostCardData, Schema } from "@api/types";
 
 export type Feed = {
     items?: PostCardData[];

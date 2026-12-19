@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import type { LoaderFunctionArgs } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
-import { loader as start } from "../app/routes/auth-start";
-import { loader as callback } from "../app/routes/auth-callback";
+import { loader as start } from "@routes/auth-start";
+import { loader as callback } from "@routes/auth-callback";
 
 afterEach(() => {
     vi.unstubAllGlobals();

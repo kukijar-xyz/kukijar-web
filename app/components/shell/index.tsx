@@ -1,8 +1,8 @@
 import { PenLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { useLocation, useMatch, useNavigation } from "react-router";
-import type { Me, Schema } from "../../api/types";
-import { LinkButton, Row, TextLink, cn } from "../ui";
+import type { Me, Schema } from "@api/types";
+import { LinkButton, Row, TextLink, cn } from "@components/ui";
 import { Brand } from "./brand";
 import { CookieNotice } from "./cookie-notice";
 import { MobileActions } from "./mobile-actions";

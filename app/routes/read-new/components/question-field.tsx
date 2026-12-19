@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Field, Input } from "../../../components/ui";
+import { Field, Input } from "@components/ui";
 
 export function QuestionField() {
     const [question, setQuestion] = useState("What do you want to get out of this book?");

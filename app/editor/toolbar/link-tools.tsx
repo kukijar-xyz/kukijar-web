@@ -1,6 +1,6 @@
 import { Unlink, X } from "lucide-react";
 import type { RefObject } from "react";
-import { Button } from "../../components/ui";
+import { Button } from "@components/ui";
 
 export function LinkTools({
     inputRef,

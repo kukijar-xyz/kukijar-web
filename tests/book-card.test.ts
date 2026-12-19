@@ -1,9 +1,9 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { mediaFile } from "../app/api/media.server";
-import { chapterLabel, renderBookCard } from "../app/share-card/book.server";
+import { mediaFile } from "@api/media.server";
+import { chapterLabel, renderBookCard } from "@share-card/book.server";
 
-vi.mock("../app/api/media.server", () => ({ mediaFile: vi.fn() }));
+vi.mock("@api/media.server", () => ({ mediaFile: vi.fn() }));
 
 const book = {
     id: "book",

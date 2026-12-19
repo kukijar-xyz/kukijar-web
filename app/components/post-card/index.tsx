@@ -2,12 +2,12 @@ import { useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { BookOpen } from "lucide-react";
 import { useState } from "react";
-import type { PostCardData } from "../../api/types";
-import { date, relativeDate } from "../../dates";
-import { postPath } from "../../post-path";
-import { PostContent } from "../post-content";
-import { ReactBar } from "../react-bar";
-import { Avatar, TextLink } from "../ui";
+import type { PostCardData } from "@api/types";
+import { date, relativeDate } from "@app/dates";
+import { postPath } from "@app/post-path";
+import { PostContent } from "@components/post-content";
+import { ReactBar } from "@components/react-bar";
+import { Avatar, TextLink } from "@components/ui";
 import { FoldedCard } from "./folded-card";
 
 export function PostCard({ post, onTrack = false }: { post: PostCardData; onTrack?: boolean }) {

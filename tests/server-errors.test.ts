@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from "vitest";
-import { page } from "../app/api/forms.server";
-import { ApiError, checkOrigin } from "../app/api/http.server";
-import { loader as callback } from "../app/routes/auth-callback";
+import { page } from "@api/forms.server";
+import { ApiError, checkOrigin } from "@api/http.server";
+import { loader as callback } from "@routes/auth-callback";
 
 // The PostHog client starts when the module loads, so set the env before the imports.
 const { captureException } = vi.hoisted(() => {

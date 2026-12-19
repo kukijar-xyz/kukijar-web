@@ -1,7 +1,7 @@
 import { Users } from "lucide-react";
 import { useState } from "react";
-import type { Schema } from "../../api/types";
-import { EmptyState } from "../ui";
+import type { Schema } from "@api/types";
+import { EmptyState } from "@components/ui";
 import { MemberRow } from "./member-row";
 
 export function Members({ read }: { read: Schema<"ReadPage"> }) {

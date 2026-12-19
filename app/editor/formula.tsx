@@ -1,4 +1,4 @@
-import { ErrorToast } from "../components/ui/error-toast";
+import { ErrorToast } from "@components/ui/error-toast";
 import { useEffect, useRef, useState } from "react";
 
 export function Formula({ tex }: { tex: string }) {

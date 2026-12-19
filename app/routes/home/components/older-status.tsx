@@ -1,5 +1,5 @@
 import { CircleAlert, LoaderCircle } from "lucide-react";
-import { Button } from "../../../components/ui";
+import { Button } from "@components/ui";
 
 export function OlderStatus({
     failed,

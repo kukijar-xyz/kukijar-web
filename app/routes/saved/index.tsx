@@ -1,18 +1,18 @@
-import { capture } from "../../analytics";
-import { authorProperties } from "../../api/event-context";
-import { metadata } from "../../meta";
+import { capture } from "@app/analytics";
+import { authorProperties } from "@api/event-context";
+import { metadata } from "@app/meta";
 import { Bookmark } from "lucide-react";
 import { useState } from "react";
-import { ApiButton } from "../../components/api-form";
-import { client } from "../../api/client";
+import { ApiButton } from "@components/api-form";
+import { client } from "@api/client";
 import { DomUtils, parseDocument } from "htmlparser2";
-import type { PostCardData } from "../../api/types";
-import { ProfileHeader } from "../../components/profile-header";
+import type { PostCardData } from "@api/types";
+import { ProfileHeader } from "@components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { Pagination } from "../../components/pagination";
-import { EmptyState } from "../../components/ui";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { Pagination } from "@components/pagination";
+import { EmptyState } from "@components/ui";
 import { SavedRow } from "./components/saved-row";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>

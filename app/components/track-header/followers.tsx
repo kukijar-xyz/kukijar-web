@@ -2,10 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 import { ChevronLeft, LockKeyhole, Search, Users, X } from "lucide-react";
 import { Dialog } from "radix-ui";
 import { useState } from "react";
-import { client } from "../../api/client";
-import { Navigation } from "../shell/navigation";
-import { EmptyState } from "../ui";
-import { ErrorToast } from "../ui/error-toast";
+import { client } from "@api/client";
+import { Navigation } from "@components/shell/navigation";
+import { EmptyState } from "@components/ui";
+import { ErrorToast } from "@components/ui/error-toast";
 import { FollowerFilters } from "./follower-filters";
 import { FollowerRow } from "./follower-row";
 

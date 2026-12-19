@@ -1,11 +1,11 @@
 import { Layers, ChevronLeft } from "lucide-react";
 import { Link } from "react-router";
-import { ProfileHeader } from "../../components/profile-header";
+import { ProfileHeader } from "@components/profile-header";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result } from "../../api/http.server";
-import { EmptyState } from "../../components/ui";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result } from "@api/http.server";
+import { EmptyState } from "@components/ui";
+import { metadata } from "@app/meta";
 import { FollowAction } from "./components/follow-action";
 import { ProfileTrack } from "./components/profile-track";
 

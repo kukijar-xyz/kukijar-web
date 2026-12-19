@@ -1,4 +1,4 @@
-import content from "../../../content/policies.json";
+import content from "@content/policies.json";
 
 export function PrivacySection({ section }: { section: (typeof content.privacy)[number] }) {
     return (

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
-import { ErrorToast } from "../../components/ui";
-import { loadMermaid } from "../../content/diagram";
-import { useAppContext } from "../../context";
+import { ErrorToast } from "@components/ui";
+import { loadMermaid } from "@content/diagram";
+import { useAppContext } from "@app/context";
 
 export function Diagram({ text }: { text: string }) {
     const { resolvedTheme } = useAppContext();

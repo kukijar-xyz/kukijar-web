@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import type { Schema } from "../../api/types";
-import { Avatar } from "../ui";
+import type { Schema } from "@api/types";
+import { Avatar } from "@components/ui";
 
 export function FollowedTrackLink({ track }: { track: Schema<"FollowedTrack"> }) {
     return (

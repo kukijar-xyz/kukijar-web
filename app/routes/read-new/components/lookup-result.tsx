@@ -1,7 +1,7 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { Check } from "lucide-react";
-import type { Book } from "../../../api/books.server";
-import { ErrorToast } from "../../../components/ui/error-toast";
+import type { Book } from "@api/books.server";
+import { ErrorToast } from "@components/ui/error-toast";
 
 export function LookupResult({ lookup }: { lookup: UseQueryResult<Book> }) {
     if (lookup.error) {

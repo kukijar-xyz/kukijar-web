@@ -1,7 +1,7 @@
 import { NoSuchKey, S3Client } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { mediaFile, store, uploadURL } from "../app/api/media.server";
+import { mediaFile, store, uploadURL } from "@api/media.server";
 
 const key = "uploads/u1/01KDA0000000000000000000AA";
 const sent: { name: string; input: Record<string, unknown> }[] = [];

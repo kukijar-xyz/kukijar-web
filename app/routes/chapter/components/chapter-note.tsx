@@ -1,5 +1,5 @@
 import { BookOpen } from "lucide-react";
-import { EmptyState } from "../../../components/ui";
+import { EmptyState } from "@components/ui";
 
 export function ChapterNote({
     empty,

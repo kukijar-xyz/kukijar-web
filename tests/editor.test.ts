@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { parseClipboardText } from "../app/editor/paste";
+import { parseClipboardText } from "@editor/paste";
 import { getSchema } from "@tiptap/core";
 import {
     blocksToDoc,
@@ -8,9 +8,9 @@ import {
     chunkKit,
     InlineFormula,
     Attachment,
-} from "../app/editor/converter";
-import { checkContent } from "../app/editor/content";
-import type { Block } from "../app/editor/content";
+} from "@editor/converter";
+import { checkContent } from "@editor/content";
+import type { Block } from "@editor/content";
 
 const blocks: Block[] = [
     {

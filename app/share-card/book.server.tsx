@@ -1,9 +1,9 @@
-import { reportServerError } from "../analytics.server";
-import { mediaFile } from "../api/media.server";
-import type { Schema } from "../api/types";
-import { JarIcon } from "../components/jar-icon";
-import { authorColor } from "../components/ui/colors";
-import { initialsFor } from "../components/ui/initials";
+import { reportServerError } from "@app/analytics.server";
+import { mediaFile } from "@api/media.server";
+import type { Schema } from "@api/types";
+import { JarIcon } from "@components/jar-icon";
+import { authorColor } from "@components/ui/colors";
+import { initialsFor } from "@components/ui/initials";
 import { renderPng } from "./render.server";
 
 type Book = Schema<"ReadPage">;

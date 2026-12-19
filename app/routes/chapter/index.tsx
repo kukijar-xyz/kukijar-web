@@ -1,12 +1,12 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
-import { date } from "../../dates";
-import { Pagination } from "../../components/pagination";
-import { PostCard } from "../../components/post-card";
-import { LinkButton } from "../../components/ui";
-import { page } from "../../api/forms.server";
-import { appOrigin, api, result } from "../../api/http.server";
+import { date } from "@app/dates";
+import { Pagination } from "@components/pagination";
+import { PostCard } from "@components/post-card";
+import { LinkButton } from "@components/ui";
+import { page } from "@api/forms.server";
+import { appOrigin, api, result } from "@api/http.server";
 import { ChapterNote } from "./components/chapter-note";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>

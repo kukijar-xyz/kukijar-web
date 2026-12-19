@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { Toolbar } from "radix-ui";
-import { Button } from "../../components/ui";
+import { Button } from "@components/ui";
 
 export function ToolButton({
     icon: Icon,

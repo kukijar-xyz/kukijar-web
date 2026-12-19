@@ -3,7 +3,7 @@ import { buttonStyles } from "./button-styles";
 import { LoaderCircle } from "lucide-react";
 import { Slot } from "radix-ui";
 import { forwardRef, type ComponentProps } from "react";
-import { usePendingForm } from "../form";
+import { usePendingForm } from "@components/form";
 import { cn } from "./cn";
 
 type ButtonProps = ComponentProps<"button"> &

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Switch } from "../../../components/ui";
+import { Switch } from "@components/ui";
 
 export const preferences = [
     ["reactions", "Reactions to my kukis", "One line per kuki, grouped. No numbers."],

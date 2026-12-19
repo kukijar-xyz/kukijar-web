@@ -1,10 +1,10 @@
 import { Link } from "react-router";
-import { capture } from "../../analytics";
-import { client } from "../../api/client";
-import type { Schema } from "../../api/types";
-import { ApiButton } from "../api-form";
-import { date } from "../../dates";
-import { Avatar } from "../ui";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
+import { ApiButton } from "@components/api-form";
+import { date } from "@app/dates";
+import { Avatar } from "@components/ui";
 
 type Read = Schema<"ReadPage">;
 

@@ -1,9 +1,9 @@
-import { capture } from "../../../analytics";
-import { client } from "../../../api/client";
-import { authorProperties } from "../../../api/event-context";
-import { ApiButton } from "../../../components/api-form";
-import { Row } from "../../../components/ui";
-import type { Notice } from "../utils/excerpts";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { authorProperties } from "@api/event-context";
+import { ApiButton } from "@components/api-form";
+import { Row } from "@components/ui";
+import type { Notice } from "@routes/notifications/utils/excerpts";
 
 export function FollowPrompt({ notice }: { notice: Notice }) {
     return (

@@ -1,5 +1,5 @@
-import { client } from "../../../api/client";
-import { uploadImage } from "../../../api/upload";
+import { client } from "@api/client";
+import { uploadImage } from "@api/upload";
 
 export async function uploadAvatar(file: File) {
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {

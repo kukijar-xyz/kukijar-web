@@ -1,4 +1,4 @@
-import { Heading } from "../../../components/ui";
+import { Heading } from "@components/ui";
 
 export function ExploreTitle({ topic }: { topic?: { name?: string } | null }) {
     if (topic) {

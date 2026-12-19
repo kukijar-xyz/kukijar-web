@@ -1,5 +1,5 @@
-import type { Schema } from "../../../api/types";
-import { emptyContent } from "../../../editor/content";
+import type { Schema } from "@api/types";
+import { emptyContent } from "@editor/content";
 
 export function composerData(url: URL, id: string, draft?: Schema<"Draft">) {
     return {

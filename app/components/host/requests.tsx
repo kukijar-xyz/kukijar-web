@@ -1,7 +1,7 @@
 import { CircleAlert, UserPlus } from "lucide-react";
-import type { Schema } from "../../api/types";
-import { date } from "../../dates";
-import { EmptyState } from "../ui";
+import type { Schema } from "@api/types";
+import { date } from "@app/dates";
+import { EmptyState } from "@components/ui";
 import { RequestCard } from "./request-card";
 
 export function Requests({ read }: { read: Schema<"ReadPage"> }) {

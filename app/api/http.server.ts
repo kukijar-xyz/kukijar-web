@@ -1,7 +1,7 @@
 import createClient from "openapi-fetch";
 import { redirect } from "react-router";
 import type { paths } from "./schema";
-import { reportServerError } from "../analytics.server";
+import { reportServerError } from "@app/analytics.server";
 
 export function cookie(request: Request, name: string): string {
     const value = request.headers

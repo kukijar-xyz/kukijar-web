@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, type ComponentProps } from "react";
 import { useRevalidator } from "react-router";
-import { RequestError } from "../api/client";
+import { RequestError } from "@api/client";
 import { PendingContext } from "./form";
 import { Button, ErrorToast } from "./ui";
 

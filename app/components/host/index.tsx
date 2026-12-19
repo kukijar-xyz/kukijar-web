@@ -1,9 +1,9 @@
 import { Check, ChevronLeft, LockKeyhole } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link, useSearchParams } from "react-router";
-import type { Schema } from "../../api/types";
-import { BookCover } from "../book-cover";
-import { date } from "../../dates";
+import type { Schema } from "@api/types";
+import { BookCover } from "@components/book-cover";
+import { date } from "@app/dates";
 import { EndRead } from "./end-read";
 import { HostTabs } from "./host-tabs";
 import { Members } from "./members";

@@ -1,4 +1,4 @@
-import type { PostCardData } from "../../api/types";
+import type { PostCardData } from "@api/types";
 
 export function ReactionSummary({ reactions }: { reactions: PostCardData["reactions"] }) {
     return (

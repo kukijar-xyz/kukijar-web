@@ -1,12 +1,12 @@
-import { metadata } from "../../meta";
-import { Host } from "../../components/host";
+import { metadata } from "@app/meta";
+import { Host } from "@components/host";
 import { useState } from "react";
 import { useLoaderData, useNavigate, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { ApiForm } from "../../components/api-form";
-import { ChapterFields, dayOfRead, type ChapterInput } from "../../components/chapter-fields";
-import { Button } from "../../components/ui";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { ApiForm } from "@components/api-form";
+import { ChapterFields, dayOfRead, type ChapterInput } from "@components/chapter-fields";
+import { Button } from "@components/ui";
 import { saveChapters } from "./api/save-chapters";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>

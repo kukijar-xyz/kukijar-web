@@ -1,5 +1,5 @@
 import { redirect, type ActionFunctionArgs } from "react-router";
-import { checkOrigin } from "../api/http.server";
+import { checkOrigin } from "@api/http.server";
 
 export function action({ request }: ActionFunctionArgs) {
     checkOrigin(request);

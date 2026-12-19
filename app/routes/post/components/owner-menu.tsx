@@ -1,6 +1,6 @@
 import { Ellipsis, Pencil, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router";
-import { Button, Menu, MenuItem } from "../../../components/ui";
+import { Button, Menu, MenuItem } from "@components/ui";
 
 export function OwnerMenu({ id }: { id?: string }) {
     const navigate = useNavigate();

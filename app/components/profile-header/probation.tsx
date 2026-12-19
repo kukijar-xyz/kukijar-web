@@ -1,6 +1,6 @@
 import { Check, Circle, Clock } from "lucide-react";
 import { Popover } from "radix-ui";
-import type { Schema } from "../../api/types";
+import type { Schema } from "@api/types";
 
 export function Probation({
     progress,

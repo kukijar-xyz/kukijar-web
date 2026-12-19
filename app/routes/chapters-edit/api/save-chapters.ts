@@ -1,4 +1,4 @@
-import { client } from "../../../api/client";
+import { client } from "@api/client";
 
 export function saveChapters(slug: string, chapters: { id: string; title: string }[]) {
     return client.PUT("/api/v1/reads/{slug}/chapters", {

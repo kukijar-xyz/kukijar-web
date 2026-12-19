@@ -1,5 +1,5 @@
 import { apiOrigin, checkOrigin, cookie, timezone } from "./http.server";
-import { reportServerError } from "../analytics.server";
+import { reportServerError } from "@app/analytics.server";
 
 // Pass every request through to the API with the session token.
 export async function proxy(request: Request) {

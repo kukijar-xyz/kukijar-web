@@ -1,7 +1,7 @@
 import type { ActionFunctionArgs } from "react-router";
-import { checkOrigin, viewer } from "../api/http.server";
-import { storeBookCover } from "../api/books.server";
-import { store, uploadURL } from "../api/media.server";
+import { checkOrigin, viewer } from "@api/http.server";
+import { storeBookCover } from "@api/books.server";
+import { store, uploadURL } from "@api/media.server";
 
 // With a type and size it returns a presigned URL. With the uploaded key it stores the image.
 // With an ISBN it stores Open Library's cover.

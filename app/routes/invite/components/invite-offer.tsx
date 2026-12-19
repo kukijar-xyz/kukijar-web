@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { TextLink } from "../../../components/ui";
-import { expiry } from "../utils/expiry";
+import { TextLink } from "@components/ui";
+import { expiry } from "@routes/invite/utils/expiry";
 import { JoinAction } from "./join-action";
 import type { loader } from "..";
 

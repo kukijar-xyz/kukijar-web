@@ -2,7 +2,7 @@ import { clsx } from "clsx";
 import { Link } from "react-router";
 import { Activity } from "./activity";
 import { FollowButton } from "./follow-button";
-import type { Schema } from "../api/types";
+import type { Schema } from "@api/types";
 import { Avatar } from "./ui";
 
 export function TrackCard({

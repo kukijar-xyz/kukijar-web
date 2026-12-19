@@ -1,9 +1,9 @@
 import { ChevronRight, Plus } from "lucide-react";
 import { Link } from "react-router";
-import type { PostCardData } from "../../../api/types";
-import { PostContent } from "../../../components/post-content";
-import { date } from "../../../dates";
-import { postPath } from "../../../post-path";
+import type { PostCardData } from "@api/types";
+import { PostContent } from "@components/post-content";
+import { date } from "@app/dates";
+import { postPath } from "@app/post-path";
 import { StepControl } from "./step-control";
 import type { loader } from "..";
 

@@ -1,5 +1,5 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { appOrigin } from "../api/http.server";
+import { appOrigin } from "@api/http.server";
 
 export function loader({ request }: LoaderFunctionArgs) {
     return new Response(`User-agent: *

@@ -1,6 +1,6 @@
 import { Check } from "lucide-react";
-import { client } from "../../../api/client";
-import { ApiButton } from "../../../components/api-form";
+import { client } from "@api/client";
+import { ApiButton } from "@components/api-form";
 import type { Step } from "./roadmap-step";
 
 export function StepControl({

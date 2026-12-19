@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { lookup } from "../api/books.server";
-import { viewer } from "../api/http.server";
+import { lookup } from "@api/books.server";
+import { viewer } from "@api/http.server";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
     if (!(await viewer(request))) {

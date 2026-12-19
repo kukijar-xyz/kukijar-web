@@ -1,6 +1,6 @@
 import { redirect, type LoaderFunctionArgs } from "react-router";
-import { api, appOrigin, cookie, result, safeNext } from "../api/http.server";
-import { reportServerError } from "../analytics.server";
+import { api, appOrigin, cookie, result, safeNext } from "@api/http.server";
+import { reportServerError } from "@app/analytics.server";
 
 export async function loader({ request }: LoaderFunctionArgs) {
     const url = new URL(request.url);

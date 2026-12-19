@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
-import { capture } from "../../../analytics";
-import { client } from "../../../api/client";
-import { authorProperties } from "../../../api/event-context";
-import { ApiButton } from "../../../components/api-form";
-import { LinkButton } from "../../../components/ui";
-import { useViewer } from "../../../context";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { authorProperties } from "@api/event-context";
+import { ApiButton } from "@components/api-form";
+import { LinkButton } from "@components/ui";
+import { useViewer } from "@app/context";
 import type { loader } from "..";
 
 type Post = Awaited<ReturnType<typeof loader>>["post"];

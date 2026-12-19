@@ -1,6 +1,6 @@
 import * as m from "motion/react-m";
 import type { CSSProperties } from "react";
-import { authorColor } from "../ui/colors";
+import { authorColor } from "@components/ui/colors";
 
 export function ColorSwatch({
     option,

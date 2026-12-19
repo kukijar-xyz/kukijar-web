@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { TextLink } from "../ui";
+import { TextLink } from "@components/ui";
 import { Brand } from "./brand";
 
 export function MobileBrand({ home }: { home: boolean }) {
