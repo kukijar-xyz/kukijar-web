@@ -1,6 +1,8 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { page } from "@api/forms.server";
 import { api, result } from "@api/http.server";
+import { cardResponse } from "@share-card/response.server";
+import { postCardVersion } from "@share-card/version.server";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {
@@ -23,16 +25,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
             throw new Response("Not found", { status: 404 });
         }
 
-        let cache = "public, max-age=3600";
-
-        if (new URL(request.url).searchParams.get("v")) {
-            cache = "public, max-age=31536000, immutable";
-        }
-
         const { renderShareCard } = await import("@share-card/render.server");
-        const png = await renderShareCard(post);
 
-        return new Response(new Uint8Array(png), {
-            headers: { "Content-Type": "image/png", "Cache-Control": cache },
-        });
+        return cardResponse(request, id, postCardVersion(post), () => renderShareCard(post));
     });

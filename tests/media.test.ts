@@ -1,7 +1,7 @@
 import { NoSuchKey, S3Client } from "@aws-sdk/client-s3";
 import sharp from "sharp";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { mediaFile, store, uploadURL } from "@api/media.server";
+import { mediaFile, store, storedPNG, uploadURL } from "@api/media.server";
 
 const key = "uploads/u1/01KDA0000000000000000000AA";
 const sent: { name: string; input: Record<string, unknown> }[] = [];
@@ -114,4 +114,36 @@ test("media hides uploads and answers 404 for missing files", async () => {
     );
 
     expect((await mediaFile("u1/missing.png")).status).toBe(404);
+});
+
+test("a stored PNG is rendered once and then read from the bucket", async () => {
+    const render = vi.fn(async () => new Uint8Array([1]));
+
+    stored = new Uint8Array([2]);
+    expect(await storedPNG("cards/p1-v1.png", render)).toEqual(new Uint8Array([2]));
+    expect(render).not.toHaveBeenCalled();
+
+    vi.mocked(S3Client.prototype.send).mockRejectedValueOnce(
+        new NoSuchKey({ message: "missing", $metadata: {} }),
+    );
+
+    expect(await storedPNG("cards/p1-v1.png", render)).toEqual(new Uint8Array([1]));
+
+    expect(sent[1]).toMatchObject({
+        name: "PutObjectCommand",
+        input: { Key: "cards/p1-v1.png", ContentType: "image/png" },
+    });
+});
+
+test("a stored PNG is still served when the bucket fails or is not configured", async () => {
+    const render = vi.fn(async () => new Uint8Array([1]));
+
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    vi.mocked(S3Client.prototype.send).mockRejectedValue(new Error("bucket down"));
+    expect(await storedPNG("cards/p1-v1.png", render)).toEqual(new Uint8Array([1]));
+    expect(console.error).toHaveBeenCalledTimes(2);
+
+    vi.stubEnv("BUCKET_ENDPOINT", "");
+    expect(await storedPNG("cards/p1-v1.png", render)).toEqual(new Uint8Array([1]));
+    expect(render).toHaveBeenCalledTimes(2);
 });
