@@ -59,7 +59,6 @@ test("a slow invite shows progress on its submit button and prevents a second su
     await expect(submit).toBeDisabled();
     await expect(submit).toHaveAttribute("aria-busy", "true");
     await expect(submit.locator("svg")).toBeVisible();
-    await expect(page.getByText("Creating link…")).toBeVisible();
   } finally {
     release();
   }

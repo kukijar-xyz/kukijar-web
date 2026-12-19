@@ -84,3 +84,7 @@ export function useAppContext() {
 
   return context;
 }
+
+export function useViewer() {
+  return useAppContext().viewer;
+}

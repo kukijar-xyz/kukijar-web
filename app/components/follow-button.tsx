@@ -3,7 +3,7 @@ import type { Schema } from "../api/types";
 import { authorProperties } from "../api/event-context";
 import { Check, Plus } from "lucide-react";
 import { client } from "../api/client";
-import { useViewer } from "../routes/app";
+import { useViewer } from "../context";
 import { ApiButton } from "./api-form";
 import { LinkButton } from "./ui";
 

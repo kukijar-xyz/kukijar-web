@@ -1,23 +1,19 @@
 import { useMutation } from "@tanstack/react-query";
-import { useEffect, useRef, type ComponentProps, type ReactNode } from "react";
+import { useEffect, useRef, type ComponentProps } from "react";
 import { useRevalidator } from "react-router";
 import { RequestError } from "../api/client";
 import { PendingContext } from "./form";
-import { Button, Status } from "./ui";
+import { Button, ErrorToast } from "./ui";
 
 export function ApiForm<T>({
   submit,
   onSuccess,
   children,
-  pending = "Saving…",
-  success = "Saved",
   refresh = true,
   ...props
 }: Omit<ComponentProps<"form">, "onSubmit" | "onSuccess"> & {
   submit: (form: FormData) => Promise<T>;
   onSuccess?: (result: T) => void | Promise<void>;
-  pending?: string;
-  success?: string;
   refresh?: boolean;
 }) {
   const revalidator = useRevalidator();
@@ -47,22 +43,6 @@ export function ApiForm<T>({
     }
   }, [mutation.error]);
 
-  function renderStatus() {
-    if (mutation.isPaused) {
-      return "You’re offline. Waiting for a connection…";
-    }
-
-    if (mutation.isPending) {
-      return pending;
-    }
-
-    if (mutation.isSuccess) {
-      return success;
-    }
-
-    return null;
-  }
-
   return (
     <PendingContext.Provider value={mutation.isPending}>
       <form
@@ -84,9 +64,11 @@ export function ApiForm<T>({
         >
           {children}
         </fieldset>
-        <Status error={mutation.isError}>
-          {mutation.error?.message || renderStatus()}
-        </Status>
+        {mutation.error && (
+          <ErrorToast key={mutation.submittedAt}>
+            {mutation.error.message}
+          </ErrorToast>
+        )}
         <noscript>
           Enable JavaScript to make changes. Reading still works without it.
         </noscript>
@@ -100,7 +82,6 @@ export function ApiButton<T>({
   onSuccess,
   pending = "Saving…",
   errorTitle,
-  success,
   refresh = true,
   children,
   ...props
@@ -109,7 +90,6 @@ export function ApiButton<T>({
   onSuccess?: (result: T) => void | Promise<void>;
   pending?: string;
   errorTitle?: string;
-  success?: ReactNode;
   refresh?: boolean;
 }) {
   const revalidator = useRevalidator();
@@ -124,18 +104,6 @@ export function ApiButton<T>({
     },
   });
 
-  function renderStatus() {
-    if (mutation.isPaused) {
-      return "You’re offline. Waiting for a connection…";
-    }
-
-    if (mutation.isSuccess) {
-      return success;
-    }
-
-    return null;
-  }
-
   return (
     <div className="inline-flex flex-col items-start">
       <Button
@@ -147,9 +115,11 @@ export function ApiButton<T>({
       >
         {mutation.isPending ? pending : children}
       </Button>
-      <Status error={mutation.isError} errorTitle={errorTitle}>
-        {mutation.error?.message || renderStatus()}
-      </Status>
+      {mutation.error && (
+        <ErrorToast key={mutation.submittedAt} title={errorTitle}>
+          {mutation.error.message}
+        </ErrorToast>
+      )}
     </div>
   );
 }
