@@ -1,10 +1,10 @@
-import { capture } from "../analytics";
-import { authorProperties } from "../api/event-context";
+import { capture } from "@app/analytics";
+import { authorProperties } from "@api/event-context";
 import { ChevronDown } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useState } from "react";
-import { client } from "../api/client";
-import type { Schema } from "../api/types";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
 import { ApiForm } from "./api-form";
 import { Button } from "./ui";
 

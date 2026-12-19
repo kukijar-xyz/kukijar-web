@@ -1,8 +1,8 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { Heading, Stack } from "../../components/ui";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { Heading, Stack } from "@components/ui";
 import { FollowedTracks } from "./components/followed-tracks";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>

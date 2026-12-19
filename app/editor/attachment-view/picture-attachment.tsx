@@ -1,8 +1,8 @@
 import { Check, X } from "lucide-react";
 import { Popover } from "radix-ui";
 import { useContext, useState } from "react";
-import { ErrorToast } from "../../components/ui";
-import type { Block } from "../content";
+import { ErrorToast } from "@components/ui";
+import type { Block } from "@editor/content";
 import { ImageContext } from "./image-context";
 
 export function PictureAttachment({

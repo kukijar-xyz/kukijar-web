@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { useRevalidator } from "react-router";
-import { client } from "../../../api/client";
-import type { Me } from "../../../api/types";
-import { Card, Heading, ErrorToast, Text } from "../../../components/ui";
-import { useAppContext } from "../../../context";
+import { client } from "@api/client";
+import type { Me } from "@api/types";
+import { Card, Heading, ErrorToast, Text } from "@components/ui";
+import { useAppContext } from "@app/context";
 import { AppearanceOption } from "./appearance-option";
 
 export function AppearancePanel({ me }: { me: Me }) {

@@ -1,5 +1,5 @@
-import { client } from "../../../api/client";
-import type { Schema } from "../../../api/types";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
 
 export async function fetchOlder(cursor: string) {
     const { data } = await client.GET("/api/v1/notifications", {

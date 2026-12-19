@@ -1,8 +1,8 @@
 import { useNavigate } from "react-router";
-import { capture } from "../../../analytics";
-import { client } from "../../../api/client";
-import { ApiButton } from "../../../components/api-form";
-import { Providers } from "../../../components/providers";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { ApiButton } from "@components/api-form";
+import { Providers } from "@components/providers";
 import type { loader } from "..";
 
 type Data = Awaited<ReturnType<typeof loader>>;

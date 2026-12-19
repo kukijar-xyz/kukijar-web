@@ -1,8 +1,8 @@
-import { capture } from "../../analytics";
-import { client } from "../../api/client";
-import type { Schema } from "../../api/types";
-import { ApiButton } from "../api-form";
-import { Button, Confirm } from "../ui";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
+import { ApiButton } from "@components/api-form";
+import { Button, Confirm } from "@components/ui";
 
 export function EndRead({
     read,

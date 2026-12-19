@@ -1,5 +1,5 @@
 import { ChevronDown, CircleAlert, LoaderCircle } from "lucide-react";
-import { Button } from "../../../components/ui";
+import { Button } from "@components/ui";
 
 const olderButton = "h-13 w-full rounded-none border-t border-line-soft text-ink";
 

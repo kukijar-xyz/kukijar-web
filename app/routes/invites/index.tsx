@@ -1,11 +1,11 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { useState } from "react";
 import { Mail, ChevronLeft } from "lucide-react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { useViewer } from "../../context";
-import { EmptyState, TextLink } from "../../components/ui";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { useViewer } from "@app/context";
+import { EmptyState, TextLink } from "@components/ui";
 import { InviteForm } from "./components/invite-form";
 import { InviteRow } from "./components/invite-row";
 

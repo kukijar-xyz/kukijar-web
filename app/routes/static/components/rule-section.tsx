@@ -1,4 +1,4 @@
-import content from "../../../content/policies.json";
+import content from "@content/policies.json";
 import { RuleDetails } from "./rule-details";
 
 export function RuleSection({ rule }: { rule: (typeof content.rules)[number] }) {

@@ -1,12 +1,12 @@
 import { Compass } from "lucide-react";
 import type { LoaderFunctionArgs } from "react-router";
 import { Link, redirect, useLoaderData, useSearchParams } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result } from "../../api/http.server";
-import { RailSearch } from "../../components/shell/rail-search";
-import { TrackCard } from "../../components/track-card";
-import { EmptyState } from "../../components/ui";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result } from "@api/http.server";
+import { RailSearch } from "@components/shell/rail-search";
+import { TrackCard } from "@components/track-card";
+import { EmptyState } from "@components/ui";
+import { metadata } from "@app/meta";
 import { ExploreTitle } from "./components/explore-title";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>

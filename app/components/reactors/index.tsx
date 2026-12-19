@@ -1,9 +1,9 @@
 import { LockKeyhole, Smile } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
-import type { ThreadData } from "../../api/types";
-import { reactions } from "../reaction-picker/reactions";
-import { Button, Dialog, EmptyState } from "../ui";
+import type { ThreadData } from "@api/types";
+import { reactions } from "@components/reaction-picker/reactions";
+import { Button, Dialog, EmptyState } from "@components/ui";
 import { ReactorRow } from "./reactor-row";
 
 const filterClass =

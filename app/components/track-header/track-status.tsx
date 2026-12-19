@@ -1,9 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
 import { ChevronDown } from "lucide-react";
 import { useRevalidator } from "react-router";
-import { client } from "../../api/client";
-import type { Schema } from "../../api/types";
-import { ErrorToast } from "../ui";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
+import { ErrorToast } from "@components/ui";
 
 export function TrackStatus({
     track,

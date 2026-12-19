@@ -1,4 +1,4 @@
-import { reportServerError } from "../analytics.server";
+import { reportServerError } from "@app/analytics.server";
 import { ApiError } from "./http.server";
 
 export async function page<T>(run: () => Promise<T>) {

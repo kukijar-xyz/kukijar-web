@@ -1,6 +1,6 @@
 import { Bell, BookOpen, Bookmark, Home, Search } from "lucide-react";
 import { useLocation, useMatch, useNavigation } from "react-router";
-import { useAppContext } from "../../context";
+import { useAppContext } from "@app/context";
 import { NavLink, type NavItem } from "./nav-link";
 
 const mobileBar =

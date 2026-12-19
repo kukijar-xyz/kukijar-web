@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { Avatar } from "../../../components/ui";
-import { resultCard } from "../utils/styles";
+import { Avatar } from "@components/ui";
+import { resultCard } from "@routes/search/utils/styles";
 import { Match } from "./match";
 import type { loader } from "..";
 

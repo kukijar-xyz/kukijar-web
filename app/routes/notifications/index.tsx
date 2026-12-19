@@ -1,12 +1,12 @@
-import { capture } from "../../analytics";
+import { capture } from "@app/analytics";
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { SlidersHorizontal, Bell } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { EmptyState, Button, Dialog, ErrorToast, TextLink } from "../../components/ui";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { EmptyState, Button, Dialog, ErrorToast, TextLink } from "@components/ui";
+import { metadata } from "@app/meta";
 import { fetchOlder, saveSettings } from "./api/notifications";
 import { NoticeGroup } from "./components/notice-group";
 import { SettingsPanel } from "./components/settings-panel";

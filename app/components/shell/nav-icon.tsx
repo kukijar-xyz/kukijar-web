@@ -1,6 +1,6 @@
 import type { LucideIcon } from "lucide-react";
-import type { Me } from "../../api/types";
-import { Avatar } from "../ui";
+import type { Me } from "@api/types";
+import { Avatar } from "@components/ui";
 
 export function NavIcon({
     icon: Icon,

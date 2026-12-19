@@ -1,5 +1,5 @@
 import { Search, SlidersHorizontal } from "lucide-react";
-import { LinkButton } from "../ui";
+import { LinkButton } from "@components/ui";
 
 export function MobileActions({
     signedIn,

@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import { Button, Input } from "../ui";
+import { Button, Input } from "@components/ui";
 
 export function SlopReason({
     reason,

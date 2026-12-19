@@ -1,6 +1,6 @@
-import type { Book } from "../../../api/books.server";
-import { client } from "../../../api/client";
-import { storeBookCover, uploadImage } from "../../../api/upload";
+import type { Book } from "@api/books.server";
+import { client } from "@api/client";
+import { storeBookCover, uploadImage } from "@api/upload";
 
 // cover is true when the reader picked their own cover file.
 export async function createRead(form: FormData, cover: boolean, book?: Book) {

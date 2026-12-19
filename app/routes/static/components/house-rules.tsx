@@ -1,4 +1,4 @@
-import content from "../../../content/policies.json";
+import content from "@content/policies.json";
 import { RuleSection } from "./rule-section";
 
 export function HouseRules() {

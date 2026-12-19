@@ -1,9 +1,9 @@
 import { Trash2 } from "lucide-react";
 import { Link } from "react-router";
-import { client } from "../../../api/client";
-import type { Schema } from "../../../api/types";
-import { ApiButton } from "../../../components/api-form";
-import { relativeDate } from "../../../dates";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
+import { ApiButton } from "@components/api-form";
+import { relativeDate } from "@app/dates";
 
 export function DraftRow({
     draft,

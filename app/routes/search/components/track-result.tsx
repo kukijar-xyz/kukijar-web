@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { Avatar } from "../../../components/ui";
-import { FollowButton } from "../../../components/follow-button";
-import { Activity } from "../../../components/activity";
-import { resultDetail, resultTag } from "../utils/styles";
+import { Avatar } from "@components/ui";
+import { FollowButton } from "@components/follow-button";
+import { Activity } from "@components/activity";
+import { resultDetail, resultTag } from "@routes/search/utils/styles";
 import { Match } from "./match";
 import type { loader } from "..";
 

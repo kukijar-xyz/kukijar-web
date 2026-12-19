@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { page } from "../api/forms.server";
-import { api, result } from "../api/http.server";
+import { page } from "@api/forms.server";
+import { api, result } from "@api/http.server";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {
@@ -29,7 +29,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
             cache = "public, max-age=31536000, immutable";
         }
 
-        const { renderShareCard } = await import("../share-card/render.server");
+        const { renderShareCard } = await import("@share-card/render.server");
         const png = await renderShareCard(post);
 
         return new Response(new Uint8Array(png), {

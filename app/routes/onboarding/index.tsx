@@ -1,16 +1,16 @@
-import { capture } from "../../analytics";
-import { metadata } from "../../meta";
-import { providerLabel } from "../../components/providers";
+import { capture } from "@app/analytics";
+import { metadata } from "@app/meta";
+import { providerLabel } from "@components/providers";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { redirect, useLoaderData, useNavigate, type LoaderFunctionArgs } from "react-router";
-import { client } from "../../api/client";
-import { api, ApiError, cookie, result, safeNext } from "../../api/http.server";
-import { reportServerError } from "../../analytics.server";
-import { ApiForm } from "../../components/api-form";
-import { ColorSwatches } from "../../components/color-swatches";
-import { AuthLayout } from "../../components/auth-layout";
-import { Avatar, Button, Field, Input } from "../../components/ui";
+import { client } from "@api/client";
+import { api, ApiError, cookie, result, safeNext } from "@api/http.server";
+import { reportServerError } from "@app/analytics.server";
+import { ApiForm } from "@components/api-form";
+import { ColorSwatches } from "@components/color-swatches";
+import { AuthLayout } from "@components/auth-layout";
+import { Avatar, Button, Field, Input } from "@components/ui";
 import { HandleFeedback } from "./components/handle-feedback";
 
 export async function loader({ request }: LoaderFunctionArgs) {

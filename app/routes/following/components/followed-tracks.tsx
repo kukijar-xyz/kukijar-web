@@ -1,7 +1,7 @@
 import { Layers } from "lucide-react";
-import type { Schema } from "../../../api/types";
-import { TrackCard } from "../../../components/track-card";
-import { EmptyState, TextLink } from "../../../components/ui";
+import type { Schema } from "@api/types";
+import { TrackCard } from "@components/track-card";
+import { EmptyState, TextLink } from "@components/ui";
 
 export function FollowedTracks({ tracks }: { tracks?: Schema<"FollowedTrack">[] }) {
     if (tracks?.length) {

@@ -1,7 +1,7 @@
-import { capture } from "../../../analytics";
-import { ApiForm } from "../../../components/api-form";
-import { Button } from "../../../components/ui";
-import { createInvite } from "../api/create-invite";
+import { capture } from "@app/analytics";
+import { ApiForm } from "@components/api-form";
+import { Button } from "@components/ui";
+import { createInvite } from "@routes/invites/api/create-invite";
 
 export function InviteForm({
     probation,

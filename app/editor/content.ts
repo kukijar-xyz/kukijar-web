@@ -1,5 +1,5 @@
 import { visibleLength } from "./converter";
-import type { Schema } from "../api/types";
+import type { Schema } from "@api/types";
 
 export type Content = Schema<"Content">;
 

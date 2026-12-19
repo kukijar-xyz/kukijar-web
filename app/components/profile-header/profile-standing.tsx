@@ -1,6 +1,6 @@
 import { CheckCircle2, CircleHelp, Lock, Pencil } from "lucide-react";
 import { Link } from "react-router";
-import type { Schema } from "../../api/types";
+import type { Schema } from "@api/types";
 import { InvitesLink } from "./invites-link";
 import { Probation } from "./probation";
 

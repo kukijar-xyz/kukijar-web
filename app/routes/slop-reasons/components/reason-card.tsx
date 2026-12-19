@@ -1,6 +1,6 @@
 import { Link } from "react-router";
-import { PostContent } from "../../../components/post-content";
-import { relativeDate } from "../../../dates";
+import { PostContent } from "@components/post-content";
+import { relativeDate } from "@app/dates";
 import type { loader } from "..";
 
 type Post = NonNullable<Awaited<ReturnType<typeof loader>>["posts"]>[number];

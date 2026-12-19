@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import type { Notice } from "../utils/excerpts";
+import type { Notice } from "@routes/notifications/utils/excerpts";
 
 export function ActorNames({ notice }: { notice: Notice }) {
     return (

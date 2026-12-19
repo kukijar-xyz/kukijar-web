@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
 import { ErrorToast } from "./ui/error-toast";
-import { loadMermaid } from "../content/diagram";
-import { useAppContext } from "../context";
+import { loadMermaid } from "@content/diagram";
+import { useAppContext } from "@app/context";
 
 export function PostContent({ html }: { html?: string }) {
     const [copyFailure, setCopyFailure] = useState(0);

@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { resultDetail } from "../utils/styles";
+import { resultDetail } from "@routes/search/utils/styles";
 import { Match } from "./match";
 import type { loader } from "..";
 

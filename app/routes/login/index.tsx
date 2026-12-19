@@ -1,10 +1,10 @@
-import { Providers } from "../../components/providers";
+import { Providers } from "@components/providers";
 import { useEffect } from "react";
 import { redirect, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { safeNext, viewer } from "../../api/http.server";
-import { AuthLayout } from "../../components/auth-layout";
-import { ErrorToast, TextLink } from "../../components/ui";
-import { metadata } from "../../meta";
+import { safeNext, viewer } from "@api/http.server";
+import { AuthLayout } from "@components/auth-layout";
+import { ErrorToast, TextLink } from "@components/ui";
+import { metadata } from "@app/meta";
 
 export async function loader({ request }: LoaderFunctionArgs) {
     const url = new URL(request.url);

@@ -12,11 +12,11 @@ import {
     type LoaderFunctionArgs,
 } from "react-router";
 import { ulid } from "ulid";
-import { capture } from "../../analytics";
-import { client } from "../../api/client";
-import { page } from "../../api/forms.server";
-import { api, ApiError, cookie, result } from "../../api/http.server";
-import type { Me, Schema } from "../../api/types";
+import { capture } from "@app/analytics";
+import { client } from "@api/client";
+import { page } from "@api/forms.server";
+import { api, ApiError, cookie, result } from "@api/http.server";
+import type { Me, Schema } from "@api/types";
 import {
     Button,
     Dialog,
@@ -26,12 +26,12 @@ import {
     Stack,
     Status,
     TextLink,
-} from "../../components/ui";
-import { WritingTips } from "../../components/writing-tips";
-import { useViewer } from "../../context";
-import { ComposerFields, useUploading } from "../../editor/composer-fields";
-import { checkContent } from "../../editor/content";
-import { useDraft } from "../../editor/use-draft";
+} from "@components/ui";
+import { WritingTips } from "@components/writing-tips";
+import { useViewer } from "@app/context";
+import { ComposerFields, useUploading } from "@editor/composer-fields";
+import { checkContent } from "@editor/content";
+import { useDraft } from "@editor/use-draft";
 import { discardDraft, postDraft } from "./api/drafts";
 import { composerData } from "./utils/composer-data";
 

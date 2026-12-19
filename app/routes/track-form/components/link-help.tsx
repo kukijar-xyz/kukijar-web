@@ -1,6 +1,6 @@
 import type { UseQueryResult } from "@tanstack/react-query";
 import { Check } from "lucide-react";
-import { ErrorToast } from "../../../components/ui/error-toast";
+import { ErrorToast } from "@components/ui/error-toast";
 
 export function LinkHelp({
     editing,

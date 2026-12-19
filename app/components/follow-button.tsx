@@ -1,9 +1,9 @@
-import { capture } from "../analytics";
-import type { Schema } from "../api/types";
-import { authorProperties } from "../api/event-context";
+import { capture } from "@app/analytics";
+import type { Schema } from "@api/types";
+import { authorProperties } from "@api/event-context";
 import { Check } from "lucide-react";
-import { client } from "../api/client";
-import { useViewer } from "../context";
+import { client } from "@api/client";
+import { useViewer } from "@app/context";
 import { ApiButton } from "./api-form";
 import { FollowLabel } from "./follow-label";
 import { LinkButton } from "./ui";

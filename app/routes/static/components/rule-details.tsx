@@ -1,4 +1,4 @@
-import content from "../../../content/policies.json";
+import content from "@content/policies.json";
 
 export function RuleDetails({ rule }: { rule: (typeof content.rules)[number] }) {
     if (rule.weights) {

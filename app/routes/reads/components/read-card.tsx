@@ -1,8 +1,8 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
-import { BookCover } from "../../../components/book-cover";
-import { Avatar, LinkButton } from "../../../components/ui";
-import { schedule } from "../utils/schedule";
+import { BookCover } from "@components/book-cover";
+import { Avatar, LinkButton } from "@components/ui";
+import { schedule } from "@routes/reads/utils/schedule";
 import type { loader } from "..";
 
 export type Read = NonNullable<Awaited<ReturnType<typeof loader>>["reads"]["soon"]>[number];

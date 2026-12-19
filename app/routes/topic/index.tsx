@@ -1,1 +1,1 @@
-export { default, loader, meta } from "../explore";
+export { default, loader, meta } from "@routes/explore";

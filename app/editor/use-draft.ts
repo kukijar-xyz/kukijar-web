@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ulid } from "ulid";
-import { client, RequestError } from "../api/client";
+import { client, RequestError } from "@api/client";
 import type { Content } from "./content";
 
 export type DraftSnapshot = { content: Content; track_id: string | null };

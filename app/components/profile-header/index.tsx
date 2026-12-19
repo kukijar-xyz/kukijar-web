@@ -1,9 +1,9 @@
 import { Pencil } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
-import type { Schema } from "../../api/types";
-import { useAppContext } from "../../context";
-import { Avatar } from "../ui";
+import type { Schema } from "@api/types";
+import { useAppContext } from "@app/context";
+import { Avatar } from "@components/ui";
 import { ProfileStanding } from "./profile-standing";
 import { ProfileTabs } from "./profile-tabs";
 

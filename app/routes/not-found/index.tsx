@@ -1,4 +1,4 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 
 export function loader() {
     throw new Response("Not found", { status: 404 });

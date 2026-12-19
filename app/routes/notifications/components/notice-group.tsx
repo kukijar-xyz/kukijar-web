@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { Notice } from "../utils/excerpts";
+import type { Notice } from "@routes/notifications/utils/excerpts";
 import { NoticeRow } from "./notice-row";
 import { TrustNotice } from "./trust-notice";
 

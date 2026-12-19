@@ -1,4 +1,4 @@
-import { Card, LinkButton, Row, Stack, Text, TextLink } from "../../../components/ui";
+import { Card, LinkButton, Row, Stack, Text, TextLink } from "@components/ui";
 
 export function Welcome() {
     return (

@@ -1,10 +1,10 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result } from "../../api/http.server";
-import { TrackHeader } from "../../components/track-header";
-import { Pagination } from "../../components/pagination";
-import { PostCard } from "../../components/post-card";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result } from "@api/http.server";
+import { TrackHeader } from "@components/track-header";
+import { Pagination } from "@components/pagination";
+import { PostCard } from "@components/post-card";
+import { metadata } from "@app/meta";
 import { EmptyTrack } from "./components/empty-track";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>

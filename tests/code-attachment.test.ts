@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { updateCode } from "../app/editor/code-attachment";
+import { updateCode } from "@editor/code-attachment";
 
 describe("code language selection", () => {
     it.each([

@@ -1,11 +1,11 @@
 import type { LoaderFunctionArgs } from "react-router";
 import { Newspaper } from "lucide-react";
 import { useLoaderData, useLocation } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result, viewer } from "../../api/http.server";
-import { PostCard } from "../../components/post-card";
-import { EmptyState, LinkButton, Stack } from "../../components/ui";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result, viewer } from "@api/http.server";
+import { PostCard } from "@components/post-card";
+import { EmptyState, LinkButton, Stack } from "@components/ui";
+import { metadata } from "@app/meta";
 import type { Feed } from "./api/feed";
 import { FeedTabs } from "./components/feed-tabs";
 import { OlderPosts } from "./components/older-posts";

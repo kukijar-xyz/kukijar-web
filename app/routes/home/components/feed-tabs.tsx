@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from "lucide-react";
 import { Link } from "react-router";
-import type { Schema } from "../../../api/types";
-import { TabLink } from "../../../components/ui";
+import type { Schema } from "@api/types";
+import { TabLink } from "@components/ui";
 
 export function FeedTabs({
     following,

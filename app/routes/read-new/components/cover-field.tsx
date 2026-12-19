@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { BookCover } from "../../../components/book-cover";
-import { ErrorToast } from "../../../components/ui/error-toast";
+import { BookCover } from "@components/book-cover";
+import { ErrorToast } from "@components/ui/error-toast";
 
 export function CoverField({
     title,

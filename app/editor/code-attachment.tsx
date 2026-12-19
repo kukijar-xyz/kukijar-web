@@ -1,6 +1,6 @@
 import hljs from "highlight.js/lib/common";
 import { Trash2 } from "lucide-react";
-import { Button, Select } from "../components/ui";
+import { Button, Select } from "@components/ui";
 import { CodeInput } from "./code-input";
 import type { Block } from "./content";
 

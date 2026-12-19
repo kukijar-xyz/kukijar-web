@@ -1,11 +1,11 @@
 import { useMutation } from "@tanstack/react-query";
 import { Upload } from "lucide-react";
 import { useRevalidator } from "react-router";
-import { client } from "../../../api/client";
-import type { Me } from "../../../api/types";
-import { ApiButton } from "../../../components/api-form";
-import { Avatar, Row, ErrorToast, Text } from "../../../components/ui";
-import { uploadAvatar } from "../api/upload-avatar";
+import { client } from "@api/client";
+import type { Me } from "@api/types";
+import { ApiButton } from "@components/api-form";
+import { Avatar, Row, ErrorToast, Text } from "@components/ui";
+import { uploadAvatar } from "@routes/settings/api/upload-avatar";
 import { PhotoHelp } from "./photo-help";
 
 export function PhotoSection({ me, preview }: { me: Me; preview: Me }) {

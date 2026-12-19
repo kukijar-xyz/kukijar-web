@@ -1,17 +1,17 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import { useState } from "react";
 import { Link, useLoaderData, useNavigate, type LoaderFunctionArgs } from "react-router";
-import { client } from "../../api/client";
-import { page } from "../../api/forms.server";
-import { api, ApiError, result } from "../../api/http.server";
-import { ownedTrack } from "../../api/tracks.server";
-import { ApiForm, ApiButton } from "../../components/api-form";
-import { SortableList } from "../../components/sortable-list";
-import { Button, Confirm } from "../../components/ui";
+import { client } from "@api/client";
+import { page } from "@api/forms.server";
+import { api, ApiError, result } from "@api/http.server";
+import { ownedTrack } from "@api/tracks.server";
+import { ApiForm, ApiButton } from "@components/api-form";
+import { SortableList } from "@components/sortable-list";
+import { Button, Confirm } from "@components/ui";
 import { ChevronRight, ChevronLeft, Plus, Trash2 } from "lucide-react";
-import { RichText } from "../../editor/rich-text";
+import { RichText } from "@editor/rich-text";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {

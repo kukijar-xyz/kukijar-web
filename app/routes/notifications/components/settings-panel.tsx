@@ -1,4 +1,4 @@
-import type { Schema } from "../../../api/types";
+import type { Schema } from "@api/types";
 import { Preference, preferenceHelp, preferenceRow, preferences } from "./preference";
 
 type Settings = Schema<"NotificationSettings">;

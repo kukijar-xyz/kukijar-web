@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type Font } from "satori";
-import type { ThreadData } from "../api/types";
-import { authorColor } from "../components/ui/colors";
+import type { ThreadData } from "@api/types";
+import { authorColor } from "@components/ui/colors";
 import { DomUtils, parseDocument } from "htmlparser2";
 
 function inter(style: string, weight: Font["weight"]): Font {

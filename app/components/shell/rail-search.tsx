@@ -1,7 +1,7 @@
 import { Search, X } from "lucide-react";
 import { useId } from "react";
 import { useLocation } from "react-router";
-import { Form } from "../form";
+import { Form } from "@components/form";
 
 export function RailSearch() {
     const id = useId();

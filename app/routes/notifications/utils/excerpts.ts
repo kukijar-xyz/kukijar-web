@@ -1,5 +1,5 @@
 import { DomUtils, parseDocument } from "htmlparser2";
-import type { Schema } from "../../../api/types";
+import type { Schema } from "@api/types";
 
 export type Notice = Schema<"Notification"> & {
     excerpt?: string;

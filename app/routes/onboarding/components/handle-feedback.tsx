@@ -1,5 +1,5 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import { ErrorToast } from "../../../components/ui/error-toast";
+import { ErrorToast } from "@components/ui/error-toast";
 
 export function HandleFeedback({
     handle,

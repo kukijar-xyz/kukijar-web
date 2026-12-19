@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import type { ThreadData } from "../../api/types";
-import { relativeDate } from "../../dates";
-import type { reactions } from "../reaction-picker/reactions";
-import { Avatar } from "../ui";
+import type { ThreadData } from "@api/types";
+import { relativeDate } from "@app/dates";
+import type { reactions } from "@components/reaction-picker/reactions";
+import { Avatar } from "@components/ui";
 
 type Reactor = NonNullable<NonNullable<ThreadData["reactors"]>["people"]>[number];
 

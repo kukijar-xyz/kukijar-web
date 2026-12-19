@@ -1,5 +1,5 @@
-import { capture } from "../../../analytics";
-import { client, RequestError } from "../../../api/client";
+import { capture } from "@app/analytics";
+import { client, RequestError } from "@api/client";
 
 export async function postDraft(id: string, revision: number, postsLimit?: number) {
     const { data: post } = await client

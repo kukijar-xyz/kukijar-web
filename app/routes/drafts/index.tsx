@@ -1,13 +1,13 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { FilePenLine } from "lucide-react";
-import { ProfileHeader } from "../../components/profile-header";
+import { ProfileHeader } from "@components/profile-header";
 import { useEffect, useState } from "react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { client } from "../../api/client";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { ApiButton } from "../../components/api-form";
-import { EmptyState, Card, Heading, Row, Text, TextLink } from "../../components/ui";
+import { client } from "@api/client";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { ApiButton } from "@components/api-form";
+import { EmptyState, Card, Heading, Row, Text, TextLink } from "@components/ui";
 import { DraftRow } from "./components/draft-row";
 import { localCopies } from "./utils/local-copies";
 

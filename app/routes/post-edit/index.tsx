@@ -8,12 +8,12 @@ import {
     useNavigate,
     type LoaderFunctionArgs,
 } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { Button, Dialog, Heading, Stack, ErrorToast } from "../../components/ui";
-import { ComposerFields, useUploading } from "../../editor/composer-fields";
-import type { Content } from "../../editor/content";
-import type { DraftSnapshot } from "../../editor/use-draft";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { Button, Dialog, Heading, Stack, ErrorToast } from "@components/ui";
+import { ComposerFields, useUploading } from "@editor/composer-fields";
+import type { Content } from "@editor/content";
+import type { DraftSnapshot } from "@editor/use-draft";
 import { savePost } from "./api/save-post";
 
 export const meta = () => [

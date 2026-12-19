@@ -1,4 +1,4 @@
-import content from "../../../content/policies.json";
+import content from "@content/policies.json";
 import { PrivacySection } from "./privacy-section";
 
 export function PrivacyPolicy() {

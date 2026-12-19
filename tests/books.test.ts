@@ -1,8 +1,8 @@
 import { afterEach, expect, test, vi } from "vitest";
-import { lookup, storeBookCover } from "../app/api/books.server";
-import { save } from "../app/api/media.server";
+import { lookup, storeBookCover } from "@api/books.server";
+import { save } from "@api/media.server";
 
-vi.mock("../app/api/media.server", () => ({ save: vi.fn() }));
+vi.mock("@api/media.server", () => ({ save: vi.fn() }));
 
 afterEach(() => {
     vi.unstubAllGlobals();

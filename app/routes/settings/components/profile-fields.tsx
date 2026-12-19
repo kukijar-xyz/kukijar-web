@@ -1,7 +1,7 @@
 import { Lock } from "lucide-react";
-import type { Me } from "../../../api/types";
-import { ColorSwatches } from "../../../components/color-swatches";
-import { Avatar, Field, Input, Text, Textarea } from "../../../components/ui";
+import type { Me } from "@api/types";
+import { ColorSwatches } from "@components/color-swatches";
+import { Avatar, Field, Input, Text, Textarea } from "@components/ui";
 
 export function ProfileFields({
     me,

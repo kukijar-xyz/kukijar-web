@@ -1,7 +1,7 @@
-import { authorProperties } from "../app/api/event-context";
+import { authorProperties } from "@api/event-context";
 import { expect, it, vi } from "vitest";
 import posthog from "posthog-js";
-import { startAnalytics } from "../app/analytics.client";
+import { startAnalytics } from "@app/analytics.client";
 
 vi.mock("posthog-js", () => ({
     default: { init: vi.fn(), capture: vi.fn(), captureException: vi.fn() },
@@ -25,7 +25,7 @@ it("uses the original PostHog browser settings without extra overrides", () => {
 });
 
 it("skips development builds and production builds without a project key", async () => {
-    const { initAnalytics, capture } = await import("../app/analytics");
+    const { initAnalytics, capture } = await import("@app/analytics");
 
     vi.stubGlobal("document", {});
 
@@ -50,7 +50,7 @@ it("queues early events and keeps each action attributed to its original user", 
     vi.stubGlobal("document", {});
 
     try {
-        const { initAnalytics, capture } = await import("../app/analytics");
+        const { initAnalytics, capture } = await import("@app/analytics");
 
         vi.stubEnv("PROD", true);
         vi.stubEnv("VITE_POSTHOG_KEY", " phc_test ");
@@ -85,7 +85,7 @@ it("sends an error to PostHog error tracking for the signed-in viewer", async ()
     vi.stubGlobal("document", {});
 
     try {
-        const { initAnalytics, captureException } = await import("../app/analytics");
+        const { initAnalytics, captureException } = await import("@app/analytics");
 
         vi.stubEnv("PROD", true);
         vi.stubEnv("VITE_POSTHOG_KEY", "phc_test");

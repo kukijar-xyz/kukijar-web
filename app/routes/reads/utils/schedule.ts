@@ -1,5 +1,5 @@
-import { date } from "../../../dates";
-import type { Read } from "../components/read-card";
+import { date } from "@app/dates";
+import type { Read } from "@routes/reads/components/read-card";
 
 export function schedule(read: Read, group: "soon" | "underway") {
     let pace: string;

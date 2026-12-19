@@ -1,9 +1,9 @@
-import { metadata } from "../../meta";
+import { metadata } from "@app/meta";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result, viewer } from "../../api/http.server";
-import { AuthLayout } from "../../components/auth-layout";
-import { Avatar, TextLink } from "../../components/ui";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result, viewer } from "@api/http.server";
+import { AuthLayout } from "@components/auth-layout";
+import { Avatar, TextLink } from "@components/ui";
 import { ClosedInvite } from "./components/closed-invite";
 import { InviteOffer } from "./components/invite-offer";
 import { expiry } from "./utils/expiry";

@@ -1,9 +1,9 @@
 import { BookOpen, Plus } from "lucide-react";
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, appOrigin, result } from "../../api/http.server";
-import { EmptyState, LinkButton } from "../../components/ui";
-import { metadata } from "../../meta";
+import { page } from "@api/forms.server";
+import { api, appOrigin, result } from "@api/http.server";
+import { EmptyState, LinkButton } from "@components/ui";
+import { metadata } from "@app/meta";
 import { ReadCard } from "./components/read-card";
 
 export const loader = ({ request }: LoaderFunctionArgs) =>

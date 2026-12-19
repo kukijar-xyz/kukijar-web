@@ -1,6 +1,6 @@
 import { Bell, CheckCircle2, Trash2 } from "lucide-react";
-import { Avatar } from "../../../components/ui";
-import type { Notice } from "../utils/excerpts";
+import { Avatar } from "@components/ui";
+import type { Notice } from "@routes/notifications/utils/excerpts";
 
 export function NoticeActors({ notice }: { notice: Notice }) {
     if (notice.actors?.length) {

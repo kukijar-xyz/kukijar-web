@@ -1,4 +1,4 @@
-import type { Notice } from "../utils/excerpts";
+import type { Notice } from "@routes/notifications/utils/excerpts";
 import { ActorNames } from "./actor-names";
 
 export function NoticeSentence({ notice }: { notice: Notice }) {

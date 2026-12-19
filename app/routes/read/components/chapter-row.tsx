@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { date } from "../../../dates";
+import { date } from "@app/dates";
 import type { loader } from "..";
 
 type Read = Awaited<ReturnType<typeof loader>>["read"];

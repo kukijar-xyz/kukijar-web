@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import { Ellipsis } from "lucide-react";
 import { Link, useRevalidator } from "react-router";
-import { client } from "../../../api/client";
-import type { Schema } from "../../../api/types";
-import { date } from "../../../dates";
-import { Avatar, Menu, MenuItem, ErrorToast, TextLink } from "../../../components/ui";
+import { client } from "@api/client";
+import type { Schema } from "@api/types";
+import { date } from "@app/dates";
+import { Avatar, Menu, MenuItem, ErrorToast, TextLink } from "@components/ui";
 
 export function InviteRow({ invite, created }: { invite: Schema<"Invite">; created: boolean }) {
     const revalidator = useRevalidator();

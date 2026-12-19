@@ -1,11 +1,11 @@
-import { metadata } from "../../meta";
-import { EmptyState } from "../../components/ui";
+import { metadata } from "@app/meta";
+import { EmptyState } from "@components/ui";
 import { ChevronLeft, LockKeyhole, MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Link, useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { page } from "../../api/forms.server";
-import { api, requireViewer, result } from "../../api/http.server";
-import { useViewer } from "../../context";
+import { page } from "@api/forms.server";
+import { api, requireViewer, result } from "@api/http.server";
+import { useViewer } from "@app/context";
 import { ReasonCard } from "./components/reason-card";
 import { foldingRule } from "./utils/folding-rule";
 

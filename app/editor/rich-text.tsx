@@ -1,7 +1,7 @@
 import { Markdown } from "@tiptap/markdown";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
-import { Textarea } from "../components/ui";
+import { Textarea } from "@components/ui";
 import { EditorToolbar } from "./toolbar";
 
 export const textExtensions = [

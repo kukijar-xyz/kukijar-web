@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from "node:crypto";
 import { redirect, type LoaderFunctionArgs } from "react-router";
-import { apiOrigin, appOrigin, safeNext } from "../api/http.server";
+import { apiOrigin, appOrigin, safeNext } from "@api/http.server";
 
 // The API keeps its own flow cookies; this browser keeps the PKCE verifier until /auth/callback.
 export function loader({ request, params }: LoaderFunctionArgs) {

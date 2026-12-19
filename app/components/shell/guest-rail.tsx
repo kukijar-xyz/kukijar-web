@@ -1,5 +1,5 @@
-import type { Schema } from "../../api/types";
-import { Card, Heading, LinkButton, Stack, Text, TextLink } from "../ui";
+import type { Schema } from "@api/types";
+import { Card, Heading, LinkButton, Stack, Text, TextLink } from "@components/ui";
 
 export function GuestRail({ topics }: { topics: Schema<"Topic">[] }) {
     return (

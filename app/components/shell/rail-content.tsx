@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { Schema } from "../../api/types";
-import { WritingTips } from "../writing-tips";
+import type { Schema } from "@api/types";
+import { WritingTips } from "@components/writing-tips";
 import { FollowedTracks } from "./followed-tracks";
 import { GuestRail } from "./guest-rail";
 import { RoadmapTips } from "./roadmap-tips";

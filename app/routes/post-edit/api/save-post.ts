@@ -1,5 +1,5 @@
-import { client } from "../../../api/client";
-import { checkContent, type Content } from "../../../editor/content";
+import { client } from "@api/client";
+import { checkContent, type Content } from "@editor/content";
 
 export async function savePost(id: string, content: Content) {
     const error = checkContent(content);

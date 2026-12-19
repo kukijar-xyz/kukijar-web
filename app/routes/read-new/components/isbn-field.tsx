@@ -1,6 +1,6 @@
 import type { UseQueryResult } from "@tanstack/react-query";
-import type { Book } from "../../../api/books.server";
-import { Button, Input } from "../../../components/ui";
+import type { Book } from "@api/books.server";
+import { Button, Input } from "@components/ui";
 import { LookupResult } from "./lookup-result";
 
 export function IsbnField({

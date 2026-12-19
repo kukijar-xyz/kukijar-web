@@ -1,6 +1,6 @@
 import { SlidersHorizontal } from "lucide-react";
-import type { Schema } from "../../api/types";
-import { Heading, Stack, TextLink } from "../ui";
+import type { Schema } from "@api/types";
+import { Heading, Stack, TextLink } from "@components/ui";
 import { FollowedTrackLink } from "./followed-track-link";
 
 export function FollowedTracks({ tracks }: { tracks: Schema<"FollowedTrack">[] }) {

@@ -1,6 +1,6 @@
 import { useLoaderData, type LoaderFunctionArgs } from "react-router";
-import { appOrigin } from "../../api/http.server";
-import { metadata } from "../../meta";
+import { appOrigin } from "@api/http.server";
+import { metadata } from "@app/meta";
 import { HouseRules } from "./components/house-rules";
 import { PrivacyPolicy } from "./components/privacy-policy";
 

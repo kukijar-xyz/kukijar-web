@@ -1,4 +1,4 @@
-import { client } from "../../../api/client";
+import { client } from "@api/client";
 
 export function createInvite(form: FormData) {
     return client.POST("/api/v1/invites", {

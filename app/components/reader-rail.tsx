@@ -1,7 +1,7 @@
 import { JarMark } from "./shell/jar-mark";
 import { Rss } from "lucide-react";
 import { Link } from "react-router";
-import type { ThreadData } from "../api/types";
+import type { ThreadData } from "@api/types";
 import { FollowButton } from "./follow-button";
 import { authorColor } from "./ui/colors";
 import { contrastInk } from "./ui";

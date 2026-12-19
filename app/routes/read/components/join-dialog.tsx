@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { capture } from "../../../analytics";
-import { ApiForm } from "../../../components/api-form";
-import { Button, Dialog, Field, Input, Textarea } from "../../../components/ui";
-import { requestJoin } from "../api/request-join";
+import { capture } from "@app/analytics";
+import { ApiForm } from "@components/api-form";
+import { Button, Dialog, Field, Input, Textarea } from "@components/ui";
+import { requestJoin } from "@routes/read/api/request-join";
 import type { loader } from "..";
 
 type Read = Awaited<ReturnType<typeof loader>>["read"];

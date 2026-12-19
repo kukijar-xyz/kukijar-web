@@ -1,7 +1,7 @@
 import { Plus } from "lucide-react";
 import { ChapterRow } from "./chapter-row";
 import { SortableList } from "./sortable-list";
-import { date } from "../dates";
+import { date } from "@app/dates";
 import { Button } from "./ui";
 
 export type ChapterInput = { id: string; title: string; open?: boolean };

@@ -1,6 +1,6 @@
 import { Lock, Plus } from "lucide-react";
 import { Link } from "react-router";
-import { TabLink } from "../ui";
+import { TabLink } from "@components/ui";
 
 export function ProfileTabs({
     tab,

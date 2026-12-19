@@ -1,6 +1,6 @@
 import type { LoaderFunctionArgs } from "react-router";
-import { page } from "../api/forms.server";
-import { api, result } from "../api/http.server";
+import { page } from "@api/forms.server";
+import { api, result } from "@api/http.server";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {
@@ -18,7 +18,7 @@ export const loader = ({ request, params }: LoaderFunctionArgs) =>
             }),
         );
 
-        const { renderBookCard } = await import("../share-card/book.server");
+        const { renderBookCard } = await import("@share-card/book.server");
         const png = await renderBookCard(read);
 
         return new Response(new Uint8Array(png), {

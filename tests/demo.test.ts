@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { loader } from "../app/routes/demo";
+import { loader } from "@routes/demo";
 import type { LoaderFunctionArgs } from "react-router";
 
 const request = (url = "http://127.0.0.1:5173/__demo") =>

@@ -1,6 +1,6 @@
 import { ChevronDown, FoldVertical } from "lucide-react";
-import type { PostCardData } from "../../api/types";
-import { relativeDate } from "../../dates";
+import type { PostCardData } from "@api/types";
+import { relativeDate } from "@app/dates";
 
 export function FoldedCard({
     post,

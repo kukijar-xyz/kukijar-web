@@ -1,5 +1,5 @@
 import { ListChecks, Plus } from "lucide-react";
-import { LinkButton } from "../../../components/ui";
+import { LinkButton } from "@components/ui";
 
 export function EmptyRoadmap({
     editable,

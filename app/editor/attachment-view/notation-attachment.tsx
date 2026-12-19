@@ -1,6 +1,6 @@
 import { Trash2 } from "lucide-react";
-import type { Block } from "../content";
-import { Formula } from "../formula";
+import type { Block } from "@editor/content";
+import { Formula } from "@editor/formula";
 import { Diagram } from "./diagram";
 
 const sourceStyle =
