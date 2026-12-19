@@ -163,10 +163,8 @@ export async function storedPNG(path: string, render: () => Promise<Uint8Array>)
     }
 
     const { s3, Bucket } = bucket();
-
     try {
         const object = await s3.send(new GetObjectCommand({ Bucket, Key: path }));
-
         return await object.Body!.transformToByteArray();
     } catch (error) {
         if (!(error instanceof NoSuchKey)) {
@@ -175,11 +173,8 @@ export async function storedPNG(path: string, render: () => Promise<Uint8Array>)
     }
 
     const png = await render();
-
     try {
-        await s3.send(
-            new PutObjectCommand({ Bucket, Key: path, Body: png, ContentType: "image/png" }),
-        );
+        await s3.send(new PutObjectCommand({ Bucket, Key: path, Body: png, ContentType: "image/png" }));
     } catch (error) {
         reportServerError(error);
     }

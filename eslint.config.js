@@ -34,6 +34,11 @@ export default ts.config(
                     next: ["if", "for", "while", "try", "function", "multiline-expression"],
                 },
                 { blankLine: "always", prev: "*", next: "return" },
+                {
+                    blankLine: "any",
+                    prev: ["singleline-const", "singleline-let"],
+                    next: ["try", "return"],
+                },
             ],
             "no-nested-ternary": "error",
             "one-var": ["error", "never"],
