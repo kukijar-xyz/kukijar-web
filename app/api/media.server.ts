@@ -87,8 +87,16 @@ export async function store(userId: string, key: unknown, kind: unknown) {
   }
 
   const { s3, Bucket } = bucket();
-  const object = await s3.send(new GetObjectCommand({ Bucket, Key: key }));
-  const input = await object.Body!.transformToByteArray();
+  try {
+    const object = await s3.send(new GetObjectCommand({ Bucket, Key: key }));
+
+    return await save(userId, await object.Body!.transformToByteArray(), kind);
+  } finally {
+    await s3.send(new DeleteObjectCommand({ Bucket, Key: key }));
+  }
+}
+
+async function save(userId: string, input: Uint8Array, kind: string) {
   if (input.length > maxBytes) {
     throw invalid("Images can be up to 5 MB.");
   }
@@ -128,6 +136,7 @@ export async function store(userId: string, key: unknown, kind: unknown) {
     throw invalid("That image file looks damaged or is too large.");
   }
 
+  const { s3, Bucket } = bucket();
   await s3.send(
     new PutObjectCommand({
       Bucket,
@@ -136,7 +145,6 @@ export async function store(userId: string, key: unknown, kind: unknown) {
       ContentType: "image/" + output.info.format,
     }),
   );
-  await s3.send(new DeleteObjectCommand({ Bucket, Key: key }));
 
   return {
     path,
