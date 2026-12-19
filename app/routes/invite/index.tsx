@@ -6,7 +6,7 @@ import { AuthLayout } from "@components/auth-layout";
 import { Avatar, TextLink } from "@components/ui";
 import { ClosedInvite } from "./components/closed-invite";
 import { InviteOffer } from "./components/invite-offer";
-import { expiry } from "./utils/expiry";
+import { date } from "@app/dates";
 
 export const loader = ({ request, params }: LoaderFunctionArgs) =>
     page(async () => {
@@ -60,7 +60,7 @@ export const meta = ({ loaderData: data }: { loaderData?: Awaited<ReturnType<typ
         parts.push("Accept to start your own tracks and share what you learn as kukis.");
 
         if (invite.expires_at) {
-            parts.push(`Single-use invite, expires on ${expiry(invite.expires_at)}.`);
+            parts.push(`Single-use invite, expires on ${date(invite.expires_at, "d MMMM")}.`);
         }
     } else {
         parts.push("This invite can no longer be used, but kukijar is open to read.");

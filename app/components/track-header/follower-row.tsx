@@ -1,3 +1,4 @@
+import { format } from "date-fns";
 import { Link } from "react-router";
 import type { Schema } from "@api/types";
 import { Avatar } from "@components/ui";
@@ -25,10 +26,7 @@ export function FollowerRow({ person, onSelect }: { person: Follower; onSelect: 
                         <>
                             {" "}
                             · <span>since </span>
-                            {new Date(person.followed_at).toLocaleDateString("en-US", {
-                                month: "short",
-                                day: "numeric",
-                            })}
+                            {format(person.followed_at, "MMM d")}
                         </>
                     )}
                 </small>

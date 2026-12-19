@@ -1,3 +1,4 @@
+import { date } from "@app/dates";
 import { reportServerError } from "@app/analytics.server";
 import { mediaFile } from "@api/media.server";
 import type { Schema } from "@api/types";
@@ -28,11 +29,7 @@ export function chapterLabel(book: Book) {
         return "Starting soon";
     }
 
-    const date = new Date(book.starts_on).toLocaleDateString("en", {
-        month: "short",
-        day: "numeric",
-        timeZone: "UTC",
-    });
+    const start = date(book.starts_on);
 
     let pace = "week";
 
@@ -40,7 +37,7 @@ export function chapterLabel(book: Book) {
         pace = "2 weeks";
     }
 
-    return `Starts ${date}, a chapter every ${pace}`;
+    return `Starts ${start}, a chapter every ${pace}`;
 }
 
 async function loadCover(source: Book["cover_url"]) {
