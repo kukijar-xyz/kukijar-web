@@ -10,6 +10,10 @@ export function noticePath(notice: Notice) {
         );
     }
 
+    if (notice.post_id && notice.comment_id) {
+        return "/p/" + notice.post_id + "?comment=" + notice.comment_id;
+    }
+
     if (notice.post_id) {
         return "/p/" + notice.post_id;
     }

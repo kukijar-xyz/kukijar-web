@@ -9,8 +9,9 @@ export type Notice = Schema<"Notification"> & {
 export function withExcerpts(items: Schema<"Notification">[] = []) {
     return items.map(({ post_html, ...item }) => ({
         ...item,
-        excerpt: post_html
-            ? DomUtils.innerText(parseDocument(post_html).children).trim()
-            : undefined,
+        // Comment notices bring their own excerpt: the comment, not the kuki.
+        excerpt:
+            item.excerpt ??
+            (post_html ? DomUtils.innerText(parseDocument(post_html).children).trim() : undefined),
     }));
 }
