@@ -2,6 +2,7 @@ import { Markdown } from "@tiptap/markdown";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { Textarea } from "@components/ui";
+import { plainNewLine } from "./plain-new-line";
 import { EditorToolbar } from "./toolbar";
 
 export const textExtensions = [
@@ -16,6 +17,7 @@ export const textExtensions = [
         link: { openOnClick: false, protocols: ["http", "https"] },
     }),
     Markdown,
+    plainNewLine,
 ];
 
 export function RichText({

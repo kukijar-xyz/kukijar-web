@@ -202,3 +202,25 @@ test("steps retain notes across collapse and removal needs confirmation", async 
     await page.getByRole("alertdialog").getByText("Delete step", { exact: true }).click();
     await expect(title).toHaveValue("");
 });
+
+test("a new line in step notes drops bold and italic", async ({ page }) => {
+    const editor = page.getByRole("textbox", { name: "Step notes" });
+    const toolbar = page.getByRole("toolbar", { name: "Add and format" });
+
+    for (const tool of ["Bold", "Italic"]) {
+        for (const key of ["Enter", "Shift+Enter"]) {
+            await editor.fill("");
+            await toolbar.getByRole("button", { name: tool, exact: true }).click();
+            await editor.pressSequentially("x");
+            await editor.press(key);
+            await editor.pressSequentially("plain");
+
+            await expect(editor.locator("p").last()).toContainText("plain");
+
+            await expect(
+                editor.locator("strong, em, code, var").filter({ hasText: "plain" }),
+                `${tool} after ${key}`,
+            ).toHaveCount(0);
+        }
+    }
+});

@@ -11,6 +11,7 @@ import { client } from "@api/client";
 import { uploadImage } from "@api/upload";
 import { Button, ErrorToast, Input, Menu, MenuItem, Stack } from "@components/ui";
 import { pendingPicture, picturePreview } from "./picture-preview";
+import { plainNewLine } from "./plain-new-line";
 import { AttachmentView } from "./attachment-view";
 import type { Block, Chunk } from "./content";
 import { Attachment, blocksToDoc, docToBlocks, chunkKit, visibleLength } from "./converter";
@@ -68,7 +69,7 @@ export function ChunkEditor({
     const preview = useRef("");
 
     const editor = useEditor({
-        extensions: [...chunkKit, attachment, inlineFormula, picturePreview],
+        extensions: [...chunkKit, attachment, inlineFormula, picturePreview, plainNewLine],
         content: blocksToDoc(chunk.blocks),
         immediatelyRender: false,
         onTransaction: ({ transaction }) => {

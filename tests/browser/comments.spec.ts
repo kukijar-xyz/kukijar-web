@@ -144,3 +144,28 @@ test("keeps the comment box tools and buttons on one line on a phone", async ({ 
         2,
     );
 });
+
+test("a new line drops bold, italic, inline code and inline math", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/p/post-1");
+    const comments = page.locator("#comments");
+    const box = comments.getByRole("textbox", { name: "Add a comment" });
+    const toolbar = comments.getByRole("toolbar", { name: "Add and format" });
+
+    for (const tool of ["Bold", "Italic", "Code in a sentence", "Inline math"]) {
+        for (const key of ["Enter", "Shift+Enter"]) {
+            await box.fill("");
+            await toolbar.getByRole("button", { name: tool, exact: true }).click();
+            await box.pressSequentially("x");
+            await box.press(key);
+            await box.pressSequentially("plain");
+
+            await expect(box).toContainText("plain");
+
+            await expect(
+                box.locator("strong, em, code, var, .math-source").filter({ hasText: "plain" }),
+                `${tool} after ${key}`,
+            ).toHaveCount(0);
+        }
+    }
+});
