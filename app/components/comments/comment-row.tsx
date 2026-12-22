@@ -1,13 +1,20 @@
+import { useMutation } from "@tanstack/react-query";
 import { MessageSquare } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
+import { client } from "@api/client";
+import { capture } from "@app/analytics";
 import { useViewer } from "@app/context";
 import { date, relativeDate } from "@app/dates";
 import { PostContent } from "@components/post-content";
-import { Avatar } from "@components/ui";
+import { Avatar, ErrorToast } from "@components/ui";
+import { CommentBox } from "./comment-box";
+import { CommentMenu, type Mode } from "./comment-menu";
 import { CommentReaction } from "./comment-reaction";
 import { useComments } from "./context";
 import { linkMentions } from "./mentions";
-import type { Comment } from "./threads";
+import { eraseComment, replaceComment, type Comment } from "./threads";
+import { commentTools, replyTools } from "./write";
 
 const gone = {
     deleted: "Comment deleted by its author",
@@ -35,9 +42,21 @@ export function CommentRow({
     onReply: () => void;
 }) {
     const me = useViewer();
-    const { lit } = useComments();
+    const { lit, setThreads } = useComments();
+    const [mode, setMode] = useState<Mode>("read");
     const level = comment.parent_id ? 2 : 1;
     const author = comment.author;
+    const own = comment.actions?.includes("delete");
+    const kept = level === 1 && (!!comment.replies?.length || comment.earlier);
+
+    const erase = useMutation({
+        mutationFn: async () =>
+            client.DELETE("/api/v1/comments/{id}", { params: { path: { id: comment.id! } } }),
+        onSuccess: () => {
+            capture("comment_deleted", { comment_id: comment.id, removed: !own });
+            setThreads((current) => eraseComment(current, comment, own ? "delete" : "remove"));
+        },
+    });
 
     return (
         <div
@@ -73,8 +92,73 @@ export function CommentRow({
                                     {comment.edited && " · edited"}
                                 </span>
                             </div>
+                            {me && <CommentMenu comment={comment} onMode={setMode} />}
                         </header>
-                        <PostContent html={linkMentions(comment.html || "", comment.mentions)} />
+                        {mode === "edit" ? (
+                            <CommentBox
+                                initial={comment.content?.blocks}
+                                images={comment.image_urls}
+                                tools={level === 1 ? commentTools : replyTools}
+                                label="Edit your comment"
+                                submit="Save"
+                                open
+                                focus
+                                onCancel={() => setMode("read")}
+                                save={async (content) => {
+                                    const { data } = await client.PUT("/api/v1/comments/{id}", {
+                                        params: { path: { id: comment.id! } },
+                                        body: { content },
+                                    });
+
+                                    capture("comment_edited", { comment_id: comment.id });
+
+                                    setThreads((current) =>
+                                        replaceComment(current, { ...comment, ...data }),
+                                    );
+
+                                    setMode("read");
+                                }}
+                            />
+                        ) : (
+                            <PostContent
+                                html={linkMentions(comment.html || "", comment.mentions)}
+                            />
+                        )}
+                        {mode === "ask" && (
+                            <div
+                                role="alertdialog"
+                                aria-label={own ? "Delete comment" : "Remove comment"}
+                                className="comment-confirm"
+                            >
+                                <span>
+                                    {own ? "Delete your comment?" : "Remove this comment?"}
+                                    {kept && " Replies stay."}
+                                </span>
+                                <button type="button" autoFocus onClick={() => setMode("read")}>
+                                    Cancel
+                                </button>
+                                <button
+                                    type="button"
+                                    disabled={erase.isPending}
+                                    aria-busy={erase.isPending}
+                                    onClick={() => erase.mutate()}
+                                >
+                                    {own ? "Delete" : "Remove"}
+                                </button>
+                            </div>
+                        )}
+                        {erase.error && (
+                            <ErrorToast
+                                key={erase.submittedAt}
+                                title={
+                                    own
+                                        ? "Couldn’t delete the comment"
+                                        : "Couldn’t remove the comment"
+                                }
+                            >
+                                {erase.error.message}
+                            </ErrorToast>
+                        )}
                         <div className="comment-actions">
                             {me ? (
                                 <>
