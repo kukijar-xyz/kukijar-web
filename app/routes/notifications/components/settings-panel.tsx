@@ -28,7 +28,7 @@ export function SettingsPanel({
                     help={help}
                     checked={!!(pending ?? saved)?.[name]}
                     disabled={!!pending || !saved}
-                    onCheckedChange={(checked) => onSave({ ...saved, [name]: checked })}
+                    onCheckedChange={(checked) => onSave({ [name]: checked })}
                 />
             ))}
             <div className={preferenceRow}>

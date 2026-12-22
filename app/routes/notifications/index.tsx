@@ -76,7 +76,7 @@ export default function Notifications() {
 
     const settingsPanel = {
         saved,
-        pending: save.isPending ? save.variables : undefined,
+        pending: save.isPending ? { ...saved, ...save.variables } : undefined,
         onSave: save.mutate,
     };
 

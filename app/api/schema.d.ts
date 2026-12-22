@@ -144,72 +144,6 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/media/{path}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * Stream an image from the private bucket
-         * @description Path can contain slashes. Unpublished pictures require their owner's Bearer token; cookies are ignored. Published images and avatars are public. Draft responses are private/no-cache; public images cache for one year. Range and conditional requests are supported.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    path: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description Image bytes */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "image/*": string;
-                    };
-                };
-                /** @description Partial image bytes */
-                206: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                /** @description Not modified */
-                304: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                401: components["responses"]["Error"];
-                404: components["responses"]["Error"];
-                /** @description Unsatisfiable byte range */
-                416: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content?: never;
-                };
-                502: components["responses"]["Error"];
-                503: components["responses"]["Error"];
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
     "/api/v1/users/{handle}/tracks/{slug}/rss.xml": {
         parameters: {
             query?: never;
@@ -1817,11 +1751,16 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
         /**
-         * Set the three switches
-         * @description Invites, access and moderation notices are always on.
+         * Set some of the switches
+         * @description Changes only the switches sent and returns all of them. Invites, access and moderation notices are always on.
          */
-        put: {
+        patch: {
             parameters: {
                 query?: never;
                 header?: never;
@@ -1834,7 +1773,7 @@ export interface paths {
                 };
             };
             responses: {
-                /** @description Saved */
+                /** @description All the switches */
                 200: {
                     headers: {
                         [name: string]: unknown;
@@ -1847,11 +1786,6 @@ export interface paths {
                 403: components["responses"]["Error"];
             };
         };
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
         trace?: never;
     };
     "/api/v1/invites": {
@@ -2782,7 +2716,7 @@ export interface paths {
         put?: never;
         /**
          * Start a read and host it
-         * @description Check GET /api/v1/me/hosting first. The host becomes the first member, with a new track named track_name. A missing cover takes Open Library's for the isbn, else the app draws one. Field errors use the names below, except pace_days, whose errors name the field "pace", and chapter titles, named "chapters[i]".
+         * @description Check GET /api/v1/me/hosting first. The host becomes the first member, with a new track named track_name. With no cover_path, the read has no cover and the app draws one. Field errors use the names below, except pace_days, whose errors name the field "pace", and chapter titles, named "chapters[i]".
          */
         post: {
             parameters: {
@@ -2887,59 +2821,6 @@ export interface paths {
                 };
                 401: components["responses"]["Error"];
                 403: components["responses"]["Error"];
-            };
-        };
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/v1/books/{isbn}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /**
-         * What Open Library knows about an ISBN, to fill the Start a read form
-         * @description Any field can be empty. 404 when Open Library doesn't know it; 502 when it doesn't answer.
-         */
-        get: {
-            parameters: {
-                query?: never;
-                header?: never;
-                path: {
-                    isbn: string;
-                };
-                cookie?: never;
-            };
-            requestBody?: never;
-            responses: {
-                /** @description OK */
-                200: {
-                    headers: {
-                        [name: string]: unknown;
-                    };
-                    content: {
-                        "application/json": {
-                            isbn?: string;
-                            title?: string;
-                            authors?: string;
-                            chapters?: string[];
-                            /** @description Open Library's */
-                            cover_url?: string;
-                        };
-                    };
-                };
-                401: components["responses"]["Error"];
-                403: components["responses"]["Error"];
-                404: components["responses"]["Error"];
-                422: components["responses"]["Error"];
-                502: components["responses"]["Error"];
             };
         };
         put?: never;
@@ -3427,6 +3308,11 @@ export interface components {
             reactions?: boolean;
             follows?: boolean;
             new_tracks?: boolean;
+            /**
+             * @description Book club notices: club_request, club_approved, club_removed and chapter_open.
+             * @default true
+             */
+            book_clubs?: boolean;
         };
         TrackRef: {
             /** @description Absent on search kukis. */
@@ -3620,7 +3506,7 @@ export interface components {
         Notification: {
             id?: string;
             /**
-             * @description club_request goes to the host; club_approved, club_removed and chapter_open to a member. track is the recipient's club track.
+             * @description club_request goes to the host; club_approved, club_removed and chapter_open to a member. track is the recipient's club track. On club_approved actors is [the host who approved].
              * @enum {string}
              */
             kind?: "reaction" | "follow" | "new_track" | "invite_accepted" | "slop" | "folded" | "probation_ended" | "trust_level" | "posting_open" | "club_request" | "club_approved" | "club_removed" | "chapter_open";
@@ -3666,9 +3552,25 @@ export interface components {
             read?: {
                 slug?: string;
                 title?: string;
+                /**
+                 * Format: uri
+                 * @description Same as Read.cover_url.
+                 */
+                cover_url?: string | null;
+                /** @description club_request only. Whether the read is full now. */
+                full?: boolean;
+                /**
+                 * Format: date
+                 * @description club_approved only. Same as Read.starts_on.
+                 */
+                starts_on?: string;
             };
+            /** @description club_request only. How many other people asked to join, besides actors[0]. */
+            count?: number;
             /** @description chapter_open only. The chapter that opened. */
             chapter?: number;
+            /** @description chapter_open only. The title of the chapter that opened. */
+            chapter_title?: string;
             /** @description Since the last visit. */
             new?: boolean;
             /** Format: date-time */

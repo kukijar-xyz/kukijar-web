@@ -585,7 +585,7 @@ test("notification switches save immediately and restore the last saved value on
     await page.goto("/notifications");
     const followers = page.getByRole("switch", { name: "New followers" });
 
-    await expect(page.getByRole("switch")).toHaveCount(3);
+    await expect(page.getByRole("switch")).toHaveCount(4);
 
     const thumbOffset = () =>
         followers.evaluate((button) => {
@@ -605,11 +605,12 @@ test("notification switches save immediately and restore the last saved value on
     const endpoint = "**/api/v1/notifications/settings";
 
     await page.route(endpoint, async (route) => {
-        expect(route.request().method()).toBe("PUT");
-        const json = route.request().postDataJSON();
+        expect(route.request().method()).toBe("PATCH");
+        expect(route.request().postDataJSON()).toEqual({ follows: false });
 
-        expect(json).toEqual({ reactions: true, follows: false, new_tracks: true });
-        await route.fulfill({ json });
+        await route.fulfill({
+            json: { reactions: true, follows: false, new_tracks: true, book_clubs: true },
+        });
     });
 
     await followers.click();

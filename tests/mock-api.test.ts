@@ -107,9 +107,10 @@ describe("local demo state", () => {
 
     it("persists notification preferences across page loads", async () => {
         const { call } = demo();
-        const settings = { reactions: false, follows: true, new_tracks: false };
+        const settings = { reactions: false, follows: true, new_tracks: false, book_clubs: true };
 
-        await call("PUT", "/api/v1/notifications/settings", settings);
+        await call("PATCH", "/api/v1/notifications/settings", { reactions: false });
+        await call("PATCH", "/api/v1/notifications/settings", { new_tracks: false });
         expect((await call("GET", "/api/v1/notifications")).body!.settings).toEqual(settings);
     });
 

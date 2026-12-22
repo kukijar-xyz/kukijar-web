@@ -8,6 +8,7 @@ import {
     noticeCopy,
     noticeRow,
 } from "@routes/notifications/utils/styles";
+import { ClubDetails } from "./club-details";
 import { FollowPrompt } from "./follow-prompt";
 import { NoticeActors } from "./notice-actors";
 import { NoticeSentence } from "./notice-sentence";
@@ -83,6 +84,7 @@ export function NoticeRow({
                         <NoticeTime at={notice.at} />
                     </div>
                 )}
+                <ClubDetails notice={notice} />
                 {notice.kind === "new_track" && notice.prompt === "open" && (
                     <FollowPrompt notice={notice} />
                 )}

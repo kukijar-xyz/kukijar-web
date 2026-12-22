@@ -821,7 +821,15 @@ export function createDemo({ person, author, track, post, drafts }) {
         reactions: true,
         follows: true,
         new_tracks: true,
+        book_clubs: true,
     };
+
+    const clubRef = (book, extra) => ({
+        slug: book.slug,
+        title: book.title,
+        cover_url: book.cover_url ?? null,
+        ...extra,
+    });
 
     return async ({ req, res, path, url, raw, bytes, json, signed }) => {
         const method = req.method;
@@ -1733,8 +1741,8 @@ export function createDemo({ person, author, track, post, drafts }) {
             return true;
         }
 
-        if (path === "/api/v1/notifications/settings" && method === "PUT" && signed) {
-            notificationSettings = body;
+        if (path === "/api/v1/notifications/settings" && method === "PATCH" && signed) {
+            notificationSettings = { ...notificationSettings, ...body };
             json(notificationSettings);
 
             return true;
@@ -1792,6 +1800,51 @@ export function createDemo({ person, author, track, post, drafts }) {
                               },
                           ]
                         : []),
+                    {
+                        id: "club-request",
+                        kind: "club_request",
+                        new: true,
+                        actors: [orkan],
+                        count: 0,
+                        read: clubRef(read, { full: read.members >= read.cap }),
+                        track: read.track,
+                        at: ago(0.2),
+                    },
+                    {
+                        id: "club-requests-full",
+                        kind: "club_request",
+                        new: true,
+                        actors: [author],
+                        count: 2,
+                        read: clubRef(read, { full: true }),
+                        track: read.track,
+                        at: ago(0.7),
+                    },
+                    {
+                        id: "chapter-open",
+                        kind: "chapter_open",
+                        new: true,
+                        read: clubRef(memberBook),
+                        chapter: memberBook.current,
+                        chapter_title: memberBook.chapter_list[memberBook.current - 1].title,
+                        track: memberBook.track,
+                        at: ago(1.5),
+                    },
+                    {
+                        id: "club-approved",
+                        kind: "club_approved",
+                        actors: [author],
+                        read: clubRef(memberBook, { starts_on: memberBook.starts_on }),
+                        track: memberBook.track,
+                        at: ago(24 * 8),
+                    },
+                    {
+                        id: "club-removed",
+                        kind: "club_removed",
+                        read: clubRef(upcoming),
+                        track: { ...track, handle: person.handle },
+                        at: ago(24 * 3),
+                    },
                     {
                         id: "private-reason",
                         kind: "slop",

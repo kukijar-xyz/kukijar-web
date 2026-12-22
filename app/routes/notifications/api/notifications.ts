@@ -9,8 +9,9 @@ export async function fetchOlder(cursor: string) {
     return data!;
 }
 
+// Sends only the switches that changed; the answer has all of them.
 export async function saveSettings(body: Schema<"NotificationSettings">) {
-    const { data } = await client.PUT("/api/v1/notifications/settings", {
+    const { data } = await client.PATCH("/api/v1/notifications/settings", {
         body,
     });
 
