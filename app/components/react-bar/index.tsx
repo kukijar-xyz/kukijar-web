@@ -1,4 +1,7 @@
+import { MessageSquare } from "lucide-react";
 import type { ReactNode } from "react";
+import { Link } from "react-router";
+import { postPath } from "@app/post-path";
 import type { PostCardData } from "@api/types";
 import { ReactButton } from "./react-button";
 import { ReactionSummary } from "./reaction-summary";
@@ -7,9 +10,12 @@ import { ShareButton } from "./share-button";
 
 export function ReactBar({
     post,
+    comment = false,
     children,
 }: {
     children?: ReactNode;
+    // Cards link to the kuki's comments; the kuki page has them below.
+    comment?: boolean;
     post: Pick<PostCardData, "author" | "id" | "saved" | "own" | "reactions" | "share_url">;
 }) {
     return (
@@ -24,6 +30,16 @@ export function ReactBar({
                     aria-label="Kuki actions"
                     className="post-share flex items-center"
                 >
+                    {comment && (
+                        <Link
+                            className="comment-link inline-flex items-center"
+                            prefetch="intent"
+                            to={postPath(post) + "#comments"}
+                        >
+                            <MessageSquare size={17} aria-hidden="true" />
+                            Comment
+                        </Link>
+                    )}
                     <SaveButton post={post} />
                     <ShareButton post={post} />
                 </div>

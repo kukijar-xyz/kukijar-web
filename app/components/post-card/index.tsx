@@ -90,7 +90,7 @@ export function PostCard({ post, onTrack = false }: { post: PostCardData; onTrac
                 )}
                 <PostContent html={post.html} />
             </div>
-            {!onTrack && <ReactBar post={post} />}
+            {!onTrack && <ReactBar post={post} comment />}
         </m.article>
     );
 }
