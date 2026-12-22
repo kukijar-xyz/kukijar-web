@@ -12,15 +12,21 @@
 .notifications-page li[data-new="true"]::before {
     @apply content-[''] absolute left-2 top-7.5 size-1.5 rounded-full bg-ink;
 }
-.notice-actors span:only-child {
+.notice-actors > span:only-of-type {
     @apply size-full;
 }
-.notice-actors span:not(:only-child) {
+.notice-actors > span:not(:only-of-type) {
     @apply absolute top-0 left-0 text-[10px];
     box-shadow: 0 0 0 2px var(--bg-card);
 }
-.notice-actors span + span:not(:only-child) {
+.notice-actors > span + span:not(:only-of-type) {
     @apply top-auto left-auto bottom-0 right-0;
+}
+.notice-actors .read-cover {
+    @apply h-full w-auto aspect-[3/4] rounded-[3px_5px_5px_3px] border-0 pb-1 pl-[3px] text-[9px] font-extrabold shadow-[inset_4px_0_var(--border-strong)];
+}
+.notice-actors img.read-cover {
+    @apply shadow-none;
 }
 .notice-copy > a,
 .notice-copy > div > a {
@@ -29,6 +35,9 @@
 .notice-copy > a:hover,
 .notice-copy > div > a:hover {
     @apply underline;
+}
+.notice-copy .notice-action:hover {
+    @apply no-underline;
 }
 .notice-copy small {
     @apply text-xs leading-help text-muted desktop:text-caption;

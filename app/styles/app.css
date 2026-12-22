@@ -95,6 +95,8 @@
     --danger-fill: #b42318;
     --success-text: #17663a;
     --success-bg: #e3f4e8;
+    /* The same green in both themes, under white. */
+    --success-fill: #17663a;
     --open-bg: #eef7f1;
     --open-text: #1f6b3a;
     --open-border: #cfe6d6;
@@ -237,6 +239,7 @@
     --color-danger-fill: var(--danger-fill);
     --color-success: var(--success-text);
     --color-success-bg: var(--success-bg);
+    --color-success-fill: var(--success-fill);
     --font-sans: var(--sans);
     --font-serif: var(--serif);
     --font-mono: var(--mono);

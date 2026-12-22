@@ -187,6 +187,7 @@ async function handleRequest(req, res) {
                 reactions: true,
                 follows: true,
                 new_tracks: true,
+                book_clubs: true,
             },
             tracks: person.tracks ?? [{ id: track.id, title: track.title }],
         });
@@ -439,7 +440,7 @@ async function handleRequest(req, res) {
                     },
                 },
             ],
-            settings: { reactions: true, follows: true, new_tracks: true },
+            settings: { reactions: true, follows: true, new_tracks: true, book_clubs: true },
         });
 
         return;

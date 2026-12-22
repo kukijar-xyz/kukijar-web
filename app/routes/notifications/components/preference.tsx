@@ -9,6 +9,11 @@ export const preferences = [
         "New tracks from people I follow",
         "Only for people whose tracks you picked one by one.",
     ],
+    [
+        "book_clubs",
+        "Book clubs",
+        "Join requests for reads you host, new chapters, and changes to your place in a read.",
+    ],
 ] as const;
 
 export const preferenceRow =

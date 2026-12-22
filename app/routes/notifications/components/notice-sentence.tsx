@@ -83,15 +83,36 @@ export function NoticeSentence({ notice }: { notice: Notice }) {
         case "club_request":
             return (
                 <>
-                    <ActorNames notice={notice} /> asked to join {notice.read?.title}
+                    <strong>{notice.actors?.[0]?.name}</strong>
+                    {!!notice.count &&
+                        ` and ${notice.count} ${notice.count === 1 ? "other" : "others"}`}{" "}
+                    asked to join your read of <strong>{notice.read?.title}</strong>
                 </>
             );
         case "club_approved":
-            return "You joined " + notice.read?.title;
+            return (
+                <>
+                    You’re in.{" "}
+                    {notice.actors?.[0] ? <strong>{notice.actors[0].name}</strong> : "The host"}{" "}
+                    approved you for <strong>{notice.read?.title}</strong>
+                </>
+            );
         case "club_removed":
-            return "You left " + notice.read?.title;
+            return (
+                <>
+                    You’re no longer in the read of <strong>{notice.read?.title}</strong>
+                </>
+            );
         case "chapter_open":
-            return "A new chapter is open in " + notice.read?.title;
+            return (
+                <>
+                    <strong>
+                        Chapter {notice.chapter}
+                        {notice.chapter_title && " · " + notice.chapter_title}
+                    </strong>{" "}
+                    is open in <strong>{notice.read?.title}</strong>
+                </>
+            );
         default:
             return "Your account has an update";
     }
