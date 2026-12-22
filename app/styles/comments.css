@@ -139,7 +139,7 @@
     @apply mb-1.5 rounded-b-[10px] px-3 pt-0 pb-2.5 text-[13px] leading-[1.6];
 }
 .comment .prose .math.display {
-    @apply my-1 block overflow-x-auto text-[20px] leading-[1.5];
+    @apply my-1 text-[20px] leading-[1.5];
 }
 .comment .prose img {
     @apply my-1.5 max-h-80 rounded-[10px];
