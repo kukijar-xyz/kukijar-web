@@ -14,8 +14,17 @@ export const emptyContent = (): Content => ({
     chunks: [{ id: crypto.randomUUID(), blocks: [] }],
 });
 
-export const hasWriting = (content: Content) =>
-    !!content.title?.trim() || content.chunks.some((chunk) => chunk.blocks.length > 0);
+const DRAFT_MIN_WORDS = 3;
+
+// Enough to start a draft: a few words across the title and body, or a picture.
+export function hasWriting(content: Content) {
+    const blocks = content.chunks.flatMap((chunk) => chunk.blocks);
+
+    const parts = blocks.flatMap((block) => [block.md, block.text, block.tex, block.source]);
+    const words = [content.title, ...parts].join(" ").match(/[\p{L}\p{N}]+/gu)?.length ?? 0;
+
+    return words >= DRAFT_MIN_WORDS || blocks.some((block) => block.image_id);
+}
 
 export function checkContent(content: Content) {
     if (Array.from(content.title || "").length > 100) {
