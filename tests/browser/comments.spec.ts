@@ -129,3 +129,18 @@ test("shows inline math in the comment box once, as the formula", async ({ page 
     await expect(comments.locator(".inline-expression .katex")).toHaveCount(1);
     await expect(comments.locator(".math-source")).toHaveCSS("font-size", "0px");
 });
+
+test("keeps the comment box tools and buttons on one line on a phone", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await signIn(page);
+    await page.goto("/p/post-1");
+    const comments = page.locator("#comments");
+
+    await comments.getByRole("textbox", { name: "Add a comment" }).click();
+    const tools = await comments.getByRole("toolbar", { name: "Add and format" }).boundingBox();
+    const cancel = await comments.getByRole("button", { name: "Cancel" }).boundingBox();
+
+    expect(Math.abs(tools!.y + tools!.height / 2 - (cancel!.y + cancel!.height / 2))).toBeLessThan(
+        2,
+    );
+});
