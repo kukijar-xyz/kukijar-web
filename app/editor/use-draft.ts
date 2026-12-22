@@ -204,9 +204,12 @@ export function useDraft(
             return;
         }
 
+        // A new draft waits for a real pause in typing before the server sees it.
+        const delay = session.current.revision > 0 ? 700 : 3000;
+
         const timer = setTimeout(() => {
             void saveNow(snapshot).catch(() => {});
-        }, 700);
+        }, delay);
 
         return () => clearTimeout(timer);
     }, [snapshot, ready, dirty, saveNow]);
