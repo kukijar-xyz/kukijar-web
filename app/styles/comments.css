@@ -262,3 +262,50 @@
 .comment-tray [role="menuitem"] {
     @apply flex size-11 cursor-pointer items-center justify-center rounded-xl text-2xl leading-none outline-none data-highlighted:bg-soft data-[selected=true]:bg-soft;
 }
+
+.comment-more {
+    @apply -my-0.5 -mr-1.5 flex size-8 flex-none items-center justify-center rounded-full text-secondary hover:bg-soft data-[state=open]:bg-soft max-desktop:-my-2 max-desktop:size-11;
+}
+.comment-menu {
+    @apply flex w-58 min-w-0 flex-col rounded-xl p-1.5 shadow-[0_12px_32px_rgb(var(--shade)/calc(0.14*var(--shade-k)))];
+}
+.comment-menu [role="menuitem"] {
+    @apply flex h-10 cursor-pointer items-center rounded-lg px-3 text-sm font-medium text-content outline-none data-highlighted:bg-soft data-danger:text-danger;
+}
+.comment-menu [role="menuitem"]:last-child {
+    @apply hidden;
+}
+@variant max-desktop {
+    [data-radix-popper-content-wrapper]:has(.comment-menu) {
+        inset: auto 0 0 !important;
+        transform: none !important;
+    }
+    .comment-menu {
+        @apply w-auto px-4 pt-2.5 pb-8 shadow-none;
+        border-radius: 22px 22px 0 0;
+        box-shadow: 0 0 0 100vmax var(--bg-sheet-overlay);
+    }
+    .comment-menu:before {
+        content: "";
+        @apply mx-auto mb-2 block h-1 w-10 rounded-xs bg-strong;
+    }
+    .comment-menu [role="menuitem"] {
+        @apply h-auto min-h-13 rounded-none border-b border-line-soft px-2 text-base;
+    }
+    .comment-menu [role="menuitem"]:last-child {
+        @apply mt-3 flex h-12 min-h-12 justify-center rounded-xl border-0 bg-soft text-label font-semibold;
+    }
+}
+
+.comment-confirm {
+    @apply mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-line bg-subtle py-2.5 pr-2.5 pl-3.5;
+}
+.comment-confirm span {
+    @apply flex-[1_1_160px] text-sm leading-[1.4] text-body;
+}
+.comment-confirm button {
+    @apply h-9 rounded-button px-3 text-caption font-medium text-secondary hover:bg-soft max-desktop:h-11;
+}
+.comment-confirm button:last-child {
+    @apply bg-danger-fill px-3.5 font-semibold text-white hover:bg-danger-fill;
+}
