@@ -1,13 +1,16 @@
 import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
-import { ulid } from "ulid";
 import { client, RequestError } from "@api/client";
 import { hasWriting, type Content } from "./content";
 
 export type DraftSnapshot = { content: Content; track_id: string | null };
 
+// shortcut: unsaved new drafts share one recovery copy per user, so two new-draft tabs overwrite each other's copy.
+export const NEW_DRAFT = "new";
+
 export function useDraft(
-    initialId: string,
+    // Null until the server makes the draft on its first save.
+    initialId: string | null,
     initialRevision: number,
     userId: string,
     initial: DraftSnapshot,
@@ -21,13 +24,13 @@ export function useDraft(
     const [storageError, setStorageError] = useState("");
     const [saved, setSaved] = useState(JSON.stringify(initial));
 
-    const session = useRef({
+    const session = useRef<{ id: string | null; revision: number; deleted: boolean }>({
         id: initialId,
         revision: initialRevision,
         deleted: false,
     });
 
-    const recoveryId = useRef(initialId);
+    const recoveryId = useRef(initialId ?? NEW_DRAFT);
     const latest = useRef(snapshot);
 
     latest.current = snapshot;
@@ -46,7 +49,7 @@ export function useDraft(
 
     useEffect(() => {
         try {
-            const raw = localStorage.getItem(key(initialId));
+            const raw = localStorage.getItem(key(recoveryId.current));
 
             if (raw) {
                 const backup = JSON.parse(raw) as DraftSnapshot & {
@@ -61,7 +64,7 @@ export function useDraft(
                         (chunk) => typeof chunk.id === "string" && Array.isArray(chunk.blocks),
                     )
                 ) {
-                    recovery.current = { key: key(initialId), raw };
+                    recovery.current = { key: key(recoveryId.current), raw };
 
                     const restored = {
                         content: backup.content,
@@ -90,12 +93,35 @@ export function useDraft(
         setReady(true);
     }, [initialId, userId]);
 
+    async function update(id: string, copy: DraftSnapshot) {
+        const { data } = await client.PUT("/api/v1/drafts/{id}", {
+            params: { path: { id } },
+            body: { ...copy, base_revision: session.current.revision },
+        });
+
+        return data;
+    }
+
+    // The server makes the id. A lost response can't be told from a failure, so this never retries.
+    async function create(copy: DraftSnapshot) {
+        const { data } = await client.POST("/api/v1/drafts", { body: copy });
+
+        if (!data?.id) {
+            throw new Error("The server didn't confirm the save. Your text is still here.");
+        }
+
+        session.current.id = data.id;
+        session.current.revision = 0;
+
+        return data;
+    }
+
     const save = useMutation({
         scope: { id: `draft:${initialId}` },
         retry: false,
         networkMode: "always",
         mutationFn: async (copy: DraftSnapshot) => {
-            if (complete.current) {
+            if (complete.current && session.current.id) {
                 return { id: session.current.id, revision: session.current.revision };
             }
 
@@ -108,10 +134,9 @@ export function useDraft(
             let data;
 
             try {
-                ({ data } = await client.PUT("/api/v1/drafts/{id}", {
-                    params: { path: { id: session.current.id } },
-                    body: { ...copy, base_revision: session.current.revision },
-                }));
+                data = session.current.id
+                    ? await update(session.current.id, copy)
+                    : await create(copy);
             } catch (error) {
                 if (error instanceof RequestError && [404, 410].includes(error.status)) {
                     session.current.deleted = true;
@@ -125,17 +150,11 @@ export function useDraft(
                     throw error;
                 }
 
-                session.current.id = ulid();
-                session.current.revision = 0;
-
                 setNotice(
                     "This draft changed on another device. Your changes are being saved as a new copy.",
                 );
 
-                ({ data } = await client.PUT("/api/v1/drafts/{id}", {
-                    params: { path: { id: session.current.id } },
-                    body: { ...copy, base_revision: 0 },
-                }));
+                data = await create(copy);
             }
 
             if (typeof data?.revision !== "number") {
@@ -144,7 +163,7 @@ export function useDraft(
 
             session.current.revision = data.revision;
 
-            if (session.current.id !== initialId) {
+            if (session.current.id && session.current.id !== initialId) {
                 recoveryId.current = session.current.id;
                 const url = new URL(window.location.href);
 
@@ -154,7 +173,7 @@ export function useDraft(
 
             setSaved(JSON.stringify(copy));
 
-            return { id: session.current.id, revision: data.revision };
+            return { id: session.current.id!, revision: data.revision };
         },
     });
 
@@ -221,14 +240,17 @@ export function useDraft(
             }
         };
 
+        // Closing the tab only updates a draft; a new one stays in the device copy, never a blind POST.
         const flush = () => {
-            if (!dirty || save.isPending || session.current.deleted || complete.current) {
+            const id = session.current.id;
+
+            if (!id || !dirty || save.isPending || session.current.deleted || complete.current) {
                 return;
             }
 
             void client
                 .PUT("/api/v1/drafts/{id}", {
-                    params: { path: { id: session.current.id } },
+                    params: { path: { id } },
                     body: { ...latest.current, base_revision: session.current.revision },
                     keepalive: true,
                 })

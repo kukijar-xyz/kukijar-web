@@ -8,6 +8,7 @@ import { page } from "@api/forms.server";
 import { api, requireViewer, result } from "@api/http.server";
 import { ApiButton } from "@components/api-form";
 import { EmptyState, Card, Heading, Row, Text, TextLink } from "@components/ui";
+import { NEW_DRAFT } from "@editor/use-draft";
 import { DraftRow } from "./components/draft-row";
 import { localCopies } from "./utils/local-copies";
 
@@ -50,7 +51,14 @@ export default function Drafts() {
                     <Heading level={2}>Unsaved on this device</Heading>
                     <Text>These drafts have changes that haven't reached the server yet.</Text>
                     {recovery.map((copy) => (
-                        <TextLink key={copy.id} to={"/write?draft=" + encodeURIComponent(copy.id)}>
+                        <TextLink
+                            key={copy.id}
+                            to={
+                                copy.id === NEW_DRAFT
+                                    ? "/write"
+                                    : "/write?draft=" + encodeURIComponent(copy.id)
+                            }
+                        >
                             {copy.title}
                         </TextLink>
                     ))}

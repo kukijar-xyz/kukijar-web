@@ -1,7 +1,7 @@
 import type { Schema } from "@api/types";
 import { emptyContent } from "@editor/content";
 
-export function composerData(url: URL, id: string, draft?: Schema<"Draft">) {
+export function composerData(url: URL, id: string | null, draft?: Schema<"Draft">) {
     return {
         id,
         images: draft?.image_urls,

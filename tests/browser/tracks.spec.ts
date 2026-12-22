@@ -176,10 +176,12 @@ test("A reader can expand a step and open its kuki without owner actions", async
     await expect(page).toHaveURL(/\/p\/post-1/);
 });
 
-test("starting a kuki from a track opens its draft through client navigation", async ({ page }) => {
+test("starting a kuki from a track opens the composer through client navigation", async ({
+    page,
+}) => {
     await page.goto("/@ada/learning-topology");
     await page.locator(".track-tools").getByRole("link", { name: "Post a kuki" }).click();
-    await expect(page).toHaveURL(/\/write\?track=track-1&draft=/);
+    await expect(page).toHaveURL(/\/write\?track=track-1$/);
     await expect(page.getByRole("combobox", { name: "Track", exact: true })).toHaveValue("track-1");
 });
 
