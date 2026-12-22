@@ -11,7 +11,6 @@ import {
     type ClientLoaderFunctionArgs,
     type LoaderFunctionArgs,
 } from "react-router";
-import { ulid } from "ulid";
 import { capture } from "@app/analytics";
 import { client } from "@api/client";
 import { page } from "@api/forms.server";
@@ -65,12 +64,12 @@ export const loader = ({ request, url }: LoaderFunctionArgs) =>
             throw redirect("/p/" + draft.post_id);
         }
 
-        return composerData(url, id || ulid(), draft);
+        return composerData(url, id, draft);
     });
 
-// A new draft opened in the browser needs no server round trip.
+// A new draft needs no server round trip; the server makes it on the first save.
 export const clientLoader = ({ url, serverLoader }: ClientLoaderFunctionArgs) =>
-    url.searchParams.get("draft") ? serverLoader<typeof loader>() : composerData(url, ulid());
+    url.searchParams.get("draft") ? serverLoader<typeof loader>() : composerData(url, null);
 
 export default function Write() {
     const data = useLoaderData<typeof clientLoader>();
@@ -87,7 +86,7 @@ export default function Write() {
         );
     }
 
-    return <Composer key={data.id} data={data} me={me} />;
+    return <Composer key={data.id ?? location.key} data={data} me={me} />;
 }
 
 // The key in Write starts a new composer for each draft.
@@ -97,13 +96,6 @@ const pickerStyle =
 function Composer({ data, me }: { data: ReturnType<typeof composerData>; me: Me }) {
     useEffect(() => {
         capture("composer_opened", { draft: data.existing });
-        // Keep the new draft's id in the URL, so a reload reopens the same draft.
-        const url = new URL(window.location.href);
-
-        if (url.searchParams.get("draft") !== data.id) {
-            url.searchParams.set("draft", data.id);
-            window.history.replaceState(window.history.state, "", url);
-        }
     }, [data.id]);
 
     const draft = useDraft(data.id, data.revision, me.id || me.handle!, data.initial, data.images);
@@ -201,7 +193,12 @@ function Composer({ data, me }: { data: ReturnType<typeof composerData>; me: Me 
         retry: false,
         networkMode: "always",
         mutationFn: async () => {
-            await discardDraft(draft.session.current.id);
+            const id = draft.session.current.id;
+
+            if (id) {
+                await discardDraft(id);
+            }
+
             draft.finish();
             blocker.proceed?.();
         },
@@ -366,7 +363,7 @@ function Composer({ data, me }: { data: ReturnType<typeof composerData>; me: Me 
                     onClick={() => {
                         if (draft.session.current.deleted) {
                             draft.session.current = {
-                                id: ulid(),
+                                id: null,
                                 revision: 0,
                                 deleted: false,
                             };

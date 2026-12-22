@@ -2173,7 +2173,46 @@ export interface paths {
             };
         };
         put?: never;
-        post?: never;
+        /**
+         * Start a draft
+         * @description The server makes the draft's id; save it later with PUT /api/v1/drafts/{id}. A retry after a lost response makes a second draft, so don't retry it on your own. Never uses one of the day's posts. Up to 100 drafts (422).
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @description Null or empty for no track yet. Someone else's track is dropped. */
+                        track_id?: string | null;
+                        content: components["schemas"]["Content"];
+                    };
+                };
+            };
+            responses: {
+                /** @description Created */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            id?: string;
+                            revision?: number;
+                            /** Format: date-time */
+                            saved_at?: string;
+                        };
+                    };
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                422: components["responses"]["Error"];
+            };
+        };
         delete?: never;
         options?: never;
         head?: never;
@@ -2185,7 +2224,7 @@ export interface paths {
             query?: never;
             header?: never;
             path: {
-                /** @description A ULID the app makes. */
+                /** @description The ULID POST /api/v1/drafts returned. */
                 id: components["parameters"]["draftId"];
             };
             cookie?: never;
@@ -2199,7 +2238,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -2221,15 +2260,15 @@ export interface paths {
             };
         };
         /**
-         * Create or save a draft
-         * @description base_revision 0 creates the draft. Send the last revision you got back; the same content sent again is safe. Other changes on an old revision are a 409 and overwrite nothing. 410 means the draft was discarded. Saving never uses one of the day's posts. Up to 100 drafts.
+         * Save a draft
+         * @description Updates a draft made with POST /api/v1/drafts; an unknown id is a 404. Send the last revision you got back; the same content sent again is safe. Other changes on an old revision are a 409 and overwrite nothing. 410 means the draft was discarded. Saving never uses one of the day's posts.
          */
         put: {
             parameters: {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -2260,6 +2299,7 @@ export interface paths {
                 };
                 401: components["responses"]["Error"];
                 403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
                 409: components["responses"]["Error"];
                 410: components["responses"]["Error"];
                 422: components["responses"]["Error"];
@@ -2275,7 +2315,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -2314,7 +2354,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -2354,7 +2394,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -2397,7 +2437,7 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    /** @description A ULID the app makes. */
+                    /** @description The ULID POST /api/v1/drafts returned. */
                     id: components["parameters"]["draftId"];
                 };
                 cookie?: never;
@@ -3829,7 +3869,7 @@ export interface components {
         /** @description The previous page's next. */
         cursor: string;
         postId: string;
-        /** @description A ULID the app makes. */
+        /** @description The ULID POST /api/v1/drafts returned. */
         draftId: string;
         trackId: string;
         handle: string;

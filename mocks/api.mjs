@@ -3,6 +3,7 @@ import { createDemo } from "./demo.mjs";
 import { setTimeout } from "node:timers/promises";
 import { URL } from "node:url";
 import { createServer } from "node:http";
+import { ulid } from "ulid";
 
 const person = {
     id: "user-ada",
@@ -472,13 +473,19 @@ async function handleRequest(req, res) {
         const body = JSON.parse(raw || "{}");
 
         if (req.method === "PUT") {
-            if (body.base_revision !== (draft?.revision || 0)) {
+            if (!draft) {
+                json({ error: { code: "not_found", message: "Draft not found." } }, 404);
+
+                return;
+            }
+
+            if (body.base_revision !== draft.revision) {
                 json({ error: { code: "conflict", message: "Draft changed elsewhere." } }, 409);
 
                 return;
             }
 
-            const revision = (draft?.revision || 0) + 1;
+            const revision = draft.revision + 1;
 
             drafts.set(id, {
                 ...body,
@@ -511,6 +518,23 @@ async function handleRequest(req, res) {
 
             return;
         }
+    }
+
+    if (path === "/api/v1/drafts" && req.method === "POST" && signed) {
+        const id = ulid();
+        const body = JSON.parse(raw || "{}");
+
+        drafts.set(id, {
+            ...body,
+            id,
+            revision: 1,
+            status: "editing",
+            updated_at: new Date().toISOString(),
+        });
+
+        json({ id, revision: 1 }, 201);
+
+        return;
     }
 
     if (path === "/api/v1/drafts") {
