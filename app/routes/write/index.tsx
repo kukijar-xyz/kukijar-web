@@ -30,7 +30,7 @@ import {
 import { WritingTips } from "@components/writing-tips";
 import { useViewer } from "@app/context";
 import { ComposerFields, useUploading } from "@editor/composer-fields";
-import { checkContent } from "@editor/content";
+import { checkContent, hasWriting } from "@editor/content";
 import { useDraft } from "@editor/use-draft";
 import { discardDraft, postDraft } from "./api/drafts";
 import { composerData } from "./utils/composer-data";
@@ -184,11 +184,9 @@ function Composer({ data, me }: { data: ReturnType<typeof composerData>; me: Me 
         },
     });
 
-    const blocker = useBlocker(() => (draft.dirty || hasDraft()) && !draft.complete.current);
-
-    function hasDraft() {
-        return !!content.title?.trim() || content.chunks.some((chunk) => chunk.blocks.length > 0);
-    }
+    const blocker = useBlocker(
+        () => (draft.dirty || hasWriting(content)) && !draft.complete.current,
+    );
 
     const keep = useMutation({
         mutationFn: async () => {

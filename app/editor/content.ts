@@ -14,6 +14,9 @@ export const emptyContent = (): Content => ({
     chunks: [{ id: crypto.randomUUID(), blocks: [] }],
 });
 
+export const hasWriting = (content: Content) =>
+    !!content.title?.trim() || content.chunks.some((chunk) => chunk.blocks.length > 0);
+
 export function checkContent(content: Content) {
     if (Array.from(content.title || "").length > 100) {
         return "A title can be up to 100 characters.";

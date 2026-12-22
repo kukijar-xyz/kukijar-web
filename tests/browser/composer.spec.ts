@@ -475,6 +475,32 @@ test("the default roadmap step fits beside the track and can be cleared", async 
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
 
+test("opening for a chapter creates no draft until something is written", async ({ page }) => {
+    await page.route("**/api/v1/tracks/track-1/steps", (route) =>
+        route.fulfill({ json: { selected: "first", steps: [{ id: "first", title: "First" }] } }),
+    );
+
+    const saves: string[] = [];
+
+    page.on("request", (r) => {
+        if (r.method() === "PUT" && r.url().includes("/api/v1/drafts/")) {
+            saves.push(r.url());
+        }
+    });
+
+    await page.goto("/write?track=track-1");
+
+    await expect(page.getByRole("combobox", { name: "Roadmap step (optional)" })).toHaveValue(
+        "first",
+    );
+
+    await page.waitForTimeout(1000);
+    expect(saves).toEqual([]);
+    await page.getByRole("button", { name: "Close", exact: true }).click();
+    await expect(page).toHaveURL(/\/drafts$/);
+    expect(saves).toEqual([]);
+});
+
 for (const width of [390, 1280]) {
     test(`only the active chunk has move and remove controls at ${width}px`, async ({ page }) => {
         await page.setViewportSize({ width, height: 844 });

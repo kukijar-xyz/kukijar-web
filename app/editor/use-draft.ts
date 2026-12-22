@@ -2,7 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useEffect, useRef, useState } from "react";
 import { ulid } from "ulid";
 import { client, RequestError } from "@api/client";
-import type { Content } from "./content";
+import { hasWriting, type Content } from "./content";
 
 export type DraftSnapshot = { content: Content; track_id: string | null };
 
@@ -158,7 +158,11 @@ export function useDraft(
         },
     });
 
-    const dirty = JSON.stringify(snapshot) !== saved;
+    // A draft the server has never seen is created only once there's writing, not for a track or step choice.
+    const dirty =
+        JSON.stringify(snapshot) !== saved &&
+        (session.current.revision > 0 || hasWriting(snapshot.content));
+
     const saveNow = save.mutateAsync;
 
     useEffect(() => {
