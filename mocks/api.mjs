@@ -365,9 +365,17 @@ async function handleRequest(req, res) {
         return;
     }
 
-    if (path === "/api/v1/posts/post-1" || path === "/api/v1/posts/legacy-id") {
+    if (
+        path === "/api/v1/posts/post-1" ||
+        path === "/api/v1/posts/legacy-id" ||
+        path === "/api/v1/posts/a-circle-post-1"
+    ) {
         json({
             ...post,
+            // Like the live API: a kuki can live at a slug that isn't its id.
+            ...(path.endsWith("/a-circle-post-1") && {
+                share_url: "http://127.0.0.1:5178/p/a-circle-post-1",
+            }),
             number: 1,
             indexable: true,
             own: signed,
