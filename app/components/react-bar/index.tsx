@@ -19,8 +19,14 @@ export function ReactBar({
                 <ReactionSummary reactions={post.reactions} />
                 {children}
                 <span className="post-actions-spacer flex-1" />
-                <SaveButton post={post} />
-                <ShareButton post={post} />
+                <div
+                    role="group"
+                    aria-label="Kuki actions"
+                    className="post-share flex items-center"
+                >
+                    <SaveButton post={post} />
+                    <ShareButton post={post} />
+                </div>
             </div>
         </div>
     );

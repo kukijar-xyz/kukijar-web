@@ -29,6 +29,10 @@
 .post-actions-row a:hover {
     @apply bg-soft;
 }
+.post-share > button,
+.post-share > a {
+    @apply px-2;
+}
 .welcome-mobile-rules {
     @apply hidden;
 }
@@ -155,7 +159,7 @@
     }
     .guest-feed .post-actions-row {
         @apply grid;
-        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-columns: minmax(0, 1fr) auto;
         gap: 6px 2px;
     }
     .guest-feed .guest-react {
@@ -169,11 +173,8 @@
     .guest-feed .post-actions-spacer {
         @apply hidden;
     }
-    .guest-feed .bookmark-toggle {
+    .guest-feed .post-share {
         grid-area: 1 / 2 / 3;
-    }
-    .guest-feed .share-post {
-        grid-area: 1 / 3 / 3;
     }
     .guest-feed,
     .followed-feed {
