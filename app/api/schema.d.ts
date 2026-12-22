@@ -1159,6 +1159,296 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/posts/{id}/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["postId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Comments on a kuki
+         * @description 20 comments a page, oldest first, each with its last 2 replies. Comments that were deleted but still have replies come as placeholders. With ?comment=, the answer also has that comment's thread as linked, or linked_gone. The linked thread is in the pages too; the app leaves it out there.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The previous page's next. */
+                    cursor?: components["parameters"]["cursor"];
+                    /** @description A comment id from a ?comment= link. */
+                    comment?: string;
+                };
+                header?: never;
+                path: {
+                    id: components["parameters"]["postId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CommentPage"];
+                    };
+                };
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        /**
+         * Write a comment, or a reply with parent_id
+         * @description A reply's parent must be a comment (not a reply) on the same kuki. Content is one chunk with text, code, picture and formula blocks, up to 1,000 characters and 1 picture with a description. Probation is fine; there is no daily limit.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["postId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        content: components["schemas"]["ChunkContent"];
+                        parent_id?: string | null;
+                    };
+                };
+            };
+            responses: {
+                /** @description Written */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Comment"];
+                    };
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+                422: components["responses"]["Error"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/replies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["commentId"];
+            };
+            cookie?: never;
+        };
+        /**
+         * Earlier replies of a comment
+         * @description "Show earlier replies": up to 20 replies older than ?cursor=, oldest first. Pass the oldest reply the app shows as cursor; then pass next. 404 for a reply's id.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description The oldest reply shown, or the previous page's next. */
+                    cursor?: string;
+                };
+                header?: never;
+                path: {
+                    id: components["parameters"]["commentId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ReplyPage"];
+                    };
+                };
+                404: components["responses"]["Error"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["commentId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Edit an own comment
+         * @description The comment shows as edited. Same content rules as writing one. A placeholder answers 422.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["commentId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        content: components["schemas"]["ChunkContent"];
+                    };
+                };
+            };
+            responses: {
+                /** @description Saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Comment"];
+                    };
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+                422: components["responses"]["Error"];
+            };
+        };
+        post?: never;
+        /**
+         * Delete an own comment, or remove one from an own kuki
+         * @description The author deletes; the kuki's author removes. The content is erased. A comment with replies stays as a placeholder; the last reply going takes an empty placeholder with it.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["commentId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Gone */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/comments/{id}/reaction": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: components["parameters"]["commentId"];
+            };
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * React to a comment (one reaction per person; this replaces it)
+         * @description The 5 good kinds only; slop answers 422. A placeholder answers 404. Changes no trust and notifies nobody.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["commentId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** @enum {string} */
+                        kind: "sweet" | "insight" | "dope" | "curious" | "learned";
+                    };
+                };
+            };
+            responses: {
+                /** @description The comment's reactions now */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Reactions"];
+                    };
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+                422: components["responses"]["Error"];
+            };
+        };
+        post?: never;
+        /** Remove the viewer's reaction from a comment */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["commentId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The comment's reactions now */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["Reactions"];
+                    };
+                };
+                401: components["responses"]["Error"];
+                403: components["responses"]["Error"];
+                404: components["responses"]["Error"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/images": {
         parameters: {
             query?: never;
@@ -3353,6 +3643,11 @@ export interface components {
              * @default true
              */
             book_clubs?: boolean;
+            /**
+             * @description Comments and replies: comment, reply and mention notices.
+             * @default true
+             */
+            comments?: boolean;
         };
         TrackRef: {
             /** @description Absent on search kukis. */
@@ -3425,6 +3720,51 @@ export interface components {
             summary?: string;
             /** @description The viewer's reaction kind. */
             mine?: string | null;
+        };
+        /** @description A comment or reply. A placeholder (state deleted or removed) has no author, html, content or actions. */
+        Comment: {
+            id?: string;
+            /** @description Null on a comment; the comment's id on a reply. */
+            parent_id?: string | null;
+            /** @enum {string} */
+            state?: "live" | "deleted" | "removed";
+            /** @description Null on a placeholder. */
+            author?: components["schemas"]["Person"] | null;
+            /** @description The author also wrote the kuki. Shows the Author badge. */
+            kuki_author?: boolean;
+            /** @description Sanitized HTML */
+            html?: string;
+            /** @description Only when the viewer can edit */
+            content?: components["schemas"]["ChunkContent"];
+            /** @description With content. Picture id to its /media/ path. */
+            image_urls?: {
+                [key: string]: string;
+            };
+            /** @description Lower-cased handles in the text that are real members. Link only these. */
+            mentions?: string[];
+            edited?: boolean;
+            /** Format: date-time */
+            created_at?: string;
+            /** @description Like a kuki's: top kinds and a Mostly line, never numbers. Empty on a placeholder. */
+            reactions?: components["schemas"]["Reactions"];
+            /** @description What the viewer can do. Copy link is always there. */
+            actions?: ("edit" | "delete" | "remove")[];
+            /** @description On a comment */
+            replies?: components["schemas"]["Comment"][];
+            /** @description True when older replies exist; show "Show earlier replies". */
+            earlier?: boolean;
+        };
+        CommentPage: {
+            items?: components["schemas"]["Comment"][];
+            next?: string;
+            /** @description With ?comment=: that comment's thread. */
+            linked?: components["schemas"]["Comment"];
+            /** @description With ?comment=: the comment is no longer here. */
+            linked_gone?: boolean;
+        };
+        ReplyPage: {
+            items?: components["schemas"]["Comment"][];
+            next?: string;
         };
         /** @description A kuki in a list, first chunk only. */
         Card: {
@@ -3546,10 +3886,10 @@ export interface components {
         Notification: {
             id?: string;
             /**
-             * @description club_request goes to the host; club_approved, club_removed and chapter_open to a member. track is the recipient's club track. On club_approved actors is [the host who approved].
+             * @description club_request goes to the host; club_approved, club_removed and chapter_open to a member. track is the recipient's club track. On club_approved actors is [the host who approved]. comment goes to the kuki's author (grouped by kuki), reply to the thread's author (grouped by thread), mention to a person named with @handle; each person gets one of them per comment.
              * @enum {string}
              */
-            kind?: "reaction" | "follow" | "new_track" | "invite_accepted" | "slop" | "folded" | "probation_ended" | "trust_level" | "posting_open" | "club_request" | "club_approved" | "club_removed" | "chapter_open";
+            kind?: "reaction" | "follow" | "new_track" | "invite_accepted" | "slop" | "folded" | "probation_ended" | "trust_level" | "posting_open" | "club_request" | "club_approved" | "club_removed" | "chapter_open" | "comment" | "reply" | "mention";
             actors?: (components["schemas"]["Person"] & {
                 /** @description Their first track titles */
                 tracks?: string[];
@@ -3561,6 +3901,10 @@ export interface components {
             post_html?: string;
             /** @description The kuki's title; absent when untitled. */
             post_title?: string;
+            /** @description comment, reply and mention: the newest comment in it. Link to the kuki with ?comment= this id. */
+            comment_id?: string;
+            /** @description comment, reply and mention: that comment as plain text; the app cuts it to 2 lines. */
+            excerpt?: string;
             track?: components["schemas"]["TrackRef"] & {
                 handle?: string;
             };
@@ -3869,6 +4213,7 @@ export interface components {
         /** @description The previous page's next. */
         cursor: string;
         postId: string;
+        commentId: string;
         /** @description The ULID POST /api/v1/drafts returned. */
         draftId: string;
         trackId: string;
