@@ -217,18 +217,18 @@
     }
 }
 .comment-box .editor-controls {
-    @apply flex items-center gap-1.5 pt-1.5 pr-2 pb-2 pl-3.5 max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-0.5 max-desktop:px-1 max-desktop:pt-0 max-desktop:pb-1.5;
+    @apply flex items-center gap-1.5 pt-1.5 pr-2 pb-2 pl-3.5 max-desktop:flex-wrap max-desktop:gap-0.5 max-desktop:px-1 max-desktop:pt-0 max-desktop:pb-1.5;
 }
 .comment-box .editor-controls > [role="toolbar"] {
-    @apply m-0 h-auto min-w-0 flex-1 gap-0.5 max-desktop:gap-0;
+    @apply m-0 h-auto min-w-0 flex-1 gap-0.5 max-desktop:flex-none max-desktop:gap-0;
 }
 .comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"] {
-    @apply relative size-7.5 min-h-0 border border-line-strong bg-card max-desktop:size-11 max-desktop:border-0 max-desktop:bg-transparent;
+    @apply relative size-7.5 min-h-0 border border-line-strong bg-card max-desktop:h-11 max-desktop:w-8.5 max-desktop:border-0 max-desktop:bg-transparent;
 }
 @variant max-desktop {
     .comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"]::before {
         content: "";
-        @apply absolute inset-1.5 rounded-full border border-line-strong bg-card;
+        @apply absolute inset-x-0.5 inset-y-1.5 rounded-full border border-line-strong bg-card;
     }
     .comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"] svg {
         @apply relative;
@@ -238,22 +238,22 @@
     }
 }
 .comment-box [role="separator"] {
-    @apply mx-1 h-4.5 max-desktop:h-5;
+    @apply mx-1 h-4.5 max-desktop:mx-0.5 max-desktop:h-5;
 }
 .comment-box .editor-tool {
-    @apply size-8 min-h-0 rounded-lg text-secondary hover:bg-soft hover:text-content max-desktop:size-11 max-desktop:rounded-xl;
+    @apply size-8 min-h-0 rounded-lg text-secondary hover:bg-soft hover:text-content max-desktop:h-11 max-desktop:w-8.5 max-desktop:rounded-xl;
 }
 .comment-box .editor-tool svg {
     @apply size-4 max-desktop:size-4.5;
 }
 .comment-box-actions {
-    @apply flex justify-end gap-1.5;
+    @apply flex justify-end gap-1.5 max-desktop:ml-auto max-desktop:gap-1;
 }
 .comment-box-actions button {
-    @apply h-9 rounded-button px-3 text-caption font-medium text-secondary hover:bg-soft max-desktop:h-11;
+    @apply h-9 rounded-button px-3 text-caption font-medium text-secondary hover:bg-soft max-desktop:h-11 max-desktop:px-2;
 }
 .comment-box-actions button:last-child {
-    @apply bg-ink px-3.5 font-semibold text-on-ink hover:bg-ink disabled:bg-soft disabled:text-muted;
+    @apply bg-ink px-3.5 font-semibold max-desktop:px-2.5 text-on-ink hover:bg-ink disabled:bg-soft disabled:text-muted;
 }
 
 .comment-more {
