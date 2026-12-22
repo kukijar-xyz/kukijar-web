@@ -282,11 +282,16 @@
         content: "";
         @apply mx-auto mb-2 block h-1 w-10 rounded-xs bg-strong;
     }
+    /* Lines sit in the gap between rows, so a highlighted row keeps its rounded corners. */
     .comment-menu [role="menuitem"] {
-        @apply h-auto min-h-13 rounded-none border-b border-line-soft px-2 text-base;
+        @apply relative mb-px h-auto min-h-13 px-2 text-base;
+    }
+    .comment-menu [role="menuitem"]:not(:last-child)::after {
+        content: "";
+        @apply absolute inset-x-0 -bottom-px h-px bg-line-soft;
     }
     .comment-menu [role="menuitem"]:last-child {
-        @apply mt-3 flex h-12 min-h-12 justify-center rounded-xl border-0 bg-soft text-label font-semibold;
+        @apply mt-3 mb-0 flex h-12 min-h-12 justify-center rounded-xl bg-soft text-label font-semibold;
     }
 }
 

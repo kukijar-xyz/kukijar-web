@@ -171,8 +171,13 @@
     .kuki-menu [role="menuitem"] {
         @apply font-sans text-[16px] font-medium leading-ui min-h-14;
     }
+    /* The line sits in the gap above the row, so a highlighted row keeps its rounded corners. */
     .kuki-menu [role="menuitem"]:nth-child(2) {
-        @apply border-t border-solid border-t-line rounded-none;
+        @apply relative mt-px;
+    }
+    .kuki-menu [role="menuitem"]:nth-child(2)::before {
+        content: "";
+        @apply absolute inset-x-0 -top-px h-px bg-line;
     }
     .kuki-menu [role="menuitem"]:last-child {
         @apply flex justify-center font-sans text-label font-semibold leading-ui bg-soft min-h-12 mt-2;
