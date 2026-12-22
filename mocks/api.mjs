@@ -133,7 +133,9 @@ async function handleRequest(req, res) {
     }
 
     if (
-        (demo || (req.method === "GET" && path.startsWith("/api/v1/reads/"))) &&
+        (demo ||
+            (req.method === "GET" && path.startsWith("/api/v1/reads/")) ||
+            path.includes("/comments")) &&
         (await handleDemo({ req, res, path, url: u, raw, bytes, json, signed }))
     ) {
         return;

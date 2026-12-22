@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
+import { hasWords } from "@components/comments/comment-box";
 import { linkMentions } from "@components/comments/mentions";
+import { withExcerpts } from "@routes/notifications/utils/excerpts";
+import { noticePath } from "@routes/notifications/utils/notice-path";
 import {
     addReply,
     appendPage,
@@ -67,14 +70,46 @@ describe("comment threads", () => {
         const added = addReply(threads, reply("b1", "b"));
 
         expect(added[1].replies?.map((r) => r.id)).toEqual(["b1"]);
+
         expect(replaceComment(added, { id: "b", state: "live", edited: true })[1]).toMatchObject({
             edited: true,
             replies: [{ id: "b1" }],
         });
+
         expect(appendPage(threads, [{ id: "b" }, { id: "c" }]).map((t) => t.id)).toEqual([
             "a",
             "b",
             "c",
         ]);
+    });
+});
+
+describe("comment notices", () => {
+    it("link to the comment and keep the comment as the excerpt", () => {
+        const [notice] = withExcerpts([
+            {
+                kind: "reply",
+                post_id: "inference",
+                comment_id: "c1",
+                excerpt: "Yes, same idea.",
+                post_html: "<p>The kuki</p>",
+            },
+        ]);
+
+        expect(notice.excerpt).toBe("Yes, same idea.");
+        expect(noticePath(notice)).toBe("/p/inference?comment=c1");
+
+        expect(withExcerpts([{ kind: "reaction", post_html: "<p>The kuki</p>" }])[0].excerpt).toBe(
+            "The kuki",
+        );
+    });
+});
+
+describe("hasWords", () => {
+    it("needs more than the @name a reply starts with", () => {
+        expect(hasWords([])).toBe(false);
+        expect(hasWords([{ type: "text", md: "@orkan " }])).toBe(false);
+        expect(hasWords([{ type: "text", md: "@orkan thanks" }])).toBe(true);
+        expect(hasWords([{ type: "code", text: "x" }])).toBe(true);
     });
 });
