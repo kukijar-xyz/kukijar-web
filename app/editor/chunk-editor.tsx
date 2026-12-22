@@ -2,10 +2,11 @@ import { useMutation } from "@tanstack/react-query";
 import { NodeSelection } from "@tiptap/pm/state";
 import { parseClipboardText } from "./paste";
 import { EditorContent, ReactNodeViewRenderer, useEditor } from "@tiptap/react";
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Plus, Quote, Image, Sigma, SquareCode, Workflow } from "lucide-react";
 import { inlineFormula } from "./inline-math";
 import { EditorToolbar } from "./toolbar";
+import type { Tool } from "./toolbar/format-tools";
 import { client } from "@api/client";
 import { uploadImage } from "@api/upload";
 import { Button, ErrorToast, Input, Menu, MenuItem, Stack } from "@components/ui";
@@ -13,6 +14,18 @@ import { pendingPicture, picturePreview } from "./picture-preview";
 import { AttachmentView } from "./attachment-view";
 import type { Block, Chunk } from "./content";
 import { Attachment, blocksToDoc, docToBlocks, chunkKit, visibleLength } from "./converter";
+
+type Kind = Exclude<Block["type"], "text">;
+
+const kindItems: Record<Kind, [typeof Quote, string]> = {
+    quote: [Quote, "Quote"],
+    picture: [Image, "Picture"],
+    formula: [Sigma, "Formula"],
+    code: [SquareCode, "Code"],
+    diagram: [Workflow, "Diagram"],
+};
+
+const kukiKinds: Kind[] = ["quote", "picture", "formula", "code", "diagram"];
 
 const attachment = Attachment.extend({
     addNodeView() {
@@ -27,6 +40,12 @@ export function ChunkEditor({
     disabled,
     onChange,
     onImage,
+    kinds = kukiKinds,
+    addLabel = "Add a quote, picture, formula, code or diagram",
+    tools,
+    label = "Chunk text",
+    placeholder,
+    actions,
 }: {
     chunk: Chunk;
     focusOnCreate: boolean;
@@ -34,6 +53,14 @@ export function ChunkEditor({
     disabled: boolean;
     onChange: (blocks: Block[]) => void;
     onImage: (id: string, url: string) => void;
+    // A comment offers fewer attachments and tools, in its own order.
+    kinds?: Kind[];
+    addLabel?: string;
+    tools?: Tool[];
+    label?: string;
+    placeholder?: string;
+    // Buttons after the toolbar, such as a comment's Cancel and Comment.
+    actions?: ReactNode;
 }) {
     const addedBlock = useRef<string | null>(null);
     const picturePosition = useRef<number | null>(null);
@@ -52,7 +79,8 @@ export function ChunkEditor({
         onUpdate: ({ editor }) => onChange(docToBlocks(editor.getJSON())),
         editorProps: {
             attributes: {
-                "aria-label": "Chunk text",
+                "aria-label": label,
+                ...(placeholder && { "data-placeholder": placeholder }),
                 role: "textbox",
                 "aria-multiline": "true",
             },
@@ -206,7 +234,7 @@ export function ChunkEditor({
         <Stack className="chunk-content">
             <EditorContent editor={editor} />
             {editor && active && (
-                <EditorToolbar editor={editor}>
+                <EditorToolbar editor={editor} tools={tools} actions={actions}>
                     <Menu
                         className="attachment-menu w-51 rounded-tile p-1.5 shadow-[0_14px_34px_rgb(var(--shade)/15%)]"
                         align="start"
@@ -235,27 +263,26 @@ export function ChunkEditor({
                                 type="button"
                                 className="size-11 flex-none rounded-full bg-transparent p-0 text-ink hover:bg-transparent data-[state=open]:bg-soft desktop:size-9"
                                 disabled={picture.isPending}
-                                aria-label="Add a quote, picture, formula, code or diagram"
+                                aria-label={addLabel}
                             >
                                 <Plus size={18} aria-hidden="true" />
                             </Button>
                         }
                     >
-                        <MenuItem onSelect={() => add("quote")}>
-                            <Quote size={18} aria-hidden="true" /> Quote
-                        </MenuItem>
-                        <MenuItem onSelect={() => upload.current?.click()}>
-                            <Image size={18} aria-hidden="true" /> Picture
-                        </MenuItem>
-                        <MenuItem onSelect={() => add("formula")}>
-                            <Sigma size={18} aria-hidden="true" /> Formula
-                        </MenuItem>
-                        <MenuItem onSelect={() => add("code")}>
-                            <SquareCode size={18} aria-hidden="true" /> Code
-                        </MenuItem>
-                        <MenuItem onSelect={() => add("diagram")}>
-                            <Workflow size={18} aria-hidden="true" /> Diagram
-                        </MenuItem>
+                        {kinds.map((kind) => {
+                            const [Icon, name] = kindItems[kind];
+
+                            return (
+                                <MenuItem
+                                    key={kind}
+                                    onSelect={() =>
+                                        kind === "picture" ? upload.current?.click() : add(kind)
+                                    }
+                                >
+                                    <Icon size={18} aria-hidden="true" /> {name}
+                                </MenuItem>
+                            );
+                        })}
                     </Menu>
                 </EditorToolbar>
             )}
