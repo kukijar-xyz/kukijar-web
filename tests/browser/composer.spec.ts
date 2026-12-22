@@ -88,7 +88,7 @@ test("failed saves retain text and can be retried", async ({ page }) => {
 test("a conflict creates a copy without overwriting the original", async ({ page }) => {
     const editor = page.getByRole("textbox", { name: "Chunk text" });
 
-    await editor.fill("The original.");
+    await editor.fill("The original text.");
     await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
     const original = new URL(page.url()).searchParams.get("draft")!;
 
@@ -557,12 +557,12 @@ for (const width of [320, 384, 1280]) {
 test("reverting before autosave clears the device copy", async ({ page }) => {
     const title = page.getByRole("textbox", { name: "Title", exact: true });
 
-    await title.fill("Keep this");
+    await title.fill("Keep this one");
     await expect(page.getByText("Draft saved", { exact: true })).toBeVisible();
     await title.fill("Temporary");
-    await title.fill("Keep this");
+    await title.fill("Keep this one");
     await page.reload();
-    await expect(title).toHaveValue("Keep this");
+    await expect(title).toHaveValue("Keep this one");
     await expect(page.getByText(/Recovered your unsaved/)).toHaveCount(0);
 });
 

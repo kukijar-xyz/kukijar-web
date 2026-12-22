@@ -180,7 +180,7 @@ export function useDraft(
     // A draft the server has never seen is created only once there's writing, not for a track or step choice.
     const dirty =
         JSON.stringify(snapshot) !== saved &&
-        (session.current.revision > 0 || hasWriting(snapshot.content));
+        (!!session.current.id || hasWriting(snapshot.content));
 
     const saveNow = save.mutateAsync;
 
@@ -224,7 +224,7 @@ export function useDraft(
         }
 
         // A new draft waits for a real pause in typing before the server sees it.
-        const delay = session.current.revision > 0 ? 700 : 3000;
+        const delay = session.current.id ? 700 : 3000;
 
         const timer = setTimeout(() => {
             void saveNow(snapshot).catch(() => {});

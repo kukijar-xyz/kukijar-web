@@ -9,7 +9,7 @@ import {
     InlineFormula,
     Attachment,
 } from "@editor/converter";
-import { checkContent } from "@editor/content";
+import { checkContent, emptyContent, hasWriting } from "@editor/content";
 import type { Block } from "@editor/content";
 
 const blocks: Block[] = [
@@ -129,5 +129,28 @@ describe("clipboard", () => {
 
         expect(paste.content.firstChild?.textContent).toBe(text);
         expect(paste.content.firstChild?.firstChild?.marks).toEqual([]);
+    });
+});
+
+describe("hasWriting", () => {
+    const withText = (title: string, md?: string) => ({
+        ...emptyContent(),
+        title,
+        chunks: [{ id: "c", blocks: md ? [{ type: "text" as const, md }] : [] }],
+    });
+
+    it("needs three words across the title and body", () => {
+        expect(hasWriting(emptyContent())).toBe(false);
+        expect(hasWriting(withText("Two words"))).toBe(false);
+        expect(hasWriting(withText("", "**Two** -"))).toBe(false);
+        expect(hasWriting(withText("Two words", "third"))).toBe(true);
+        expect(hasWriting(withText("", "Three whole words"))).toBe(true);
+    });
+
+    it("counts a picture on its own", () => {
+        const content = emptyContent();
+
+        content.chunks[0].blocks = [{ type: "picture", image_id: "img-1" }];
+        expect(hasWriting(content)).toBe(true);
     });
 });
