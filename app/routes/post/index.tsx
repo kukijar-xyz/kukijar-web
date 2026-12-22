@@ -24,25 +24,24 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
     page(async () => {
         const comment = url.searchParams.get("comment") || undefined;
 
-        const [post, comments] = await Promise.all([
-            result(
-                api(request).GET("/api/v1/posts/{id}", {
-                    params: { path: { id: params.id! } },
-                }),
-            ),
-            // The kuki still reads without its comments.
-            result(
-                api(request).GET("/api/v1/posts/{id}/comments", {
-                    params: { path: { id: params.id! }, query: { comment } },
-                }),
-            ).catch(() => null),
-        ]);
+        const post = await result(
+            api(request).GET("/api/v1/posts/{id}", {
+                params: { path: { id: params.id! } },
+            }),
+        );
 
         const path = postPath(post);
 
         if (post.share_url && path !== url.pathname && /^\/p\/[a-zA-Z0-9_-]+$/.test(path)) {
             throw redirect(path + url.search, 301);
         }
+
+        // Comments take the kuki's id, never the slug in the address. The kuki still reads without them.
+        const comments = await result(
+            api(request).GET("/api/v1/posts/{id}/comments", {
+                params: { path: { id: post.id! }, query: { comment } },
+            }),
+        ).catch(() => null);
 
         const excerpt = postExcerpt(post);
 

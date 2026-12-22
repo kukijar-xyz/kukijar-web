@@ -169,3 +169,11 @@ test("a new line drops bold, italic, inline code and inline math", async ({ page
         }
     }
 });
+
+test("shows comments on a kuki opened at its slug", async ({ page }) => {
+    await page.goto("/p/a-circle-post-1");
+    const comments = page.locator("#comments");
+
+    await expect(page).toHaveURL(/\/p\/a-circle-post-1$/);
+    await expect(comments.getByRole("listitem").first()).toContainText("Tomás Ruiz");
+});
