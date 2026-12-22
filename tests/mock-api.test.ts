@@ -17,7 +17,13 @@ function demo() {
 
             const handled = await handler({
                 req: { method, headers: { "content-type": "application/json" } },
-                path,
+                res: {
+                    writeHead: (status: number) => {
+                        response = { body: {}, status };
+                    },
+                    end: () => {},
+                },
+                path: path.split("?")[0],
                 url: new URL(path, "http://localhost"),
                 raw: JSON.stringify(body),
                 signed,
@@ -107,6 +113,7 @@ describe("local demo state", () => {
 
     it("persists notification preferences across page loads", async () => {
         const { call } = demo();
+
         const settings = {
             reactions: false,
             follows: true,
@@ -315,5 +322,62 @@ describe("local demo state", () => {
 
         await call("POST", `/api/v1/drafts/${id}/discard`);
         expect((await call("PUT", `/api/v1/drafts/${id}`)).status).toBe(410);
+    });
+
+    it("lists, writes, edits and deletes comments like the API", async () => {
+        const { call } = demo();
+        const content = (md: string) => ({ id: "c", blocks: [{ type: "text", md }] });
+        const list = await call("GET", "/api/v1/posts/inference/comments");
+        const items = list.body?.items as { id: string; replies: unknown[]; earlier: boolean }[];
+
+        expect(items[0]).toMatchObject({ earlier: true });
+        expect(items[0].replies).toHaveLength(2);
+
+        expect(
+            (
+                await call(
+                    "POST",
+                    "/api/v1/posts/inference/comments",
+                    { content: content("Hi") },
+                    false,
+                )
+            ).status,
+        ).toBe(401);
+
+        expect(
+            (
+                await call("POST", "/api/v1/posts/inference/comments", {
+                    content: content("@orkan "),
+                })
+            ).status,
+        ).toBe(422);
+
+        const comment = await call("POST", "/api/v1/posts/inference/comments", {
+            content: content("Is it on by default?"),
+        });
+
+        expect(comment.status).toBe(201);
+        expect(comment.body).toMatchObject({ actions: ["edit", "delete"], state: "live" });
+
+        const id = comment.body?.id as string;
+
+        const reply = await call("POST", "/api/v1/posts/inference/comments", {
+            content: content("Yes"),
+            parent_id: id,
+        });
+
+        expect(reply.body).toMatchObject({ parent_id: id });
+
+        const edited = await call("PUT", "/api/v1/comments/" + id, {
+            content: content("Is it on by default in vLLM?"),
+        });
+
+        expect(edited.body).toMatchObject({ edited: true });
+
+        await call("DELETE", "/api/v1/comments/" + id);
+
+        const linked = await call("GET", "/api/v1/posts/inference/comments?comment=" + id);
+
+        expect(linked.body?.linked).toMatchObject({ id, state: "deleted", author: null });
     });
 });
