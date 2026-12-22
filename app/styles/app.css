@@ -398,6 +398,10 @@
     .prose img {
         @apply rounded-lg;
     }
+    /* A formula wider than the kuki scrolls inside it instead of being cut off. */
+    .prose .math.display {
+        @apply block overflow-x-auto overflow-y-hidden;
+    }
     .prose .code:not(:first-child),
     .prose > .code-toolbar:not(:first-child) {
         @apply mt-2.5 desktop:mt-3;
