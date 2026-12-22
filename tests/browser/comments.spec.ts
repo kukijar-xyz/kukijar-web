@@ -113,3 +113,19 @@ test("cards link to the kuki’s comments", async ({ page }) => {
 
     await expect(link).toHaveAttribute("href", /#comments$/);
 });
+
+test("shows inline math in the comment box once, as the formula", async ({ page }) => {
+    await signIn(page);
+    await page.goto("/p/post-1");
+    const comments = page.locator("#comments");
+
+    await comments.getByRole("textbox", { name: "Add a comment" }).click();
+    await page.keyboard.type("so ");
+    await comments.getByRole("button", { name: "Inline math" }).click();
+    await page.keyboard.type("x^2");
+    await comments.getByRole("button", { name: "Inline math" }).click();
+    await page.keyboard.type(" then");
+
+    await expect(comments.locator(".inline-expression .katex")).toHaveCount(1);
+    await expect(comments.locator(".math-source")).toHaveCSS("font-size", "0px");
+});

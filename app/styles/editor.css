@@ -240,10 +240,10 @@
     cursor: text;
     font-family: var(--serif);
 }
-.composer .math-source {
+.tiptap .math-source {
     font-size: 0;
 }
-.composer .tiptap var {
+.tiptap var {
     font-style: normal;
     font-family: var(--mono);
     @apply bg-soft rounded-[4px];
