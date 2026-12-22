@@ -255,3 +255,10 @@
 .comment-box-actions button:last-child {
     @apply bg-ink px-3.5 font-semibold text-on-ink hover:bg-ink disabled:bg-soft disabled:text-muted;
 }
+
+.comment-tray {
+    @apply z-50 flex gap-0.5 rounded-[20px] border border-line bg-card px-2 py-1.5 shadow-[0_12px_32px_rgb(var(--shade)/calc(0.14*var(--shade-k)))];
+}
+.comment-tray [role="menuitem"] {
+    @apply flex size-11 cursor-pointer items-center justify-center rounded-xl text-2xl leading-none outline-none data-highlighted:bg-soft data-[selected=true]:bg-soft;
+}

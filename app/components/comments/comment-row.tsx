@@ -4,6 +4,7 @@ import { useViewer } from "@app/context";
 import { date, relativeDate } from "@app/dates";
 import { PostContent } from "@components/post-content";
 import { Avatar } from "@components/ui";
+import { CommentReaction } from "./comment-reaction";
 import { useComments } from "./context";
 import { linkMentions } from "./mentions";
 import type { Comment } from "./threads";
@@ -76,13 +77,16 @@ export function CommentRow({
                         <PostContent html={linkMentions(comment.html || "", comment.mentions)} />
                         <div className="comment-actions">
                             {me ? (
-                                <button
-                                    type="button"
-                                    aria-label={"Reply to " + author.name}
-                                    onClick={onReply}
-                                >
-                                    Reply
-                                </button>
+                                <>
+                                    <CommentReaction comment={comment} />
+                                    <button
+                                        type="button"
+                                        aria-label={"Reply to " + author.name}
+                                        onClick={onReply}
+                                    >
+                                        Reply
+                                    </button>
+                                </>
                             ) : (
                                 <>
                                     <Link to="/login" aria-label="Sign in to react">
