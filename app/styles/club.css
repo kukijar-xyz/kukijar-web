@@ -64,7 +64,10 @@
     .chapter-page .post-body .prose {
         @apply leading-normal;
     }
-    .chapter-page .post-actions-row :is(.bookmark-toggle, .share-post) > :is(svg, span) {
+    .chapter-page
+        .post-actions-row
+        :is(.comment-link, .bookmark-toggle, .share-post)
+        > :is(svg, span) {
         @apply hidden;
     }
     .chapter-page .prose .code-toolbar {

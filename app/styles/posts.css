@@ -98,6 +98,7 @@
 }
 @variant max-desktop {
     .post-actions-row .bookmark-toggle,
+    .post-actions-row .comment-link,
     .post-actions-row .share-post {
         @apply size-11;
         font-size: 0;
