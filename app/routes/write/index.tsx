@@ -304,7 +304,6 @@ function Composer({ data, me }: { data: ReturnType<typeof composerData>; me: Me 
                             {saveStatus}
                         </span>
                     </div>
-                    {steps.isFetching && <Status>Loading steps…</Status>}
                     {steps.isError && (
                         <>
                             <Status error>Couldn’t load the roadmap steps.</Status>
