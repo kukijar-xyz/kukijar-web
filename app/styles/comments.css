@@ -1,0 +1,165 @@
+/* Comments under a kuki: the Comments and M-Comments boards. */
+.comments {
+    @apply bg-card px-4 pt-4.5 text-content desktop:rounded-sheet desktop:border desktop:border-line desktop:px-7 desktop:pt-5 desktop:pb-6;
+}
+.comments h2 {
+    @apply m-0 text-subtitle leading-ui font-bold tracking-[-0.01em] desktop:mb-3.5 desktop:text-[18px];
+}
+.comments-signed-out {
+    @apply flex flex-wrap items-center gap-3 rounded-tile bg-page py-3 pr-3 pl-4 max-desktop:hidden;
+}
+.comments-signed-out span {
+    @apply flex-[1_1_240px] text-sm leading-copy text-body;
+}
+.comments-signed-out a {
+    @apply flex h-10 items-center rounded-input bg-ink px-4 text-sm font-semibold text-on-ink;
+}
+.comments-sign-in {
+    @apply mt-3 flex h-12 items-center justify-center rounded-xl bg-ink text-label font-semibold text-on-ink desktop:hidden;
+}
+.comments-empty {
+    @apply flex flex-col items-center gap-1 px-4 pt-8 pb-6 text-center;
+}
+.comments-empty p:first-child {
+    @apply text-base font-semibold text-content;
+}
+.comments-empty p:last-child {
+    @apply max-w-80 text-sm leading-[1.5] text-secondary;
+}
+.comment-list {
+    @apply desktop:pt-2;
+}
+
+/* A row: a comment, a reply, "Show earlier replies" or a reply box. Threads draw lines between them. */
+.comment-row {
+    @apply relative pt-5 first:pt-4;
+}
+.comment-row[aria-level="2"] {
+    @apply pt-3 pl-12;
+    --elbow: 27px;
+}
+.comment-row.comment-earlier {
+    @apply pt-2;
+    --elbow: 25px;
+}
+@variant max-desktop {
+    .comment-row.comment-earlier {
+        --elbow: 31px;
+    }
+}
+.comment-row.comment-reply-box {
+    --elbow: 34px;
+}
+.comment-row[data-down]::before,
+.comment-row[aria-level="2"]:not(:last-child, :has(+ [aria-level="1"]))::before {
+    content: "";
+    @apply absolute top-0 bottom-0 left-4.25 w-0.5 bg-band;
+}
+.comment-row[data-down]::before {
+    @apply top-15;
+}
+.comment-row[aria-level="2"]::after {
+    content: "";
+    height: var(--elbow);
+    @apply absolute top-0 left-4.25 w-6 rounded-bl-xl border-b-2 border-l-2 border-band;
+}
+.comment-lit {
+    @apply absolute top-2 -right-2 -bottom-0.5 -left-2 rounded-xl bg-soft;
+}
+.comment-row[aria-level="2"] .comment-lit {
+    @apply left-10;
+}
+.comment-earlier button,
+.comments-more {
+    @apply inline-flex h-8 items-center rounded-button pr-2 text-caption font-semibold text-body hover:bg-soft max-desktop:h-11;
+}
+
+.comment {
+    @apply relative flex items-start gap-3;
+}
+[aria-level="2"] .comment {
+    @apply gap-2.5;
+}
+.comment > div {
+    @apply relative flex min-w-0 flex-1 flex-col;
+}
+.comment header {
+    @apply flex min-h-7 items-center gap-1.5;
+}
+.comment header > div {
+    @apply flex min-w-0 flex-1 flex-wrap items-center gap-x-1.5 text-sm leading-[1.4] text-muted;
+}
+.comment header a {
+    @apply font-semibold text-content;
+}
+.comment-badge {
+    @apply rounded-md bg-soft px-1.75 py-px text-xs font-semibold text-body;
+}
+.comment header > div > span:last-child {
+    @apply text-caption;
+}
+.comment-gone {
+    @apply relative flex min-h-9 items-center gap-3 text-sm text-muted;
+}
+.comment-gone > span:first-child {
+    @apply flex size-9 flex-none items-center justify-center rounded-full bg-soft;
+}
+
+/* The body: the API's sanitized HTML, at comment size. */
+.comment .prose {
+    @apply text-[15px] leading-[1.55] text-content;
+}
+.comment .prose p + p {
+    @apply mt-[0.5em];
+}
+.comment .prose strong {
+    font-weight: 650;
+}
+.comment .prose a.mention {
+    @apply font-semibold no-underline;
+}
+.comment .prose a:not(.mention) {
+    @apply underline-offset-2;
+}
+.comment .prose :not(pre) > code {
+    @apply rounded-[5px] bg-soft px-1.25 py-px text-[13px] text-content;
+}
+.comment .prose .code,
+.comment .prose .code-toolbar {
+    @apply mt-1.5;
+}
+.comment .prose .code-toolbar {
+    @apply flex h-7.5 rounded-t-[10px] border-0 pt-0.5 pr-1 pl-3;
+}
+.comment .prose .code-toolbar button {
+    @apply flex h-7 items-center gap-1.5 rounded-md px-2 py-0 hover:text-white;
+}
+.comment .prose .code-toolbar + pre,
+.comment .prose pre {
+    @apply mb-1.5 rounded-b-[10px] px-3 pt-0 pb-2.5 text-[13px] leading-[1.6];
+}
+.comment .prose .math.display {
+    @apply my-1 block overflow-x-auto text-[20px] leading-[1.5];
+}
+.comment .prose img {
+    @apply my-1.5 max-h-80 rounded-[10px];
+}
+
+.comment-actions {
+    @apply relative mt-0.5 -ml-2 flex items-center gap-0.5;
+}
+.comment-actions > :is(a, button) {
+    @apply inline-flex h-8 items-center gap-1.5 rounded-button px-2 text-caption font-semibold text-secondary hover:bg-soft max-desktop:h-11;
+}
+.comment-actions > :is(a, button) > span[aria-hidden] {
+    @apply text-base leading-none;
+}
+.comment-top {
+    @apply ml-auto flex pr-0.5;
+}
+.comment-top span {
+    @apply -ml-1.25 flex size-5.5 items-center justify-center rounded-full bg-card text-xs leading-none shadow-[0_0_0_1px_var(--border)];
+}
+.comments-more {
+    @apply mt-3 px-2;
+}

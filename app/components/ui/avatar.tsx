@@ -7,6 +7,8 @@ const sizes = {
     profile: "size-18 rounded-2xl text-2xl desktop:size-22",
     host: "size-5 rounded-full text-[9px] leading-3",
     small: "size-7 rounded-full text-xs",
+    comment: "size-9 rounded-full text-[13px]",
+    reply: "size-7 rounded-full text-[10px]",
     default: "avatar-post",
 };
 

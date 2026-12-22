@@ -10,6 +10,7 @@ import { api, appOrigin, result } from "@api/http.server";
 import { useViewer } from "@app/context";
 import { PostContent } from "@components/post-content";
 import { ReactBar } from "@components/react-bar";
+import { Comments } from "@components/comments";
 import { date, relativeDate } from "@app/dates";
 import { postPath } from "@app/post-path";
 import { Avatar, Stack } from "@components/ui";
@@ -21,11 +22,21 @@ import { ReaderFollow } from "./components/reader-follow";
 
 export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
     page(async () => {
-        const post = await result(
-            api(request).GET("/api/v1/posts/{id}", {
-                params: { path: { id: params.id! } },
-            }),
-        );
+        const comment = url.searchParams.get("comment") || undefined;
+
+        const [post, comments] = await Promise.all([
+            result(
+                api(request).GET("/api/v1/posts/{id}", {
+                    params: { path: { id: params.id! } },
+                }),
+            ),
+            // The kuki still reads without its comments.
+            result(
+                api(request).GET("/api/v1/posts/{id}/comments", {
+                    params: { path: { id: params.id! }, query: { comment } },
+                }),
+            ).catch(() => null),
+        ]);
 
         const path = postPath(post);
 
@@ -41,6 +52,7 @@ export const loader = ({ request, params, url }: LoaderFunctionArgs) =>
 
         return {
             post,
+            comments,
             excerpt,
             version,
             url: origin + path,
@@ -82,7 +94,7 @@ export const meta = ({ loaderData: data }: { loaderData?: Awaited<ReturnType<typ
 };
 
 export default function Post() {
-    const { post } = useLoaderData<typeof loader>();
+    const { post, comments } = useLoaderData<typeof loader>();
     const me = useViewer();
 
     // A loader also runs on hover and revalidation. Count only a mounted post.
@@ -204,6 +216,7 @@ export default function Post() {
                     {post.own && post.reactors && <Reactors post={post} />}
                 </ReactBar>
             </article>
+            <Comments key={post.id} post={post} page={comments} />
             {(post.prev || post.next) && (
                 <nav
                     className="flex flex-wrap gap-3 max-desktop:px-4"
