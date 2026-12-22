@@ -32,7 +32,7 @@ export function ReactBar({
                 >
                     {comment && (
                         <Link
-                            className="comment-link inline-flex items-center"
+                            className="comment-link inline-flex items-center justify-center"
                             prefetch="intent"
                             to={postPath(post) + "#comments"}
                         >
