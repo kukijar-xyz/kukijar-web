@@ -19,6 +19,36 @@ export function NoticeSentence({ notice }: { notice: Notice }) {
                     <strong className="desktop:hidden">{notice.post_title}</strong>
                 </>
             );
+        case "comment":
+            return (
+                <>
+                    <ActorNames notice={notice} /> commented on your kuki
+                    {notice.post_title && (
+                        <>
+                            {" "}
+                            <strong>{notice.post_title}</strong>
+                        </>
+                    )}
+                </>
+            );
+        case "reply":
+            return (
+                <>
+                    <ActorNames notice={notice} /> replied to your comment
+                    {notice.post_title && (
+                        <>
+                            {" "}
+                            on <strong>{notice.post_title}</strong>
+                        </>
+                    )}
+                </>
+            );
+        case "mention":
+            return (
+                <>
+                    <ActorNames notice={notice} /> mentioned you in a comment
+                </>
+            );
         case "follow":
             return (
                 <>

@@ -585,7 +585,7 @@ test("notification switches save immediately and restore the last saved value on
     await page.goto("/notifications");
     const followers = page.getByRole("switch", { name: "New followers" });
 
-    await expect(page.getByRole("switch")).toHaveCount(4);
+    await expect(page.getByRole("switch")).toHaveCount(5);
 
     const thumbOffset = () =>
         followers.evaluate((button) => {

@@ -1,4 +1,5 @@
-import { TextLink } from "@components/ui";
+import { Link } from "react-router";
+import { cn, TextLink } from "@components/ui";
 import type { Notice } from "@routes/notifications/utils/excerpts";
 import { noticePath } from "@routes/notifications/utils/notice-path";
 import {
@@ -46,6 +47,23 @@ export function NoticeRow({
                     <small className="max-desktop:hidden">
                         {notice.actors[0].tracks.join(" · ")}
                     </small>
+                )}
+                {(notice.kind === "comment" ||
+                    notice.kind === "reply" ||
+                    notice.kind === "mention") && (
+                    <>
+                        {notice.excerpt && (
+                            <div className={cn(excerptStyle, "line-clamp-2 whitespace-normal")}>
+                                {notice.excerpt}
+                            </div>
+                        )}
+                        <Link
+                            to={noticePath(notice)}
+                            className="-mb-1 -ml-2.5 inline-flex h-8 items-center self-start rounded-button px-2.5 text-caption font-semibold text-secondary hover:bg-soft"
+                        >
+                            Reply
+                        </Link>
+                    </>
                 )}
                 {notice.kind === "folded" && (
                     <small>

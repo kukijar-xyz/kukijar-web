@@ -3,6 +3,11 @@ import { Switch } from "@components/ui";
 
 export const preferences = [
     ["reactions", "Reactions to my kukis", "One line per kuki, grouped. No numbers."],
+    [
+        "comments",
+        "Comments and replies",
+        "Comments on my kukis, replies and mentions. Grouped, no numbers.",
+    ],
     ["follows", "New followers", "When someone follows one of your tracks or all of them."],
     [
         "new_tracks",
