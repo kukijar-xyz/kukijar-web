@@ -9,6 +9,7 @@ export function ToolButton({
     pressed,
     className,
     onClick,
+    ...props
 }: {
     icon: LucideIcon;
     label: string;
@@ -16,6 +17,7 @@ export function ToolButton({
     pressed: boolean;
     className: string;
     onClick: () => void;
+    "data-tool"?: string;
 }) {
     return (
         <Toolbar.Button asChild>
@@ -27,6 +29,7 @@ export function ToolButton({
                 title={title}
                 aria-pressed={pressed}
                 onClick={onClick}
+                {...props}
             >
                 <Icon size={18} aria-hidden="true" />
             </Button>

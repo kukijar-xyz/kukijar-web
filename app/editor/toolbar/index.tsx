@@ -3,11 +3,21 @@ import type { Editor } from "@tiptap/react";
 import { Toolbar } from "radix-ui";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { cn } from "@components/ui/cn";
-import { FormatTools } from "./format-tools";
+import { FormatTools, type Tool } from "./format-tools";
 import { linkAddress } from "./link-address";
 import { LinkTools } from "./link-tools";
 
-export function EditorToolbar({ editor, children }: { editor: Editor; children?: ReactNode }) {
+export function EditorToolbar({
+    editor,
+    children,
+    tools,
+    actions,
+}: {
+    editor: Editor;
+    children?: ReactNode;
+    tools?: Tool[];
+    actions?: ReactNode;
+}) {
     const [linking, setLinking] = useState(false);
     const [address, setAddress] = useState("");
     const [error, setError] = useState("");
@@ -174,9 +184,15 @@ export function EditorToolbar({ editor, children }: { editor: Editor; children?:
                         onCancel={cancel}
                     />
                 ) : (
-                    <FormatTools editor={editor} toolClass={toolClass} onLink={openLink} />
+                    <FormatTools
+                        editor={editor}
+                        toolClass={toolClass}
+                        onLink={openLink}
+                        tools={tools}
+                    />
                 )}
             </Toolbar.Root>
+            {actions}
             {error && (
                 <ErrorToast title="Couldn’t add the link" onDismiss={() => setError("")}>
                     {error}
