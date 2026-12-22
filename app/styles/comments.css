@@ -163,3 +163,95 @@
 .comments-more {
     @apply mt-3 px-2;
 }
+
+/* The comment box: the shared chunk editor in the board's frame. */
+.comments-composer {
+    @apply mt-3 flex items-start gap-2.5 desktop:mt-0 desktop:gap-3;
+}
+.comments-composer > .avatar-tint,
+.comment-reply-box > .avatar-tint {
+    @apply mt-1.5 max-desktop:size-8 max-desktop:text-[11px] desktop:mt-0.75;
+}
+.comment-reply-box {
+    @apply flex items-start gap-2.5;
+}
+.comment-reply-box > .avatar-tint {
+    @apply mt-1.75 max-desktop:hidden;
+}
+.comment-box {
+    @apply min-w-0 flex-1 rounded-tile border border-line-strong bg-card focus-within:border-ink;
+}
+.comment > div > .comment-box {
+    @apply mt-1.5;
+}
+.comment-box .chunk-content {
+    @apply gap-0;
+}
+.comment-box .tiptap {
+    font: 400 15px/1.5 var(--sans);
+    @apply min-h-0 px-3.5 py-2.25 wrap-anywhere text-content max-desktop:text-base;
+}
+.comment-box[data-open="true"] .tiptap {
+    @apply min-h-15.75 max-desktop:min-h-16.5;
+}
+.comment-box .tiptap p {
+    @apply m-0;
+}
+.comment-box .tiptap ul {
+    @apply pl-5;
+}
+.comment-box .tiptap strong {
+    font-weight: 650;
+}
+.comment-box .tiptap code {
+    font-family: var(--mono);
+    @apply rounded-[5px] bg-soft px-1.25 py-px text-[13px];
+}
+.comment-box[data-empty="true"] .tiptap::before {
+    content: attr(data-placeholder);
+    @apply pointer-events-none float-left h-0 text-muted;
+}
+@variant max-desktop {
+    .comments-composer .tiptap::before {
+        content: "Add a comment…" !important;
+    }
+}
+.comment-box .editor-controls {
+    @apply flex items-center gap-1.5 pt-1.5 pr-2 pb-2 pl-3.5 max-desktop:flex-col max-desktop:items-stretch max-desktop:gap-0.5 max-desktop:px-1 max-desktop:pt-0 max-desktop:pb-1.5;
+}
+.comment-box .editor-controls > [role="toolbar"] {
+    @apply m-0 h-auto min-w-0 flex-1 gap-0.5 max-desktop:gap-0;
+}
+.comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"] {
+    @apply relative size-7.5 min-h-0 border border-line-strong bg-card max-desktop:size-11 max-desktop:border-0 max-desktop:bg-transparent;
+}
+@variant max-desktop {
+    .comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"]::before {
+        content: "";
+        @apply absolute inset-1.5 rounded-full border border-line-strong bg-card;
+    }
+    .comment-box .editor-controls > [role="toolbar"] > [aria-haspopup="menu"] svg {
+        @apply relative;
+    }
+    .comment-box .editor-tool:is([data-tool="link"], [data-tool="math"], [data-tool="list"]) {
+        @apply hidden;
+    }
+}
+.comment-box [role="separator"] {
+    @apply mx-1 h-4.5 max-desktop:h-5;
+}
+.comment-box .editor-tool {
+    @apply size-8 min-h-0 rounded-lg text-secondary hover:bg-soft hover:text-content max-desktop:size-11 max-desktop:rounded-xl;
+}
+.comment-box .editor-tool svg {
+    @apply size-4 max-desktop:size-4.5;
+}
+.comment-box-actions {
+    @apply flex justify-end gap-1.5;
+}
+.comment-box-actions button {
+    @apply h-9 rounded-button px-3 text-caption font-medium text-secondary hover:bg-soft max-desktop:h-11;
+}
+.comment-box-actions button:last-child {
+    @apply bg-ink px-3.5 font-semibold text-on-ink hover:bg-ink disabled:bg-soft disabled:text-muted;
+}

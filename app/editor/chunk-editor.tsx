@@ -129,7 +129,7 @@ export function ChunkEditor({
     useLayoutEffect(() => {
         // Tiptap autofocus runs later and can steal focus from the next click.
         if (editor && focusOnCreate) {
-            editor.view.focus();
+            editor.commands.focus("end");
         }
     }, [editor, focusOnCreate]);
 

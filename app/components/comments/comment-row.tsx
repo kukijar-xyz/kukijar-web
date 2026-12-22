@@ -24,7 +24,15 @@ export function Gone({ children }: { children: string }) {
     );
 }
 
-export function CommentRow({ comment, down }: { comment: Comment; down?: boolean }) {
+export function CommentRow({
+    comment,
+    down,
+    onReply,
+}: {
+    comment: Comment;
+    down?: boolean;
+    onReply: () => void;
+}) {
     const me = useViewer();
     const { lit } = useComments();
     const level = comment.parent_id ? 2 : 1;
@@ -67,7 +75,15 @@ export function CommentRow({ comment, down }: { comment: Comment; down?: boolean
                         </header>
                         <PostContent html={linkMentions(comment.html || "", comment.mentions)} />
                         <div className="comment-actions">
-                            {!me && (
+                            {me ? (
+                                <button
+                                    type="button"
+                                    aria-label={"Reply to " + author.name}
+                                    onClick={onReply}
+                                >
+                                    Reply
+                                </button>
+                            ) : (
                                 <>
                                     <Link to="/login" aria-label="Sign in to react">
                                         React
