@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query";
-import { MessageSquare } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { client } from "@api/client";
@@ -9,6 +8,7 @@ import { date, relativeDate } from "@app/dates";
 import { PostContent } from "@components/post-content";
 import { Avatar, ErrorToast } from "@components/ui";
 import { CommentBox } from "./comment-box";
+import { CommentIcon } from "./comment-icon";
 import { CommentMenu, type Mode } from "./comment-menu";
 import { CommentReaction } from "./comment-reaction";
 import { useComments } from "./context";
@@ -25,7 +25,7 @@ export function Gone({ children }: { children: string }) {
     return (
         <div className="comment-gone">
             <span aria-hidden="true">
-                <MessageSquare size={16} />
+                <CommentIcon size={16} />
             </span>
             {children}
         </div>

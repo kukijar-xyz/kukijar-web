@@ -1,7 +1,7 @@
-import { MessageSquare } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router";
 import { postPath } from "@app/post-path";
+import { CommentIcon } from "@components/comments/comment-icon";
 import type { PostCardData } from "@api/types";
 import { ReactButton } from "./react-button";
 import { ReactionSummary } from "./reaction-summary";
@@ -36,7 +36,7 @@ export function ReactBar({
                             prefetch="intent"
                             to={postPath(post) + "#comments"}
                         >
-                            <MessageSquare size={17} aria-hidden="true" />
+                            <CommentIcon size={17} />
                             Comment
                         </Link>
                     )}
