@@ -1,7 +1,9 @@
 import { useMutation } from "@tanstack/react-query";
+import { useReducedMotion } from "motion/react";
 import { DropdownMenu } from "radix-ui";
 import { client } from "@api/client";
 import { capture } from "@app/analytics";
+import { ReactionOption } from "@components/reaction-picker/reaction-option";
 import { reactions } from "@components/reaction-picker/reactions";
 import { ErrorToast } from "@components/ui";
 import { useComments } from "./context";
@@ -14,6 +16,7 @@ const kinds = reactions.filter((kind): kind is Reaction => kind.id !== "slop");
 
 export function CommentReaction({ comment }: { comment: Comment }) {
     const { setThreads } = useComments();
+    const reduced = useReducedMotion();
     const mine = comment.reactions?.mine;
     const params = { path: { id: comment.id! } };
 
@@ -56,23 +59,24 @@ export function CommentReaction({ comment }: { comment: Comment }) {
                 </DropdownMenu.Trigger>
                 <DropdownMenu.Portal>
                     <DropdownMenu.Content
-                        className="comment-tray"
+                        // The kuki's tray, so both pickers look and move the same.
+                        className="reaction-tray z-50 flex max-w-[calc(100vw-16px)] items-center gap-0.5 rounded-[22px] border border-line bg-card px-2.5 py-1 desktop:items-end desktop:py-2"
                         aria-label="Pick a reaction"
                         side="top"
                         align="start"
-                        sideOffset={4}
+                        sideOffset={6}
                         collisionPadding={8}
                         loop
                     >
-                        {kinds.map((kind) => (
-                            <DropdownMenu.Item
+                        {kinds.map((kind, index) => (
+                            <ReactionOption
                                 key={kind.id}
-                                aria-label={kind.label}
-                                data-selected={kind.id === mine}
+                                kind={kind}
+                                index={index}
+                                mine={kind.id === mine}
+                                reduced={!!reduced}
                                 onSelect={() => react.mutate(kind.id === mine ? null : kind.id)}
-                            >
-                                {kind.emoji}
-                            </DropdownMenu.Item>
+                            />
                         ))}
                     </DropdownMenu.Content>
                 </DropdownMenu.Portal>

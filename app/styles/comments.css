@@ -256,13 +256,6 @@
     @apply bg-ink px-3.5 font-semibold text-on-ink hover:bg-ink disabled:bg-soft disabled:text-muted;
 }
 
-.comment-tray {
-    @apply z-50 flex gap-0.5 rounded-[20px] border border-line bg-card px-2 py-1.5 shadow-[0_12px_32px_rgb(var(--shade)/calc(0.14*var(--shade-k)))];
-}
-.comment-tray [role="menuitem"] {
-    @apply flex size-11 cursor-pointer items-center justify-center rounded-xl text-2xl leading-none outline-none data-highlighted:bg-soft data-[selected=true]:bg-soft;
-}
-
 .comment-more {
     @apply -my-0.5 -mr-1.5 flex size-8 flex-none items-center justify-center rounded-full text-secondary hover:bg-soft data-[state=open]:bg-soft max-desktop:-my-2 max-desktop:size-11;
 }
