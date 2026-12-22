@@ -81,7 +81,7 @@ export default function DeletePost() {
                 <Heading>Delete this kuki?</Heading>
                 <Text>
                     It disappears from your track, your followers’ feeds, Explore, RSS and
-                    everyone’s saved lists. Its reactions go with it.
+                    everyone’s saved lists. Its reactions go with it. Its comments go with it.
                 </Text>
                 <Row>
                     <ApiButton
