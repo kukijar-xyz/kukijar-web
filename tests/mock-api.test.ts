@@ -107,7 +107,13 @@ describe("local demo state", () => {
 
     it("persists notification preferences across page loads", async () => {
         const { call } = demo();
-        const settings = { reactions: false, follows: true, new_tracks: false, book_clubs: true };
+        const settings = {
+            reactions: false,
+            follows: true,
+            new_tracks: false,
+            book_clubs: true,
+            comments: true,
+        };
 
         await call("PATCH", "/api/v1/notifications/settings", { reactions: false });
         await call("PATCH", "/api/v1/notifications/settings", { new_tracks: false });

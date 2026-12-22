@@ -1,5 +1,6 @@
 import { Marked } from "marked";
 import { ulid } from "ulid";
+import { createComments } from "./comments.mjs";
 
 // Stateful local examples, separate from the deterministic browser-test responses.
 export function createDemo({ person, author, track, post, drafts }) {
@@ -822,7 +823,83 @@ export function createDemo({ person, author, track, post, drafts }) {
         follows: true,
         new_tracks: true,
         book_clubs: true,
+        comments: true,
     };
+
+    const kenji = { id: "user-kenji", handle: "kenjisato", name: "Kenji Sato", color: "blue" };
+    const mina = { id: "user-mina", handle: "minapark", name: "Mina Park", color: "pink" };
+    const priya = { id: "user-priya", handle: "priyanair", name: "Priya Nair", color: "teal" };
+    const amira = records.owner;
+
+    const comments = createComments({
+        viewer: person,
+        people: [author, orkan, kenji, mina, priya, amira],
+        posts,
+        renderChunk: (chunk) => renderChunks({ chunks: [chunk] })[0].html,
+    });
+
+    const cache = comments.add(
+        inference.id,
+        kenji,
+        "What was your cache usage before the change? vLLM reserves the KV pool up front, so `nvidia-smi` looks full either way.",
+        { minutes: 60, reacted: { a: "insight", b: "insight", c: "sweet" } },
+    );
+
+    comments.add(
+        inference.id,
+        orkan,
+        "Good point, I was only reading `nvidia-smi`. Checking the vLLM metrics tonight.",
+        { parent: cache, minutes: 55 },
+    );
+
+    comments.add(
+        inference.id,
+        mina,
+        "@orkan Look at `gpu_cache_usage_perc`. If it sits near **1**, requests get preempted.",
+        { parent: cache, minutes: 48, reacted: { a: "learned" } },
+    );
+
+    comments.add(
+        inference.id,
+        orkan,
+        "@minapark That was it. It sat near 1 the whole run. The graph goes in my next kuki.",
+        { parent: cache, minutes: 20, reacted: { a: "dope", b: "sweet" } },
+    );
+
+    comments.add(
+        inference.id,
+        priya,
+        "The 0.98 mistake is so real. I stay at 0.90 and keep the rest for whatever else touches the GPU.",
+        { minutes: 50, reacted: { a: "sweet" } },
+    );
+
+    const pages = comments.add(
+        inference.id,
+        person,
+        "I read about this last week, and the virtual memory comparison made it click. Is a block here the same thing as a page?",
+        { minutes: 35, reacted: { a: "curious" } },
+    );
+
+    const pagesReply = comments.add(
+        inference.id,
+        orkan,
+        "@ada Yes, same idea. Each block holds a fixed number of tokens, and a table keeps track of where they are.",
+        { parent: pages, minutes: 30, reacted: { a: "sweet" } },
+    );
+
+    const circle = comments.add(
+        post.id,
+        author,
+        "Did the picture of the circle come from the book, or did you draw it yourself?",
+        { minutes: 90, reacted: { a: "curious" } },
+    );
+
+    const thanks = comments.add(
+        post.id,
+        orkan,
+        "@ada This made homotopy click for me. Thanks for writing it up.",
+        { minutes: 45 },
+    );
 
     const clubRef = (book, extra) => ({
         slug: book.slug,
@@ -849,6 +926,10 @@ export function createDemo({ person, author, track, post, drafts }) {
         if (!signed && (method !== "GET" || privatePage)) {
             json({ error: { code: "unauthorized", message: "Sign in first." } }, 401);
 
+            return true;
+        }
+
+        if (await comments.handle({ method, path, url, body, json, res, signed })) {
             return true;
         }
 
@@ -1767,6 +1848,40 @@ export function createDemo({ person, author, track, post, drafts }) {
             json({
                 next: "older",
                 items: [
+                    {
+                        id: "comment-reply",
+                        kind: "reply",
+                        new: true,
+                        actors: [orkan],
+                        post_id: inference.id,
+                        post_title: posts.get(inference.id).title,
+                        comment_id: pagesReply,
+                        excerpt:
+                            "@ada Yes, same idea. Each block holds a fixed number of tokens, and a table keeps track of where they are.",
+                        at: ago(0.5),
+                    },
+                    {
+                        id: "comment-kuki",
+                        kind: "comment",
+                        new: true,
+                        actors: [author],
+                        post_id: post.id,
+                        post_title: post.title,
+                        comment_id: circle,
+                        excerpt:
+                            "Did the picture of the circle come from the book, or did you draw it yourself?",
+                        at: ago(1.5),
+                    },
+                    {
+                        id: "comment-mention",
+                        kind: "mention",
+                        actors: [orkan],
+                        post_id: post.id,
+                        post_title: post.title,
+                        comment_id: thanks,
+                        excerpt: "@ada This made homotopy click for me. Thanks for writing it up.",
+                        at: ago(4),
+                    },
                     {
                         id: "notice-1",
                         kind: "reaction",
