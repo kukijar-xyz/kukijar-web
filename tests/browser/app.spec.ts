@@ -558,6 +558,7 @@ test("mobile reader uses the article header and keeps actions in the page", asyn
     await expect(page.locator(".reader article")).toHaveCSS("width", "390px");
     await expect(page.locator(".reader-chunks section")).toHaveCount(3);
     await expect(page.locator(".post-actions")).toHaveCSS("position", "relative");
+    await expect(page.locator(".post-actions")).toHaveCSS("border-bottom-width", "8px");
 
     const follow = page.waitForRequest(
         (r) => r.method() === "PUT" && r.url().endsWith("/api/v1/tracks/track-1/follow"),

@@ -81,7 +81,8 @@
         @apply font-sans text-[16px] font-normal leading-[1.6];
     }
     .reader .post-actions {
-        @apply mx-4 rounded-none border-y bg-card px-1 py-2;
+        /* The 8px page-coloured band below sets the comments apart from the kuki. */
+        @apply rounded-none border-b-8 border-b-page bg-card px-3 py-2;
     }
     .reader .post-actions-row .share-post {
         @apply h-11 rounded-full p-0;
