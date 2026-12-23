@@ -32,4 +32,6 @@ only when it clearly pays for itself, usually once a third case appears.
 - Test new behavior and add a regression test for each bug fix. Cover relevant permissions, limits and failure cases.
 - Run the checks described in the [README](README.md). Report what you verified and any checks you skipped. Distinguish mock tests from live integration tests.
 - Use scoped Conventional Commits with a clear subject. Keep each commit focused and within 1,000 changed handwritten lines. Generated schemas and lockfiles are exempt.
-- Work on `main` and push each commit to `origin` immediately. Deploy only when explicitly requested.
+- Never push to `main`. Work on a branch, push it to `origin` and open a pull request.
+- Land pull requests by rebase or squash. Never create merge commits.
+- Deploy only when explicitly requested.
