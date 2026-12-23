@@ -18,6 +18,8 @@ import type { Me } from "./api/types";
 import "./styles/app.css";
 
 const themeScript = `(()=>{const h=document.documentElement,m=matchMedia("(prefers-color-scheme: dark)");if(h.dataset.pick==="system")h.dataset.theme=m.matches?"dark":"light"})()`;
+// Production only: a service worker would serve stale modules to the dev server.
+const serviceWorkerScript = `navigator.serviceWorker?.register("/sw.js")`;
 
 export function Layout({ children }: { children: ReactNode }) {
     const matches = useMatches();
@@ -56,6 +58,13 @@ function Document({ children }: { children: ReactNode }) {
                 <Meta />
                 <Links />
                 <link rel="icon" href="/static/img/favicon.svg" type="image/svg+xml" />
+                <link rel="manifest" href="/manifest.webmanifest" />
+                <link rel="apple-touch-icon" href="/static/img/apple-touch-icon.png" />
+                <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)" />
+                <meta name="theme-color" content="#121214" media="(prefers-color-scheme: dark)" />
+                {import.meta.env.PROD && (
+                    <script dangerouslySetInnerHTML={{ __html: serviceWorkerScript }} />
+                )}
             </head>
             <body className="bg-page font-sans leading-[1.6] text-content">
                 <a href="#main" className="fixed -top-25 left-2 z-100 bg-card p-3 focus:top-2">
@@ -95,6 +104,16 @@ export default function App() {
 export function ErrorBoundary() {
     const error = useRouteError();
     const missing = isRouteErrorResponse(error) && error.status === 404;
+    let title = "Something went wrong on our side.";
+    let body = "Please try again in a moment.";
+
+    if (missing) {
+        title = "We couldn’t find that page.";
+        body = "It may have been moved or deleted.";
+    } else if (typeof navigator !== "undefined" && !navigator.onLine) {
+        title = "You’re offline.";
+        body = "Connect to the internet and try again.";
+    }
 
     useEffect(() => {
         captureException(
@@ -104,12 +123,8 @@ export function ErrorBoundary() {
 
     return (
         <main id="main" className="mx-auto max-w-center p-8">
-            <h1 className="text-2xl font-bold">
-                {missing ? "We couldn’t find that page." : "Something went wrong on our side."}
-            </h1>
-            <p className="my-4">
-                {missing ? "It may have been moved or deleted." : "Please try again in a moment."}
-            </p>
+            <h1 className="text-2xl font-bold">{title}</h1>
+            <p className="my-4">{body}</p>
             <a href="/explore" className="underline">
                 Explore kukijar
             </a>

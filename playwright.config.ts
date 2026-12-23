@@ -9,6 +9,8 @@ export default defineConfig({
         baseURL: "http://127.0.0.1:5178",
         browserName: "chromium",
         trace: "retain-on-failure",
+        // A service worker hides requests from page.route(); offline.spec.ts turns it back on.
+        serviceWorkers: "block",
     },
     webServer: [
         {
