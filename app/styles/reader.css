@@ -44,21 +44,14 @@
     @apply font-sans text-caption font-medium leading-ui text-secondary;
 }
 @variant max-desktop {
-    body:has(.reader)
-        :is(
-            .mobile-header,
-            nav[aria-label="Mobile navigation"],
-            .reader-back,
-            .reader-track > span,
-            .reader-about
-        ) {
+    body:has(.reader) :is(.mobile-header, .reader-back, .reader-track > span, .reader-about) {
         @apply hidden;
     }
     body:has(.reader) .app-shell {
         @apply p-0 gap-0;
     }
     body:has(.reader) .app-shell > main {
-        @apply px-0 pt-0 pb-27.5;
+        @apply px-0 pt-0;
     }
     body:has(.reader) {
         @apply bg-card;
@@ -88,10 +81,7 @@
         @apply font-sans text-[16px] font-normal leading-[1.6];
     }
     .reader .post-actions {
-        @apply fixed;
-        inset: auto 0 0;
-        @apply z-20 rounded-none border-line;
-        padding: 10px 12px max(30px, env(safe-area-inset-bottom));
+        @apply mx-4 rounded-none border-y bg-card px-1 py-2;
     }
     .reader .post-actions-row .share-post {
         @apply h-11 rounded-full p-0;
