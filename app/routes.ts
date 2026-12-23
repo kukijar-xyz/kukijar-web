@@ -17,6 +17,7 @@ export default [
     route("auth/:provider", "routes/auth-start.ts"),
     layout("routes/app/index.tsx", [
         index("routes/home/index.tsx"),
+        route("offline", "routes/offline/index.tsx"),
         route("notifications", "routes/notifications/index.tsx"),
         route("invites", "routes/invites/index.tsx"),
         route("slop-reasons", "routes/slop-reasons/index.tsx"),

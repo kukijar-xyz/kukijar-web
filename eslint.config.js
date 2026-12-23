@@ -46,6 +46,18 @@ export default ts.config(
         },
     },
     {
+        files: ["public/sw.js"],
+        languageOptions: {
+            globals: {
+                self: "readonly",
+                caches: "readonly",
+                location: "readonly",
+                URL: "readonly",
+                Response: "readonly",
+            },
+        },
+    },
+    {
         files: ["**/*.{js,mjs}"],
         languageOptions: {
             globals: {
